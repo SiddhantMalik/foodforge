@@ -1,0 +1,167 @@
+"""FoodForge as an MCP server: the food knowledge graph as connected context for AI agents.
+
+An agent (Claude Desktop, Claude Code, Cursor, ...) gets tools that answer from the Relate graph
+instead of from model memory. Every answer carries the graph paths and evidence tiers behind it.
+
+Two transports:
+
+* stdio (local):  ``python -m app.mcp_server``  (run from ``backend/``; opens ``data/foodforge.rl``)
+* streamable HTTP (hosted): the FastAPI app mounts the same tools at ``/mcp``, sharing its connection.
+
+Relate allows one writer per store, so stop the web API before using stdio on the same file,
+or point ``FOODFORGE_DB`` at a copy.
+"""
+from __future__ import annotations
+
+import json
+from typing import Any, Callable
+
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+INSTRUCTIONS = """FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
+Nodes: Ingredient, Flavor, Compound, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
+Ids are prefixed: ing:mango, fla:sour, cmp:..., cui:indian, tech:..., tex:...
+Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids,
+pairings to see known and graph-discovered partners, explain_combination to score a set of ingredients
+with the paths that connect them, invent_dishes to run the full invention pipeline, and cypher for
+anything else (read-only). Cite path ids (P1, P2...) and evidence tiers when you explain a claim."""
+
+
+def _compact_path(p: dict) -> dict:
+    return {
+        **({"id": p["id"]} if p.get("id") else {}),
+        "pattern": p.get("kind"),
+        "path": " -> ".join(f"{n['name']} ({n['kind']})" for n in p.get("nodes", [])),
+        "relationships": [f"{e['type']} [{e.get('evidence', '?')}, strength {e.get('strength', '?')}]"
+                          for e in p.get("edges", [])],
+        "score": p.get("score"),
+    }
+
+
+def _compact_dish(d: dict) -> dict:
+    return {
+        "id": d["id"],
+        "name": d.get("name"),
+        "description": d.get("description"),
+        "cuisine": d.get("cuisine_inspiration"),
+        "ingredients": [i.get("name") for i in d.get("ingredients", [])],
+        "scores": d.get("scores"),
+        "novelty": d.get("novelty", {}).get("label"),
+        "minutes": d.get("minutes"),
+        "difficulty": d.get("difficulty"),
+        "why_it_works": d.get("why_it_works"),
+        "instructions": d.get("instructions"),
+        "evidence_paths": [_compact_path(p) for p in d.get("paths", [])[:8]],
+    }
+
+
+def build_server(get_engine: Callable[[], Any]) -> MCPServer:
+    """Register the FoodForge tools. ``get_engine`` returns a live InventionEngine."""
+    mcp = MCPServer("foodforge", instructions=INSTRUCTIONS, version="1.0.0")
+
+    @mcp.tool()
+    def graph_overview() -> dict:
+        """Node and relationship counts by label/type in the FoodForge Relate graph."""
+        s = get_engine().gs.stats()
+        s.pop("path", None)
+        return s
+
+    @mcp.tool()
+    def find_ingredients(query: str, limit: int = 10) -> list[dict]:
+        """Resolve a name (e.g. 'shiitake', 'chili') to FoodForge ingredient ids, with category and diet tags."""
+        return get_engine().ingredients.search(query, max(1, min(limit, 30)))
+
+    @mcp.tool()
+    def pairings(ingredient: str, limit: int = 8) -> dict:
+        """Partners for one ingredient: 'direct' ones (curated pairings, recipe co-occurrence) and
+        'discovered' ones reached only through multi-hop paths (shared compounds, flavor balance,
+        bridge ingredients). Each comes with its best evidence paths."""
+        eng = get_engine()
+        iid = ingredient if ingredient.startswith("ing:") else f"ing:{ingredient}"
+        d = eng.r.discover([iid])
+        out = []
+        for c, s in sorted(d.support.items(), key=lambda x: -x[1]):
+            paths = d.paths_by_candidate[c]
+            direct = any(p.kind in ("direct_pairing", "recipe_cooccurrence") for p in paths)
+            out.append({"id": c, "name": paths[0].nodes[-1]["name"], "support": round(s, 3), "direct": direct,
+                        "paths": [_compact_path(p.to_dict()) for p in paths[:2]]})
+        limit = max(1, min(limit, 25))
+        return {"ingredient": iid,
+                "direct": [o for o in out if o["direct"]][:limit],
+                "discovered": [o for o in out if not o["direct"]][:limit],
+                "patterns_matched": d.pattern_counts}
+
+    @mcp.tool()
+    def explain_combination(ingredients: list[str], cuisines: list[str] | None = None) -> dict:
+        """Score a set of 2+ ingredients (ids or names like 'mango') for compatibility and novelty,
+        and return the strongest graph path connecting each pair."""
+        ids = [i if i.startswith("ing:") else f"ing:{i.lower().replace(' ', '_')}" for i in ingredients]
+        if len(ids) < 2:
+            raise ToolError("Give at least two ingredients.")
+        res = get_engine().analyze(ids, cuisines or [])
+        pairs = res.get("pair_paths")
+        if isinstance(pairs, list):
+            res["pair_paths"] = [{**pp, "paths": [_compact_path(p) for p in pp.get("paths", [])[:2]]}
+                                 if isinstance(pp, dict) and "paths" in pp else pp for pp in pairs]
+        return res
+
+    @mcp.tool()
+    def invent_dishes(request: str, creativity: int = 2, diets: list[str] | None = None,
+                      cuisines: list[str] | None = None, count: int = 2) -> dict:
+        """Run the full FoodForge invention pipeline from a free-text request, e.g.
+        'I have mango, mushrooms and paneer, Indian-inspired dinner'. creativity: 1 familiar .. 4 avant-garde.
+        Returns dishes whose every 'why it works' claim cites an evidence path (P1, P2...)."""
+        eng = get_engine()
+        parsed = eng.ingredients.parse_text(request)
+        req = {**parsed, "text": request, "creativity": max(1, min(int(creativity), 4))}
+        if diets:
+            req["diets"] = sorted(set(req.get("diets", [])) | set(diets))
+        if cuisines:
+            req["cuisines"] = sorted(set(req.get("cuisines", [])) | set(cuisines))
+        res = eng.generate(req, count=max(1, min(int(count), 3)))
+        return {"dishes": [_compact_dish(d) for d in res["dishes"]],
+                "rejected": [{"name": r.get("name"), "reasons": r.get("reasons")} for r in res.get("rejected", [])[:5]],
+                "graph_queries": len(res.get("graph_queries", [])),
+                "elapsed_ms": res.get("elapsed_ms"),
+                "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
+
+    @mcp.tool()
+    def cypher(query: str, params: dict | None = None, limit: int = 50) -> dict:
+        """Run a read-only openCypher query against the Relate store. Writes are refused by the engine
+        (EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction).
+        Every node has label Entity plus its kind, and an `id` property. Edges carry strength,
+        confidence, evidence, source, notes and provenance."""
+        try:
+            res = get_engine().gs.read_only_query(query, params or {}, limit=max(1, min(limit, 200)))
+        except PermissionError as e:
+            raise ToolError(str(e)) from e
+        except Exception as e:  # syntax errors etc.: give the agent the engine's message so it can fix the query
+            raise ToolError(f"{type(e).__name__}: {e}") from e
+        # make sure everything is JSON-serialisable (temporal/vector values become strings)
+        return json.loads(json.dumps(res, default=str))
+
+    return mcp
+
+
+def main():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from app.graph_service import GraphService
+    from app.invention_engine import InventionEngine
+    from app.seed_data import build_seed_graph
+
+    gs = GraphService()
+    if gs.count_nodes() == 0:
+        gs.seed(build_seed_graph())
+    eng = InventionEngine(gs)
+    try:
+        build_server(lambda: eng).run("stdio")
+    finally:
+        gs.close()
+
+
+if __name__ == "__main__":
+    main()

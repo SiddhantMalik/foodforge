@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 import os
 import re
 
@@ -80,7 +81,15 @@ def _call_gemini(prompt: str) -> str:
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
     }
-    r = httpx.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=90)
+    # The graph already did the reasoning; the model only writes. Skipping "thinking" cuts latency ~3-4x.
+    budget = os.getenv("GEMINI_THINKING_BUDGET", "0")
+    if budget != "" and "2.5" in model:
+        body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": int(budget)}
+    for attempt in range(3):  # Gemini returns 429/503 under load; back off briefly before giving up
+        r = httpx.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=45)
+        if r.status_code not in (429, 500, 503) or attempt == 2:
+            break
+        time.sleep(1.5 * (attempt + 1))
     r.raise_for_status()
     data = r.json()
     return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])

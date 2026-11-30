@@ -26,6 +26,8 @@ from .graph_service import GraphService, edge_out, node_out  # noqa: E402
 from .invention_engine import InventionEngine  # noqa: E402
 from .ontology import EVIDENCE  # noqa: E402
 from .seed_data import build_seed_graph  # noqa: E402
+from .mcp_server import build_server  # noqa: E402
+from mcp.server.transport_security import TransportSecuritySettings  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("foodforge.api")
@@ -41,9 +43,16 @@ async def lifespan(app: FastAPI):
         log.info("Seeded %s nodes / %s relationships in %ss", res["nodes"], res["edges"], res["seconds"])
     STATE["gs"] = gs
     STATE["engine"] = InventionEngine(gs)
-    yield
+    async with MCP.session_manager.run():
+        yield
     gs.close()
 
+
+# The same graph tools agents get over stdio, served at /mcp (streamable HTTP) on the shared connection.
+MCP = build_server(lambda: STATE["engine"])
+MCP_APP = MCP.streamable_http_app(
+    streamable_http_path="/", stateless_http=True, json_response=True,
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
 
 app = FastAPI(title="FoodForge API", version="1.0.0", lifespan=lifespan,
               description="Graph-guided culinary invention engine built on Relate.")
@@ -298,6 +307,9 @@ def list_creations():
 def delete_creation(dish_id: str):
     gs().query("MATCH (c:Creation {id: $id}) DETACH DELETE c", {"id": f"creation:{dish_id}"}, tag="creations:delete")
     return {"deleted": True}
+
+
+app.mount("/mcp", MCP_APP)
 
 
 # ------------------------------------------------------------------ static frontend (production build)

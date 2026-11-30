@@ -51,6 +51,36 @@ class GraphService:
             self.query_log = self.query_log[-200:]
         return rows
 
+    def read_only_query(self, cypher: str, params: dict | None = None, limit: int = 200,
+                        timeout_s: float = 5.0) -> dict:
+        """Run untrusted Cypher (from an agent or a judge) without any chance of writing.
+
+        Two guards, both enforced by Relate itself: EXPLAIN must report a read-only plan
+        (query_type ``r``), and the statement runs inside a transaction that is always rolled back.
+        """
+        def run():
+            plan = self._conn.execute("EXPLAIN " + cypher, params or {}).consume()
+            if plan.query_type != "r":
+                raise PermissionError(f"Only read-only Cypher is allowed (query type {plan.query_type!r}).")
+            self._conn.statement_timeout = timeout_s
+            self._conn.autocommit = False
+            try:
+                cur = self._conn.execute(cypher, params or {})
+                rows = [r.to_dict() for r in cur.fetch(limit + 1)]
+            finally:
+                self._conn.rollback()
+                self._conn.autocommit = True
+                self._conn.statement_timeout = None
+            return {"rows": rows[:limit], "truncated": len(rows) > limit}
+
+        t0 = time.perf_counter()
+        out = self._pool.submit(run).result()
+        ms = (time.perf_counter() - t0) * 1000
+        self.query_log.append({"tag": "agent:cypher", "ms": round(ms, 2), "rows": len(out["rows"]),
+                               "cypher": " ".join(cypher.split())})
+        self.query_log = self.query_log[-200:]
+        return out
+
     def close(self):
         if self._closed:
             return
