@@ -39,7 +39,7 @@ class GraphService:
     # ------------------------------------------------------------------ core
     def _run(self, cypher: str, params: dict | None) -> list[dict]:
         cur = self._conn.execute(cypher, params or {})
-        return [dict(r) for r in cur]
+        return [_drop_vectors(dict(r)) for r in cur]
 
     def query(self, cypher: str, params: dict | None = None, tag: str | None = None) -> list[dict]:
         t0 = time.perf_counter()
@@ -127,9 +127,55 @@ class GraphService:
             for i in range(0, len(rows), batch):
                 self.query(f"UNWIND $rows AS r MATCH (a:Entity {{id: r.s}}) MATCH (b:Entity {{id: r.t}}) "
                            f"CREATE (a)-[e:{rtype}]->(b) SET e += r.props", {"rows": rows[i:i + batch]})
+        self.build_profiles()
         return {"nodes": len(graph["nodes"]), "edges": len(graph["edges"]),
                 "seconds": round(time.perf_counter() - t0, 2),
                 "by_label": Counter(n["label"] for n in graph["nodes"])}
+
+    # ------------------------------------------------------------------ vectors (hybrid retrieval)
+    PROFILE_BLOCKS = (  # relationship -> (target label, weight of that block in the vector)
+        ("HAS_FLAVOR", "Flavor", 1.0), ("HAS_AROMA", "Flavor", 0.8), ("HAS_TEXTURE", "Texture", 0.5),
+        ("CONTAINS_COMPOUND", "Compound", 0.6), ("HAS_CULINARY_ROLE", "Role", 0.4),
+    )
+
+    def build_profiles(self) -> dict:
+        """Give every Ingredient a `profile` vector derived from its own graph edges (flavors, aromas,
+        textures, compounds, roles, weighted by edge strength), and a Relate vector index over it.
+
+        The vectors are computed from the graph, written back into it, and searched by Relate's
+        vector index, so similarity search and path traversal run on the same store."""
+        dims = []
+        for rel, label, _ in self.PROFILE_BLOCKS:
+            ids = [r["id"] for r in self.query(f"MATCH (n:{label}) RETURN n.id AS id ORDER BY id")]
+            dims += [(rel, i) for i in ids]
+        pos = {d: k for k, d in enumerate(dims)}
+        weight = {rel: w for rel, _, w in self.PROFILE_BLOCKS}
+        rows = self.query(
+            "MATCH (i:Ingredient)-[r]->(t) WHERE type(r) IN $rels "
+            "RETURN i.id AS i, type(r) AS rel, t.id AS t, coalesce(r.strength, 0.5) AS s",
+            {"rels": list(weight)})
+        vecs: dict[str, list[float]] = defaultdict(lambda: [0.0] * len(dims))
+        for r in rows:
+            k = pos.get((r["rel"], r["t"]))
+            if k is not None:
+                vecs[r["i"]][k] = max(vecs[r["i"]][k], float(r["s"]) * weight[r["rel"]])
+        out = []
+        for iid, v in vecs.items():
+            norm = sum(x * x for x in v) ** 0.5 or 1.0
+            out.append({"id": iid, "v": [round(x / norm, 5) for x in v]})
+        self.query(f"UNWIND $rows AS r MATCH (n:Ingredient {{id: r.id}}) "
+                   f"SET n.profile = vector(r.v, {len(dims)}, FLOAT32)", {"rows": out})
+        try:
+            self.query("DROP INDEX ingredient_profile IF EXISTS")
+        except relate.RelateError:
+            pass
+        self.query("CREATE VECTOR INDEX ingredient_profile IF NOT EXISTS FOR (n:Ingredient) ON (n.profile) "
+                   f"OPTIONS {{indexConfig: {{`vector.dimensions`: {len(dims)}, "
+                   "`vector.similarity_function`: 'cosine'}}")
+        return {"ingredients": len(out), "dimensions": len(dims)}
+
+    def has_profiles(self) -> bool:
+        return self.query("MATCH (i:Ingredient) WHERE i.profile IS NOT NULL RETURN count(i) AS c")[0]["c"] > 0
 
     # ------------------------------------------------------------------ helpers
     def get_nodes(self, ids: list[str]) -> dict[str, dict]:
@@ -138,9 +184,20 @@ class GraphService:
         return {r["p"]["id"]: node_out(r["p"], r["l"]) for r in rows}
 
 
+def _drop_vectors(row: dict) -> dict:
+    """properties(n) includes the ingredient `profile` vector; the app never needs it in Python."""
+    for k, v in row.items():
+        if isinstance(v, dict) and any(isinstance(x, relate.Vector) for x in v.values()):
+            row[k] = {a: b for a, b in v.items() if not isinstance(b, relate.Vector)}
+    return row
+
+
+HIDDEN_PROPS = {"profile"}  # vectors are for the index, not for JSON responses
+
+
 def node_out(props: dict, labels: list[str]) -> dict:
     kind = next((l for l in labels if l != "Entity"), "Entity")
-    return {**props, "kind": kind}
+    return {**{k: v for k, v in props.items() if k not in HIDDEN_PROPS}, "kind": kind}
 
 
 def edge_out(src: str, rtype: str, dst: str, props: dict) -> dict:

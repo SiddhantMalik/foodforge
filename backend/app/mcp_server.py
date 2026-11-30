@@ -22,7 +22,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 INSTRUCTIONS = """FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
 Nodes: Ingredient, Flavor, Compound, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
 Ids are prefixed: ing:mango, fla:sour, cmp:..., cui:indian, tech:..., tex:...
-Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids,
+Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids, similar_ingredients for substitutes,
 pairings to see known and graph-discovered partners, explain_combination to score a set of ingredients
 with the paths that connect them, invent_dishes to run the full invention pipeline, and cypher for
 anything else (read-only). Cite path ids (P1, P2...) and evidence tiers when you explain a claim."""
@@ -92,6 +92,17 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                 "direct": [o for o in out if o["direct"]][:limit],
                 "discovered": [o for o in out if not o["direct"]][:limit],
                 "patterns_matched": d.pattern_counts}
+
+    @mcp.tool()
+    def similar_ingredients(ingredient: str, diets: list[str] | None = None, allergens: list[str] | None = None,
+                            limit: int = 8) -> dict:
+        """Ingredients that play a similar role, e.g. 'like cream but vegan' or 'tamarind substitute'.
+        Hybrid retrieval: Relate's vector index over flavor/aroma/texture/compound profiles, filtered by
+        diet and allergens, re-ranked by graph evidence (documented REPLACES swaps, shared traits).
+        diets: vegan, vegetarian, gluten_free, dairy_free, nut_free...; allergens: dairy, gluten, tree_nut..."""
+        iid = ingredient if ingredient.startswith("ing:") else f"ing:{ingredient.lower().replace(' ', '_')}"
+        return {"ingredient": iid,
+                "similar": get_engine().r.similar(iid, max(1, min(limit, 25)), diets or [], allergens or [])}
 
     @mcp.tool()
     def explain_combination(ingredients: list[str], cuisines: list[str] | None = None) -> dict:

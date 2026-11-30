@@ -41,6 +41,8 @@ async def lifespan(app: FastAPI):
         log.info("Empty graph: seeding FoodForge ontology into Relate ...")
         res = gs.seed(build_seed_graph())
         log.info("Seeded %s nodes / %s relationships in %ss", res["nodes"], res["edges"], res["seconds"])
+    elif not gs.has_profiles():  # a store seeded before vectors existed
+        log.info("Building ingredient profile vectors: %s", gs.build_profiles())
     STATE["gs"] = gs
     STATE["engine"] = InventionEngine(gs)
     async with MCP.session_manager.run():
@@ -199,6 +201,14 @@ def pairings(ingredient_id: str, limit: int = 15):
                     "paths": [p.to_dict() for p in paths[:3]]})
     return {"ingredient": ingredient_id, "direct": [o for o in out if o["direct"]][:limit],
             "discovered": [o for o in out if not o["direct"]][:limit], "pattern_counts": d.pattern_counts}
+
+
+@app.get("/api/graph/similar/{ingredient_id:path}")
+def similar(ingredient_id: str, diets: str = "", allergens: str = "", limit: int = Query(8, le=30)):
+    """Hybrid retrieval: Relate vector index over ingredient profiles + graph evidence."""
+    iid = ingredient_id if ingredient_id.startswith("ing:") else f"ing:{ingredient_id}"
+    return {"ingredient": iid, "similar": engine().r.similar(
+        iid, limit, [d for d in diets.split(",") if d], [a for a in allergens.split(",") if a])}
 
 
 @app.get("/api/graph/dishes")

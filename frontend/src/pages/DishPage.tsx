@@ -196,7 +196,9 @@ export default function DishPage() {
                       const ing = dish.ingredients.find((i) => i.id === x.id);
                       const sub = dish.substitutions.find((s) => s.for_id === x.id);
                       return <li key={x.id} className="flex justify-between gap-3"><span>{short(x.name)}
-                        {sub && <span className="text-[11.5px] text-coal-500"> · or use {short(sub.use)}</span>}</span>
+                        {x.swap_from_your_kitchen
+                          ? <span className="text-[11.5px] text-forest-700"> · or use your {short(x.swap_from_your_kitchen.name).toLowerCase()} ({Math.round(x.swap_from_your_kitchen.similarity * 100)}% similar{x.swap_from_your_kitchen.shared_traits.length ? `: ${x.swap_from_your_kitchen.shared_traits.slice(0, 2).join(", ").toLowerCase()}` : ""})</span>
+                          : sub && <span className="text-[11.5px] text-coal-500"> · or use {short(sub.use)}</span>}</span>
                         <span className="font-mono text-[12px] text-coal-500">{ing ? scaleQty(ing.quantity, factor) : ""}</span></li>;
                     })}
                     {!!dish.staples?.length && <li className="pt-1 text-[11.5px] text-coal-500">Assumed in your kitchen: {dish.staples.map(short).join(", ")}</li>}

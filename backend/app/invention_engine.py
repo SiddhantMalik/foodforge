@@ -157,6 +157,13 @@ class InventionEngine:
         dishes = [self._materialise(rec, req, ctx, tables) for rec in chosen]
         with ThreadPoolExecutor(max_workers=3) as ex:
             recipes = list(ex.map(rg.write_recipe, dishes))
+        if req["have"]:
+            for d in dishes:  # "don't want to buy it? you have something similar" (vector + graph)
+                own = [i for i in req["have"] + req["must_use"] if i not in {x["id"] for x in d["ingredients"]}]
+                for item in d.get("shopping_list", []):
+                    sims = self.r.similar(item["id"], 1, req["diets"], req["allergens"], among=own) if own else []
+                    if sims and sims[0]["similarity"] >= 0.6:
+                        item["swap_from_your_kitchen"] = {k: sims[0][k] for k in ("id", "name", "similarity", "shared_traits")}
         seen_names = set()
         for d, recipe in zip(dishes, recipes):
             self._merge_recipe(d, recipe)
@@ -293,6 +300,12 @@ class InventionEngine:
         for r in rows:
             if r["t"] not in swaps and "vegan" not in props.get(r["t"], {}).get("diets", []):
                 swaps[r["t"]] = r["s"]
+        # no documented swap: fall back to hybrid retrieval (nearest vegan profile in the vector index)
+        for t in ids:
+            if t not in swaps and t in props and "vegan" not in props[t].get("diets", []):
+                sims = self.r.similar(t, 1, ["vegan"])
+                if sims and sims[0]["similarity"] >= 0.55 and sims[0]["id"] not in ids:
+                    swaps[t] = sims[0]["id"]
         return swaps
 
     @staticmethod

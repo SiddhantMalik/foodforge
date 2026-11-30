@@ -53,8 +53,10 @@ export interface Dish {
   graph: { nodes: GNode[]; edges: GEdge[]; dish_node: string };
   generator: string; request: any; parent_id?: string; remix?: { modifier: string; label: string };
   coverage?: { used: string[]; missing: string[]; of: number };
-  shopping_list?: { id: string; name: string }[]; staples?: string[];
+  shopping_list?: { id: string; name: string; swap_from_your_kitchen?: { id: string; name: string; similarity: number; shared_traits: string[] } }[];
+  staples?: string[];
 }
+export interface Similar { id: string; name: string; category: string; similarity: number; documented_swap: boolean; shared_traits: string[]; rank: number }
 export interface TraceStep { step: string; ms: number; [k: string]: any }
 export interface GenerateResponse {
   request: any; dishes: Dish[]; rejected: { ingredients: string[]; compatibility: number; novelty: number; reasons: string[] }[];
@@ -101,6 +103,7 @@ export const api = {
     req<{ center: string; nodes: GNode[]; edges: GEdge[] }>(
       `/api/graph/node/${encodeURIComponent(id)}/neighborhood?limit=${limit}${types.length ? `&types=${types.join(",")}` : ""}`),
   node: (id: string) => req<{ node: GNode; degree: Record<string, number> }>(`/api/graph/node/${encodeURIComponent(id)}`),
+  similar: (id: string, diets = "") => req<{ ingredient: string; similar: Similar[] }>(`/api/graph/similar/${encodeURIComponent(id)}?limit=8&diets=${diets}`),
   pairings: (id: string) => req<{ direct: any[]; discovered: any[]; pattern_counts: Record<string, number> }>(`/api/graph/pairings/${encodeURIComponent(id)}?limit=10`),
   referenceDishes: () => req<{ dishes: { id: string; name: string; ingredients: string[]; cuisines: string[] }[] }>("/api/graph/dishes"),
   compatibility: (ingredients: string[], cuisines: string[] = []) =>

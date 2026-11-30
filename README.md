@@ -47,10 +47,11 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 | **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
 | **Why that mode** | The whole graph (433 nodes, ~9.3k relationships) is small, read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in under a second, with no server to run. Saved dishes are written back into the same file. |
 | **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes (Ahn et al. 2011). Every edge carries strength, confidence and an evidence tier. |
-| **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
+| **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
+| **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
 | **Inspect the store** | `python backend/scripts/query.py --stats` or any Cypher query, opened `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (16 end-to-end tests on a freshly seeded store). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (35 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
 ---
 
@@ -136,6 +137,7 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
   - `texture_contrast`
 
   Candidates are ranked by noisy-or support across all paths that reach them.
+- **Hybrid retrieval (vectors + graph).** At seed time every ingredient gets a `profile` vector, built from its own edges: flavors, aromas, textures, compounds and culinary roles, weighted by edge strength. The vector is written back onto the node, and a Relate `VECTOR INDEX` (cosine) is built over it. `similar()` runs one Cypher statement. It calls `db.index.vector.queryNodes`, filters by diet and allergens on the node, and re-ranks with graph evidence: a documented `REPLACES` edge, and the traits both ingredients share. This powers "like cream but vegan" (→ coconut milk, a documented swap that shares sweet, rich and silky), the "or use your lime" swaps on shopping lists, vegan remixes when no curated swap exists, and the `similar_ingredients` MCP tool.
 - **Explanation.** `connect_pairs` runs one `UNWIND $pairs` query to find the strongest mechanistic and associative path between every ingredient pair in a dish. Those paths become P1…Pn, which the recipe writer must cite.
 - **Remix.** Remixes re-run traversal under modified constraints:
   - Vegan swaps use `REPLACES` edges tagged with a diet.
@@ -155,6 +157,7 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 |---|---|
 | `graph_overview` | Node and relationship counts |
 | `find_ingredients` | Name → ingredient ids, with category and diet tags |
+| `similar_ingredients` | Substitutes by hybrid retrieval (vector index + graph evidence), filtered by diet and allergens |
 | `pairings` | Known partners and partners discovered only through multi-hop paths, with evidence |
 | `explain_combination` | Compatibility and novelty scores for a set, plus the strongest path between each pair |
 | `invent_dishes` | The full invention pipeline from free text; every claim cites a path |
@@ -269,6 +272,7 @@ python scripts/seed_graph.py --reset           # rebuild the Relate graph
 | GET | `/api/dishes/{id}`, `/api/dishes/{id}/graph` | dish detail and reasoning subgraph |
 | POST | `/api/dishes/{id}/remix` | `{modifier, cuisine?}`, returns new dish, alternatives and path diff |
 | POST | `/api/compatibility` | score any ingredient set and show pair paths |
+| GET | `/api/graph/similar/{id}?diets=&allergens=` | hybrid vector + graph substitutes |
 | GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
 | POST/GET/DELETE | `/api/creations` | saved dishes in Relate |
 

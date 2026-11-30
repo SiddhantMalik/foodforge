@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Expand, FlaskConical, Search, X } from "lucide-react";
-import { api, GEdge, GNode, GPath } from "../lib/api";
+import { api, GEdge, GNode, GPath, Similar } from "../lib/api";
 import GraphCanvas, { EvidenceLegend, KindLegend, edgeKey, layoutRadial } from "../components/GraphCanvas";
 import { EdgeMeta } from "../components/DishGraph";
 import { kindStyle } from "../lib/theme";
@@ -23,6 +23,8 @@ export default function Explorer() {
   const [edgeInfo, setEdgeInfo] = useState<GEdge | null>(null);
   const [pairings, setPairings] = useState<{ direct: Pairing[]; discovered: Pairing[] } | null>(null);
   const [hlPath, setHlPath] = useState<GPath | null>(null);
+  const [similar, setSimilar] = useState<Similar[] | null>(null);
+  const [simDiet, setSimDiet] = useState("");
   const [stats, setStats] = useState<Awaited<ReturnType<typeof api.stats>> | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -39,6 +41,11 @@ export default function Explorer() {
     setPairings(null);
     if (center.startsWith("ing:")) api.pairings(center).then((r) => setPairings(r as any)).catch(() => {});
   }, [center]);
+
+  useEffect(() => {
+    setSimilar(null);
+    if (center?.startsWith("ing:")) api.similar(center, simDiet).then((r) => setSimilar(r.similar)).catch(() => {});
+  }, [center, simDiet]);
 
   useEffect(() => {
     if (q.trim().length < 2) { setResults([]); return; }
@@ -176,6 +183,30 @@ export default function Explorer() {
           <PairList title="Discovered through the graph" sub="No direct edge: reached by multi-hop paths through flavors, compounds and bridge ingredients. This is where invention comes from."
             items={pairings.discovered} onPath={showPath} onGo={go} active={hlPath} accent />
         </section>
+      )}
+
+      {similar && (
+        <Card className="mt-6 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2"><h3 className="font-serif text-2xl text-cream-50">Plays a similar role</h3><Badge tone="green">vector + graph</Badge></div>
+            <div className="flex gap-1.5">{[["", "Any"], ["vegan", "Vegan"], ["dairy_free", "Dairy-free"], ["gluten_free", "Gluten-free"], ["nut_free", "Nut-free"]].map(([v, l]) => (
+              <button key={v} type="button" onClick={() => setSimDiet(v)}
+                className={`rounded-full px-2.5 py-1 text-[11.5px] ${simDiet === v ? "bg-cream-50 text-coal-900" : "bg-coal-800 text-cream-300 hover:text-cream-100"}`}>{l}</button>))}</div>
+          </div>
+          <p className="mt-1 text-[12.5px] text-cream-400">Nearest neighbours in Relate's vector index over each ingredient's flavor, aroma, texture, compound and role profile, then filtered by diet and re-ranked with graph evidence: a documented <span className="font-mono">REPLACES</span> swap, and the traits both share. Good for substitutions.</p>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+            {similar.length === 0 && <p className="text-[13px] text-cream-400">Nothing similar passes that filter.</p>}
+            {similar.map((x) => (
+              <button key={x.id} type="button" onClick={() => go(x.id)} className="rounded-xl border hairline bg-coal-900/50 p-3 text-left hover:border-cream-100/20">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[14.5px] text-cream-100">{x.name}</span>
+                  <span className="font-mono text-[11px] text-forest-300">{Math.round(x.similarity * 100)}%</span>
+                </div>
+                <div className="mt-1 text-[11.5px] text-cream-400">{x.documented_swap && <span className="text-saffron-300">documented swap · </span>}
+                  {x.shared_traits.length ? `shares ${x.shared_traits.join(", ").toLowerCase()}` : x.category}</div>
+              </button>))}
+          </div>
+        </Card>
       )}
 
       <Analyzer />
