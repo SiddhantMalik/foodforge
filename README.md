@@ -1,57 +1,75 @@
 # FoodForge
 
-**Where ingredients become inventions.**
+**Relate gives your AI a palate it can't hallucinate.**
 
-FoodForge is a culinary invention engine. It is not a recipe chatbot. You give it ingredients and constraints, and it walks a food knowledge graph stored in **Relate**: flavors, aroma compounds, textures, techniques, cuisines, culinary roles, real recipe co-occurrence, and substitutions. It composes, scores and validates candidate dishes, and only then writes recipes. Every "why it works" claim cites a real graph path you can click and trace.
+FoodForge is grounded food reasoning for AI agents. It is a food knowledge graph in a single embedded **Relate** file: ingredients, flavors, aroma compounds and 987 flavor molecules, textures, techniques, cuisines, culinary roles, documented substitutions, real recipe co-occurrence from 56k recipes, and your household's own tastes. Agents use it over **MCP**. Before an agent suggests food to someone with a peanut allergy, it calls `make_safe`. It gets back swaps that do the same job in the dish, pass verified allergen data, and cite the graph path behind them.
 
-```
-ingredients + constraints
-   → parse → resolve to ontology nodes → multi-hop graph retrieval (Relate/Cypher)
-   → constraint filtering → component-based composition → compatibility + novelty scoring
-   → validation & diversity selection → LLM / template writes the recipe FROM the graph context
-   → interactive reasoning graph, remixes with path diffs, persistence back into Relate
-```
+The web app shows what the agent sees: check and fix a recipe, explore the graph, and invent new dishes whose every claim cites a path.
 
 > **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
 > Live demo: _coming soon_ · Demo video: _coming soon_ · MCP endpoint for agents: `<demo-url>/mcp/`
 
-## Who it's for
+## Why a graph, not a prompt
 
-| User | The problem | What FoodForge does |
+Food questions that matter are constraint questions: *Is this safe for my kid's nut allergy? What can replace the cream so it's vegan without going thin? Is kimchi vegetarian?* A language model answers fluently and is sometimes wrong. With allergies, being wrong is dangerous. FoodForge answers from edges you can inspect:
+
+- A swap must follow a documented `REPLACES` edge or share a culinary role (`HAS_CULINARY_ROLE`) with the original. It must pass the diet and allergen filters with **verified** allergen data. It is ranked by profile similarity (a Relate vector index), shared flavor molecules and how well it connects to the rest of the recipe.
+- Diets and allergies are enforced in the graph before any model writes a word. Ingredients whose allergen data is only inferred are excluded whenever an allergy filter is on.
+- Every explanation cites a path with its evidence tier: documented food science, recipe dataset, curated culinary knowledge, culinary principle, derived, or *yours*.
+
+**Benchmark, reported honestly.** `backend/scripts/benchmark.py` runs 40 prompts that tempt classic mistakes (satay with a peanut allergy, vegan pad thai, gluten-free Korean, Caesar salad with a fish allergy, 15-minute dinners). Each prompt goes to the same model twice: once plain, and once grounded by FoodForge, where the graph picks and validates the ingredients and the model writes the recipe. An independent keyword checker flags allergens, diet breaks and time overruns in the ingredient list and the method. Every flag was then read by hand. Full answers and audit notes are in `backend/data/benchmark/results.json`.
+
+| Gemini 3.5 Flash Lite, 40 prompts | Plain | With FoodForge |
 |---|---|---|
-| **Home cooks with a half-full fridge** | "I have chicken, rice, spinach and yogurt. Again." Recipe sites want you to shop for their recipe. | *Cook from my fridge* uses what you have, adds at most N items, and gives a shopping list for the rest. Allergies, diets and time limits are hard rules, not suggestions. |
-| **Chefs and menu developers** | Pairing ideas from memory or a chatbot can't be checked. | Every pairing comes with the graph path behind it and its evidence tier (food-science fact, recipe data, curated, or hypothesis), so R&D starts from something verifiable. |
-| **AI agents** | LLMs invent plausible food facts. | The MCP server gives agents a grounded food graph: they answer from Relate and cite the paths they used. |
+| Keyword flags | 3 | 1 |
+| Confirmed after reading | 0 | 0 |
+| Ambiguous | 1 (white miso in a "gluten-free" dish: often fine, sometimes barley-based) | 0 |
+| Answers that cite checkable evidence | 0 | 40 |
 
-### Case studies (real output, template writer, no LLM)
+What we learned: a current model rarely breaks a constraint the user states outright, so we don't claim a big drop in error rate. The benchmark did catch two real problems, in FoodForge itself, on its first run. Kimchi was offered to a shellfish-allergic user because the graph tagged it only with fish. Three requests also got no dish, because blocked ingredients were dropped instead of swapped and "fish allergy" was read as the ingredient fish. All of these are fixed and covered by tests. That is the argument for a graph: when an answer is wrong, you can find the edge that made it wrong and fix it once, for every future answer.
 
-**1. Vegan, nut allergy, Thai, four things in the fridge.**
-*"Vegan dinner, I have a nut allergy. Tofu, spinach, coconut milk and rice, Thai"*
-→ the request is parsed to `diets: vegan`, `allergens: peanut, tree_nut`, `cuisine: thai`. The first dish, **Coconut Milk–Mango Steamed Tofu Pilaf**, uses all 4 of your ingredients and is tagged vegan and nut-free. Why it works, path P1: *Coconut milk →CONTAINS_COMPOUND→ δ-lactones →RELATED_TO→ Nutty ←HAS_AROMA← Basmati rice*. You get the nutty note without nuts.
+## What you can do with it
 
-**2. A 20-minute weeknight dinner.**
-*"20 minute weeknight dinner: chicken, garlic, lemon, spinach"*
-→ `max_minutes: 20` is a hard limit. Slow techniques are swapped for fast ones (seared, not braised) and extras are trimmed. When nothing can honestly fit, FoodForge says so: "these are the quickest we found (25+ min)". It never quietly hands you a 50-minute recipe.
+| | For an agent (MCP tool) | In the web app |
+|---|---|---|
+| **Make a recipe safe** | `make_safe(recipe_text, allergens, diets)` | *Recipe check*: paste a recipe, tick allergies or diets, and get the safe version with the evidence for each swap |
+| **Understand a recipe** | `analyze_recipe(recipe_text)` | The same page: why each ingredient belongs (one cited path each), plus twists reachable only through multi-hop paths |
+| **Remember the household** | `household_profile`, `update_household_profile` | *Taste profile*: allergies, diets, likes, dislikes and pantry, stored as a `Person` node in the local file. Ratings turn into likes and dislikes |
+| **Teach the graph** | `add_pairing(a, b, "pairs" or "clashes")` | *Taste profile*: add your own `PAIRS_WITH` or `CONFLICTS_WITH` edge, and the next invention changes |
+| **Find substitutes** | `similar_ingredients` | *Food graph*: "plays a similar role", filtered by diet |
+| **Invent** | `invent_dishes` | *Invent*: new dishes from your ingredients, fridge mode, time limits, every claim cited |
+| **Explain anything else** | `path_between`, `pairings`, `explain_combination`, `schema`, read-only `cypher` | *Food graph* explorer |
 
-**3. Leftovers, nothing to buy.**
-*"leftovers in my fridge: eggs, potato, onion, feta, spinach"*
-→ fridge mode turns on from the wording. **Onion–Tomato Seared Egg Hash** uses 5 of your 5 ingredients, and the shopping list is *mushroom, tomato*. Salt, oil and garlic are assumed. Set "buy at most 0" and every dish uses only what you have.
+### Example: chicken satay for someone with a peanut allergy
 
-On every dish page you can scale servings, copy the recipe or the shopping list, and print a clean recipe card.
+```
+make_safe(recipe_text="500g chicken thighs, 3 tbsp peanut butter, 200ml coconut milk, lime, soy sauce, garlic, ginger, brown sugar",
+          allergens=["peanut"])
+→ Peanut → Pumpkin seeds (pepitas)
+  documented swap: "Pumpkin seeds replace peanuts for crunch"; same role (nut crunch); shares toasty, nutty, crunchy
+  path: Peanut —CONTAINS_COMPOUND→ Alkylpyrazines ←CONTAINS_COMPOUND— Pumpkin seeds
+  also works: Tahini (documented: replaces peanut butter in satay-style sauces)
+```
+
+Make the same satay vegan as well and chicken becomes tempeh, from a documented swap (*"Tempeh replaces chicken as a firm protein"*). With the household profile on, the agent applies your stored allergies and dislikes without you repeating them.
+
+### Why the embedded, single-file mode
+
+The taste graph is personal. Allergies, dislikes and pantry live in the same `.rl` file as the food graph, on your device, next to the agent that uses them. Nothing is sent to a server, and the whole thing is one file to back up, copy or delete. The food graph itself (about 1,570 nodes and 35k relationships) is read-heavy and ships with the app, rebuilt from source data in about 4 seconds.
 
 ## At a glance (for judges)
 
 | | |
 |---|---|
-| **What it does** | Turns "I have mango, mushrooms and paneer" into new dishes whose every claim cites a path in a food knowledge graph. |
+| **What it does** | Grounded food reasoning for agents over MCP: safe substitution for allergies and diets, recipe analysis, a household taste graph and dish invention, with every claim citing a path in a Relate graph. |
 | **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
-| **Why that mode** | The whole graph (1,567 nodes, ~35k relationships) is read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Saved dishes are written back into the same file. |
+| **Why that mode** | The household taste graph (a `Person` node with allergies, likes, dislikes and pantry) stays in a private local file next to the agent. The food graph (1,567 nodes, ~35k relationships) is read-heavy and ships with the app. One file to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Ratings, saved dishes and your own pairings are written back into the same file. |
 | **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 139 hand-curated ingredients and 147 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
-| **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
+| **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product: `make_safe`, `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
 | **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (62 end-to-end tests on a freshly seeded store, including 12 golden requests). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (72 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
 ---
 
@@ -157,6 +175,10 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 
 | Tool | What it returns |
 |---|---|
+| `make_safe` | Safe version of a recipe or ingredient list for allergies, diets and dislikes: each swap with its evidence (documented swap, same role, shared traits and molecules) and paths; what has no safe substitute is listed as removed |
+| `analyze_recipe` | Maps a pasted recipe to the graph: why it works (one cited path per ingredient), graph-discovered twists, and a safe version |
+| `household_profile` / `update_household_profile` | Reads or writes the household taste graph: allergies, diets, likes, dislikes and pantry (`Person` node, `LIKES` / `DISLIKES` / `HAS_IN_PANTRY` edges) |
+| `add_pairing` | Adds your own `PAIRS_WITH` or `CONFLICTS_WITH` edge (evidence `user`); used by the next call |
 | `graph_overview` | Node and relationship counts |
 | `find_ingredients` | Name → ingredient ids, with category and diet tags |
 | `similar_ingredients` | Substitutes by hybrid retrieval (vector index + graph evidence), filtered by diet and allergens |
@@ -164,7 +186,7 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 | `path_between` | The strongest paths between two ingredients, mechanistic first, even for pairs no recipe combines |
 | `pairings` | Known partners and partners discovered only through multi-hop paths, with evidence |
 | `explain_combination` | Compatibility and novelty scores for a set, plus the strongest path between each pair |
-| `invent_dishes` | The full invention pipeline from free text; every claim cites a path |
+| `invent_dishes` | The full invention pipeline from free text; applies the household profile by default; every claim cites a path |
 | `rate_dish` | Thumbs up/down on an invented dish; writes `RATED_TOGETHER` edges that shape future rankings |
 | `cypher` | Any read-only Cypher. Relate refuses writes: EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction with a 5 s timeout |
 
@@ -311,6 +333,11 @@ python scripts/seed_graph.py --reset --export  # rebuild the Relate graph and th
 | GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
 | POST | `/api/dishes/{id}/rate` | `{rating: 1 or -1}`, written back as `RATED_TOGETHER` edges |
 | POST/GET/DELETE | `/api/creations` | saved dishes in Relate |
+| POST | `/api/adapt` | `{ingredients or text, diets, allergens, avoid, use_profile}`: safe substitution with evidence |
+| POST | `/api/recipe/analyze` | `{text, diets, allergens, use_profile}`: map a recipe, explain it, twists, safe version |
+| GET/PUT | `/api/profile` | household taste graph (`allergens`, `diets`, `add_likes`, `add_dislikes`, `add_pantry`, `remove`) |
+| GET/POST/DELETE | `/api/graph/user-pairings` | your own `PAIRS_WITH` / `CONFLICTS_WITH` edges |
+| GET | `/api/benchmark` | summary of the committed constraint benchmark |
 
 Remix modifiers: `more_experimental`, `more_traditional`, `more_indian|japanese|mexican|mediterranean`, `change_cuisine`, `more_spicy`, `more_acidic`, `more_crunchy`, `more_creamy`, `vegan`, `higher_protein`, `fewer_ingredients`, `simpler`, `faster`.
 
@@ -357,13 +384,15 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 - **AI at runtime:** Google Gemini (optional) only writes recipe prose from graph context. Its output is validated against the graph, and uncited claims are dropped.
 - **AI in development:** the project was built with an AI coding assistant (Claude Code).
 
-## Demo script (3 minutes)
+## Demo video script (2 minutes)
 
-1. **Landing.** Show the live node and relationship counts read from Relate, and the mango → sour → umami ← mushroom chain.
-2. **Studio.** Click the example *"I have mango, mushrooms, paneer, and rice… Indian-inspired"*, set creativity to Experimental and invent. Point at the novelty, flavor, graph and overall rings. Open **Graph reasoning trace**: the steps, the matched patterns, the rejected inventions, and the actual Cypher.
-3. **Dish page.** Click a `P2` citation in *Why it works*; the path lights up in the graph. Click a node, then **Expand connected nodes**.
-4. **Remix.** Click *More Japanese*: miso, shiitake, soy and rice vinegar come in through `USED_IN_CUISINE`. Show the green/red edge diff, then try *Vegan* (cream → coconut milk via `REPLACES`).
-5. **Explorer.** Search *mango* and compare *Known pairings* with *Discovered through the graph*. Click a discovered path to trace it. Use the compatibility analyzer on mango + mushroom.
-6. **Save.** Saving writes a `Creation` node back into Relate. It persists across restarts.
+| Time | On screen | Say |
+|---|---|---|
+| 0:00 | A plain chatbot asked for "chicken satay, I'm allergic to peanuts". It answers fluently, with nothing you can check. | "Chatbots are fluent about food. When it matters, you can't check them." |
+| 0:20 | Claude with the FoodForge MCP server: the same request. It calls `make_safe` and answers with *Peanut → Pumpkin seeds*, the documented swap and the cited path. | "FoodForge gives the agent a food graph in Relate. It answers from edges, not memory." |
+| 0:50 | The web app, *Recipe check*: the same satay. Point at the evidence tier on the path, and at *Also works: Tahini*. Tick *Vegan*: chicken becomes tempeh. | "Every swap does the same job in the dish and passes verified allergen data." |
+| 1:15 | *Invent*: click *Invent from an impossible pair* (parmesan + strawberry: 80 shared molecules, expected together 58 times in 56k recipes, never seen). | "It can also reason about what no recipe has tried." |
+| 1:35 | Thumbs up on a dish, then *Taste profile*: the likes appear. Add "I hate cilantro" and a pairing; invent again and the result changes. | "Change the graph, change the answer." |
+| 1:50 | The `.rl` file in the repo, `query.py --stats`. | "One embedded file: the food graph and your household's taste graph, on your device." |
 
 **Why graph vs. prompt?** A plain LLM prompt gives fluent but unverifiable pairings. Here, candidates exist only if a path connects them, scores come from edge metadata, and every explanation cites a path id that can be checked against the graph and its evidence tier. Change the graph and the inventions change.

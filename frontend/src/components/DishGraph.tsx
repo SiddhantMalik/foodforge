@@ -112,7 +112,7 @@ export default function DishGraph({ graph, paths, activePath, onActivePath, edge
                 <button key={p.id} type="button" onClick={() => { setSel(null); onActivePath(activePath === p.id ? null : p.id); }}
                   className={`w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${activePath === p.id ? "border-saffron-400/60 bg-saffron-400/10" : "hairline bg-coal-850 hover:border-cream-100/20"}`}>
                   <div className="flex items-center justify-between"><span className="font-mono text-[10px] text-saffron-300">{p.id} · {p.label}</span>
-                    <span className="font-mono text-[10px] text-cream-400">{p.score.toFixed(2)}</span></div>
+                    <span className="font-mono text-[10px] text-cream-400">{Math.round(p.score * 100)}%</span></div>
                   <div className="mt-0.5 text-[11.5px] leading-snug text-cream-200">{p.text}</div>
                 </button>
               ))}

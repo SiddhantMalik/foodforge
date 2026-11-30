@@ -228,7 +228,7 @@ function PairList({ title, sub, items, onPath, onGo, active, accent }: {
           <div key={it.id} className="rounded-xl border hairline bg-coal-900/50 p-3">
             <div className="flex items-center justify-between">
               <button type="button" onClick={() => onGo(it.id)} className="text-[15px] text-cream-100 hover:text-saffron-300">{it.name}</button>
-              <span className="font-mono text-[11px] text-cream-400">support {it.support.toFixed(2)}</span>
+              <span className="font-mono text-[11px] text-cream-400">support {Math.round(it.support * 100)}</span>
             </div>
             <div className="mt-2 space-y-1">
               {it.paths.slice(0, 2).map((p, i) => (

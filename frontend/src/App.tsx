@@ -6,6 +6,8 @@ import Studio from "./pages/Studio";
 import DishPage from "./pages/DishPage";
 import Explorer from "./pages/Explorer";
 import Saved from "./pages/Saved";
+import RecipeCheck from "./pages/RecipeCheck";
+import Profile from "./pages/Profile";
 import { api } from "./lib/api";
 
 export function Logo({ className }: { className?: string }) {
@@ -33,8 +35,10 @@ function Nav() {
       <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between px-5">
         <NavLink to="/"><Logo /></NavLink>
         <nav className="flex items-center gap-1">
-          {link("/studio", "Invention studio")}
+          {link("/check", "Recipe check")}
+          {link("/studio", "Invent")}
           {link("/explore", "Food graph")}
+          {link("/me", "Taste profile")}
           {link("/saved", "Saved")}
         </nav>
         <div className="hidden items-center gap-2 font-mono text-[10.5px] text-cream-400 md:flex" title={health?.llm}>
@@ -56,6 +60,8 @@ export default function App() {
         <Route path="/dish/:id" element={<DishPage />} />
         <Route path="/explore" element={<Explorer />} />
         <Route path="/saved" element={<Saved />} />
+        <Route path="/check" element={<RecipeCheck />} />
+        <Route path="/me" element={<Profile />} />
       </Routes>
     </div>
   );

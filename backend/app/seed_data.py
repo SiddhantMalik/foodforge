@@ -472,11 +472,11 @@ tempeh|Tempeh|soy|nutty:.7 earthy:.6 fermented:.5 umami:.4|firm dense|indonesian
 chickpeas|Chickpeas|legume|nutty:.6 earthy:.5|creamy firm|indian levantine mediterranean north_african|blending deep_frying roasting simmering|plant_protein starch_base crunch_element|-|year-round|-|nutty
 lentils|Red lentils|legume|earthy:.6 sweet:.2 nutty:.3|soft creamy|indian levantine turkish|simmering|plant_protein sauce_base|-|year-round|-|earthy
 black_beans|Black beans|legume|earthy:.7 umami:.3|creamy soft|mexican latin_american|simmering|plant_protein|-|year-round|-|earthy
-miso|White miso|fermented|umami:1 salty:.8 fermented:.9 sweet:.4|smooth|japanese|emulsification caramelizing marinating|fermented_seasoning umami_booster|soy|year-round|glutamate lactic_acid|savory, malty
+miso|White miso|fermented|umami:1 salty:.8 fermented:.9 sweet:.4|smooth|japanese|emulsification caramelizing marinating|fermented_seasoning umami_booster|soy gluten|year-round|glutamate lactic_acid|savory, malty
 soy_sauce|Soy sauce|fermented|umami:1 salty:1 fermented:.7 malty:.4|smooth|japanese chinese korean|reduction marinating|fermented_seasoning salt_source umami_booster|soy gluten|year-round|glutamate|savory
 fish_sauce|Fish sauce|fermented|umami:1 salty:1 funky:.8 briny:.6|smooth|thai vietnamese|raw marinating|fermented_seasoning salt_source|fish|year-round|glutamate|pungent, oceanic
 gochujang|Gochujang|fermented|spicy:.7 sweet:.5 umami:.7 fermented:.8|sticky|korean|marinating caramelizing|fermented_seasoning heat_source|soy gluten|year-round|glutamate capsaicin|sweet heat
-kimchi|Kimchi|fermented|sour:.8 spicy:.6 fermented:1 umami:.5 pungent:.4|crunchy|korean|fermentation stir_frying|fermented_acid crunch_element|fish|year-round|lactic_acid capsaicin|funky, sour (traditional kimchi often uses fish sauce or salted shrimp)
+kimchi|Kimchi|fermented|sour:.8 spicy:.6 fermented:1 umami:.5 pungent:.4|crunchy|korean|fermentation stir_frying|fermented_acid crunch_element|fish shellfish|year-round|lactic_acid capsaicin|funky, sour (traditional kimchi often uses fish sauce or salted shrimp)
 rice_vinegar|Rice vinegar|condiment|sour:1 sweet:.2|smooth|japanese chinese korean vietnamese|pickling raw|acid_component|-|year-round|acetic_acid|mild sour
 balsamic|Balsamic vinegar|condiment|sour:.7 sweet:.7 caramelized:.5 woody:.3|sticky|italian|reduction|acid_component|-|year-round|acetic_acid|sweet-sour
 kombu|Kombu|seaweed|umami:1 briny:.7 salty:.4|firm|japanese korean|simmering|broth_base umami_booster|-|year-round|glutamate|oceanic
@@ -693,6 +693,13 @@ shrimp pork pescatarian Shrimp replaces pork
 smoked_paprika chipotle - Smoked paprika replaces chipotle for smoke with less heat
 kimchi cabbage - Kimchi replaces cabbage for fermented sour crunch
 panko sourdough - Panko replaces bread crumbs
+tofu egg vegan Crumbled firm tofu replaces egg in scrambles and fried rice
+tahini peanut nut_free Tahini replaces peanut butter in satay-style sauces
+coconut almond nut_free Toasted coconut replaces almond for crunch and richness
+pumpkin_seed pistachio nut_free Pumpkin seeds replace pistachios (similar green crunch)
+sesame walnut nut_free Toasted sesame replaces walnut crunch
+olive_oil ghee vegan Olive oil replaces ghee for sautéing
+coconut_milk paneer vegan Coconut milk carries the richness of paneer-based curries
 """
 
 # Documented or well-known conflicts

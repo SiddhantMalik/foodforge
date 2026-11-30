@@ -1,0 +1,294 @@
+"""Grounded food reasoning on top of the graph: safe substitution, recipe analysis, a household taste
+graph, and user-authored pairings.
+
+These are the operations an AI agent should not guess at. Each answer is computed from the Relate graph
+and carries the edges it relied on, so an agent can cite them instead of inventing them.
+"""
+from __future__ import annotations
+
+from itertools import combinations
+
+from .validation import ALLERGEN_DIETS, ingredient_allowed
+
+ME = "person:me"
+DEFAULT_PERSON = {"id": ME, "name": "My household", "allergens": [], "diets": []}
+
+
+def _ing(x: str) -> str:
+    return x if x.startswith("ing:") else f"ing:{x.strip().lower().replace(' ', '_')}"
+
+
+class Grounding:
+    def __init__(self, engine):
+        self.e = engine
+        self.gs = engine.gs
+        self.r = engine.r
+
+    # ================================================================ safe substitution
+    def _props(self) -> dict:
+        return {p["id"]: p for p in self.e.ingredients.index()}
+
+    def _candidates(self, iid: str) -> dict[str, dict]:
+        """Possible replacements: documented REPLACES edges plus vector neighbours of the profile."""
+        out: dict[str, dict] = {}
+        for r in self.gs.query(
+                "MATCH (s:Ingredient)-[r:REPLACES]->(o:Ingredient {id: $id}) "
+                "RETURN s.id AS id, r.notes AS note, r.provenance AS prov", {"id": iid}, tag="swap:documented"):
+            out[r["id"]] = {"documented": r["note"] or "documented substitution", "similarity": 0.0}
+        for r in self.gs.query(
+                "MATCH (o:Ingredient {id: $id}) "
+                "CALL db.index.vector.queryNodes('ingredient_profile', 80, o.profile) YIELD node AS s, score "
+                "WITH s, score WHERE s.id <> $id RETURN s.id AS id, score", {"id": iid}, tag="swap:vector"):
+            out.setdefault(r["id"], {"documented": None, "similarity": 0.0})["similarity"] = r["score"]
+        return out
+
+    def _evidence(self, iid: str, ids: list[str]) -> dict[str, dict]:
+        rows = self.gs.query(
+            "MATCH (o:Ingredient {id: $id}) UNWIND $ids AS sid MATCH (s:Ingredient {id: sid}) "
+            "OPTIONAL MATCH (o)-[:CONTAINS_MOLECULE|CONTAINS_COMPOUND]->(m)<-[:CONTAINS_MOLECULE|CONTAINS_COMPOUND]-(s) "
+            "WITH o, s, count(DISTINCT m) AS mols "
+            "OPTIONAL MATCH (o)-[:HAS_CULINARY_ROLE]->(r:Role)<-[:HAS_CULINARY_ROLE]-(s) "
+            "WITH o, s, mols, collect(DISTINCT r.name) AS roles "
+            "OPTIONAL MATCH (o)-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]->(f)<-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]-(s) "
+            "RETURN s.id AS id, mols, roles, collect(DISTINCT f.name) AS traits",
+            {"id": iid, "ids": ids}, tag="swap:evidence")
+        return {r["id"]: r for r in rows}
+
+    def adapt(self, ingredients: list[str], diets=None, allergens=None, avoid=None, alternatives: int = 3) -> dict:
+        """Make a set of ingredients safe for the given diets and allergies.
+
+        A swap must (1) pass every constraint, with verified allergen data, (2) do the same job in the
+        dish (a documented REPLACES edge, or a shared culinary role / dish component), and is ranked by
+        profile similarity, documented status, shared roles, shared flavor molecules and how well it
+        connects to the rest of the recipe. Nothing is swapped on vector similarity alone."""
+        props = self._props()
+        ids = [i for i in dict.fromkeys(_ing(x) for x in ingredients) if i in props]
+        unknown = [x for x in ingredients if _ing(x) not in props]
+        cons = {"diets": sorted(set(diets or [])), "allergens": sorted(set(allergens or [])),
+                "avoid": [_ing(a) for a in (avoid or [])]}
+        if "vegan" in cons["diets"]:
+            cons["diets"] = sorted(set(cons["diets"]) | {"vegetarian"})
+        keep, swaps, removed = [], [], []
+        for iid in ids:
+            p = props[iid]
+            ok, why = ingredient_allowed(p, cons)
+            if ok:
+                keep.append(iid)
+                continue
+            cand = self._candidates(iid)
+            pool = []
+            for cid, info in cand.items():
+                cp = props.get(cid)
+                if not cp or cid in ids or not ingredient_allowed(cp, cons)[0] or cp.get("invent_ok") is False:
+                    continue
+                shared_comp = set(cp.get("components") or []) & set(p.get("components") or [])
+                if not info["documented"] and not shared_comp:
+                    continue  # does a different job in the dish
+                pool.append((cid, info, shared_comp))
+            pool.sort(key=lambda x: -(x[1]["similarity"] + (0.4 if x[1]["documented"] else 0)))
+            pool = pool[:10]
+            ev = self._evidence(iid, [c for c, _, _ in pool]) if pool else {}
+            rest = [k for k in ids if k != iid]
+            fit = self._fit_with(rest, [c for c, _, _ in pool]) if pool and rest else {}
+            options = []
+            for cid, info, shared_comp in pool:
+                e = ev.get(cid, {"mols": 0, "roles": [], "traits": []})
+                score = (0.45 * info["similarity"] + (0.6 if info["documented"] else 0)
+                         + 0.05 * min(3, len(e["roles"])) + 0.1 * min(1.0, e["mols"] / 40)
+                         + 0.1 * fit.get(cid, 0))
+                options.append({
+                    "id": cid, "name": props[cid]["name"], "score": round(score, 3),
+                    "documented_swap": info["documented"], "profile_similarity": round(info["similarity"], 3),
+                    "same_roles": e["roles"], "shared_traits": e["traits"][:6], "shared_molecules": e["mols"],
+                    "fits_rest_of_recipe": round(fit.get(cid, 0), 2),
+                    "curated": props[cid].get("curated", True),
+                })
+            # keep only real substitutes: documented, same culinary role, or a close profile in the same slot
+            options = [o for o in options if o["documented_swap"] or o["same_roles"] or o["profile_similarity"] >= 0.65]
+            options.sort(key=lambda o: -o["score"])
+            options = [o for o in options if o["score"] >= 0.6 * options[0]["score"]][:alternatives] if options else []
+            if options:
+                best = options[0]
+                paths = self.r.connect_pairs([(iid, best["id"])], per_pair=2).get(tuple(sorted((iid, best["id"]))), [])
+                swaps.append({"replace": {"id": iid, "name": p["name"]}, "because": why, "with": best,
+                              "alternatives": options[1:], "paths": [pp.to_dict() for pp in paths],
+                              "why": self._why(p, best)})
+            else:
+                removed.append({"id": iid, "name": p["name"], "because": why,
+                                "note": "No substitute in the graph does the same job and passes your constraints; leave it out."})
+        unverified = [{"id": i, "name": props[i]["name"]} for i in keep if props[i].get("allergens_verified") is False]
+        final = keep + [s["with"]["id"] for s in swaps]
+        return {"constraints": cons, "kept": [{"id": i, "name": props[i]["name"]} for i in keep],
+                "swaps": swaps, "removed": removed, "unknown": unknown,
+                "result": [{"id": i, "name": props[i]["name"]} for i in final],
+                "warnings": ([f"Allergen data for {', '.join(u['name'] for u in unverified)} is not verified; check labels."]
+                             if unverified and (cons["allergens"] or set(cons["diets"]) & ALLERGEN_DIETS) else [])}
+
+    def _fit_with(self, rest: list[str], cands: list[str]) -> dict[str, float]:
+        rows = self.gs.query(
+            "UNWIND $cands AS c MATCH (s:Ingredient {id: c}) "
+            "OPTIONAL MATCH (s)-[r:PAIRS_WITH|CO_OCCURS_WITH|SHARES_COMPOUND_WITH]-(x:Ingredient) WHERE x.id IN $rest "
+            "RETURN c AS id, count(DISTINCT x) AS n", {"cands": cands, "rest": rest}, tag="swap:fit")
+        return {r["id"]: r["n"] / max(1, len(rest)) for r in rows}
+
+    @staticmethod
+    def _why(orig: dict, best: dict) -> str:
+        bits = []
+        if best["documented_swap"]:
+            bits.append(f"documented swap: {best['documented_swap']}")
+        if best["same_roles"]:
+            bits.append(f"same role ({', '.join(best['same_roles'][:2]).lower()})")
+        if best["shared_traits"]:
+            bits.append(f"shares {', '.join(best['shared_traits'][:3]).lower()}")
+        if best["shared_molecules"]:
+            n = best["shared_molecules"]
+            bits.append(f"{n} flavor molecule{'s' if n != 1 else ''} in common")
+        return f"{best['name']} for {orig['name']}: " + "; ".join(bits) if bits else best["name"]
+
+    # ================================================================ recipe analysis
+    def analyze_recipe(self, text: str, diets=None, allergens=None, avoid=None, twists: int = 3) -> dict:
+        """Map a pasted recipe onto the graph, explain why it works with cited paths, suggest twists the
+        graph supports, and make it safe for the given constraints."""
+        parsed = self.e.ingredients.parse_text(text)
+        ids = parsed["ingredients"]
+        if len(ids) < 2:
+            raise ValueError("Found fewer than two known ingredients in that recipe.")
+        diets = sorted(set((diets or []) + parsed.get("diets", [])))
+        allergens = sorted(set((allergens or []) + parsed.get("allergens", [])))
+        core = ids[:10]
+        res = self.e.analyze(core, parsed.get("cuisines") or [])
+        # the strongest link for each ingredient, not every pair
+        best = {}
+        for pp in res["pair_paths"]:
+            if not pp["paths"]:
+                continue
+            for k in (pp["a"], pp["b"]):
+                if k not in best or pp["paths"][0]["score"] > best[k]["paths"][0]["score"]:
+                    best[k] = pp
+        why = list({(p["a"], p["b"]): p for p in best.values()}.values())
+        d = self.r.discover(core)
+        props = self._props()
+        tw = []
+        for c, s in sorted(d.support.items(), key=lambda x: -x[1]):
+            cp = props.get(c)
+            if not cp or cp.get("invent_ok") is False or c in ids:
+                continue
+            if not ingredient_allowed(cp, {"diets": diets, "allergens": allergens, "avoid": [_ing(a) for a in avoid or []]})[0]:
+                continue
+            paths = d.paths_by_candidate[c]
+            direct = any(p.kind in ("direct_pairing", "recipe_cooccurrence") for p in paths)
+            if direct:
+                continue  # a twist is something the recipe's ingredients reach only through the graph
+            tw.append({"id": c, "name": cp["name"], "support": round(s, 3), "path": paths[0].to_dict()})
+            if len(tw) >= twists:
+                break
+        safe = self.adapt(ids, diets, allergens, avoid) if (diets or allergens or avoid) else None
+        return {"ingredients": [{"id": i, "name": props[i]["name"]} for i in ids],
+                "unrecognised": parsed["unrecognised"], "compatibility": res["compatibility"],
+                "novelty": res["novelty"], "why_it_works": why, "twists": tw, "safe_version": safe,
+                "constraints": {"diets": diets, "allergens": allergens}}
+
+    # ================================================================ household taste graph
+    def profile(self) -> dict:
+        rows = self.gs.query("MATCH (p:Person {id: $id}) RETURN properties(p) AS p", {"id": ME}, tag="person:get")
+        person = rows[0]["p"] if rows else dict(DEFAULT_PERSON)
+        edges = self.gs.query(
+            "MATCH (p:Person {id: $id})-[r:DISLIKES|LIKES|HAS_IN_PANTRY]->(i:Ingredient) "
+            "RETURN type(r) AS t, i.id AS id, i.name AS name, r.score AS score, r.source AS source ORDER BY i.name",
+            {"id": ME}, tag="person:edges")
+        out = {"id": ME, "name": person.get("name"), "allergens": person.get("allergens") or [],
+               "diets": person.get("diets") or [], "likes": [], "dislikes": [], "pantry": []}
+        key = {"LIKES": "likes", "DISLIKES": "dislikes", "HAS_IN_PANTRY": "pantry"}
+        for e in edges:
+            out[key[e["t"]]].append({"id": e["id"], "name": e["name"], "score": e["score"], "source": e["source"]})
+        return out
+
+    def update_profile(self, allergens=None, diets=None, add_likes=(), add_dislikes=(), add_pantry=(),
+                       remove=(), name=None) -> dict:
+        self.gs.query("MERGE (p:Entity:Person {id: $id}) ON CREATE SET p.name = $default, p.allergens = [], p.diets = []",
+                      {"id": ME, "default": DEFAULT_PERSON["name"]}, tag="person:merge")
+        sets = {}
+        if allergens is not None:
+            sets["allergens"] = sorted(set(allergens))
+        if diets is not None:
+            sets["diets"] = sorted(set(diets))
+        if name:
+            sets["name"] = name
+        if sets:
+            self.gs.query("MATCH (p:Person {id: $id}) SET p += $s", {"id": ME, "s": sets}, tag="person:set")
+        for rel, items in (("LIKES", add_likes), ("DISLIKES", add_dislikes), ("HAS_IN_PANTRY", add_pantry)):
+            ids = [_ing(i) for i in items]
+            if not ids:
+                continue
+            if rel in ("LIKES", "DISLIKES"):  # a like replaces a dislike and vice versa
+                other = "DISLIKES" if rel == "LIKES" else "LIKES"
+                self.gs.query(f"MATCH (:Person {{id: $id}})-[r:{other}]->(i:Ingredient) WHERE i.id IN $ids DELETE r",
+                              {"id": ME, "ids": ids}, tag="person:flip")
+            self.gs.query(
+                f"MATCH (p:Person {{id: $id}}) UNWIND $ids AS iid MATCH (i:Ingredient {{id: iid}}) "
+                f"MERGE (p)-[r:{rel}]->(i) ON CREATE SET r.source = 'stated', r.evidence = 'user', r.strength = 1.0, "
+                "r.score = 3, r.provenance = 'user:profile'", {"id": ME, "ids": ids}, tag="person:add")
+        if remove:
+            self.gs.query("MATCH (:Person {id: $id})-[r:DISLIKES|LIKES|HAS_IN_PANTRY]->(i:Ingredient) "
+                          "WHERE i.id IN $ids DELETE r", {"id": ME, "ids": [_ing(i) for i in remove]}, tag="person:remove")
+        return self.profile()
+
+    def learn_from_rating(self, ingredient_ids: list[str], rating: int) -> None:
+        """Ratings flow into the household graph: repeated likes become LIKES edges, repeated dislikes
+        DISLIKES edges (stated preferences are never overwritten by ratings)."""
+        self.gs.query("MERGE (p:Entity:Person {id: $id}) ON CREATE SET p.name = $default, p.allergens = [], p.diets = []",
+                      {"id": ME, "default": DEFAULT_PERSON["name"]}, tag="person:merge")
+        self.gs.query(
+            "MATCH (p:Person {id: $id}) UNWIND $ids AS iid MATCH (i:Ingredient {id: iid}) "
+            "MERGE (p)-[r:RATED]->(i) ON CREATE SET r.score = 0, r.evidence = 'user', r.provenance = 'user:rating' "
+            "SET r.score = r.score + $rating", {"id": ME, "ids": ingredient_ids, "rating": rating}, tag="person:rated")
+        self.gs.query(
+            "MATCH (p:Person {id: $id})-[r:RATED]->(i:Ingredient) WHERE r.score >= 2 "
+            "AND NOT (p)-[:LIKES|DISLIKES {source: 'stated'}]->(i) "
+            "MERGE (p)-[l:LIKES]->(i) ON CREATE SET l.source = 'ratings', l.evidence = 'user', l.provenance = 'user:rating' "
+            "SET l.score = r.score, l.strength = 0.8", {"id": ME}, tag="person:likes")
+        self.gs.query(
+            "MATCH (p:Person {id: $id})-[r:RATED]->(i:Ingredient) WHERE r.score <= -2 "
+            "AND NOT (p)-[:LIKES|DISLIKES {source: 'stated'}]->(i) "
+            "MERGE (p)-[d:DISLIKES]->(i) ON CREATE SET d.source = 'ratings', d.evidence = 'user', d.provenance = 'user:rating' "
+            "SET d.score = r.score, d.strength = 0.8", {"id": ME}, tag="person:dislikes")
+
+    def apply_profile(self, req: dict) -> tuple[dict, list[str]]:
+        """Merge the household graph into a generation request: allergies and diets become hard
+        constraints, dislikes go on the avoid list, likes are preferred."""
+        prof = self.profile()
+        req = dict(req)
+        req["allergens"] = sorted(set(req.get("allergens") or []) | set(prof["allergens"]))
+        req["diets"] = sorted(set(req.get("diets") or []) | set(prof["diets"]))
+        req["avoid"] = list(dict.fromkeys((req.get("avoid") or []) + [d["id"] for d in prof["dislikes"]]))
+        prefer = [l["id"] for l in prof["likes"]]
+        return req, prefer
+
+    # ================================================================ user-authored edges
+    def add_pairing(self, a: str, b: str, relation: str = "pairs", note: str = "") -> dict:
+        a, b = sorted((_ing(a), _ing(b)))
+        rel = {"pairs": "PAIRS_WITH", "clashes": "CONFLICTS_WITH"}.get(relation)
+        if not rel:
+            raise ValueError("relation must be 'pairs' or 'clashes'")
+        found = self.gs.query("MATCH (n:Ingredient) WHERE n.id IN $ids RETURN n.id AS id, n.name AS name",
+                              {"ids": [a, b]}, tag="user_edge:check")
+        if len(found) < 2 or a == b:
+            raise ValueError("Both ingredients must exist in the graph and differ.")
+        self.gs.query(
+            f"MATCH (x:Ingredient {{id: $a}}), (y:Ingredient {{id: $b}}) "
+            f"MERGE (x)-[r:{rel} {{provenance: 'user:pairing'}}]->(y) "
+            "SET r.strength = 0.9, r.confidence = 0.6, r.evidence = 'user', r.source = 'Added by you', "
+            "r.notes = $note", {"a": a, "b": b, "note": note or ("Your pairing" if rel == "PAIRS_WITH" else "Your clash")},
+            tag="user_edge:add")
+        return {"a": a, "b": b, "relation": rel, "edges": self.user_edges()}
+
+    def remove_pairing(self, a: str, b: str) -> dict:
+        self.gs.query("MATCH (x:Ingredient)-[r:PAIRS_WITH|CONFLICTS_WITH {provenance: 'user:pairing'}]-(y:Ingredient) "
+                      "WHERE x.id = $a AND y.id = $b DELETE r", {"a": _ing(a), "b": _ing(b)}, tag="user_edge:remove")
+        return {"edges": self.user_edges()}
+
+    def user_edges(self) -> list[dict]:
+        return self.gs.query(
+            "MATCH (x:Ingredient)-[r:PAIRS_WITH|CONFLICTS_WITH {provenance: 'user:pairing'}]->(y:Ingredient) "
+            "RETURN x.id AS a, x.name AS a_name, y.id AS b, y.name AS b_name, type(r) AS relation, r.notes AS note",
+            tag="user_edge:list")

@@ -7654,13 +7654,13 @@
 ],
 "culinary_role": "fermented_seasoning",
 "allergens": [
-"soy"
+"soy",
+"gluten"
 ],
 "diets": [
 "vegan",
 "vegetarian",
 "pescatarian",
-"gluten_free",
 "dairy_free",
 "nut_free",
 "egg_free"
@@ -7863,7 +7863,8 @@
 ],
 "culinary_role": "fermented_acid",
 "allergens": [
-"fish"
+"fish",
+"shellfish"
 ],
 "diets": [
 "pescatarian",
@@ -52434,17 +52435,6 @@
 },
 {
 "s": "ing:miso",
-"t": "die:gluten_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from category and allergen data; always check labels",
-"provenance": "seed:has_dietary_property"
-},
-{
-"s": "ing:miso",
 "t": "die:dairy_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
@@ -69415,6 +69405,83 @@
 "source": "FoodForge curated ontology v1",
 "notes": "Panko replaces bread crumbs",
 "provenance": "seed:replaces:-"
+},
+{
+"s": "ing:tofu",
+"t": "ing:egg",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Crumbled firm tofu replaces egg in scrambles and fried rice",
+"provenance": "seed:replaces:vegan"
+},
+{
+"s": "ing:tahini",
+"t": "ing:peanut",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Tahini replaces peanut butter in satay-style sauces",
+"provenance": "seed:replaces:nut_free"
+},
+{
+"s": "ing:coconut",
+"t": "ing:almond",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Toasted coconut replaces almond for crunch and richness",
+"provenance": "seed:replaces:nut_free"
+},
+{
+"s": "ing:pumpkin_seed",
+"t": "ing:pistachio",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Pumpkin seeds replace pistachios (similar green crunch)",
+"provenance": "seed:replaces:nut_free"
+},
+{
+"s": "ing:sesame",
+"t": "ing:walnut",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Toasted sesame replaces walnut crunch",
+"provenance": "seed:replaces:nut_free"
+},
+{
+"s": "ing:olive_oil",
+"t": "ing:ghee",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Olive oil replaces ghee for saut\u00e9ing",
+"provenance": "seed:replaces:vegan"
+},
+{
+"s": "ing:coconut_milk",
+"t": "ing:paneer",
+"type": "REPLACES",
+"strength": 0.75,
+"confidence": 0.8,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Coconut milk carries the richness of paneer-based curries",
+"provenance": "seed:replaces:vegan"
 },
 {
 "s": "ing:pineapple",

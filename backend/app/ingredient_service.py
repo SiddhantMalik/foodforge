@@ -8,6 +8,11 @@ from .graph_service import GraphService
 from .ontology import CREATIVITY_LEVELS, DIETS
 
 ALIASES = {
+    "beans": "black_beans", "noodle bowl": "rice_noodles", "noodles": "rice_noodles",
+    "peanut butter": "peanut", "brown sugar": "jaggery", "palm sugar": "jaggery", "chicken thighs": "chicken",
+    "chicken breast": "chicken", "spring onion": "scallion", "spring onions": "scallion", "green onion": "scallion",
+    "double cream": "cream", "heavy cream": "cream", "cilantro leaves": "cilantro", "plain flour": "wheat",
+    "all-purpose flour": "wheat", "flour": "wheat", "parmesan cheese": "parmesan", "maple": "maple_syrup",
     "rice": "basmati", "mushrooms": "mushroom", "chilli": "chili", "chillies": "chili", "chilies": "chili",
     "chiles": "chili", "green chili": "chili", "coriander": "cilantro", "coriander leaves": "cilantro",
     "aubergine": "eggplant", "brinjal": "eggplant", "chickpea": "chickpeas", "garbanzo": "chickpeas",
@@ -55,6 +60,7 @@ ALLERGY_PATTERNS = [
     rf"allergic to (?:all |any )?({_ALLERGEN_ALT})(?![a-z])",
     rf"(?<![a-z])({_ALLERGEN_ALT})[\s-]free(?![a-z])",
     rf"(?:no|without|avoid|avoiding|zero) ({_ALLERGEN_ALT})(?![a-z])",
+    rf"(?:can'?t|cannot|can not|don'?t|do not|mustn'?t) (?:have|eat|tolerate|do) (?:any )?({_ALLERGEN_ALT})(?![a-z])",
     r"(celiac|coeliac)",
 ]
 # words that are part of a request but not ingredients (so they are not reported as unrecognised)
@@ -67,7 +73,12 @@ appetizer tonight today allergy allergic allergies intolerant intolerance free n
 hate creative fun twist bold unusual experimental wild crazy classic familiar traditional comfort
 restaurant quality fine dining impressive chef weeknight healthy light spicy sweet sour savory savoury
 crunchy creamy fresh new some few bit lot lots food foods idea ideas people person kids family
-guests guest serve serves serving servings party night week anything everything stuff things""".split())
+guests guest serve serves serving servings party night week anything everything stuff things
+tbsp tsp tablespoon tablespoons teaspoon teaspoons cup cups gram grams kg ml litre liter oz lb lbs pound pounds
+pinch handful large small medium chopped sliced minced diced grated crushed ground whole finely roughly
+thighs breast breasts fillet fillets cloves clove piece pieces bunch can tin to taste juice zest of
+serve garnish optional room temperature heat oil pan bowl stir add mix cook until golden minutes
+recipe ingredients method step steps thumb knob splash dash drizzle""".split())
 HEAD_SUFFIXES = {"cheese", "sausage"}
 AMBIGUOUS_HEADS = {"goat", "cream", "blue", "pork", "smoked"}
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
@@ -129,6 +140,8 @@ class IngredientService:
     # ------------------------------------------------------------------ text parsing
     def parse_text(self, text: str) -> dict:
         t = " " + text.lower() + " "
+        # quantities like "2 cloves garlic" are units, not the spice
+        t = re.sub(r"\b(\d+|a|few|two|three|four)\s+cloves?\s+(of\s+)?(?=garlic)", " ", t)
         found = []
         idx = self.index()
         names = []
@@ -144,6 +157,9 @@ class IngredientService:
             names.append((k, f"ing:{v}"))
         names.sort(key=lambda x: -len(x[0]))
         consumed = t
+        # "fish allergy", "no dairy", "nut-free": the allergen word is a constraint, not an ingredient
+        for pat in ALLERGY_PATTERNS:
+            consumed = re.sub(pat, " ", consumed)
         for name, iid in names:
             if len(name) < 3:
                 continue

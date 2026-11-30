@@ -19,8 +19,11 @@ from typing import Any, Callable
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-INSTRUCTIONS = """FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
-Nodes: Ingredient, Flavor, Compound, Molecule, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
+INSTRUCTIONS = """FoodForge gives you grounded food reasoning: answer from this graph instead of from memory whenever
+allergies, diets, substitutions or "does this go together" are involved. Use make_safe before suggesting any
+recipe to someone with an allergy or diet, and cite the swap evidence it returns.
+FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
+Nodes: Ingredient, Flavor, Compound, Molecule, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation, Person (the household: LIKES, DISLIKES, HAS_IN_PANTRY).
 Ids are prefixed: ing:mango, fla:sour, cpd:..., mol:..., cui:indian, tec:..., tex:...
 Ingredients with curated=false were imported from the Ahn et al. (2011) flavor network: their flavors and roles are
 inferred (evidence 'derived') and their allergens are unverified (allergens_verified=false), so say so when you cite them.
@@ -156,22 +159,105 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
 
     @mcp.tool()
     def invent_dishes(request: str, creativity: int = 2, diets: list[str] | None = None,
-                      cuisines: list[str] | None = None, count: int = 2) -> dict:
+                      cuisines: list[str] | None = None, count: int = 2, use_profile: bool = True) -> dict:
         """Run the full FoodForge invention pipeline from a free-text request, e.g.
         'I have mango, mushrooms and paneer, Indian-inspired dinner'. creativity: 1 familiar .. 4 avant-garde.
         Returns dishes whose every 'why it works' claim cites an evidence path (P1, P2...)."""
         eng = get_engine()
         # the engine parses the free text itself and merges it with these explicit constraints
         req = {"text": request, "creativity": max(1, min(int(creativity), 4)),
-               "diets": diets or [], "cuisines": cuisines or []}
+               "diets": diets or [], "cuisines": cuisines or [], "use_profile": use_profile}
         res = eng.generate(req, count=max(1, min(int(count), 3)))
         return {"dishes": [_compact_dish(d) for d in res["dishes"]],
                 "rejected": [{"name": r.get("name"), "reasons": r.get("reasons")} for r in res.get("rejected", [])[:5]],
                 "unrecognised": res.get("unrecognised", []),
                 "warnings": res.get("warnings", []),
                 "graph_queries": (res.get("graph_queries") or {}).get("count"),
+                "used_household_profile": bool(use_profile),
                 "elapsed_ms": res.get("elapsed_ms"),
                 "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
+
+    @mcp.tool()
+    def make_safe(ingredients: list[str] | None = None, recipe_text: str | None = None,
+                  diets: list[str] | None = None, allergens: list[str] | None = None,
+                  avoid: list[str] | None = None, use_profile: bool = True) -> dict:
+        """Make a recipe safe for allergies and diets with graph-backed swaps. Give ingredient names/ids or
+        the recipe text. Every swap must pass the constraints with verified allergen data and do the same
+        job in the dish (documented REPLACES edge or shared culinary role); each comes with its evidence
+        (documented swap, shared roles, shared flavors, shared molecules) and graph paths. Ingredients with
+        no safe substitute are listed under 'removed'. use_profile adds the household's stored allergies,
+        diets and dislikes. Example: ingredients=['chicken','peanut','coconut milk'], allergens=['peanut']."""
+        g = get_engine().grounding
+        eng = get_engine()
+        items = list(ingredients or [])
+        diets, allergens, avoid = list(diets or []), list(allergens or []), list(avoid or [])
+        if recipe_text:
+            parsed = eng.ingredients.parse_text(recipe_text)
+            items += parsed["ingredients"]
+            diets += parsed["diets"]
+            allergens += parsed["allergens"]
+        if use_profile:
+            p = g.profile()
+            diets += p["diets"]
+            allergens += p["allergens"]
+            avoid += [d["id"] for d in p["dislikes"]]
+        if not items:
+            raise ToolError("Give ingredients or recipe_text.")
+        res = g.adapt(items, diets, allergens, avoid)
+        for s_ in res["swaps"]:
+            s_["paths"] = [_compact_path(p) for p in s_["paths"]]
+        return res
+
+    @mcp.tool()
+    def analyze_recipe(recipe_text: str, diets: list[str] | None = None, allergens: list[str] | None = None,
+                       use_profile: bool = True) -> dict:
+        """Map a pasted recipe onto the graph: which ingredients it recognises, why they work together
+        (one cited path per ingredient), graph-discovered twists, and a safe version for the given (or
+        household) allergies and diets."""
+        g = get_engine().grounding
+        avoid = []
+        diets, allergens = list(diets or []), list(allergens or [])
+        if use_profile:
+            p = g.profile()
+            diets += p["diets"]
+            allergens += p["allergens"]
+            avoid = [d["id"] for d in p["dislikes"]]
+        try:
+            res = g.analyze_recipe(recipe_text, diets, allergens, avoid)
+        except ValueError as e:
+            raise ToolError(str(e)) from e
+        res["why_it_works"] = [{"a": w["a"], "b": w["b"], "path": _compact_path(w["paths"][0])} for w in res["why_it_works"]]
+        res["twists"] = [{**t, "path": _compact_path(t["path"])} for t in res["twists"]]
+        if res.get("safe_version"):
+            for s_ in res["safe_version"]["swaps"]:
+                s_["paths"] = [_compact_path(p) for p in s_["paths"]]
+        res["compatibility"] = {k: res["compatibility"].get(k) for k in ("compatibility", "subscores", "minutes")}
+        res["novelty"] = {k: res["novelty"].get(k) for k in ("novelty", "label")}
+        return res
+
+    @mcp.tool()
+    def household_profile() -> dict:
+        """The household taste graph stored in the local Relate file: allergies, diets, liked and disliked
+        ingredients (stated or learned from ratings) and pantry. Read it before suggesting food."""
+        return get_engine().grounding.profile()
+
+    @mcp.tool()
+    def update_household_profile(allergens: list[str] | None = None, diets: list[str] | None = None,
+                                 add_likes: list[str] | None = None, add_dislikes: list[str] | None = None,
+                                 add_pantry: list[str] | None = None, remove: list[str] | None = None) -> dict:
+        """Write to the household taste graph (a Person node with LIKES / DISLIKES / HAS_IN_PANTRY edges).
+        allergens and diets replace the stored lists when given; ingredients are names or ids."""
+        return get_engine().grounding.update_profile(allergens, diets, add_likes or [], add_dislikes or [],
+                                                     add_pantry or [], remove or [])
+
+    @mcp.tool()
+    def add_pairing(a: str, b: str, relation: str = "pairs", note: str = "") -> dict:
+        """Teach the graph: add your own PAIRS_WITH ('pairs') or CONFLICTS_WITH ('clashes') edge between
+        two ingredients (evidence 'user'). Future inventions and pairings use it immediately."""
+        try:
+            return get_engine().grounding.add_pairing(a, b, relation, note)
+        except ValueError as e:
+            raise ToolError(str(e)) from e
 
     @mcp.tool()
     def rate_dish(dish_id: str, liked: bool) -> dict:

@@ -82,7 +82,35 @@ export interface Meta {
 }
 export interface IngredientLite { id: string; name: string; category?: string; diets?: string[]; allergens?: string[]; culinary_role?: string }
 
+export interface PathLite { id?: string; kind: string; label: string; text: string; score: number; evidence: string[] }
+export interface SwapOption { id: string; name: string; score: number; documented_swap: string | null; profile_similarity: number;
+  same_roles: string[]; shared_traits: string[]; shared_molecules: number; fits_rest_of_recipe: number; curated: boolean }
+export interface AdaptResult {
+  constraints: { diets: string[]; allergens: string[]; avoid: string[] };
+  kept: { id: string; name: string }[]; result: { id: string; name: string }[]; unknown: string[];
+  swaps: { replace: { id: string; name: string }; because: string; with: SwapOption; alternatives: SwapOption[]; paths: PathLite[]; why: string }[];
+  removed: { id: string; name: string; because: string; note: string }[]; warnings: string[];
+}
+export interface RecipeAnalysis {
+  ingredients: { id: string; name: string }[]; unrecognised: { text: string; did_you_mean: string | null }[];
+  compatibility: { compatibility: number; minutes?: number }; novelty: { novelty: number; label: string };
+  why_it_works: { a: string; b: string; paths: PathLite[] }[];
+  twists: { id: string; name: string; support: number; path: PathLite }[];
+  safe_version: AdaptResult | null; constraints: { diets: string[]; allergens: string[] };
+}
+export interface ProfileItem { id: string; name: string; score?: number; source?: string }
+export interface Profile { id: string; name: string; allergens: string[]; diets: string[]; likes: ProfileItem[]; dislikes: ProfileItem[]; pantry: ProfileItem[] }
+export interface UserEdge { a: string; a_name: string; b: string; b_name: string; relation: string; note: string }
+
 export const api = {
+  benchmark: () => req<any>("/api/benchmark"),
+  adapt: (body: any) => req<AdaptResult>("/api/adapt", { method: "POST", body: JSON.stringify(body) }),
+  analyzeRecipe: (body: any) => req<RecipeAnalysis>("/api/recipe/analyze", { method: "POST", body: JSON.stringify(body) }),
+  profile: () => req<Profile>("/api/profile"),
+  updateProfile: (body: any) => req<Profile>("/api/profile", { method: "PUT", body: JSON.stringify(body) }),
+  userPairings: () => req<{ edges: UserEdge[] }>("/api/graph/user-pairings"),
+  addPairing: (a: string, b: string, relation: string) => req<{ edges: UserEdge[] }>("/api/graph/user-pairings", { method: "POST", body: JSON.stringify({ a, b, relation }) }),
+  removePairing: (a: string, b: string) => req<{ edges: UserEdge[] }>(`/api/graph/user-pairings?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`, { method: "DELETE" }),
   health: () => req<{ status: string; nodes: number; llm: string; graph_backend: string }>("/api/health"),
   meta: () => req<Meta>("/api/meta"),
   stats: () => req<{ nodes: Record<string, number>; relationships: Record<string, number>; total_nodes: number; total_relationships: number }>("/api/graph/stats"),

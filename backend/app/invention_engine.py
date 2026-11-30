@@ -54,7 +54,9 @@ class InventionEngine:
         self.gs = gs
         self.r = GraphRetriever(gs)
         self.ingredients = IngredientService(gs, self.r)
-        self.cache = DishCache()  # generated dishes, by id (saved ones live in Relate as Creation nodes)
+        self.cache = DishCache()
+        from .grounding import Grounding
+        self.grounding = Grounding(self)  # generated dishes, by id (saved ones live in Relate as Creation nodes)
 
     # ================================================================== public
     def generate(self, req: dict, count: int = 3, prefer: list[str] | None = None,
@@ -66,7 +68,10 @@ class InventionEngine:
         def step(name, **info):
             trace.append({"step": name, "ms": round((time.perf_counter() - t0) * 1000, 1), **info})
 
-        # 1. parse
+        # 1. parse (and, if asked, merge the household taste graph: allergies, diets, dislikes, likes)
+        if req.get("use_profile"):
+            req, liked = self.grounding.apply_profile(req)
+            prefer = list(dict.fromkeys(list(prefer or []) + liked)) or None
         req = self._normalise(req)
         step("parse", parsed={k: req[k] for k in ("must_use", "have", "avoid", "diets", "cuisines", "creativity",
                                                    "meal_type", "difficulty", "max_minutes")})
@@ -89,6 +94,19 @@ class InventionEngine:
             if not ok:
                 blocked.append({"id": a, "reason": why})
                 anchors.remove(a)
+        swapped = []
+        if blocked:
+            # don't just drop what breaks the constraints: swap it for something that does the same job
+            safe = self.grounding.adapt([b["id"] for b in blocked], req["diets"], req["allergens"], req["avoid"])
+            for sw in safe["swaps"]:
+                new_id = sw["with"]["id"]
+                if new_id not in anchors:
+                    anchors.append(new_id)
+                    resolved.update(self.gs.get_nodes([new_id]))
+                    old = sw["replace"]["id"]
+                    (req["must_use"] if old in req["must_use"] else req["have"]).append(new_id)
+                    swapped.append(sw)
+            blocked = [b for b in blocked if b["id"] not in {sw["replace"]["id"] for sw in swapped}]
         req["must_use"] = [m for m in req["must_use"] if m in anchors]
         req["have"] = [h for h in req["have"] if h in anchors]
         step("resolve", anchors=anchors, unknown=missing, blocked_by_constraints=blocked)
@@ -162,7 +180,9 @@ class InventionEngine:
 
         chosen = self._select_diverse(scored, count, ctx)
         warnings = ([f"You didn't name ingredients, so these start from {' and '.join(resolved[a]['name'] for a in started_from)}, "
-                     f"staples of the cuisine you asked for."] if started_from else []) + [f"Left out {resolved[b['id']]['name']}: {b['reason'].split(' ', 1)[1] if ' ' in b['reason'] else b['reason']}."
+                     f"staples of the cuisine you asked for."] if started_from else []) + \
+            [f"Swapped {sw['replace']['name']} for {sw['with']['name']}, because {sw['because'][0].lower() + sw['because'][1:]}. "
+             f"Why it fits: {sw['why'].split(': ', 1)[-1]}." for sw in swapped] + [f"Left out {resolved[b['id']]['name']}: {b['reason'].split(' ', 1)[1] if ' ' in b['reason'] else b['reason']}."
                     for b in blocked]
         if not chosen and req.get("max_minutes"):
             # nothing fits the clock: show the quickest otherwise-valid dishes and say so, rather than nothing
@@ -252,6 +272,7 @@ class InventionEngine:
         if dish.get("id"):
             self.gs.query("MATCH (c:Creation {id: $id}) SET c.rating = coalesce(c.rating, 0) + $rating",
                           {"id": f"creation:{dish['id']}", "rating": rating}, tag="feedback:creation")
+        self.grounding.learn_from_rating(ids, rating)
         dish["rating"] = dish.get("rating", 0) + rating
         self.cache[dish["id"]] = dish
         return {"rating": rating, "pairs_updated": rows[0]["edges"] if rows else 0, "dish_rating": dish["rating"]}

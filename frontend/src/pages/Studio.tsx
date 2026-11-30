@@ -65,7 +65,7 @@ export default function Studio() {
     const next = { ...EMPTY, creativity: 4, picker: { have: [], want: [p.a, p.b], avoid: [] } };
     setForm(next); setBusy(true); setErr(null); setImpossible(`${p.a_name.split(" (")[0]} × ${p.b_name.split(" (")[0]}`);
     try {
-      setRes(await api.generate({ want: [p.a, p.b], creativity: 4 }));
+      setRes(await api.generate({ want: [p.a, p.b], creativity: 4, use_profile: true }));
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   };
 
@@ -73,7 +73,7 @@ export default function Studio() {
     setBusy(true); setErr(null); setImpossible(null);
     try {
       const r = await api.generate({
-        have: form.picker.have, want: form.picker.want, avoid: form.picker.avoid, diets: form.diets, allergens: form.allergens,
+        use_profile: true, have: form.picker.have, want: form.picker.want, avoid: form.picker.avoid, diets: form.diets, allergens: form.allergens,
         cuisines: form.cuisines, meal_type: form.meal_type, flavors: form.flavors, textures: form.textures,
         max_minutes: form.max_minutes || null, difficulty: form.difficulty, equipment: form.equipment, creativity: form.creativity,
         restaurant_quality: /restaurant|fine dining/i.test(form.text),

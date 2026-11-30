@@ -91,6 +91,41 @@ class GenerateRequest(BaseModel):
     count: int = 3
     fridge_mode: bool = Field(False, description="Cook from what I have: at most `max_extra` new ingredients")
     max_extra: int = 2
+    use_profile: bool = Field(False, description="Apply the household taste graph (allergies, diets, dislikes, likes)")
+
+
+class AdaptRequest(BaseModel):
+    ingredients: list[str] = []
+    text: Optional[str] = Field(None, description="Recipe text, used when `ingredients` is empty")
+    diets: list[str] = []
+    allergens: list[str] = []
+    avoid: list[str] = []
+    use_profile: bool = False
+
+
+class RecipeRequest(BaseModel):
+    text: str
+    diets: list[str] = []
+    allergens: list[str] = []
+    avoid: list[str] = []
+    use_profile: bool = False
+
+
+class ProfileUpdate(BaseModel):
+    name: Optional[str] = None
+    allergens: Optional[list[str]] = None
+    diets: Optional[list[str]] = None
+    add_likes: list[str] = []
+    add_dislikes: list[str] = []
+    add_pantry: list[str] = []
+    remove: list[str] = []
+
+
+class PairingRequest(BaseModel):
+    a: str
+    b: str
+    relation: str = "pairs"
+    note: str = ""
 
 
 class RemixRequest(BaseModel):
@@ -125,6 +160,16 @@ def meta():
     m["remixes"] = engine().REMIXES
     m["llm"] = rg.provider_label()
     return m
+
+
+@app.get("/api/benchmark")
+def benchmark():
+    """Summary of the last constraint benchmark run (scripts/benchmark.py), if one is committed."""
+    f = ROOT / "data" / "benchmark" / "results.json"
+    if not f.exists():
+        raise HTTPException(404, "No benchmark results yet")
+    d = json.loads(f.read_text())
+    return {k: d.get(k) for k in ("model", "n_prompts", "ran_at", "summary", "audited", "run_1_foodforge")}
 
 
 @app.get("/api/graph/stats")
@@ -264,6 +309,69 @@ def generate(body: GenerateRequest):
         return engine().generate(req, count=count)
     except ValueError as e:
         raise HTTPException(422, str(e))
+
+
+# ------------------------------------------------------------------ grounded reasoning
+def _with_profile(body) -> tuple[list[str], list[str], list[str]]:
+    diets, allergens, avoid = list(body.diets), list(body.allergens), list(body.avoid)
+    if body.use_profile:
+        p = engine().grounding.profile()
+        diets += p["diets"]
+        allergens += p["allergens"]
+        avoid += [d["id"] for d in p["dislikes"]]
+    return diets, allergens, avoid
+
+
+@app.post("/api/adapt")
+def adapt(body: AdaptRequest):
+    """Safe substitution: swap what breaks the diets/allergies for ingredients that do the same job,
+    with the graph evidence for each swap."""
+    g = engine().grounding
+    items = body.ingredients or (engine().ingredients.parse_text(body.text)["ingredients"] if body.text else [])
+    if not items:
+        raise HTTPException(422, "Give ingredients or recipe text.")
+    diets, allergens, avoid = _with_profile(body)
+    if body.text:
+        parsed = engine().ingredients.parse_text(body.text)
+        diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
+    return g.adapt(items, diets, allergens, avoid)
+
+
+@app.post("/api/recipe/analyze")
+def analyze_recipe(body: RecipeRequest):
+    diets, allergens, avoid = _with_profile(body)
+    try:
+        return engine().grounding.analyze_recipe(body.text, diets, allergens, avoid)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.get("/api/profile")
+def get_profile():
+    return engine().grounding.profile()
+
+
+@app.put("/api/profile")
+def put_profile(body: ProfileUpdate):
+    return engine().grounding.update_profile(**body.model_dump())
+
+
+@app.get("/api/graph/user-pairings")
+def user_pairings():
+    return {"edges": engine().grounding.user_edges()}
+
+
+@app.post("/api/graph/user-pairings")
+def add_user_pairing(body: PairingRequest):
+    try:
+        return engine().grounding.add_pairing(body.a, body.b, body.relation, body.note)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.delete("/api/graph/user-pairings")
+def remove_user_pairing(a: str, b: str):
+    return engine().grounding.remove_pairing(a, b)
 
 
 def _dish(dish_id: str) -> dict:

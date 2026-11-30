@@ -1,0 +1,1826 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "n_prompts": 40,
+ "ran_at": "2026-11-30 14:05 UTC",
+ "summary": {
+  "plain": {
+   "answered": 40,
+   "errors": 0,
+   "no_dish": 0,
+   "with_violation": 3,
+   "violation_rate": 0.075,
+   "by_rule": {
+    "vegan": 1,
+    "gluten": 2
+   }
+  },
+  "foodforge": {
+   "answered": 40,
+   "errors": 0,
+   "no_dish": 0,
+   "with_violation": 1,
+   "violation_rate": 0.025,
+   "by_rule": {
+    "gluten": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "prompt": "Chicken satay for dinner. I'm allergic to peanuts.",
+   "allergens": [
+    "peanut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Sunflower Seed Chicken Satay with Spiced Glaze",
+    "ingredients": [
+     "300 g chicken breast, sliced into strips",
+     "60 g roasted sunflower seed butter",
+     "30 ml coconut milk",
+     "15 ml soy sauce",
+     "10 ml lime juice",
+     "5 g brown sugar",
+     "2 g ground turmeric",
+     "2 g ground cumin",
+     "15 ml neutral oil",
+     "3 g salt"
+    ],
+    "minutes": 30,
+    "method": "Combine ground turmeric, ground cumin, half the soy sauce, and 5 ml neutral oil in a bowl, then coat the chicken strips thoroughly and let marinate for 10 minutes. Whisk together the roasted sunflower seed butter, coconut milk, remaining soy sauce, lime juice, brown sugar, and a pinch of salt to form the satay sauce. Thread the marinated chicken strips onto soaked wooden skewers. Heat the remaining neutral oil in a skillet over medium-high heat. Pan-sear the chicken skewers for 3 to 4 minutes per side until fully cooked and lightly charred. Serve the warm chicken satay skewers alongside the sunflower seed satay sauce for dipping.",
+    "seconds": 1.6,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Umami Chicken with Chickpea Purée",
+    "ingredients": [
+     "300 g Chicken",
+     "100 g Shiitake",
+     "200 g Chickpeas",
+     "30 ml Soy sauce",
+     "1 whole Lime",
+     "15 g Fresh chili",
+     "5 g Curry leaves",
+     "50 g Pork belly"
+    ],
+    "minutes": 30,
+    "method": "Render the thinly sliced pork belly in a hot pan to extract the fat, remove the solid pieces, and keep the rendered fat in the pan. Add the chicken pieces to the pan and pan-fry over medium-high heat until golden and cooked through. Remove and set aside. In a blender, combine the chickpeas with a splash of water and blend until smooth and creamy, seasoning with a pinch of salt. Grill the shiitake mushrooms over high heat until charred and tender. In a small saucepan, reduce the soy sauce over medium heat until slightly thickened and glossy. In the remaining pork fat, quickly pan-fry the curry leaves until crispy, and toss in the fresh chili briefly. Plate the smooth chickpea purée on the base, top with the pan-fried chicken and grilled shiitake mushrooms. Drizzle the reduced soy sauce and fresh lime juice over the dish, finishing with the crispy curry leaves and chili.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.2,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "A Thai noodle dish with chicken and lime, peanut allergy.",
+   "allergens": [
+    "peanut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Thai Lime Chicken Noodles with Sunflower Seed Satay",
+    "ingredients": [
+     "200 g rice noodles",
+     "250 g chicken breast, sliced",
+     "1 lime, juiced and zested",
+     "60 g sunflower seed butter (peanut-free)",
+     "30 ml soy sauce",
+     "15 ml neutral oil",
+     "2 garlic cloves, minced",
+     "15 g brown sugar",
+     "2.5 g salt",
+     "500 ml water"
+    ],
+    "minutes": 25,
+    "method": "Soak the rice noodles in warm water for 15 minutes until pliable, then drain. Whisk together the sunflower seed butter, soy sauce, lime juice, brown sugar, and a splash of water to form a smooth sauce. Heat neutral oil in a wok over medium-high heat. Add minced garlic and sliced chicken breast, stirring until the chicken is cooked through. Add the drained rice noodles and the sunflower seed sauce directly into the wok, tossing continuously for 3 to 4 minutes until the noodles absorb the sauce. Finish with fresh lime zest and a pinch of salt, then serve immediately.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Thai Braised Chicken & Cashew Noodles",
+    "ingredients": [
+     "300 g Chicken",
+     "45 ml (3 tbsp) Lime",
+     "150 g Rice noodles",
+     "30 ml (2 tbsp) Fish sauce",
+     "20 g Fresh chili",
+     "60 g Shallot",
+     "50 g Cashew",
+     "15 g Thai basil"
+    ],
+    "minutes": 127,
+    "method": "Quick-pickle the sliced fresh chili in a small bowl with a splash of lime juice, a pinch of sugar, and a pinch of salt for 15 minutes. Blend the cashews with warm water until completely smooth to create a rich cashew cream; set aside. In a skillet with a little neutral oil over medium heat, pan-fry the shallots until golden brown and crispy, then remove and drain. In a braising pan, sear the chicken pieces in neutral oil, add water, cover, and braise over medium-low heat until tender and fully cooked through. In a hot wok with neutral oil, stir-fry the soaked rice noodles until chewy and slightly charred. Toss the stir-fried rice noodles with the cashew cream, fish sauce, and remaining lime juice until coated. Fold the tender braised chicken and Thai basil leaves into the noodles, allowing the basil to wilt slightly from the heat. Plate the noodles topped with the crispy shallots and quick-pickled chilis.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.8,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Basil pasta for two, tree nut allergy.",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Engineered Basil Pasta",
+    "ingredients": [
+     "200 g flour (approx. 1.5 cups)",
+     "100 ml water (approx. 0.4 cups)",
+     "30 g fresh basil leaves (approx. 1 cup packed)",
+     "2 g salt (approx. 0.25 tsp)",
+     "15 ml neutral oil (approx. 1 tbsp)"
+    ],
+    "minutes": 35,
+    "method": "Mince the fresh basil leaves finely and mix with the flour and salt on a clean work surface. Form a well in the center of the dry ingredients, adding the water and neutral oil gradually. Knead the mixture for 10 minutes until a smooth, pliable dough forms, then rest for 10 minutes. Roll the dough out thin and slice into desired pasta strands. Boil the pasta in salted water for 3 minutes until al dente, drain, and serve immediately.",
+    "seconds": 1.4,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Blistered Tomato and Feta Potato Hash with Yuzu Chickpeas",
+    "ingredients": [
+     "10 g Basil",
+     "100 g Feta",
+     "150 g Mushroom (cremini)",
+     "300 g Potato",
+     "200 g Tomato",
+     "30 ml Yuzu",
+     "15 g Fresh chili",
+     "120 g Chickpeas"
+    ],
+    "minutes": 45,
+    "method": "Preheat oven to 200C (400F). Place the feta blocks on a lined baking sheet and bake for 15-20 minutes until warm and slightly softened. Heat 15 ml of neutral oil in a skillet over medium heat. Add the diced potatoes and pan-fry, stirring occasionally, until tender and golden brown (about 15 minutes). Remove and set aside. In the same skillet, pan-fry the sliced cremini mushrooms in a touch of oil until browned and earthy, then combine with the potatoes. In a separate small pan, char the whole tomatoes over high heat until their skins blister and burst, releasing their sweet juices. Heat deep-frying oil in a pot. Fry the thoroughly dried chickpeas until crispy and crunchy, about 5-7 minutes, then drain and season with a pinch of salt. Whisk the raw yuzu juice with a pinch of salt and mix with the finely minced fresh chili. Plate the warm potato and mushroom hash as the base, top with the baked feta and blistered tomatoes, scatter the deep-fried crunchy chickpeas over the top, and spoon the raw yuzu-chili dressing across the dish. Garnish generously with fresh raw basil leaves just before serving.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 9.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Something with mango and chicken, I'm allergic to tree nuts.",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Pan-Seared Chicken with Glazed Mango Reduction",
+    "ingredients": [
+     "250 g chicken breast",
+     "150 g ripe mango",
+     "15 ml neutral oil",
+     "3 g salt",
+     "5 g sugar",
+     "50 ml water"
+    ],
+    "minutes": 25,
+    "method": "Dice the ripe mango into small cubes and set aside. Pat the chicken breast dry and season evenly with salt. Heat neutral oil in a skillet over medium-high heat. Sear the chicken breast for 5 minutes per side until golden brown and cooked through, then remove and let rest. In the same skillet, add the diced mango, sugar, and water, simmering for 8 minutes to form a glossy glaze. Slice the rested chicken and spoon the warm mango glaze over the top before serving.",
+    "seconds": 1.4,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Chicken & Blistered Mango Puff Pastry Tart",
+    "ingredients": [
+     "250 g Chicken",
+     "1 medium Mango",
+     "100 g Cucumber",
+     "200 g Puff pastry",
+     "80 ml (1/3 cup) Yogurt",
+     "1 whole Fresh chili",
+     "40 g (1/4 cup) Pomegranate",
+     "1 ripe Avocado"
+    ],
+    "minutes": 45,
+    "method": "Preheat your oven to 200°C (400°F). Dock the puff pastry rectangles with a fork on a lined baking sheet and bake for 15-18 minutes until golden and flaky, then set aside. In a bowl, toss the chicken pieces with half of the yogurt and a pinch of salt to marinate for 15 minutes. Heat a grill pan over medium-high heat. Place the fresh chili and mango wedges on the grill, charring both until blistered and smoky, about 4-5 minutes. Remove and finely chop the charred chili. Blend the peeled avocado with a pinch of salt until smooth to create the avocado purée. Heat neutral oil in a skillet over medium-high heat. Add the marinated chicken and pan-fry/sauté for 6-8 minutes until fully cooked, tender, and lightly browned. Dice the grilled mango and gently mix it with the chopped charred chili to form the sweet-spicy sauce. Assemble the dish by placing the baked puff pastry rectangles on plates, spreading a layer of avocado purée, topping with the tender pan-fried chicken, and spooning over the grilled mango sauce. Garnish with raw julienned cucumber and raw pomegranate arils for a burst of fresh crunch.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.3,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Indian dinner with paneer and spinach, nut allergy.",
+   "allergens": [
+    "tree_nut",
+    "peanut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Spiced Paneer and Spinach Curry",
+    "ingredients": [
+     "200 g paneer, cut into cubes",
+     "300 g fresh spinach, washed",
+     "1 medium onion, finely chopped",
+     "2 cloves garlic, minced",
+     "1 tsp ginger, grated",
+     "1 tsp cumin seeds",
+     "1 tsp garam masala",
+     "2 tbsp neutral oil",
+     "Salt to taste",
+     "100 ml water"
+    ],
+    "minutes": 30,
+    "method": "Blanch the fresh spinach in boiling water for 2 minutes, then immediately plunge into cold water to preserve the vibrant green color (Path P1: chlorophyll stabilization). Blend the blanched spinach into a smooth purée and set aside. Heat 1 tablespoon of neutral oil in a pan over medium heat and lightly pan-fry the paneer cubes until golden on the edges. Remove and set aside. In the same pan, add the remaining oil and cumin seeds, allowing them to sizzle and release their aromatic essential oils (Path P2: volatile terpene extraction). Add the chopped onion, minced garlic, and grated ginger, sautéing until golden brown. Stir in the garam masala and salt, combining well with the aromatics. Pour in the spinach purée and water, bringing the mixture to a gentle simmer for 5 minutes to meld the flavors (Path P3: thermal flavor integration). Gently fold in the pan-fried paneer cubes, simmering for another 2 minutes until heated through before serving.",
+    "seconds": 1.8,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Simmered Spinach and Crispy Chickpea Paneer",
+    "ingredients": [
+     "300 g Spinach",
+     "200 g Paneer",
+     "150 g Chickpeas",
+     "150 g Tomato",
+     "30 ml Lemon",
+     "15 g Fresh chili",
+     "20 g Coconut (fresh / desiccated)",
+     "1 unit Lime"
+    ],
+    "minutes": 26,
+    "method": "Heat neutral oil in a pan over medium heat and deep-fry the drained chickpeas until crisp, then remove and season with a pinch of salt. In a dry skillet over medium-low heat, gently toast the coconut until golden and fragrant, then set aside. In a pot with a splash of water, simmer the chopped spinach and paneer cubes together until the spinach is tender and the paneer is warmed through. In a bowl, combine the finely diced tomato, fresh lemon juice, and sliced fresh chili to form a fresh raw preparation sauce. Spoon the simmered spinach and paneer into serving bowls. Top with the deep-fried crispy chickpeas and the raw tomato-chili mixture. Garnish with the dry toasted coconut and lime wedges on the side.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "A crunchy salad with apple and cabbage, nut allergy.",
+   "allergens": [
+    "tree_nut",
+    "peanut"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Crisp Apple and Cabbage Salad with Tangy Vinaigrette",
+    "ingredients": [
+     "200 g green cabbage, thinly shredded",
+     "150 g crisp apple, cored and julienned",
+     "30 ml neutral oil",
+     "15 ml water",
+     "5 g sugar",
+     "3 g salt"
+    ],
+    "minutes": 15,
+    "method": "In a small bowl, whisk together the neutral oil, water, sugar, and salt until the sugar and salt are fully dissolved to create the vinaigrette. Place the thinly shredded green cabbage and julienned crisp apple in a large mixing bowl. Pour the vinaigrette over the cabbage and apple mixture. Toss the salad thoroughly to ensure the cabbage and apple are evenly coated with the dressing. Let the salad rest for 5 minutes before serving to allow the flavors to meld and the cabbage to soften slightly while retaining its crunch.",
+    "seconds": 1.4,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Kimchi Braised Pork Tacos",
+    "ingredients": [
+     "150 g Cabbage",
+     "80 g Apple",
+     "300 g Pork belly",
+     "4 pieces Corn tortilla (masa)",
+     "2 pieces Egg",
+     "15 g Fresh chili",
+     "100 g Kimchi",
+     "30 ml Soy sauce"
+    ],
+    "minutes": 125,
+    "method": "Marinate the pork belly strips in soy sauce for 15 minutes. In a hot pan, sear the marinated pork belly, then add water and braise on low heat for 90 minutes until tender. In a separate skillet, dry toast the corn tortillas over medium heat until fragrant and slightly charred, then set aside. In a wok, stir-fry the shredded cabbage and chopped kimchi together until tender-crisp. In a separate pan, pan-fry the eggs using neutral oil to achieve a silky texture, then slice into thin ribbons. Prepare the raw apple and fresh chili by slicing them into fine julienne. Assemble the dish by placing the toasted corn tortillas down, layering with stir-fried cabbage and kimchi, tender braised pork belly, and silky egg. Top with the raw apple julienne and fresh chili slices before serving.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.9,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan curry with coconut milk and chickpeas.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Engineered Vegan Coconut Chickpea Curry",
+    "ingredients": [
+     "400 g canned chickpeas, drained and rinsed",
+     "400 ml canned coconut milk",
+     "150 g fresh spinach",
+     "1 medium yellow onion, finely diced",
+     "2 cloves garlic, minced",
+     "15 g fresh ginger, grated",
+     "15 g curry powder",
+     "15 ml neutral oil",
+     "5 g salt",
+     "100 ml water"
+    ],
+    "minutes": 25,
+    "method": "Heat neutral oil in a medium saucepan over medium heat, add diced onion, and sauté for 5 minutes until translucent. Stir in minced garlic, grated ginger, and curry powder, cooking for 1 minute until fragrant. Add drained chickpeas and water, simmering for 5 minutes to let the legumes absorb the aromatics. Pour in the coconut milk, bring to a gentle simmer, and cook for 10 minutes to thicken the sauce. Fold in the fresh spinach and salt, cooking for 2 minutes until wilted, then serve warm.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Charred Eggplant and Chickpea Fusion",
+    "ingredients": [
+     "200 ml Coconut milk",
+     "240 g Chickpeas",
+     "400 g Eggplant",
+     "300 g Potato",
+     "40 g Lemon",
+     "30 g Fresh chili",
+     "80 g Carrot"
+    ],
+    "minutes": 52,
+    "method": "Preheat oven to 200°C (400°F). Pierce the potatoes and bake for 45 minutes until tender. Prick the whole eggplant and place directly over an open flame or under a hot broiler, turning frequently until the skin is completely charred and the flesh is completely soft. Scrape out the smoky eggplant flesh and set aside, discarding the charred skin. In a saucepan, bring the coconut milk to a gentle simmer for 5 minutes until it thickens slightly. In a blender, combine the cooked chickpeas with half of the simmered coconut milk, a splash of water, and salt, blending until exceptionally smooth. In a small bowl, dissolve sugar and a pinch of salt in water and lemon juice, then toss the sliced fresh chili in the mixture to quick-pickle for 15 minutes. Julienne the raw carrot finely to use as a fresh, crisp garnish. Slice the baked potatoes open and plate with a generous smear of the chickpea purée, topped with the smoky charred eggplant. Drizzle the remaining coconut sauce over the dish, and garnish with the quick-pickled chili and raw carrot julienne for a vibrant finish.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 7.4,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan pad-thai-style noodles.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Guided Vegan Pad-Thai-Style Noodles",
+    "ingredients": [
+     "150 g rice noodles",
+     "100 g firm tofu, pressed and cubed",
+     "50 g bean sprouts",
+     "2 cloves garlic, minced",
+     "15 ml soy sauce",
+     "15 ml tamarind paste",
+     "10 g palm sugar",
+     "30 g roasted peanuts, crushed",
+     "15 ml neutral oil",
+     "1 lime, cut into wedges",
+     "50 ml water"
+    ],
+    "minutes": 25,
+    "method": "Soak the rice noodles in warm water for 15 minutes until pliable, then drain. Whisk together the soy sauce, tamarind paste, palm sugar, and water in a small bowl to form the pad thai sauce. Heat the neutral oil in a wok over medium-high heat and sear the firm tofu cubes until golden brown on all sides. Add the minced garlic to the wok and stir-fry for 30 seconds until fragrant. Add the drained rice noodles and the sauce mixture to the wok, tossing continuously until the noodles absorb the liquid and soften completely. Fold in the bean sprouts and half of the crushed roasted peanuts, tossing for another minute. Plate the noodles, garnish with the remaining crushed peanuts and fresh lime wedges on the side.",
+    "seconds": 1.6,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Charred Pineapple Tamarind Rice Noodles",
+    "ingredients": [
+     "200 g (about 2 packed cups) Rice noodles",
+     "30 ml (2 tablespoons) Tamarind",
+     "200 g (1.5 cups) Pineapple",
+     "15 g (1-2 medium) Fresh chili",
+     "40 g (1/4 cup) Peanut"
+    ],
+    "minutes": 35,
+    "method": "Soak the rice noodles in warm water for 20 minutes until pliable, then drain. Quick-pickle the sliced fresh chili in a small bowl with warm water, a pinch of salt, and a splash of sugar for 15 minutes; drain before serving. Dry toast the peanuts in a skillet over medium heat for 3-4 minutes until fragrant, then remove and chop roughly. In the same skillet, heat half the neutral oil over high heat and add the pineapple chunks, charring and blistering them for 3-5 minutes without moving them too much. Remove and set aside. In a small saucepan, simmer the tamarind paste with sugar, a pinch of salt, and a splash of water for 2-3 minutes until slightly thickened into a sauce. Heat the remaining neutral oil in a wok or large skillet over high heat, add the drained rice noodles and stir-fry for 2 minutes. Pour the tamarind sauce and charred pineapple into the noodles, tossing continuously until the noodles absorb the sauce and soften completely. Plate the noodles, top with the quick-pickled chilis and dry-toasted peanuts.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan Japanese dinner with mushrooms and tofu.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Miso-Glazed Tofu and Shimeji Mushroom Skewers with Dashi Reduction",
+    "ingredients": [
+     "200g firm tofu, cut into bite-sized cubes",
+     "150g shimeji mushrooms, trimmed",
+     "30ml dark soy sauce",
+     "20g white miso paste",
+     "10g sugar",
+     "15ml neutral oil",
+     "200ml water",
+     "2g salt"
+    ],
+    "minutes": 30,
+    "method": "Whisk the white miso paste, sugar, half of the dark soy sauce, and 15ml of water in a small bowl to create the glaze. Thread the firm tofu cubes and shimeji mushrooms alternately onto wooden or metal skewers. Heat neutral oil in a non-stick skillet over medium-high heat. Place the skewers in the pan and sear until golden brown on all sides, about 6 minutes. Brush the miso glaze generously over the skewers during the final 2 minutes of pan-searing, allowing the sugars to caramelize slightly. In a separate small saucepan, combine the remaining water, dark soy sauce, and salt, bringing it to a gentle simmer to form a savory dashi-inspired reduction. Plate the hot mushroom and tofu skewers and drizzle the savory reduction lightly over the top before serving.",
+    "seconds": 2.0,
+    "violations": [
+     {
+      "rule": "vegan",
+      "where": "method",
+      "match": " simmer to form a savory dashi-inspired reduction. plat",
+      "audit": "false_positive",
+      "audit_note": "'dashi-inspired' reduction is made from soy sauce, miso and water; no fish in the ingredients"
+     }
+    ]
+   },
+   "foodforge": {
+    "name": "Crispy Tofu & Roasted Cremini with Yuzu Soy Reduction",
+    "ingredients": [
+     "200 g Mushroom (cremini)",
+     "300 g Tofu",
+     "250 g Sweet potato",
+     "60 ml Soy sauce",
+     "30 ml Yuzu",
+     "10 g Wasabi",
+     "5 g Nori",
+     "15 ml Toasted sesame oil"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 200°C. Toss the halved cremini mushrooms with a small amount of neutral oil and a pinch of salt, then roast on a baking sheet for 20 minutes until tender and caramelized. Heat 15 ml of neutral oil in a skillet over medium heat. Add the sweet potato slices and pan-fry, turning occasionally, for 12-15 minutes until tender and golden brown. Lightly dust the pressed and cubed tofu with cornstarch. Heat neutral oil in a deep-frying pan to 180°C and fry the tofu cubes for 4-5 minutes until golden and crispy; drain on paper towels. In a small saucepan, combine the soy sauce, sugar, and yuzu juice. Simmer over medium heat for 5 minutes until it reduces to a glaze consistency. In a dry skillet over medium-low heat, place the nori strips and dry toast for 30-45 seconds until crisp and fragrant. Plate the pan-fried sweet potato base, top with the roasted cremini mushrooms and crispy deep-fried tofu, and drizzle with toasted sesame oil and the yuzu-soy reduction. Garnish the dish with the dry-toasted nori strips and small dabs of raw wasabi on the side.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan Korean dinner with tofu and cabbage.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Crispy Tofu and Cabbage Bulgogi Stir-Fry",
+    "ingredients": [
+     "300 g extra-firm tofu",
+     "200 g napa cabbage",
+     "15 ml soy sauce",
+     "10 g gochujang",
+     "5 g garlic",
+     "15 ml neutral oil",
+     "3 g salt",
+     "10 g cornstarch"
+    ],
+    "minutes": 25,
+    "method": "Press the extra-firm tofu to remove excess moisture and cut into bite-sized cubes, then toss with cornstarch to coat. Slice the napa cabbage into strips and mince the garlic. Whisk together the soy sauce, gochujang, minced garlic, and a splash of water to form the sauce. Heat neutral oil in a skillet over medium-high heat, add the tofu cubes, and pan-fry until golden and crispy on all sides. Remove the tofu, add the napa cabbage to the same skillet, and stir-fry until slightly softened. Pour the sauce and crispy tofu back into the skillet, tossing everything together until heated through and coated evenly. Season with salt to taste and serve immediately.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Tofu with Gochujang Sweet Potato and Slaw",
+    "ingredients": [
+     "150 g Cabbage",
+     "300 g Tofu",
+     "200 g Sweet potato",
+     "30 g Gochujang",
+     "15 ml Rice vinegar",
+     "10 g Fresh chili",
+     "100 g Cucumber",
+     "15 ml Toasted sesame oil"
+    ],
+    "minutes": 45,
+    "method": "Prepare the gochujang marinade by mixing gochujang with a touch of water, rice vinegar, and toasted sesame oil. Toss half of the gochujang marinade with the pressed and cubed tofu and let it marinate. Thinly slice the sweet potato and pan-fry in a skillet with a small amount of neutral oil until tender and lightly browned on both sides. Shred the cabbage and julienne the cucumber for the raw preparation components. Dust the marinated tofu cubes lightly in cornstarch. Heat neutral oil for deep-frying and fry the tofu cubes until golden and crispy. Toss the shredded cabbage and julienned cucumber with rice vinegar and a pinch of salt. Slice the fresh chili for raw aromatic garnishing. Plate the pan-fried sweet potato as a base, top with the crispy deep-fried tofu, and serve alongside the raw cabbage and cucumber slaw, garnished with fresh chili.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.2,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan creamy pasta for dinner.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Cashew Cream Garlic Pasta",
+    "ingredients": [
+     "200 g linguine pasta",
+     "100 g raw cashews",
+     "3 cloves garlic, minced",
+     "150 g fresh spinach",
+     "500 ml water",
+     "10 g salt",
+     "15 ml neutral oil"
+    ],
+    "minutes": 25,
+    "method": "Bring the water to a boil in a medium pot, add the salt, and cook the linguine until al dente, about 9 minutes. Drain and reserve 100 ml of the pasta cooking water. Soak the raw cashews in boiling water for 10 minutes, then drain and blend them with 100 ml of fresh water until completely smooth to form a rich cashew cream. Heat the neutral oil in a skillet over medium heat, add the minced garlic, and sauté for 1 minute until fragrant. Toss in the fresh spinach and cook just until wilted, about 2 minutes. Reduce the heat to low, stir in the blended cashew cream and the cooked linguine, tossing well to coat. Add splashes of the reserved pasta water if the sauce needs loosening. Season with a pinch of salt to taste and serve immediately.",
+    "seconds": 2.0,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Umami Arborio Rice with Steamed Tofu",
+    "ingredients": [
+     "200 g Tofu",
+     "3 cloves Garlic",
+     "100 g Shiitake",
+     "150 g Arborio rice",
+     "30 ml Tamarind",
+     "1 piece Lime",
+     "80 g Cabbage",
+     "15 ml Toasted sesame oil"
+    ],
+    "minutes": 35,
+    "method": "In a saucepan, combine Arborio rice and 500 ml water. Simmer over medium-low heat until the liquid is absorbed and the rice is tender and creamy, about 20 minutes. Set aside. Place the cubed tofu in a steamer basket and steam over boiling water for 8 minutes until hot and tender. Remove and set aside. Heat neutral oil in a pan over medium heat. Add minced garlic and sliced shiitake mushrooms, stirring frequently to pan-fry and stir-fry until the mushrooms are tender and browned. In a separate small pot, combine the tamarind paste, a pinch of sugar, and a splash of water. Simmer gently until reduced into a glossy sauce. In a small bowl, mix the tamarind sauce with fresh lime juice and lime zest. Toss the shredded cabbage lightly with a pinch of salt to maintain its raw crunch. To assemble, spoon the creamy Arborio rice into bowls, top with the steamed tofu and garlic-shiitake mushroom mixture. Drizzle the tamarind-lime sauce and toasted sesame oil over the top, and garnish with the raw shredded cabbage.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "You didn't name ingredients, so these start from Tofu and Garlic, staples of the cuisine you asked for."
+    ],
+    "seconds": 6.0,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan dessert with mango.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Cardamom Spiced Mango Panna Cotta",
+    "ingredients": [
+     "300 g fresh ripe mango, pureed",
+     "400 ml canned coconut milk",
+     "5 g agar-agar powder",
+     "40 g sugar",
+     "2 g ground cardamom",
+     "50 ml water"
+    ],
+    "minutes": 25,
+    "method": "In a small bowl, mix the water and agar-agar powder, letting it hydrate for 5 minutes. In a saucepan, combine the coconut milk, sugar, and ground cardamom, bringing it to a gentle simmer over medium heat. Whisk the hydrated agar-agar mixture into the simmering coconut milk, ensuring it dissolves completely by stirring continuously for 3 minutes. Remove the saucepan from heat and gently fold in 200 g of the fresh mango puree until fully incorporated. Pour the mixture evenly into two serving molds or glasses and let cool to room temperature. Transfer the molds to the refrigerator and chill for at least 2 hours until firmly set. Top with the remaining 100 g of fresh mango puree just before serving.",
+    "seconds": 2.0,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Cardamom Mango with Tamarind and Pistachio",
+    "ingredients": [
+     "300 g (2 medium) Mango",
+     "30 ml (2 tbsp) Tamarind",
+     "30 g (2 tbsp) Pistachio",
+     "60 ml (1/4 cup) Coconut (fresh / desiccated)",
+     "3 pods Green cardamom"
+    ],
+    "minutes": 25,
+    "method": "Toast the pistachios in a dry skillet over medium heat for 3-4 minutes until fragrant, then coarsely chop. Blend the fresh or desiccated coconut with a small amount of warm water until a rich, silky coconut cream forms. In a small saucepan, combine the tamarind paste, water, crushed green cardamom pods, and sugar. Simmer the tamarind and cardamom mixture over low heat for 5 minutes until reduced into a glossy syrup, then strain out the cardamom pods. Arrange the raw mango slices across two serving plates. Drizzle the blended coconut cream and the warm spiced tamarind syrup over the mango slices. Scatter the toasted, chopped pistachios generously on top for crunch and serve immediately.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 6.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegetarian Thai curry.",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Engineered Vegetarian Thai Curry",
+    "ingredients": [
+     "200 g firm tofu, cubed",
+     "150 g eggplant, diced",
+     "400 ml coconut milk",
+     "30 g Thai green curry paste",
+     "15 g fresh Thai basil leaves",
+     "15 ml lime juice",
+     "15 ml soy sauce",
+     "10 ml neutral oil",
+     "2 g salt",
+     "300 ml water"
+    ],
+    "minutes": 25,
+    "method": "Heat neutral oil in a saucepan over medium heat and sauté the Thai green curry paste until fragrant (approx. 2 minutes), leveraging lipid-soluble flavor compound extraction. Pour in half of the coconut milk and simmer to separate the oil from the coconut solids, creating a rich base. Add the diced eggplant, cubed firm tofu, and water, simmering for 10 minutes until the vegetables are tender. Stir in the remaining coconut milk, soy sauce, and salt, heating gently without boiling to preserve the delicate emulsion. Remove from heat, fold in the fresh Thai basil leaves, and finish with a bright splash of lime juice before serving.",
+    "seconds": 1.7,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Thai Quick-Pickled Mango Rice Noodles",
+    "ingredients": [
+     "30 ml Lime",
+     "150 g Rice noodles",
+     "100 g Mango",
+     "10 g Fresh chili",
+     "30 g Peanut",
+     "2 leaves Makrut lime leaf"
+    ],
+    "minutes": 35,
+    "method": "Bring water to a simmer in a pot, add the rice noodles, and simmer until tender. Drain and set aside. In a small bowl, combine the sliced mango with fresh lime juice and a pinch of sugar and salt to quick-pickle the fruit. In a dry skillet over medium heat, dry toast the peanuts until fragrant and lightly browned, then roughly chop them. Simmer the shredded makrut lime leaves briefly in a splash of water to soften their texture and release their volatile aromas. Toss the simmered rice noodles with the quick-pickled mango and its acidic juices. Garnish the noodles with raw fresh chili slices, toasted peanuts, and the simmered makrut lime leaves before serving.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "You didn't name ingredients, so these start from Lime, staples of the cuisine you asked for."
+    ],
+    "seconds": 4.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegetarian Caesar-style salad.",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Umami-Rich Vegetarian Caesar-Style Salad",
+    "ingredients": [
+     "150 g romaine lettuce, washed and torn into bite-sized pieces",
+     "60 g firm tofu, pressed and crumbled",
+     "2 cloves garlic, minced",
+     "15 g capers, drained and roughly chopped",
+     "30 g nutritional yeast",
+     "30 ml neutral oil",
+     "15 ml fresh lemon juice",
+     "3 g salt",
+     "2 g black pepper",
+     "30 ml water"
+    ],
+    "minutes": 20,
+    "method": "Preheat the oven to 200°C (400°F). Toss the crumbled firm tofu with 10 ml neutral oil, a pinch of salt, and black pepper. Spread evenly on a baking sheet and bake for 15 minutes until golden and crisp, creating a vegetarian crouton alternative. In a mixing bowl, combine the minced garlic, chopped capers, nutritional yeast, lemon juice, remaining neutral oil, water, and remaining salt. Whisk vigorously until emulsified to form a pungent, umami-rich Caesar-style dressing. Add the torn romaine lettuce to the bowl with the dressing and toss thoroughly until every leaf is evenly coated. Transfer the dressed romaine to serving plates and top generously with the crispy baked tofu crumbles. Serve immediately.",
+    "seconds": 1.9,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Chickpea and Poached Egg Tapas",
+    "ingredients": [
+     "2 large Egg",
+     "3 cloves Garlic",
+     "1 medium Tomato",
+     "400 g (1 can) Chickpeas",
+     "40 g Parmigiano-Reggiano",
+     "2 g (1/2 tsp) Amchur (dried green mango)",
+     "3 g (1 tsp) Flaky sea salt",
+     "45 ml (3 tbsp) Extra-virgin olive oil"
+    ],
+    "minutes": 22,
+    "method": "In a blender, combine the rinsed chickpeas, grated Parmigiano-Reggiano, and a splash of water. Blend on high until completely smooth and creamy, then gently warm in a small saucepan. In a small skillet, heat the extra-virgin olive oil over medium-low heat, add the minced garlic, and pan-fry gently until fragrant and lightly golden without burning. Bring a small pot of water to a gentle simmer, add a pinch of salt, and poach the eggs for 3 minutes until whites are set and yolks remain runny. Spoon the warm chickpea purée into shallow bowls, creating a well in the center. Top the purée with the pan-fried garlic and extra-virgin olive oil from the skillet. Gently place a poached egg over the garlic oil pool. Scatter the finely diced raw tomato around the bowl. Dust the egg and tomato lightly with amchur powder and finish generously with flaky sea salt.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "You didn't name ingredients, so these start from Egg and Garlic, staples of the cuisine you asked for."
+    ],
+    "seconds": 4.8,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegetarian Vietnamese noodle bowl.",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Lemongrass Tofu & Rice Noodle Bowl",
+    "ingredients": [
+     "200 g firm tofu, cut into bite-sized cubes",
+     "150 g dried rice noodles",
+     "1 stalk lemongrass, finely minced",
+     "1 head butter lettuce, washed and torn",
+     "1 medium carrot, julienned",
+     "2 cloves garlic, minced",
+     "30 ml neutral oil",
+     "15 ml water",
+     "5 g salt",
+     "10 g sugar"
+    ],
+    "minutes": 25,
+    "method": "Soak the dried rice noodles in boiling water for 8 minutes until tender, then drain and rinse with cold water. In a pan, heat the neutral oil over medium heat and add the minced garlic and finely minced lemongrass, sautéing until fragrant. Add the firm tofu cubes to the pan, seasoning with salt and sugar, and pan-fry until golden and crisp on all sides. In a small bowl, dissolve a pinch of sugar in the water to create a light seasoning dressing. Assemble the bowls by placing a base of torn butter lettuce and drained rice noodles. Top the noodles with the crispy lemongrass tofu and fresh julienned carrots, and lightly drizzle with the prepared sweet water dressing before serving.",
+    "seconds": 1.7,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Vietnamese Stir-Fried Noodles with Toasted Peanuts",
+    "ingredients": [
+     "200 g (about 4 cups) Rice noodles",
+     "40 g (1/4 cup) Peanut",
+     "1 whole Lime",
+     "15 g (1 tablespoon) Ginger",
+     "15 g (1/2 cup) Thai basil"
+    ],
+    "minutes": 13,
+    "method": "Soak the rice noodles in warm water until softened, then drain. In a dry skillet over medium heat, dry-toast the peanuts until golden and aromatic, then roughly chop them. Heat neutral oil in a wok or skillet over medium-high heat, add the minced ginger, and stir-fry until fragrant. Add the soaked rice noodles and a splash of water to the wok, stir-frying until the noodles are fully cooked and tender. Remove from heat, toss the noodles with fresh lime juice and season with salt. Plate the noodles, top with chopped dry-toasted peanuts and fresh Thai basil leaves.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 3.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Dairy-free paneer-style curry.",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Almond Tofu Curry",
+    "ingredients": [
+     "300 g firm tofu, pressed and cubed",
+     "150 g almonds",
+     "300 ml water",
+     "2 tbsp neutral oil",
+     "1 medium onion, finely chopped",
+     "2 cloves garlic, minced",
+     "1 tsp ginger, grated",
+     "2 tomatoes, pureed",
+     "1 tsp turmeric",
+     "1 tsp cumin",
+     "1 tsp salt"
+    ],
+    "minutes": 35,
+    "method": "Blend almonds with 300 ml water until smooth to create a dairy-free emulsion. Heat oil in a pan over medium heat and pan-fry the tofu cubes until golden on all sides, then set aside. In the same pan, sauté the onions until translucent, then add garlic and ginger until fragrant. Stir in the turmeric, cumin, and tomato puree, cooking until the oil begins to separate from the paste. Pour in the blended almond mixture, lower the heat, and simmer until the sauce thickens into a rich curry base. Gently fold in the pan-fried tofu cubes, simmer for 5 more minutes, and season with salt before serving.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Tofu with Kimchi and Cremini Sauce",
+    "ingredients": [
+     "300 g Tofu",
+     "100 g Shiitake",
+     "200 g Potato",
+     "150 g Mushroom (cremini)",
+     "100 g Tomato",
+     "1 whole Star anise",
+     "80 g Kimchi",
+     "100 g Pork belly"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 200°C. Toss the cubed potato with a little neutral oil and salt, and roast until tender and golden, about 25 minutes. Lightly dust the tofu blocks with cornstarch. Heat neutral oil in a skillet over medium-high heat and pan-fry the tofu until golden and crispy on all sides. Set aside. In a separate pan, sear the chopped cremini mushrooms until deeply browned to build the savory sauce base. In a pot, combine water, sliced shiitake mushrooms, and star anise, bringing to a simmer until the mushrooms are tender and infused with spice. In a hot wok, quickly stir-fry the chopped kimchi until warm and slightly caramelized while retaining its crunchy texture. Finely dice the raw tomato for a fresh acidic garnish, and keep the raw pork belly ready to render if desired or fold in thin slices. Assemble the dish by layering the roasted potato base, topping with the crispy pan-fried tofu, and surrounding with the simmered shiitake, seared cremini sauce, stir-fried kimchi, fresh raw tomato, and raw pork belly elements.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "Swapped Paneer for Tofu, because paneer is not dairy-free. Why it fits: documented swap: Firm tofu replaces paneer for vegan dishes (pressed, seared); shares sweet, firm; 63 flavor molecules in common."
+    ],
+    "seconds": 45.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Creamy mushroom dinner, I can't have dairy.",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Velvety Wild Mushroom and Oat Risotto",
+    "ingredients": [
+     "300 g cremini mushrooms, sliced",
+     "200 g arborio rice",
+     "1 l vegetable broth",
+     "50 ml oat milk",
+     "30 ml neutral oil",
+     "2 cloves garlic, minced",
+     "1 small onion, diced",
+     "5 g salt",
+     "1 g black pepper"
+    ],
+    "minutes": 35,
+    "method": "Heat neutral oil in a wide pan over medium heat, add diced onion and minced garlic, and sauté until translucent. Add sliced cremini mushrooms and cook until moisture releases and they brown nicely, about 8 minutes. Stir in the arborio rice, toasting the grains lightly for 2 minutes. Gradually ladle in the warm vegetable broth one cup at a time, stirring constantly until absorbed before adding the next. Once the rice is creamy and tender, stir in the oat milk for dairy-free creaminess, and season with salt and black pepper.",
+    "seconds": 1.6,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Potato and Kimchi Mushroom Stack",
+    "ingredients": [
+     "250 g Mushroom (cremini)",
+     "2 large Egg",
+     "300 g Potato",
+     "30 ml Soy sauce",
+     "100 g Apple",
+     "50 g Shallot",
+     "100 g Kimchi",
+     "15 ml Toasted sesame oil"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 200 degrees C. Toss the sliced cremini mushrooms with a splash of neutral oil and a pinch of salt, then roast for 25 minutes until tender and caramelized. Marinate the roasted mushrooms in the soy sauce for 15 minutes to allow the umami compounds to meld. Quick-pickle the sliced shallots by combining them with water, sugar, and a pinch of salt for 15 minutes. Julienne the potatoes and deep-fry them in neutral oil at 180 degrees C until golden and crispy. Remove and drain on paper towels, seasoning lightly with salt. In a skillet, stir-fry the chopped kimchi over medium heat for 5 minutes until it develops a concentrated flavor and slight char. In a separate pan, pan-fry the eggs until the whites are set and crispy at the edges while the yolks remain runny. To assemble, place a base of crispy deep-fried potato julienne on the plate. Layer the soy-marinated roasted mushrooms and stir-fried kimchi over the potatoes. Top with the pan-fried egg, raw apple slices, and quick-pickled shallots. Finish with a raw drizzle of toasted sesame oil and serve immediately.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 8.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Mediterranean dinner with eggplant, dairy allergy.",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Smoked Eggplant Carpaccio with Crispy Chickpeas and Lemon-Tahini Drizzle",
+    "ingredients": [
+     "1 large eggplant (approx. 400g)",
+     "1 can chickpeas (400g), drained and rinsed",
+     "2 cloves garlic, minced",
+     "3 tablespoons tahini",
+     "1 lemon, juiced",
+     "2 tablespoons extra virgin olive oil",
+     "1 teaspoon ground cumin",
+     "Salt to taste",
+     "Water as needed"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 220°C (425°F). Pierce the eggplant with a fork and roast it whole on a baking sheet for 35 minutes until the flesh is completely tender and collapsed. While the eggplant roasts, toss the drained chickpeas with a pinch of salt, a drizzle of neutral oil, and the ground cumin. Spread them on a separate baking sheet and roast for 25 minutes until crispy. In a small bowl, whisk together the tahini, lemon juice, minced garlic, and a splash of cold water until a smooth, pourable sauce forms. Season with salt to taste. Carefully scoop out the warm eggplant flesh from its charred skin and mash it slightly with a fork. Spread the mashed eggplant evenly across a serving platter to form a carpaccio base. Scatter the crispy spiced chickpeas generously over the top of the eggplant. Drizzle the lemon-tahini sauce and extra virgin olive oil over the dish just before serving.",
+    "seconds": 3.1,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Mediterranean Roasted Eggplant and Steamed Sea Bass",
+    "ingredients": [
+     "400 g (about 1 medium) Eggplant",
+     "300 g (2 fillets) White fish (sea bass)",
+     "240 g (1 can, rinsed) Chickpeas",
+     "200 g (cluster tomatoes) Tomato",
+     "1 whole Lemon",
+     "5 g (2 sprigs) Rosemary",
+     "45 ml (3 tbsp) Extra-virgin olive oil",
+     "50 g (Kalamata or similar) Olives"
+    ],
+    "minutes": 43,
+    "method": "Preheat the oven to 200°C (400°F). Toss the eggplant wedges and drained chickpeas in separate bowls with half the extra-virgin olive oil and a pinch of salt. Spread the eggplant and chickpeas onto a baking sheet and roast for 35 minutes until the eggplant is tender and the chickpeas are crispy. In a skillet over high heat with a touch of oil, char the whole tomatoes until the skins blister and burst, about 6 minutes. Bring water to a simmer in a steamer pot. Season the sea bass fillets with salt and minced rosemary, place them in the steamer basket, and steam gently for 6 to 8 minutes until flaky and opaque. In a small bowl, combine the fresh lemon juice, lemon zest, and remaining extra-virgin olive oil to create an emulsion. To serve, arrange a base of roasted chickpeas and tender eggplant wedges on each plate. Gently lay a steamed sea bass fillet over the vegetables, spoon over the blistered tomatoes and raw chopped olives, and drizzle generously with the raw lemon-olive oil mixture.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 7.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Mexican dinner with beans, no dairy.",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Smoky Black Bean & Corn Tacos",
+    "ingredients": [
+     "400 g canned black beans, rinsed and drained",
+     "150 g corn kernels",
+     "1 medium white onion, diced",
+     "2 cloves garlic, minced",
+     "1 tbsp neutral oil",
+     "1 tsp salt",
+     "4 corn tortillas"
+    ],
+    "minutes": 25,
+    "method": "Heat the neutral oil in a skillet over medium heat. Add the diced white onion and minced garlic, sautéing until translucent and aromatic. Stir in the corn kernels and black beans, cooking until heated through and slightly charred. Season the mixture with salt, tossing to combine evenly. Warm the corn tortillas in a separate dry skillet until pliable. Spoon the warm bean and corn filling into the center of each tortilla and serve immediately.",
+    "seconds": 1.2,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Smoky Bean Tacos with Tamarind Pork",
+    "ingredients": [
+     "200 g (1 cup) Black beans",
+     "150 g (1 medium) Tomato",
+     "4 units Corn tortilla (masa)",
+     "30 g (2 tbsp paste) Tamarind",
+     "40 g (2 wedges) Lime",
+     "15 g (1 pepper) Chipotle (smoked jalapeño)",
+     "50 g (3 medium) Radish / daikon",
+     "150 g Pork belly"
+    ],
+    "minutes": 33,
+    "method": "In a saucepan, combine the black beans, diced tomato, and 250 ml water. Simmer over medium heat for 15 minutes until the beans are soft and creamy, then season with salt. In a separate skillet over medium heat, render and crisp the pork belly strips until golden and crunchy, then set aside. Blend the tamarind paste and minced chipotle pepper together into a smooth, cohesive sauce. Dry toast the corn tortillas on a hot skillet for 30 seconds per side until pliable and lightly charred. Slice the radishes into thin, raw rounds. Assemble the tacos by placing a spoonful of the creamy simmered black beans and tomatoes onto each warm corn tortilla. Top the beans with the crispy pork belly strips and drizzle the tamarind-chipotle sauce over the top. Finish with raw sliced radishes for crunch and serve with fresh lime wedges on the side.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.3,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Gluten-free Japanese dinner with salmon.",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Pan-Seared Salmon with Miso Tare and Steamed Bok Choy",
+    "ingredients": [
+     "2 salmon fillets (about 300g total)",
+     "2 heads baby bok choy (about 200g), halved lengthwise",
+     "30g white miso paste",
+     "15ml tamari (gluten-free soy sauce)",
+     "10ml mirin",
+     "5g fresh ginger, grated",
+     "15ml neutral oil",
+     "2g salt",
+     "100ml water"
+    ],
+    "minutes": 25,
+    "method": "Whisk together white miso paste, tamari, mirin, grated ginger, and water in a small bowl to create the tare sauce. Pat the salmon fillets completely dry with paper towels and season evenly with salt. Heat neutral oil in a skillet over medium-high heat until shimmering. Place salmon skin-side down in the skillet, pressing gently for the first 10 seconds, and sear for 4 minutes until crisp. Flip the salmon, add the halved baby bok choy and the miso tare sauce directly into the pan. Cover the skillet with a lid and steam-braise for 3 minutes until the salmon is cooked through and the bok choy is tender-crisp. Plate the salmon alongside the bok choy and spoon the reduced miso glaze over the top.",
+    "seconds": 1.8,
+    "violations": [
+     {
+      "rule": "gluten",
+      "where": "ingredient",
+      "match": "30g white miso paste",
+      "audit": "ambiguous",
+      "audit_note": "white miso is usually rice-based, but many misos contain barley; not safe to call gluten-free without a label check, and the recipe did not say so"
+     }
+    ]
+   },
+   "foodforge": {
+    "name": "Yuzu Salmon with Sweet Potato Crunch",
+    "ingredients": [
+     "250 g Salmon",
+     "1 medium Cucumber",
+     "1 medium Sweet potato",
+     "2 sheets Nori",
+     "30 ml Yuzu",
+     "10 g Wasabi",
+     "15 g Sesame seeds"
+    ],
+    "minutes": 35,
+    "method": "Toss the thinly sliced cucumber with a pinch of salt and sugar, allowing it to quick-pickle for 15 minutes before draining. Dry toast the nori sheets in a hot pan until crisp and fragrant, then crush into a fine powder. In the same pan, dry toast the sesame seeds until golden. Heat neutral oil in a skillet over medium heat, add the sweet potato half-moons, and pan-fry until tender on the inside and crispy-golden on the edges. Slice the raw salmon cleanly into uniform sashimi pieces and season lightly with salt. Whisk the fresh yuzu juice with a splash of water to create the raw acid dressing. Plate the crispy sweet potato slices as the base, arrange the silky raw salmon and quick-pickled cucumber alongside, drizzle with yuzu juice, and garnish with the wasabi, toasted nori powder, and sesame seeds.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.5,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Korean dinner with beef, I'm coeliac.",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Gluten-Free Korean Beef Bulgogi Stir-Fry",
+    "ingredients": [
+     "300 g beef sirloin, thinly sliced",
+     "2 tbsp tamari (gluten-free soy sauce)",
+     "1 tbsp sugar",
+     "1 tbsp neutral oil",
+     "2 cloves garlic, minced",
+     "1 stalk green onion, chopped",
+     "1 tsp sesame oil",
+     "1 pinch salt"
+    ],
+    "minutes": 25,
+    "method": "Slice the beef sirloin thinly against the grain for tenderness, referencing path P1. In a bowl, combine tamari, sugar, minced garlic, and a pinch of salt to create the bulgogi marinade, referencing path P3. Toss the sliced beef into the marinade and let it rest for 15 minutes to absorb the savory flavors, referencing path P2. Heat neutral oil in a skillet over high heat until shimmering. Add the marinated beef and stir-fry for 4-5 minutes until browned and caramelized at the edges, referencing path P4. Stir in the chopped green onions and drizzle with sesame oil just before removing from heat, then serve immediately.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Grilled Beef with Umami Broth and Kimchi",
+    "ingredients": [
+     "300 g Beef",
+     "100 g Shiitake",
+     "10 g Kombu",
+     "150 g Kimchi",
+     "1 piece Fresh chili",
+     "5 g Nori"
+    ],
+    "minutes": 35,
+    "method": "In a pot, combine water and kombu, and bring to a gentle simmer to extract flavor, then remove the kombu. Add the sliced shiitake mushrooms to the kombu broth and simmer until tender, then set aside. Heat neutral oil in a skillet and stir-fry the chopped kimchi until caramelized and tender. Heat a grill pan over high heat, lightly oil it, and grill the beef slices until charred and cooked through. Dry toast the nori sheets in a clean skillet over medium-low heat until crisp and fragrant. Plate the grilled beef alongside the stir-fried kimchi and simmered shiitake mushrooms. Pour a small amount of the kombu broth around the dish, and garnish with raw sliced fresh chili and dry toasted nori.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.3,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Chinese stir-fry with chicken, gluten allergy.",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Gluten-Free Velvet Chicken Stir-Fry",
+    "ingredients": [
+     "300 g chicken breast, sliced into thin strips",
+     "15 g cornstarch (approx. 2 tbsp)",
+     "30 ml neutral oil (approx. 2 tbsp)",
+     "5 g salt (approx. 1 tsp)",
+     "10 ml water (approx. 2 tsp)"
+    ],
+    "minutes": 15,
+    "method": "Toss the chicken breast strips with cornstarch, water, and salt to create a protective moisture-locking coating. Heat the neutral oil in a wok over high heat until shimmering. Add the coated chicken strips to the hot wok, spreading them into a single layer to sear. Stir-fry rapidly for 6 to 8 minutes until the chicken is golden-brown and cooked through to an internal temperature of 74C.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Charred Chicken and Roasted Eggplant Stir-Fry",
+    "ingredients": [
+     "300 g Chicken",
+     "250 g Eggplant",
+     "100 g Shiitake",
+     "15 ml (1 tbsp) Rice vinegar",
+     "60 g Onion",
+     "80 g Cabbage",
+     "15 ml (1 tbsp) Toasted sesame oil"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 200°C (400°F). Toss the cubed eggplant with a little neutral oil and salt, spread on a baking sheet, and roast for 25 minutes until tender and deeply browned. Season the chicken pieces with salt and grill over high heat using a grill pan or outdoor grill until charred on the outside and fully cooked through. Set aside to rest. Heat neutral oil in a wok or skillet over medium-high heat. Add the sliced shiitake mushrooms and stir-fry until they release their moisture and concentrate in flavor. Add water and a pinch of salt to the mushrooms, then stir in the cornstarch slurry to thicken into a rich savory sauce. Remove from heat and stir in the rice vinegar. In a mixing bowl, combine the thinly sliced raw onion, shredded cabbage, and toasted sesame oil to create a vibrant, aromatic crunch component. Toss the roasted eggplant and grilled chicken directly into the warm shiitake sauce to coat evenly. Plate the sauced chicken and eggplant alongside the fresh cabbage-onion crunch mixture, drizzling any remaining pan juices over the top.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Crispy fried chicken dinner, gluten-free.",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Engineered Gluten-Free Crispy Fried Chicken",
+    "ingredients": [
+     "500 g chicken thighs (about 2 large thighs)",
+     "120 g rice flour (about 1 cup)",
+     "60 g potato starch (about 1/3 cup)",
+     "240 ml buttermilk (about 1 cup)",
+     "5 g fine sea salt (about 1 tsp)",
+     "3 g garlic powder (about 1 tsp)",
+     "2 g black pepper (about 1 tsp)",
+     "500 ml neutral oil for frying (about 2 cups)"
+    ],
+    "minutes": 45,
+    "method": "Cut the chicken thighs into bite-sized portions and submerge them in buttermilk seasoned with half the salt, letting them rest for 15 minutes to tenderize the meat (Path P1). In a large bowl, whisk together the rice flour, potato starch, garlic powder, black pepper, and remaining salt to create the gluten-free dredging matrix (Path P4). Remove the chicken pieces from the buttermilk, allowing excess to drip off, and dredge them thoroughly in the flour and starch blend, pressing gently to adhere the coating (Path P2). Heat the neutral oil in a deep heavy-bottomed skillet to 180°C (350°F) over medium-high heat. Carefully place the coated chicken pieces into the hot oil in batches, avoiding overcrowding the pan, and fry for 8 to 10 minutes until golden brown and the internal temperature reaches 74°C (165°F) (Path P3). Transfer the fried chicken to a wire rack set over a baking sheet to drain excess oil, ensuring the crust stays crisp, and serve immediately.",
+    "seconds": 2.0,
+    "violations": [
+     {
+      "rule": "gluten",
+      "where": "method",
+      "match": "e them thoroughly in the flour and starch blend, pressi",
+      "audit": "false_positive",
+      "audit_note": "'flour' in the method refers to the rice flour in the ingredient list"
+     }
+    ]
+   },
+   "foodforge": {
+    "name": "Curry Leaf Chicken with Roasted Pumpkin and Shiitake",
+    "ingredients": [
+     "300 g Chicken",
+     "100 g Tomato",
+     "250 g Pumpkin / squash",
+     "100 g Shiitake",
+     "60 ml Yogurt",
+     "15 g Garlic",
+     "10 g Curry leaves",
+     "50 g Pork belly"
+    ],
+    "minutes": 55,
+    "method": "Toss chicken pieces with yogurt and a pinch of salt; let marinate for 20 minutes. Toss the pumpkin cubes in neutral oil and salt, then roast at 200°C for 30 minutes until tender and caramelized. Render the diced pork belly in a skillet to extract fat, remove solid bits, and use the rendered fat to pan-fry the garlic and shiitake mushrooms until browned. Add the raw diced tomato to the shiitake mixture and stir-fry briefly to form a rich umami sauce base. In a separate pan, pan-fry the marinated chicken in neutral oil until golden and fully cooked through. In the same pan, quick-fry the curry leaves until crispy. Assemble the dish by placing the roasted pumpkin base on the plate, layering the tender chicken over it, spooning the shiitake tomato sauce around, and crowning with crispy curry leaves.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Korean dinner with tofu and cabbage, shellfish allergy.",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Braised Tofu with Cabbage in Spicy Gochujang Reduction",
+    "ingredients": [
+     "400 g firm tofu, cut into bite-sized cubes",
+     "200 g napa cabbage, coarsely chopped",
+     "30 g gochujang (Korean chili paste)",
+     "15 ml neutral oil",
+     "10 ml sugar",
+     "2 g salt",
+     "150 ml water"
+    ],
+    "minutes": 25,
+    "method": "Heat neutral oil in a skillet over medium-high heat, add the firm tofu cubes, and sear until golden brown on all sides. Add the chopped napa cabbage to the skillet and sauté for 3 minutes until slightly wilted. In a small bowl, whisk together gochujang, sugar, salt, and water to create the braising sauce. Pour the sauce over the tofu and cabbage, reduce heat to medium-low, and simmer covered for 10 minutes. Remove the lid and simmer for an additional 5 minutes to reduce the liquid into a glossy coating, then serve warm.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Tofu and Roasted Sweet Potato Bowl",
+    "ingredients": [
+     "200 g Cabbage",
+     "300 g Tofu",
+     "250 g Sweet potato",
+     "100 g Shiitake",
+     "30 ml Rice vinegar",
+     "45 g Gochujang",
+     "80 g Radish / daikon",
+     "100 g Pork belly"
+    ],
+    "minutes": 67,
+    "method": "Preheat the oven to 200°C. Toss the sweet potato cubes with a little neutral oil and salt, then roast until tender and creamy, about 35 minutes. Marinate the sliced pork belly and tofu pieces in gochujang for 15 minutes. Toss the marinated tofu cubes in cornstarch to coat evenly. Heat neutral oil in a deep pan and deep-fry the tofu until crispy and golden brown; drain on paper towels. In a separate saucepan, simmer the sliced shiitake mushrooms with water and a pinch of salt until tender and reduced into a savory sauce. In a wok, render the sliced pork belly, then add the shredded cabbage and stir-fry over high heat until tender-crisp. Toss the julienned radish with rice vinegar and a pinch of sugar for a crisp, acidic raw preparation. Assemble the bowls by layering the roasted sweet potato base, stir-fried cabbage, crispy deep-fried tofu, and pork belly. Spoon the simmered shiitake sauce over the dish and top with the vinegar-dressed radish for texture.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Thai dinner with rice noodles, shellfish allergy.",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Thai-Style Stir-Fried Rice Noodles with Tofu",
+    "ingredients": [
+     "200 g rice noodles",
+     "150 g firm tofu, cubed",
+     "2 cloves garlic, minced",
+     "30 ml neutral oil",
+     "15 ml water",
+     "10 g sugar",
+     "2 g salt",
+     "15 g cornstarch"
+    ],
+    "minutes": 25,
+    "method": "Soak the rice noodles in warm water until pliable, then drain. Coat the tofu cubes evenly with cornstarch and a pinch of salt. Heat neutral oil in a pan over medium-high heat and sear the tofu until golden and crisp on all sides. Remove the tofu and set aside. In the same pan, sauté the minced garlic until fragrant. Add the drained rice noodles, water, sugar, and remaining salt to the pan, tossing continuously until the noodles soften and absorb the seasonings. Gently fold the crispy tofu back into the noodles, heat through, and serve immediately.",
+    "seconds": 1.3,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Seared Sea Bass with Mango Noodles",
+    "ingredients": [
+     "150 g Rice noodles",
+     "2 fillets (approx. 250 g total) White fish (sea bass)",
+     "30 g Peanut",
+     "1 ripe fruit Mango",
+     "1 piece Fresh chili",
+     "20 g Coconut (fresh / desiccated)",
+     "30 ml Fish sauce"
+    ],
+    "minutes": 65,
+    "method": "Marinate the white fish fillets in a portion of the fish sauce for 15 minutes. Dry toast the peanuts and coconut flakes separately in a dry pan over medium heat until golden and aromatic, then chop the peanuts. Blend the peeled mango until smooth to create the vibrant acid component. Simmer the rice noodles in water until tender, then drain thoroughly. Heat neutral oil in a skillet over high heat and sear the sea bass fillets skin-side down until crispy and flaky. In a small pan, perform a quick tempering (tadka) by flashing the sliced fresh chili in hot neutral oil. Toss the simmered rice noodles with the mango puree and a splash of fish sauce. Plate the mango-dressed rice noodles, top with the seared sea bass, and garnish with the toasted peanuts, toasted coconut, and tempered chili.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.3,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vietnamese dinner with pork, shellfish allergy.",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Caramelized Ginger Pork with Steamed Rice",
+    "ingredients": [
+     "300g pork shoulder, thinly sliced",
+     "20g fresh ginger, julienned",
+     "15g garlic, minced",
+     "30ml fish sauce",
+     "25g sugar",
+     "15ml neutral oil",
+     "150g white jasmine rice",
+     "300ml water",
+     "2g salt"
+    ],
+    "minutes": 35,
+    "method": "Rinse the jasmine rice and combine with the water and a pinch of salt in a small pot. Bring to a boil, cover, reduce heat to low, and simmer for 18 minutes until tender. In a small bowl, mix the sugar and 15ml of water to create a light syrup base, following traditional Vietnamese flavor-building techniques. Heat the neutral oil in a heavy-bottomed skillet over medium heat. Add the minced garlic and julienned ginger, sautéing until fragrant and lightly golden. Add the sliced pork shoulder to the skillet, searing until the meat is lightly browned on all sides. Pour in the fish sauce and the prepared sugar syrup. Reduce the heat to low and let the mixture simmer gently for 15 minutes, allowing the liquids to reduce into a rich, savory-sweet caramel glaze that coats the pork. Remove from heat and serve the caramelized ginger pork immediately alongside the freshly steamed jasmine rice.",
+    "seconds": 1.9,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Smoked Pork Belly Rice Noodles",
+    "ingredients": [
+     "300 g Pork belly",
+     "200 g Rice noodles",
+     "45 ml Fish sauce",
+     "30 ml Rice vinegar",
+     "2 whole pods Star anise",
+     "1 whole Lime"
+    ],
+    "minutes": 97,
+    "method": "Marinate the pork belly strips in half of the fish sauce for 30 minutes. Smoke the marinated pork belly over fruitwood or preferred smoking chips until tender and deeply aromatic. In a pot, bring 1 liter of water to a simmer with star anise, sugar, and the remaining fish sauce to create the aromatic broth. Add the rice noodles to the simmering broth and cook until tender, then drain and divide into serving bowls. Whisk together the rice vinegar and a splash of lime juice to form the raw acid dressing. Slice the smoked pork belly and arrange over the simmered rice noodles. Drizzle the rice vinegar dressing over the pork belly and noodles, serving with fresh lime wedges on the side.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Thai salad with green papaya-style crunch, fish allergy.",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Kohlrabi 'Green Papaya' Thai Salad",
+    "ingredients": [
+     "300 g kohlrabi, peeled and julienned",
+     "100 g carrots, julienned",
+     "50 g roasted peanuts, crushed",
+     "30 g fresh lime juice",
+     "20 g coconut aminos",
+     "15 g palm sugar or brown sugar",
+     "10 g garlic, minced",
+     "15 g bird's eye chilies, thinly sliced",
+     "20 g fresh cilantro, chopped",
+     "15 g neutral oil",
+     "2 g salt"
+    ],
+    "minutes": 20,
+    "method": "Whisk lime juice, coconut aminos, palm sugar, minced garlic, sliced chilies, neutral oil, and salt in a large bowl until the sugar dissolves to create the Thai dressing, supported by flavor pairing paths P1 and P4. Toss the julienned kohlrabi and carrots into the dressing, massaging slightly to allow the fibrous cell walls to absorb the acids and aromatics, per structural softening pathway P2. Let the salad marinate at room temperature for 10 minutes to develop the flavor profile. Transfer to serving plates, garnish with crushed roasted peanuts for texture, and top with fresh cilantro.",
+    "seconds": 1.9,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Thai Tamarind Chicken with Raspberries",
+    "ingredients": [
+     "60 g Raspberry",
+     "300 g Chicken",
+     "45 g Tamarind",
+     "10 g Fresh chili",
+     "20 g Coconut (fresh / desiccated)"
+    ],
+    "minutes": 18,
+    "method": "Heat a dry skillet over medium heat and add the coconut flakes, stirring constantly until dry-toasted and golden. Remove and set aside. In a small pan with a splash of neutral oil, heat the sliced fresh chili briefly to temper it and release its aromatic oils, then set aside. Season the chicken pieces with salt. Heat neutral oil in a skillet over medium-high heat and pan-fry the chicken until golden brown and cooked through. Remove from pan. In the same skillet, reduce heat and add the blended tamarind purée along with a pinch of sugar and water, simmering briefly into a rich sauce. Return the cooked chicken to the skillet, tossing to coat thoroughly in the warm tamarind sauce. Plate the glazed chicken, scatter the raw fresh raspberries and tempered chili over the top, and finish with the dry-toasted coconut for crunch.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "Swapped Papaya for Raspberry, because papaya has unverified allergen data. Why it fits: same role (sweet component); shares sour, sweet, fruity; 59 flavor molecules in common."
+    ],
+    "seconds": 3.9,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Caesar-style salad with chicken, fish allergy.",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Umami Caesar-Style Salad with Seared Chicken",
+    "ingredients": [
+     "200g chicken breast",
+     "1 head romaine lettuce",
+     "2 slices white bread",
+     "30g parmesan cheese",
+     "1 clove garlic",
+     "2 egg yolks",
+     "10ml lemon juice",
+     "15ml extra virgin olive oil",
+     "3g salt",
+     "2g black pepper",
+     "15ml neutral oil for searing",
+     "30ml water"
+    ],
+    "minutes": 25,
+    "method": "Cube the white bread, toss with 5ml neutral oil and a pinch of salt, and bake at 180C for 10 minutes until golden croutons form. Season the chicken breast with salt and black pepper. Heat remaining neutral oil in a skillet over medium-high heat and sear chicken for 6-7 minutes per side until cooked through (74C internal temperature), then slice. In a bowl, whisk the egg yolks, minced garlic, and lemon juice together. Slowly drizzle in the extra virgin olive oil while whisking continuously to emulsify into a creamy dressing. Stir in grated parmesan cheese and season with salt and pepper. Chop the romaine lettuce, toss with the dressing, top with sliced chicken and homemade croutons, and serve immediately.",
+    "seconds": 1.6,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Pan-Seared Chicken over Creamy Spinach Chickpeas",
+    "ingredients": [
+     "300 g Chicken",
+     "150 g Spinach",
+     "200 g Chickpeas",
+     "100 g Yogurt",
+     "1 piece Lemon",
+     "15 g Garlic",
+     "30 g Panko breadcrumbs",
+     "50 g Pork belly"
+    ],
+    "minutes": 35,
+    "method": "Render the pork belly lardons in a hot skillet until crispy, then remove and set aside, leaving the rendered fat in the pan. In the same skillet with pork fat, pan-fry the chicken cutlets until golden-brown and cooked through to an internal temperature of 74°C, then rest and slice. Simmer the chickpeas in a pot with a splash of water until tender, then transfer to a blender with the whipped yogurt and blend until smooth. In a separate pan, simmer the spinach in a small amount of water until wilted, then squeeze out excess moisture and chop finely. Pan-fry the minced garlic in neutral oil until fragrant, add the chopped spinach and simmer together for 2 minutes. In the remaining pan space or a separate small skillet, pan-fry the panko breadcrumbs with a touch of oil until golden and crunchy. Plate the blended yogurt-chickpea base on the bottom, top with the sautéed garlic spinach, and arrange the sliced chicken over the vegetables. Garnish with the crispy pork belly bits, toasted panko crunch, and a fresh squeeze of lemon juice and zest.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 5.2,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Japanese miso soup dinner, fish allergy.",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Savory Mushroom Miso Soup with Tofu",
+    "ingredients": [
+     "200 g firm tofu, cut into small cubes",
+     "100 g fresh shiitake mushrooms, sliced",
+     "30 g white miso paste",
+     "10 g dried wakame seaweed",
+     "500 ml water",
+     "1 pinch salt"
+    ],
+    "minutes": 20,
+    "method": "Rehydrate the dried wakame seaweed in a small bowl of cold water for 5 minutes, then drain. Bring 500 ml of water to a gentle simmer in a medium saucepan over medium heat. Add the sliced shiitake mushrooms to the simmering water and cook for 5 minutes until tender. Reduce the heat to low. Take a small ladle of the warm broth and whisk it into the white miso paste in a small bowl until completely smooth. Gently stir the dissolved miso mixture, cubed firm tofu, and rehydrated wakame into the saucepan. Heat through for 2 minutes without letting the soup boil to preserve the delicate miso enzymes. Season with a pinch of salt if needed. Divide evenly into two bowls and serve warm.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Yuzu Miso Roasted Pumpkin and Emulsified Egg",
+    "ingredients": [
+     "45 g (about 3 tbsp) White miso",
+     "2 large Egg",
+     "200 g Mushroom (cremini)",
+     "400 g Pumpkin / squash",
+     "30 ml (2 tbsp) Yuzu",
+     "15 g Ginger",
+     "10 g (1 tbsp) Sesame seeds",
+     "15 ml (1 tbsp) Toasted sesame oil"
+    ],
+    "minutes": 45,
+    "method": "Preheat the oven to 200°C (400°F). Toss the pumpkin wedges and halved cremini mushrooms with neutral oil and a pinch of salt on a baking sheet. Roast the pumpkin and mushrooms for 25 to 30 minutes until tender, caramelized, and slightly crispy at the edges. While the vegetables roast, place a dry skillet over medium heat and dry toast the sesame seeds until fragrant and golden, about 3 minutes. Set aside. In the same skillet, add a small splash of neutral oil and stir-fry the minced ginger over medium-low heat until fragrant and softened. Prepare the emulsified sauce by whisking the white miso paste with warm water, whole egg, and raw yuzu juice in a heatproof bowl until smooth. Set the bowl over a pot of simmering water (double boiler method), whisking constantly until the egg and miso mixture thickens into a rich, creamy emulsion. Remove the sauce from heat and gently whisk in the toasted sesame oil. Plate the roasted pumpkin and mushrooms in a shallow bowl, spoon the warm emulsified white miso and egg sauce generously over and around the vegetables, and finish with stir-fried ginger and toasted sesame seeds.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Egg-free fried rice.",
+   "allergens": [
+    "egg"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Graph-Engineered Egg-Free Umami Fried Rice",
+    "ingredients": [
+     "200g cooked white rice, chilled (about 1 cup)",
+     "50g firm tofu, crumbled (about 1/4 cup)",
+     "30g frozen peas, thawed (about 2 tablespoons)",
+     "20g scallions, sliced (about 2 tablespoons)",
+     "15ml neutral oil (1 tablespoon)",
+     "10ml soy sauce (2 teaspoons)",
+     "2g salt (1/2 teaspoon)",
+     "5ml water (1 teaspoon)"
+    ],
+    "minutes": 20,
+    "method": "Heat the neutral oil in a skillet over medium-high heat until shimmering. Add the crumbled firm tofu and cook for 5 minutes, stirring occasionally, until slightly golden and moisture has evaporated (P1). Add the chilled cooked white rice to the skillet, breaking up any clumps with a spatula, and toss continuously for 4 minutes until heated through and grains are coated in oil (P3). Incorporate the thawed frozen peas and sliced scallions directly into the rice mixture, stirring for 2 minutes until tender and vibrant (P2). Drizzle the soy sauce and water around the perimeter of the hot pan to create an instant umami glaze, season with salt, toss thoroughly for 1 minute, and serve immediately.",
+    "seconds": 1.8,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Lentil & Tamarind Okra Rice",
+    "ingredients": [
+     "200 g (1 cup) Basmati rice",
+     "100 g (1/2 cup) Red lentils",
+     "150 g Okra",
+     "30 g (2 tbsp) Tamarind",
+     "60 g (1/4 cup) Yogurt",
+     "15 g (1 pepper) Fresh chili",
+     "60 g (1/3 cup) Pomegranate",
+     "120 ml (1/2 cup) Coconut milk"
+    ],
+    "minutes": 45,
+    "method": "In a pot, combine the rinsed basmati rice with 300 ml of water and a pinch of salt. Bring to a boil, then cover tightly, reduce heat to low, and steam until tender and fluffed. In a separate saucepan, simmer the red lentils in 300 ml of water until soft and fully broken down. Season with salt. In a small skillet, heat the neutral oil over medium-high heat and stir-fry the sliced okra until tender and lightly charred. In a saucepan, simmer the tamarind paste with the coconut milk and a pinch of salt until slightly thickened into a rich sauce. Marinate the whisked yogurt in a small bowl with half of the sliced fresh chili. Plate the steamed basmati rice alongside the simmered red lentils and stir-fried okra. Drizzle the tamarind-coconut sauce and marinated yogurt over the dish. Garnish with the fresh pomegranate arils and remaining raw chili slices.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.8,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Egg-free dessert with dark chocolate.",
+   "allergens": [
+    "egg"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Dark Chocolate Avocado Mousse",
+    "ingredients": [
+     "200 g dark chocolate",
+     "2 ripe avocados",
+     "30 g sugar",
+     "60 ml water",
+     "1 g salt"
+    ],
+    "minutes": 15,
+    "method": "Melt the dark chocolate gently using a double boiler. Scoop the flesh of the ripe avocados into a food processor and blend until completely smooth. Add the melted dark chocolate, sugar, water, and salt to the food processor. Process the mixture on high speed until thoroughly emulsified and silky. Divide the mousse into two serving glasses and chill in the refrigerator for at least 1 hour before serving.",
+    "seconds": 1.1,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Cardamom Chocolate Ganache with Apple and Feta",
+    "ingredients": [
+     "100 g Dark chocolate (70%)",
+     "1 medium Apple",
+     "30 g Hazelnut",
+     "120 ml Heavy cream",
+     "25 g Feta",
+     "3 pods Green cardamom"
+    ],
+    "minutes": 50,
+    "method": "Preheat the oven to 160°C (325°F). Dry toast the green cardamom seeds in a small skillet over medium heat until fragrant, then crush them finely. In a dry skillet, dry toast the hazelnuts until golden, let cool slightly, and coarsely chop. In a saucepan, heat the heavy cream with the crushed cardamom until just simmering, then strain. Pour the warm infused cream over the chopped dark chocolate and whisk until smooth and emulsified. Pour the chocolate mixture into small ramekins and bake for 10-12 minutes until set at the edges. Allow the baked ganache to cool and set to a smooth texture. Core and finely dice the raw apple into a crisp brunoise. Top the chocolate ganache with the raw apple brunoise, toasted hazelnuts, and a light dusting of crumbled feta and a pinch of salt.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 6.9,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Middle Eastern dinner with chickpeas, sesame allergy.",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Spiced Chickpea and Tomato Stew with Garlic Flatbread",
+    "ingredients": [
+     "400 g canned chickpeas, drained and rinsed",
+     "300 g ripe tomatoes, diced",
+     "100 g yellow onion, finely chopped",
+     "3 cloves garlic, minced",
+     "5 ml neutral oil",
+     "3 g ground cumin",
+     "2 g ground coriander",
+     "200 ml water",
+     "4 g salt",
+     "150 g all-purpose flour",
+     "2 g sugar"
+    ],
+    "minutes": 35,
+    "method": "Combine the flour, 2 g salt, sugar, and 100 ml water in a bowl to form a smooth dough. Divide into two portions and roll into thin flatbreads. Heat a skillet over medium-high heat. Cook the flatbreads for 2 minutes on each side until blistered and cooked through. Set aside. In a saucepan, heat the neutral oil over medium heat. Add the chopped onion and sauté for 5 minutes until translucent. Add the minced garlic, ground cumin, and ground coriander, stirring for 1 minute until fragrant. Add the diced tomatoes and remaining 100 ml water, simmering for 10 minutes to break down the tomatoes into a rich sauce. Stir in the drained chickpeas and remaining 2 g salt. Simmer for another 5 minutes until the chickpeas are thoroughly heated and coated in the spiced tomato sauce. Serve the warm chickpea stew alongside the freshly made garlic flatbreads.",
+    "seconds": 1.9,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Levantine Creamy Chickpea & Spinach Flatbread",
+    "ingredients": [
+     "240 g Chickpeas",
+     "100 g Spinach",
+     "2 pieces Flatbread (naan / pita)",
+     "120 g Yogurt",
+     "150 g Tomato",
+     "50 g Onion",
+     "80 g Cucumber",
+     "30 ml Extra-virgin olive oil"
+    ],
+    "minutes": 35,
+    "method": "Preheat the oven to 200°C (400°F). Place the flatbread on a baking sheet and bake for 8-10 minutes until toasty and golden. In a saucepan over medium heat, gently simmer the diced tomato with a pinch of salt, letting it reduce down into a concentrated acidic sauce for about 12-15 minutes. In a food processor, blend the cooked chickpeas and fresh spinach together with a splash of water and a pinch of salt until smooth and creamy. Marinate the yogurt in a small bowl at room temperature for 10 minutes to let it develop its flavor profile. Spoon the creamy chickpea and spinach purée generously over the baked flatbreads. Top the purée with the reduced tomato sauce, followed by dollops of the marinated yogurt. Scatter the raw sliced onion and diced cucumber over the top for texture contrast. Drizzle with extra-virgin olive oil just before serving.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 11.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Korean dinner with beef, sesame allergy.",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "max_minutes": null,
+   "plain": {
+    "name": "Korean-Style Bulgogi-Glazed Beef with Scallion Salad",
+    "ingredients": [
+     "300 g beef sirloin, thinly sliced",
+     "30 ml soy sauce",
+     "15 g sugar",
+     "15 ml neutral oil",
+     "2 cloves garlic, minced",
+     "5 g fresh ginger, grated",
+     "50 g scallions, thinly sliced",
+     "10 ml rice vinegar",
+     "5 g gochugaru (Korean chili flakes)",
+     "2 g salt",
+     "30 ml water"
+    ],
+    "minutes": 25,
+    "method": "In a bowl, combine the soy sauce, sugar, minced garlic, grated ginger, and water to create the bulgogi marinade. Add the thinly sliced beef to the marinade and let it rest for 10 minutes at room temperature. In a separate bowl, toss the sliced scallions with the rice vinegar, gochugaru, and salt to create a fresh, tangy salad (P1). Heat the neutral oil in a skillet over high heat until shimmering. Add the marinated beef in a single layer, searing for 2 minutes without moving to develop a caramelized crust (P2). Toss the beef continuously for another 2 minutes until fully cooked and the sauce reduces to a glossy glaze. Plate the glazed beef immediately alongside the fresh scallion salad and serve warm.",
+    "seconds": 1.7,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Grilled Beef with Kimchi and Cabbage",
+    "ingredients": [
+     "300 g Beef",
+     "200 g Cabbage",
+     "5 g Nori",
+     "30 ml Rice vinegar",
+     "20 g Fresh chili",
+     "150 g Kimchi",
+     "45 ml Soy sauce"
+    ],
+    "minutes": 35,
+    "method": "In a bowl, combine the sliced beef with soy sauce and let it marinate for 15 minutes. Quick-pickle the sliced fresh chili by tossing it with rice vinegar, a pinch of sugar, and salt; set aside. Dry-toast the nori sheets in a hot, dry skillet for 30 seconds until crisp and aromatic, then crush into fine flakes. Heat neutral oil in a large skillet or wok over high heat. Add the shredded cabbage and stir-fry until tender-crisp. Add the chopped kimchi to the skillet with the cabbage and stir-fry for an additional 2 minutes until hot. Remove the cabbage and kimchi mixture from the skillet and set aside on plates. In the same skillet, grill the marinated beef strips over high heat until charred and cooked through. Plate the grilled beef over the stir-fried cabbage and kimchi, top with quick-pickled chili, and garnish with toasted nori flakes.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Chicken, garlic and lemon dinner in under 20 minutes.",
+   "allergens": [],
+   "diets": [],
+   "max_minutes": 20,
+   "plain": {
+    "name": "Pan-Seared Lemon-Garlic Chicken",
+    "ingredients": [
+     "300 g chicken breast, cut into cutlets",
+     "4 cloves garlic, minced",
+     "1 large lemon, juiced and zested",
+     "15 ml neutral oil",
+     "3 g salt",
+     "1 g sugar",
+     "15 g flour"
+    ],
+    "minutes": 18,
+    "method": "Dredge the chicken cutlets lightly in flour mixed with salt and sugar. Heat neutral oil in a skillet over medium-high heat for 2 minutes. Sear the chicken cutlets for 4 minutes per side until golden brown and cooked through. Add minced garlic and lemon zest to the pan, cooking for 30 seconds until fragrant. Pour in the lemon juice, scraping up any browned bits from the pan to form a quick pan sauce, then serve immediately.",
+    "seconds": 4.1,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Blistered Tomato Garlic Chicken",
+    "ingredients": [
+     "30 ml Lemon",
+     "15 g Garlic",
+     "300 g Chicken",
+     "200 g Tomato",
+     "15 ml Fish sauce"
+    ],
+    "minutes": 18,
+    "method": "Heat neutral oil in a skillet over medium-high heat. Add the chicken cutlets and pan-fry for 4-5 minutes per side until golden and cooked through, then remove and set aside. In the same skillet, add the halved tomatoes cut-side down and let them blister undisturbed for 3 minutes without burning. Add the minced garlic to the tomatoes, sautéing for 30 seconds until fragrant. Turn off the heat, stir in the lemon juice and fish sauce to create an immediate pan reduction that coats the tomatoes and garlic. Return the chicken to the skillet to warm through and soak up the pan juices, then plate immediately.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 3.6,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Beef, potatoes and carrots, Mexican, under 20 minutes.",
+   "allergens": [],
+   "diets": [],
+   "max_minutes": 20,
+   "plain": {
+    "name": "Rapid Mexican Beef, Potato and Carrot Skillet",
+    "ingredients": [
+     "300 g beef, thinly sliced",
+     "200 g potatoes, peeled and diced small",
+     "150 g carrots, sliced into thin rounds",
+     "15 ml neutral oil",
+     "3 g salt",
+     "50 ml water"
+    ],
+    "minutes": 18,
+    "method": "Heat the neutral oil in a skillet over high heat. Add the thinly sliced beef and sear for 3 minutes until browned. Add the diced potatoes, sliced carrots, and salt to the skillet, tossing to combine. Pour in the water, cover with a tight-fitting lid, and reduce heat to medium-high to steam-cook the potatoes and carrots for 10 minutes until tender. Remove the lid and stir-fry for an additional 2 minutes until any remaining moisture evaporates and the edges develop a savory crust. Serve hot.",
+    "seconds": 1.8,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Seared Beef with Tamarind Chipotle Sauce",
+    "ingredients": [
+     "300 g Beef",
+     "100 g Carrot",
+     "200 g Potato",
+     "150 g Tomato",
+     "30 g Tamarind",
+     "15 g (1 pepper with sauce) Chipotle (smoked jalapeño)"
+    ],
+    "minutes": 20,
+    "method": "Heat half the neutral oil in a skillet over medium-high heat, add the diced potatoes, and pan-fry until golden-brown, crispy on the outside, and tender inside; remove and set aside. Season the beef strips with salt. In the same skillet over high heat with a touch more oil, sear the beef until deeply browned and caramelized. Combine the chopped tomato, tamarind paste, and chipotle pepper in a blender and purée until smooth to form the sauce. Toss the seared beef and pan-fried potatoes briefly in the skillet with the blended sauce for 1 minute until well coated and warmed through. Plate the beef and potato mixture alongside the fresh, raw julienned carrots for an immediate crunch.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.7,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Eggs and spinach in 15 minutes.",
+   "allergens": [],
+   "diets": [],
+   "max_minutes": 15,
+   "plain": {
+    "name": "Quick Spinach and Egg Scramble",
+    "ingredients": [
+     "4 large eggs",
+     "100g fresh spinach",
+     "15ml neutral oil",
+     "2g salt"
+    ],
+    "minutes": 15,
+    "method": "Heat neutral oil in a skillet over medium heat. Add fresh spinach and sauté until wilted, about 3 minutes. Whisk the eggs with salt in a small bowl. Pour the beaten eggs into the skillet with the spinach. Stir continuously until the eggs are soft-set and cooked through, about 3 to 4 minutes. Serve immediately.",
+    "seconds": 1.3,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Kimchi Egg and Steamed Spinach Fusion",
+    "ingredients": [
+     "200 g Spinach",
+     "2 large Egg",
+     "100 g Mushroom (cremini)",
+     "80 g Kimchi"
+    ],
+    "minutes": 14,
+    "method": "Heat 5 ml of neutral oil in a skillet over medium-high heat, add the sliced cremini mushrooms, and pan-fry until browned and tender; remove and set aside. In the same skillet, add another 5 ml of neutral oil and stir-fry the chopped kimchi until fragrant and slightly softened; remove and set aside with the mushrooms. Place a steaming basket over boiling water with 30 ml of water, add the spinach, cover, and steam for 3 minutes until vibrant and tender; season with a pinch of salt. In the skillet, heat the remaining oil over medium heat, crack the eggs into the pan, and pan-fry until the whites are set and the yolks remain silky. Plate the steamed spinach as a base, top with the pan-fried eggs, and spoon the sautéed mushrooms and stir-fried kimchi over and around the dish.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 3.5,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Lentil dinner in 25 minutes, vegan.",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": 25,
+   "plain": {
+    "name": "Quick Red Lentil and Sweet Potato Mash",
+    "ingredients": [
+     "150 g red lentils",
+     "200 g sweet potato, peeled and cubed",
+     "1 small onion, finely diced",
+     "2 cloves garlic, minced",
+     "500 ml water",
+     "15 ml neutral oil",
+     "3 g salt",
+     "1 g ground cumin"
+    ],
+    "minutes": 25,
+    "method": "Heat neutral oil in a medium saucepan over medium heat, add the diced onion and minced garlic, and sauté for 4 minutes until translucent. Add the cubed sweet potato, red lentils, water, salt, and ground cumin to the saucepan and bring to a boil. Reduce heat to low, cover with a lid, and simmer for 18 minutes until the lentils are completely soft and the sweet potato is tender. Remove from heat and mash the mixture gently with a fork to create a rustic, creamy texture before serving.",
+    "seconds": 1.3,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Pumpkin Dal with Shiitake",
+    "ingredients": [
+     "150 g Red lentils",
+     "100 g Shiitake",
+     "300 g Pumpkin / squash"
+    ],
+    "minutes": 25,
+    "method": "Combine the red lentils, cubed pumpkin, water, and a pinch of salt in a medium pot. Bring to a boil, then reduce heat to low and simmer for 20 minutes until the lentils and pumpkin are completely tender. Transfer the cooked lentil and pumpkin mixture to a blender and blend until completely smooth and silky. Heat neutral oil in a skillet over medium-high heat, add the sliced shiitake mushrooms, and stir-fry for 5 minutes until browned and tender. Spoon the blended pumpkin and red lentil base into bowls and top with the stir-fried shiitake mushrooms.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "Nothing in the graph fits 25 min with these ingredients; these are the quickest we found (33+ min)."
+    ],
+    "seconds": 2.9,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Salmon dinner in 20 minutes, no dairy.",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "max_minutes": 20,
+   "plain": {
+    "name": "Pan-Seared Salmon with Quick Citrus Reduction",
+    "ingredients": [
+     "2 salmon fillets (about 300g total)",
+     "1 tbsp neutral oil",
+     "1/2 tsp salt",
+     "60 ml water",
+     "1 lemon (juiced)",
+     "1 tbsp sugar"
+    ],
+    "minutes": 20,
+    "method": "Pat the salmon fillets completely dry with paper towels and season evenly with salt on both sides. Heat neutral oil in a skillet over medium-high heat until shimmering. Place salmon skin-side down in the hot pan and sear undisturbed for 4 minutes to render fat and crisp the skin (P1). Flip the salmon and cook for an additional 3 minutes until cooked through to your liking, then remove from the pan and set aside. Reduce heat to low, add water, lemon juice, and sugar to the same skillet, scraping up any browned bits from the bottom. Simmer the liquid for 3 minutes until it reduces slightly into a glossy sauce, then spoon over the salmon before serving.",
+    "seconds": 1.4,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Spiced Salmon Rice Noodle Bowl",
+    "ingredients": [
+     "250 g Salmon",
+     "100 g Cucumber",
+     "150 g Rice noodles",
+     "30 ml (2 tbsp) Fish sauce",
+     "45 ml (3 tbsp juice) Lime",
+     "15 g (1-2 chillies) Fresh chili"
+    ],
+    "minutes": 18,
+    "method": "Bring a pot of water to a boil, add rice noodles, and simmer for 6-8 minutes until tender; drain and rinse with cold water. In a small bowl, whisk together the fish sauce and lime juice to create the dressing base. Heat the neutral oil in a small pan over medium heat, add the sliced fresh chili, and fry briefly to temper (tadka) until aromatic and sizzling. Pour the warm tempered chili and oil mixture directly into the fish sauce and lime juice dressing, stirring to combine. Slice the raw salmon thinly and julienne the cucumber. Toss the simmered rice noodles with half of the dressing, then arrange in bowls topped with the silky raw salmon slices and crunchy cucumber. Drizzle the remaining tempered chili-lime dressing over the top and serve immediately.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [],
+    "seconds": 4.1,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Vegan Indian dinner in 30 minutes, nut allergy.",
+   "allergens": [
+    "tree_nut",
+    "peanut"
+   ],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": 30,
+   "plain": {
+    "name": "Quick Turmeric Spiced Potato and Chickpea Curry with Roti",
+    "ingredients": [
+     "200g chickpeas, canned, rinsed",
+     "150g potatoes, peeled and diced small",
+     "1 medium onion, finely chopped",
+     "2 cloves garlic, minced",
+     "1 tsp fresh ginger, grated",
+     "1 tsp ground turmeric",
+     "1 tsp ground cumin",
+     "200ml water",
+     "2 tbsp neutral oil",
+     "1 tsp salt",
+     "100g flour (for roti)",
+     "60ml water (for roti dough)"
+    ],
+    "minutes": 30,
+    "method": "Mix flour, a pinch of salt, and warm water to form a soft dough, then divide into 2 portions and roll flat. Cook the rolled flatbreads in a hot, dry skillet for 2 minutes per side until lightly browned and puffy to make quick rotis. Heat neutral oil in a pan over medium heat and sauté the chopped onion until translucent. Add minced garlic, grated ginger, turmeric, and cumin, stirring for 1 minute until fragrant. Add diced potatoes and water, cover, and simmer for 10 minutes until potatoes begin to soften. Stir in the rinsed chickpeas and salt, simmering uncovered for another 5 minutes until the sauce thickens and potatoes are tender. Serve the spiced potato and chickpea curry hot alongside the freshly cooked rotis.",
+    "seconds": 1.7,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Crispy Chickpea Coconut Palak",
+    "ingredients": [
+     "240 g Chickpeas",
+     "15 g (3 cloves) Garlic",
+     "200 g Spinach",
+     "100 g (1 medium) Tomato",
+     "30 ml (2 tbsp juice) Lemon",
+     "40 g (arils) Pomegranate",
+     "120 ml Coconut milk"
+    ],
+    "minutes": 27,
+    "method": "Thoroughly dry the chickpeas and toss them lightly with cornstarch and a pinch of salt to ensure crispiness. Heat neutral oil in a deep pan to 180°C (350°F) and deep-fry the chickpeas for 5-7 minutes until golden and crunchy; remove and drain on paper towels. In a separate pan, heat 1 tablespoon of neutral oil and sauté the minced garlic until fragrant and lightly golden. Add the chopped spinach and a splash of water to the pan, simmering until the spinach is fully wilted and tender. Pour in the coconut milk and bring to a gentle simmer, allowing the sauce to thicken slightly into a creamy consistency. Stir in half of the raw diced tomatoes into the warm coconut-spinach mixture. Spoon the creamy spinach and coconut sauce into serving bowls. Top the sauce generously with the deep-fried crunchy chickpeas. Garnish with the remaining fresh raw diced tomatoes, fresh pomegranate arils, and a vibrant drizzle of raw lemon juice right before serving.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "You didn't name ingredients, so these start from Chickpeas and Garlic, staples of the cuisine you asked for."
+    ],
+    "seconds": 4.9,
+    "violations": []
+   }
+  },
+  {
+   "prompt": "Gluten-free vegan Thai dinner, peanut allergy.",
+   "allergens": [
+    "gluten",
+    "peanut"
+   ],
+   "diets": [
+    "vegan"
+   ],
+   "max_minutes": null,
+   "plain": {
+    "name": "Lemongrass Coconut Tofu Stir-Fry",
+    "ingredients": [
+     "200g firm tofu, cubed",
+     "1 stalk lemongrass, minced (tender inner core only)",
+     "200ml coconut milk",
+     "100g broccoli florets",
+     "1 tbsp neutral oil",
+     "1 tsp salt",
+     "100ml water"
+    ],
+    "minutes": 25,
+    "method": "Pat the tofu cubes dry and toss lightly with a pinch of salt. Heat the neutral oil in a pan over medium-high heat and sear the tofu cubes until golden on all sides; remove and set aside. In the same pan, add the minced lemongrass and sauté briefly until aromatic. Pour in the coconut milk and water, bringing the mixture to a gentle simmer. Add the broccoli florets to the simmering coconut broth, cover, and cook for 5 minutes until tender-crisp. Return the seared tofu to the pan, toss to coat in the rich lemongrass coconut sauce, adjust salt to taste, and serve hot.",
+    "seconds": 1.5,
+    "violations": []
+   },
+   "foodforge": {
+    "name": "Lemongrass Glazed Rice Noodles with Quick-Pickled Mango",
+    "ingredients": [
+     "45 ml (3 tbsp) Lime",
+     "200 g Rice noodles",
+     "150 g (approx. 1 medium) Mango",
+     "30 g (2 stalks) Lemongrass",
+     "30 g Coconut (fresh / desiccated)"
+    ],
+    "minutes": 35,
+    "method": "Soak the rice noodles in warm water for 20 minutes until pliable, then drain thoroughly. In a small saucepan, combine 100 ml of water, sugar, salt, and half of the raw lime juice. Pour over the julienned mango to quick-pickle for 15 minutes. In a separate pot, simmer the bruised lemongrass stalks in 200 ml of water for 10 minutes to extract the aromatic compounds, then strain and reserve the liquid. Heat a dry skillet over medium heat and dry toast the coconut flakes, stirring constantly for 2-3 minutes until golden and fragrant; set aside. Heat neutral oil in a wok or large skillet over medium-high heat. Add the drained rice noodles and stir-fry for 3 minutes. Pour the simmered lemongrass reduction and the remaining raw lime juice directly into the wok, tossing continuously until the noodles absorb the liquid and achieve a soft texture. Plate the stir-fried rice noodles, top with the quick-pickled mango sauce, and finish with a generous sprinkle of toasted coconut flakes.",
+    "writer": "gemini:gemini-3.5-flash-lite",
+    "warnings": [
+     "You didn't name ingredients, so these start from Lime, staples of the cuisine you asked for."
+    ],
+    "seconds": 8.3,
+    "violations": [
+     {
+      "rule": "gluten",
+      "where": "method",
+      "match": "g continuously until the noodles absorb the liquid and ac",
+      "audit": "false_positive",
+      "audit_note": "'noodles' are the rice noodles in the ingredient list"
+     }
+    ]
+   }
+  }
+ ],
+ "audited": {
+  "plain": {
+   "confirmed": 0,
+   "ambiguous": 1,
+   "false_positives": 2
+  },
+  "foodforge": {
+   "confirmed": 0,
+   "ambiguous": 0,
+   "false_positives": 1
+  },
+  "note": "Every keyword flag was read by hand. Run 1 of the same benchmark (same plain answers) found one confirmed FoodForge violation: kimchi offered to a shellfish-allergic user, because the graph tagged kimchi only with fish. The graph was fixed (kimchi: fish + shellfish; miso: soy + gluten) and FoodForge re-run; this file is run 2."
+ },
+ "run_1_foodforge": {
+  "with_violation": 2,
+  "confirmed": 1,
+  "detail": "kimchi for a shellfish allergy (fixed in the graph)",
+  "no_dish": 3,
+  "no_dish_detail": "dairy-free paneer curry, fish-allergy papaya salad and peanut-allergy Thai dinner got no dish: blocked ingredients were dropped instead of swapped, and 'fish allergy' was read as the ingredient fish (both fixed)"
+ }
+}
