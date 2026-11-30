@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Bookmark, Check, ChefHat, Clock, Flame, GitBranch, Network, Shuffle, Sparkles, Wand2, Zap } from "lucide-react";
+import { ArrowLeft, Bookmark, Check, ChefHat, Clock, Copy, Flame, GitBranch, Minus, Network, Plus, Printer, ShoppingBasket, Shuffle, Sparkles, Wand2, Zap } from "lucide-react";
 import { api, Dish, GEdge, GNode, Meta, RemixResponse } from "../lib/api";
 import PlateArt from "../components/PlateArt";
 import DishGraph from "../components/DishGraph";
@@ -30,6 +30,12 @@ export default function DishPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [remix, setRemix] = useState<RemixResponse | null>(null);
   const [saved, setSaved] = useState(false);
+  const [servings, setServings] = useState(2);
+  const [copied, setCopied] = useState<string | null>(null);
+  const factor = servings / 2;
+  const copy = (label: string, text: string) => {
+    navigator.clipboard?.writeText(text).then(() => { setCopied(label); setTimeout(() => setCopied(null), 1500); }).catch(() => {});
+  };
   const graphRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -135,9 +141,30 @@ export default function DishPage() {
 
       {/* RECIPE + ANALYSIS */}
       <section className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <div className="paper rounded-3xl p-8 shadow-2xl md:p-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-coal-500">Recipe · serves 2 · {dish.generator}</div>
-          <h2 className="mt-2 font-serif text-3xl text-coal-900">Ingredients</h2>
+        <div className="paper print-area rounded-3xl p-8 shadow-2xl md:p-10">
+          <h1 className="print-only mb-4 font-serif text-4xl text-coal-900">{dish.name}</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-coal-500">Recipe · {dish.generator}</div>
+            <div className="no-print flex items-center gap-2">
+              <button type="button" onClick={() => copy("recipe", recipeText(dish, servings))} title="Copy recipe as text"
+                className="flex items-center gap-1 rounded-full border border-coal-900/15 px-2.5 py-1 text-[11.5px] text-coal-700 hover:bg-coal-900/5">
+                {copied === "recipe" ? <Check size={12} /> : <Copy size={12} />}Copy</button>
+              <button type="button" onClick={() => window.print()} title="Print or save as PDF"
+                className="flex items-center gap-1 rounded-full border border-coal-900/15 px-2.5 py-1 text-[11.5px] text-coal-700 hover:bg-coal-900/5">
+                <Printer size={12} />Print</button>
+            </div>
+          </div>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-serif text-3xl text-coal-900">Ingredients</h2>
+            <div className="flex items-center gap-2 text-[13px] text-coal-700">
+              <span>Serves</span>
+              <button type="button" aria-label="Fewer servings" onClick={() => setServings(Math.max(1, servings - 1))}
+                className="no-print grid h-7 w-7 place-items-center rounded-full border border-coal-900/15 hover:bg-coal-900/5"><Minus size={13} /></button>
+              <span className="w-5 text-center font-mono text-[15px] text-coal-900">{servings}</span>
+              <button type="button" aria-label="More servings" onClick={() => setServings(Math.min(12, servings + 1))}
+                className="no-print grid h-7 w-7 place-items-center rounded-full border border-coal-900/15 hover:bg-coal-900/5"><Plus size={13} /></button>
+            </div>
+          </div>
           <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {grouped.map(([comp, items]) => (
               <div key={comp}>
@@ -146,13 +173,35 @@ export default function DishPage() {
                   <div key={i.id} className="flex items-baseline justify-between gap-3 border-b border-coal-900/10 py-1.5 text-[14px]">
                     <span className="text-coal-900">{i.name}{i.anchor && <span className="ml-1.5 text-[10px] text-saffron-600">★</span>}
                       <span className="block text-[11.5px] text-coal-500">{i.technique_name}{i.prep ? ` · ${i.prep}` : ""}</span></span>
-                    <span className="shrink-0 font-mono text-[12px] text-coal-600">{i.quantity}</span>
+                    <span className="shrink-0 font-mono text-[12px] text-coal-600">{scaleQty(i.quantity, factor)}</span>
                   </div>
                 ))}
               </div>
             ))}
           </div>
           {dish.pantry && dish.pantry.length > 0 && <p className="mt-3 text-[12px] text-coal-500">Pantry: {dish.pantry.map((p: any) => `${p.name} (${p.quantity})`).join(", ")}</p>}
+          {dish.shopping_list && (
+            <div className="mt-6 rounded-2xl border border-coal-900/10 bg-coal-900/[0.03] p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-forest-700"><ShoppingBasket size={13} />Shopping list</div>
+                {dish.shopping_list.length > 0 && (
+                  <button type="button" onClick={() => copy("list", shoppingText(dish, factor))}
+                    className="no-print flex items-center gap-1 text-[11.5px] text-coal-600 hover:text-coal-900">
+                    {copied === "list" ? <Check size={12} /> : <Copy size={12} />}Copy list</button>)}
+              </div>
+              {dish.shopping_list.length === 0
+                ? <p className="mt-2 text-[13.5px] text-coal-700">Nothing to buy: this uses only what you have{dish.staples?.length ? ` plus staples (${dish.staples.map(short).join(", ")})` : ""}.</p>
+                : <ul className="mt-2 space-y-1 text-[13.5px] text-coal-800">
+                    {dish.shopping_list.map((x) => {
+                      const ing = dish.ingredients.find((i) => i.id === x.id);
+                      const sub = dish.substitutions.find((s) => s.for_id === x.id);
+                      return <li key={x.id} className="flex justify-between gap-3"><span>{short(x.name)}
+                        {sub && <span className="text-[11.5px] text-coal-500"> · or use {short(sub.use)}</span>}</span>
+                        <span className="font-mono text-[12px] text-coal-500">{ing ? scaleQty(ing.quantity, factor) : ""}</span></li>;
+                    })}
+                    {!!dish.staples?.length && <li className="pt-1 text-[11.5px] text-coal-500">Assumed in your kitchen: {dish.staples.map(short).join(", ")}</li>}
+                  </ul>}
+            </div>)}
           <h2 className="mt-10 font-serif text-3xl text-coal-900">Method</h2>
           <ol className="mt-4 space-y-4">
             {dish.instructions.map((s, i) => (
@@ -296,4 +345,38 @@ export default function DishPage() {
       </section>
     </main>
   );
+}
+
+
+const short = (name: string) => name.replace(/\s*\(.*?\)/g, "").split(" / ")[0];
+
+/** Scale the numbers in a quantity like "160 g", "1–2 tbsp" or "2 cloves / 1 small" for a new serving count. */
+export function scaleQty(q: string, factor: number): string {
+  if (!q || factor === 1) return q;
+  let hit = false;
+  const out = q.replace(/\d+(?:\.\d+)?/g, (m) => {
+    hit = true;
+    const v = parseFloat(m) * factor;
+    return v >= 10 ? String(Math.round(v)) : String(Math.round(v * 4) / 4).replace(/\.25$/, "¼").replace(/\.5$/, "½").replace(/\.75$/, "¾").replace(/^0(?=[¼½¾])/, "");
+  });
+  return hit ? out : `${q} ×${factor % 1 ? factor.toFixed(1) : factor}`;
+}
+
+function shoppingText(dish: Dish, factor: number): string {
+  return (dish.shopping_list || []).map((x) => {
+    const ing = dish.ingredients.find((i) => i.id === x.id);
+    return `- ${short(x.name)}${ing ? ` (${scaleQty(ing.quantity, factor)})` : ""}`;
+  }).join("\n");
+}
+
+function recipeText(dish: Dish, servings: number): string {
+  const f = servings / 2;
+  return [
+    dish.name, dish.description, `Serves ${servings} · about ${dish.minutes} min · ${dish.difficulty}`, "",
+    "INGREDIENTS", ...dish.ingredients.map((i) => `- ${scaleQty(i.quantity, f)} ${short(i.name)}`), "",
+    "METHOD", ...dish.instructions.map((s, i) => `${i + 1}. ${s.replace(/\*\*/g, "")}`), "",
+    "PLATING", dish.plating, "",
+    "WHY IT WORKS", ...dish.why_it_works.map((w) => `- ${w.text} [${w.path_ids.join(", ")}]`), "",
+    `Invented by FoodForge from a Relate food graph · ${window.location.href}`,
+  ].join("\n");
 }

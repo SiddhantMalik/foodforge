@@ -87,6 +87,8 @@ class GenerateRequest(BaseModel):
     restaurant_quality: bool = False
     seed: Optional[int] = None
     count: int = 3
+    fridge_mode: bool = Field(False, description="Cook from what I have: at most `max_extra` new ingredients")
+    max_extra: int = 2
 
 
 class RemixRequest(BaseModel):

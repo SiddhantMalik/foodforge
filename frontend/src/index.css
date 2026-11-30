@@ -28,3 +28,13 @@ input[type=range].ff-range::-webkit-slider-thumb { -webkit-appearance: none; wid
 .react-flow__edge-textbg { fill: #161410; }
 .react-flow__edge-text { fill: #d6cbb5; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: .04em; }
 .react-flow__minimap { background: #161410 !important; }
+
+.print-only { display: none; }
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; }
+  .print-only { display: block; }
+  .no-print { display: none !important; }
+}

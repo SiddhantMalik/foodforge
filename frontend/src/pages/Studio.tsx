@@ -19,9 +19,11 @@ const TEXTURE_PICKS = ["crispy", "crunchy", "creamy", "silky", "chewy", "tender"
 interface Form {
   text: string; picker: PickerState; cuisines: string[]; diets: string[]; allergens: string[]; meal_type: string;
   flavors: string[]; textures: string[]; max_minutes: number; difficulty: string; equipment: string[]; creativity: number;
+  fridge_mode?: boolean; max_extra?: number; unrecognised?: { text: string; did_you_mean: string | null }[];
 }
 const EMPTY: Form = { text: "", picker: { have: [], want: [], avoid: [] }, cuisines: [], diets: [], allergens: [], meal_type: "dinner",
-  flavors: [], textures: [], max_minutes: 0, difficulty: "intermediate", equipment: [], creativity: 2 };
+  flavors: [], textures: [], max_minutes: 0, difficulty: "intermediate", equipment: [], creativity: 2,
+  fridge_mode: false, max_extra: 2, unrecognised: [] };
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -47,6 +49,8 @@ export default function Studio() {
       cuisines: Array.from(new Set([...form.cuisines, ...p.cuisines])), diets: Array.from(new Set([...form.diets, ...p.diets])),
       creativity: p.creativity ?? form.creativity, meal_type: p.meal_type ?? form.meal_type,
       difficulty: p.difficulty ?? form.difficulty, max_minutes: p.max_minutes ?? form.max_minutes,
+      allergens: Array.from(new Set([...form.allergens, ...(p.allergens || [])])),
+      fridge_mode: form.fridge_mode || !!p.fridge_mode, unrecognised: p.unrecognised || [],
     });
   };
 
@@ -58,6 +62,9 @@ export default function Studio() {
         cuisines: form.cuisines, meal_type: form.meal_type, flavors: form.flavors, textures: form.textures,
         max_minutes: form.max_minutes || null, difficulty: form.difficulty, equipment: form.equipment, creativity: form.creativity,
         restaurant_quality: /restaurant|fine dining/i.test(form.text),
+        fridge_mode: !!form.fridge_mode, max_extra: form.max_extra ?? 2,
+        // typed a request but never pressed Extract: let the server parse it
+        ...(form.picker.have.length + form.picker.want.length === 0 && form.text.trim() ? { text: form.text } : {}),
       });
       setRes(r);
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
@@ -82,6 +89,16 @@ export default function Studio() {
             className="w-full resize-none rounded-xl border hairline bg-coal-800 p-3 text-sm text-cream-50 placeholder:text-cream-400/60 focus:border-saffron-400/60 focus:outline-none" />
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Button size="sm" variant="outline" disabled={!form.text.trim()} onClick={() => parseText(form.text)}><Sparkles size={12} />Extract</Button>
+            {!!form.unrecognised?.length && (
+              <div className="w-full text-[11.5px] text-cream-300">Not in the graph yet:{" "}
+                {form.unrecognised.map((u, i) => (
+                  <span key={u.text}>{i > 0 && ", "}<b className="text-cream-100">{u.text}</b>
+                    {u.did_you_mean && <> → <button type="button" className="text-saffron-300 underline decoration-dotted"
+                      onClick={() => set({ unrecognised: form.unrecognised!.filter((x) => x.text !== u.text),
+                        picker: { ...form.picker, have: Array.from(new Set([...form.picker.have, u.did_you_mean!])) } })}>
+                      add {u.did_you_mean.replace("ing:", "").replace(/_/g, " ")}?</button></>}
+                  </span>))}
+              </div>)}
             {!form.text && EXAMPLES.slice(0, 2).map((e) => (
               <button key={e} type="button" onClick={() => parseText(e)} className="truncate rounded-full bg-coal-800 px-2.5 py-1 text-[11px] text-cream-400 hover:text-cream-100" style={{ maxWidth: 160 }}>{e}</button>
             ))}
@@ -91,6 +108,16 @@ export default function Studio() {
         <div>
           <Label hint="★ = must use">Ingredients</Label>
           <IngredientPicker all={all} value={form.picker} onChange={(picker) => set({ picker })} diets={form.diets} />
+          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl border hairline bg-coal-800/60 p-3">
+            <input type="checkbox" checked={!!form.fridge_mode} onChange={(e) => set({ fridge_mode: e.target.checked })}
+              className="mt-0.5 accent-saffron-400" />
+            <span className="text-[12.5px] leading-snug text-cream-200"><b className="text-cream-50">Cook from my fridge</b>
+              <span className="block text-cream-400">Use what I have, buy at most{" "}
+                <select value={form.max_extra ?? 2} onClick={(e) => e.stopPropagation()}
+                  onChange={(e) => set({ max_extra: Number(e.target.value) })}
+                  className="rounded bg-coal-700 px-1 text-cream-100">{[0, 1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}</select>
+                {" "}extra items (salt, oil, garlic and basic spices are assumed).</span></span>
+          </label>
         </div>
 
         <div>

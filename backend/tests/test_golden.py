@@ -83,3 +83,19 @@ def test_unrecognised_ingredients_are_reported(client):
 def test_impossible_time_limit_says_so(client):
     r = client.post("/api/generate", json={"text": "beef, potato, 10 minutes"}).json()
     assert r["dishes"] == [] or r["warnings"] or all(d["minutes"] <= 10 for d in r["dishes"])
+
+
+def test_fridge_mode_limits_shopping(client):
+    r = client.post("/api/generate", json={"text": "leftovers: chicken, rice, spinach, yogurt, tomato", "seed": 3}).json()
+    assert r["request"]["fridge_mode"] is True
+    assert r["dishes"]
+    for d in r["dishes"]:
+        assert len(d["shopping_list"]) <= 2, d["shopping_list"]
+        assert len(d["coverage"]["used"]) >= 4
+
+
+def test_fridge_mode_zero_extras(client):
+    r = client.post("/api/generate", json={"have": ["chicken", "basmati", "spinach", "yogurt", "tomato", "lemon"],
+                                           "fridge_mode": True, "max_extra": 0, "seed": 4}).json()
+    for d in r["dishes"]:
+        assert d["shopping_list"] == [], d["shopping_list"]

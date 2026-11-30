@@ -53,6 +53,7 @@ export interface Dish {
   graph: { nodes: GNode[]; edges: GEdge[]; dish_node: string };
   generator: string; request: any; parent_id?: string; remix?: { modifier: string; label: string };
   coverage?: { used: string[]; missing: string[]; of: number };
+  shopping_list?: { id: string; name: string }[]; staples?: string[];
 }
 export interface TraceStep { step: string; ms: number; [k: string]: any }
 export interface GenerateResponse {

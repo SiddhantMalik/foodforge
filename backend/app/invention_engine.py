@@ -37,6 +37,9 @@ CRUNCH_TECH = {"toasting", "frying", "deep_frying", "puffing", "dehydration", "c
 QUICK_TECH = {"raw", "toasting", "tempering", "pickling", "frying", "charring", "blending", "reduction",
               "caramelizing", "deep_frying", "puffing", "whipping", "emulsification", "searing", "grilling",
               "simmering", "stir_frying", "candying", "marinating", "steaming", "poaching"}
+# what most kitchens already have: never counted as "extra" in fridge mode, left off shopping lists
+STAPLES = {"ing:flaky_salt", "ing:black_pepper", "ing:olive_oil", "ing:garlic", "ing:onion", "ing:jaggery",
+           "ing:cumin", "ing:turmeric", "ing:chili"}
 DESSERT_SAFE = {"fruit", "dairy", "nut", "chocolate", "sweetener", "plant_milk", "seed", "egg", "flower", "oil"}
 MAIN_COMPONENTS = {"protein", "vegetable", "base", "dessert"}
 LAMBDA = {1: 0.08, 2: 0.3, 3: 0.5, 4: 0.7}  # creativity -> weight on unfamiliar candidates
@@ -120,6 +123,11 @@ class InventionEngine:
             reasons = validate_dish(dish, compat, ctx, req)
             fit = 1 - min(1.0, abs(nov["novelty"] - target) * 2.2)
             rank = 0.62 * compat["compatibility"] + 0.38 * fit
+            if req["fridge_mode"]:
+                n_extra = len([i for i in dish["ingredients"] if i not in req["have"] + req["must_use"] and i not in STAPLES])
+                if n_extra > req["max_extra"]:
+                    reasons.append(f"needs {n_extra} ingredients you don't have (limit {req['max_extra']})")
+                rank -= 0.05 * n_extra
             if req["have"]:  # dishes that use more of what the user has rank higher
                 rank += 0.3 * len(set(dish["ingredients"]) & set(req["have"])) / len(req["have"])
             if req["cuisines"] and force_cuisine:
@@ -336,6 +344,8 @@ class InventionEngine:
             r["diets"] = sorted(set(r["diets"]) | {"vegetarian"})
         r["allergens"] = sorted(set((r.get("allergens") or []) + parsed.get("allergens", [])))
         r["unrecognised"] = parsed.get("unrecognised", [])
+        r["fridge_mode"] = bool(r.get("fridge_mode") or parsed.get("fridge_mode"))
+        r["max_extra"] = max(0, min(int(r.get("max_extra") if r.get("max_extra") is not None else 2), 6))
         r["cuisines"] = [c.replace("cui:", "") for c in (r.get("cuisines") or []) + parsed.get("cuisines", [])]
         r["cuisines"] = list(dict.fromkeys(r["cuisines"]))
         r["creativity"] = int(r.get("creativity") or parsed.get("creativity") or 2)
@@ -394,7 +404,10 @@ class InventionEngine:
             if prefer and c in prefer:
                 score *= 1.5
             pool[c] = score
-        return dict(sorted(pool.items(), key=lambda x: -x[1])[:45])
+        top = dict(sorted(pool.items(), key=lambda x: -x[1])[:45])
+        if req.get("fridge_mode"):
+            top.update({c: pool[c] for c in STAPLES if c in pool})
+        return top
 
     def _dessert_ok(self, ctx, c) -> bool:
         cat = ctx["ingredients"][c].get("category")
@@ -436,9 +449,18 @@ class InventionEngine:
             needed = [c for c in order if c not in comps.values()]
             req_comps = req.get("required_components", [])
             needed = [c for c in req_comps if c in needed] + [c for c in needed if c not in req_comps]
+            extras = 0
             for comp in needed:
                 if len(chosen) >= max_ing:
                     break
+                if req["fridge_mode"] and extras >= req["max_extra"]:
+                    # out of shopping budget: only staples may still fill a component
+                    opts = [c for c in pool if c in STAPLES and c not in chosen
+                            and comp in ctx["ingredients"][c].get("components", [])]
+                    if opts:
+                        chosen.append(opts[0])
+                        comps[opts[0]] = comp
+                    continue
                 if comp == "fat" and any(self._flavor(ctx, i, "fatty") >= 0.6 for i in chosen):
                     continue  # already rich enough
                 if comp == "garnish" and rng.random() < 0.35:
@@ -460,6 +482,7 @@ class InventionEngine:
                 c = self._softmax_pick(opts, weights, temp, rng)
                 chosen.append(c)
                 comps[c] = comp
+                extras += c not in STAPLES
             # required flavors / textures (remix)
             for f in req.get("required_flavors", []):
                 if not any(self._flavor(ctx, i, f) >= 0.55 for i in chosen):
@@ -656,6 +679,10 @@ class InventionEngine:
             "compatibility": compat, "novelty": nov,
             "difficulty": difficulty_label(difficulty), "difficulty_level": difficulty,
             "minutes": compat["minutes"],
+            "shopping_list": [{"id": i, "name": names.get(i, i)} for i in dish["ingredients"]
+                              if i not in req["have"] and i not in req["must_use"] and i not in STAPLES],
+            "staples": [names.get(i, i) for i in dish["ingredients"] if i in STAPLES
+                        and i not in req["have"] and i not in req["must_use"]],
             "coverage": {"used": [i for i in req["have"] + req["must_use"] if i in dish["ingredients"]],
                          "missing": [names.get(i, i) for i in req["have"] if i not in dish["ingredients"]],
                          "of": len(req["have"] + req["must_use"])},

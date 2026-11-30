@@ -178,7 +178,10 @@ class IngredientService:
             mins = int(60 * (1 if m.group(1) in ("a", "an", "one") else float(m.group(1))))
         if "half an hour" in t or "half hour" in t:
             mins = 30
-        return {"ingredients": found, "avoid": avoid, "allergens": allergens, "unrecognised": unrecognised, "cuisines": sorted(set(cuisines)), "diets": diets,
+        fridge = bool(re.search(r"fridge|leftover|only (?:what|these|the things) i have|nothing else|"
+                                r"don'?t want to (?:shop|go shopping)|no shopping", t))
+        return {"ingredients": found, "avoid": avoid, "allergens": allergens, "unrecognised": unrecognised,
+                "fridge_mode": fridge, "cuisines": sorted(set(cuisines)), "diets": diets,
                 "creativity": creativity, "meal_type": meal, "difficulty": difficulty, "max_minutes": mins,
                 "restaurant_quality": "restaurant" in t}
 
