@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 
 from . import recipe_generator as rg
-from .compatibility_engine import difficulty_label, estimate_minutes, load_weights, pair_connection, score_dish
+from .compatibility_engine import equipment_ok, difficulty_label, estimate_minutes, load_weights, pair_connection, score_dish
 from .graph_retrieval import GraphRetriever, Path
 from .graph_service import GraphService, edge_out
 from .ingredient_service import IngredientService
@@ -40,6 +40,8 @@ QUICK_TECH = {"raw", "toasting", "tempering", "pickling", "frying", "charring", 
 # what most kitchens already have: never counted as "extra" in fridge mode, left off shopping lists
 STAPLES = {"ing:flaky_salt", "ing:black_pepper", "ing:olive_oil", "ing:garlic", "ing:onion", "ing:jaggery",
            "ing:cumin", "ing:turmeric", "ing:chili"}
+RAW_UNSAFE = {"meat", "poultry", "egg", "legume", "grain"}
+GENERAL_COOKING = ["frying", "simmering", "steaming", "roasting", "baking", "grilling", "poaching", "sous_vide"]
 DESSERT_SAFE = {"fruit", "dairy", "nut", "chocolate", "sweetener", "plant_milk", "seed", "egg", "flower", "oil"}
 MAIN_COMPONENTS = {"protein", "vegetable", "base", "dessert"}
 LAMBDA = {1: 0.08, 2: 0.3, 3: 0.5, 4: 0.7}  # creativity -> weight on unfamiliar candidates
@@ -594,6 +596,9 @@ class InventionEngine:
         attrs = ctx["attrs"][i]
         opts = [t.split(":")[1] for t in list(attrs.get("COOKED_BY", {})) + list(attrs.get("TRANSFORMED_BY", {}))]
         opts = [t for t in opts if t in tables["techniques"]] or ["raw"]
+        # only techniques the user's equipment allows; raw needs none
+        opts = [t for t in opts if equipment_ok(tables["techniques"][t], req["equipment"])] or \
+            self._fallback_techniques(ctx["ingredients"][i].get("category"), tables, req)
         if comp == "crunch":
             opts = [t for t in opts if t in CRUNCH_TECH | {"raw"}] or opts
         elif comp not in MAIN_COMPONENTS:
@@ -629,6 +634,16 @@ class InventionEngine:
             return opts[0]
         return rng.choices(opts, weights=weights, k=1)[0]
 
+    @staticmethod
+    def _fallback_techniques(category, tables, req) -> list[str]:
+        """When none of an ingredient's usual techniques fit the user's equipment: raw where that is safe,
+        otherwise any general cooking method their equipment allows."""
+        if category not in RAW_UNSAFE:
+            return ["raw"]
+        general = [t for t in GENERAL_COOKING if t in tables["techniques"] and
+                   equipment_ok(tables["techniques"][t], req["equipment"])]
+        return general[:1] or ["raw"]
+
     def _fit_time(self, chosen, comps, techs, req, ctx, tables, anchors):
         """Make a composed dish fit the time limit: first swap the slowest technique for the quickest one
         that ingredient allows, then drop the least important non-user ingredient. Stops when it fits."""
@@ -644,7 +659,8 @@ class InventionEngine:
             slow = max(chosen, key=lambda i: tinfo[techs[i]]["minutes"] if techs[i] != "fermentation" else 0)
             attrs = ctx["attrs"][slow]
             opts = [t.split(":")[1] for t in list(attrs.get("COOKED_BY", {})) + list(attrs.get("TRANSFORMED_BY", {}))]
-            opts = [t for t in opts if t in tinfo] + ["raw"] * (comps[slow] not in MAIN_COMPONENTS)
+            opts = [t for t in opts if t in tinfo and equipment_ok(tinfo[t], req["equipment"])]
+            opts += ["raw"] * (comps[slow] not in MAIN_COMPONENTS)
             quickest = min(opts, key=lambda t: tinfo[t]["minutes"], default=techs[slow])
             if tinfo[quickest]["minutes"] < tinfo[techs[slow]]["minutes"]:
                 techs[slow] = quickest

@@ -221,11 +221,20 @@ def score_dish(dish: dict, ctx: dict, tables: dict, constraints: dict, weights: 
     }
 
 
-def _equipment_ok(tech: dict, equipment: list[str] | None) -> bool:
-    if not equipment or not tech.get("equipment"):
+# every kitchen has a fridge, and fermented ingredients (miso, kimchi...) are assumed store-bought
+ALWAYS_AVAILABLE = {"equ:refrigerator"}
+NO_EQUIPMENT_NEEDED = {"tec:raw", "tec:fermentation", "raw", "fermentation"}
+
+
+def equipment_ok(tech: dict, equipment: list[str] | None) -> bool:
+    """True if the user's equipment (any-of) covers this technique. Empty selection = everything."""
+    if not equipment or not tech.get("equipment") or tech.get("id") in NO_EQUIPMENT_NEEDED:
         return True
-    have = {e if e.startswith("equ:") else f"equ:{e}" for e in equipment}
+    have = {e if e.startswith("equ:") else f"equ:{e}" for e in equipment} | ALWAYS_AVAILABLE
     return bool(have & set(tech["equipment"]))
+
+
+_equipment_ok = equipment_ok
 
 
 def estimate_minutes(dish: dict, tables: dict) -> int:
