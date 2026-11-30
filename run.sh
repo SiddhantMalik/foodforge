@@ -4,10 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 cd "$ROOT/backend"
-if [ ! -d .venv ]; then
-  python3 -m venv .venv
-  .venv/bin/pip install -q -r requirements.txt
-fi
+[ -d .venv ] || python3 -m venv .venv
+.venv/bin/pip install -q -r requirements.txt   # quick no-op when already up to date
 if [ ! -e data/foodforge.rl ]; then
   .venv/bin/python scripts/seed_graph.py --reset
 fi

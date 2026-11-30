@@ -113,12 +113,9 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         'I have mango, mushrooms and paneer, Indian-inspired dinner'. creativity: 1 familiar .. 4 avant-garde.
         Returns dishes whose every 'why it works' claim cites an evidence path (P1, P2...)."""
         eng = get_engine()
-        parsed = eng.ingredients.parse_text(request)
-        req = {**parsed, "text": request, "creativity": max(1, min(int(creativity), 4))}
-        if diets:
-            req["diets"] = sorted(set(req.get("diets", [])) | set(diets))
-        if cuisines:
-            req["cuisines"] = sorted(set(req.get("cuisines", [])) | set(cuisines))
+        # the engine parses the free text itself and merges it with these explicit constraints
+        req = {"text": request, "creativity": max(1, min(int(creativity), 4)),
+               "diets": diets or [], "cuisines": cuisines or []}
         res = eng.generate(req, count=max(1, min(int(count), 3)))
         return {"dishes": [_compact_dish(d) for d in res["dishes"]],
                 "rejected": [{"name": r.get("name"), "reasons": r.get("reasons")} for r in res.get("rejected", [])[:5]],

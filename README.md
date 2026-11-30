@@ -12,11 +12,27 @@ ingredients + constraints
    → interactive reasoning graph, remixes with path diffs, persistence back into Relate
 ```
 
+> **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
+> Live demo: _coming soon_ · Demo video: _coming soon_ · MCP endpoint for agents: `<demo-url>/mcp/`
+
+## At a glance (for judges)
+
+| | |
+|---|---|
+| **What it does** | Turns "I have mango, mushrooms and paneer" into new dishes whose every claim cites a path in a food knowledge graph. |
+| **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
+| **Why that mode** | The whole graph (433 nodes, ~9.3k relationships) is small, read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in under a second, with no server to run. Saved dishes are written back into the same file. |
+| **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes (Ahn et al. 2011). Every edge carries strength, confidence and an evidence tier. |
+| **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
+| **Inspect the store** | `python backend/scripts/query.py --stats` or any Cypher query, opened `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
+| **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (16 end-to-end tests on a freshly seeded store). |
+
 ---
 
 ## Quick start
 
-Requirements: Python 3.10+ and Node 18+.
+Requirements: Python 3.10+ and Node 18+. Optionally put `GEMINI_API_KEY=...` in a `.env` file at the repo root.
 
 ```bash
 ./run.sh            # installs deps if missing, seeds the graph if empty, starts API :8000 + web :5173
@@ -64,6 +80,7 @@ Copy `.env.example` to `.env` at the repo root or in `backend/`. Every variable 
 | `FOODFORGE_DB` | `backend/data/foodforge.rl` | Relate database file |
 | `FOODFORGE_WEIGHTS` | see below | Compatibility weights, e.g. `flavor_coherence=.3,graph_strength=.25` |
 | `FOODFORGE_CACHE_DIR` | `backend/data/cache` | Unsaved generated dishes (survive restarts) |
+| `GEMINI_THINKING_BUDGET` | `0` | Thinking budget for Gemini 2.5 models (0 = off, fastest) |
 | `CORS_ORIGINS` | `*` | API CORS |
 
 **No LLM key?** FoodForge still works. A deterministic template writer builds the recipe from the same graph context: components, techniques, paths. The LLM is only a writer. It never chooses ingredients, and its output is validated:
@@ -105,6 +122,37 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
 - **Transparency.** Each generation returns the Cypher it sent, with timings and row counts. The trace panel in the studio shows them. A typical run is 55–65 Relate queries in ~200 ms.
 
 Relate connections are thread-affine, so `GraphService` funnels every query through a single-worker executor. The connection is closed `atexit`.
+
+## Use it from an AI agent (MCP)
+
+FoodForge exposes the graph as tools over the Model Context Protocol, so an agent answers food questions from Relate instead of from memory, and cites the paths it used.
+
+| Tool | What it returns |
+|---|---|
+| `graph_overview` | Node and relationship counts |
+| `find_ingredients` | Name → ingredient ids, with category and diet tags |
+| `pairings` | Known partners and partners discovered only through multi-hop paths, with evidence |
+| `explain_combination` | Compatibility and novelty scores for a set, plus the strongest path between each pair |
+| `invent_dishes` | The full invention pipeline from free text; every claim cites a path |
+| `cypher` | Any read-only Cypher. Relate refuses writes: EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction with a 5 s timeout |
+
+**Hosted (streamable HTTP):** the web app serves the tools at `/mcp/`, e.g. `http://localhost:8000/mcp/`.
+
+**Local (stdio)**, e.g. in Claude Desktop's `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "foodforge": {
+      "command": "/absolute/path/to/foodforge/backend/.venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "cwd": "/absolute/path/to/foodforge/backend"
+    }
+  }
+}
+```
+
+Relate allows one writer per store, so stop the web API before using stdio on the same file, or set `FOODFORGE_DB` to a copy.
 
 ## Graph ontology
 
@@ -217,13 +265,24 @@ backend/
     ingredient_service.py    search, suggestions, free-text parsing
     invention_engine.py      the pipeline, composition, remix, diffs
     recipe_generator.py      Gemini / OpenAI-compatible / template writers + validation
-    api.py                   FastAPI routes
-  scripts/seed_graph.py, scripts/import_datasets.py
+    api.py                   FastAPI routes (+ MCP mounted at /mcp)
+    mcp_server.py            MCP tools for agents (stdio or streamable HTTP)
+  scripts/seed_graph.py, scripts/import_datasets.py, scripts/query.py
+  tests/                     end-to-end pytest suite
   data/foodforge.rl          the Relate database (generated)
 frontend/                    React + TypeScript + Vite + Tailwind + React Flow
   src/pages/                 Landing, Studio, DishPage, Explorer, Saved
   src/components/            GraphCanvas, DishGraph, PlateArt, TracePanel, IngredientPicker, DishCard, ui/
 ```
+
+## Tools and AI used
+
+- **Relate** (`relate-db` 1.4.0): embedded graph store and Cypher engine for all culinary knowledge at inference time.
+- **Backend:** Python, FastAPI, Uvicorn, httpx, the MCP Python SDK.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, React Flow (`@xyflow/react`), lucide icons.
+- **Data:** Ahn et al. 2011 flavor network (CC BY 4.0, Zenodo 11449658) plus a hand-curated ontology.
+- **AI at runtime:** Google Gemini (optional) only writes recipe prose from graph context. Its output is validated against the graph, and uncited claims are dropped.
+- **AI in development:** the project was built with an AI coding assistant (Claude Code).
 
 ## Demo script (3 minutes)
 
