@@ -10,3 +10,4 @@ backend/data/*.rl.*
 .DS_Store
 backend/data/.seed_version
 backend/data/benchmark/*.rl*
+frontend/*.tsbuildinfo
