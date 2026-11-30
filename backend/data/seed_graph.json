@@ -17340,8 +17340,8 @@
 ],
 "flavor_profile": [
 "green:0.5",
-"sweet:0.22",
 "earthy:0.22",
+"sweet:0.22",
 "citrusy:0.18"
 ],
 "textures": [
@@ -17463,8 +17463,8 @@
 "protein"
 ],
 "flavor_profile": [
-"meaty:0.75",
 "fatty:0.75",
+"meaty:0.75",
 "smoky:0.59",
 "salty:0.52"
 ],
@@ -17958,9 +17958,9 @@
 "sauce"
 ],
 "flavor_profile": [
-"salty:0.59",
+"fatty:0.59",
 "funky:0.59",
-"fatty:0.59"
+"salty:0.59"
 ],
 "textures": [
 "creamy",
@@ -21162,8 +21162,8 @@
 ],
 "flavor_profile": [
 "green:0.53",
-"sweet:0.22",
-"earthy:0.22"
+"earthy:0.22",
+"sweet:0.22"
 ],
 "textures": [
 "crunchy",
@@ -22129,8 +22129,8 @@
 ],
 "flavor_profile": [
 "toasty:0.3",
-"nutty:0.22",
-"malty:0.22"
+"malty:0.22",
+"nutty:0.22"
 ],
 "textures": [
 "chewy",
@@ -22181,9 +22181,9 @@
 ],
 "flavor_profile": [
 "toasty:0.26",
+"malty:0.2",
 "nutty:0.2",
-"sweet:0.2",
-"malty:0.2"
+"sweet:0.2"
 ],
 "textures": [
 "creamy"
@@ -212118,8 +212118,8 @@
 },
 {
 "s": "ing:artichoke",
-"t": "fla:sweet",
-"type": "HAS_FLAVOR",
+"t": "fla:earthy",
+"type": "HAS_AROMA",
 "strength": 0.22,
 "confidence": 0.5,
 "evidence": "derived",
@@ -212129,8 +212129,8 @@
 },
 {
 "s": "ing:artichoke",
-"t": "fla:earthy",
-"type": "HAS_AROMA",
+"t": "fla:sweet",
+"type": "HAS_FLAVOR",
 "strength": 0.22,
 "confidence": 0.5,
 "evidence": "derived",
@@ -213284,8 +213284,8 @@
 },
 {
 "s": "ing:bacon",
-"t": "fla:meaty",
-"type": "HAS_AROMA",
+"t": "fla:fatty",
+"type": "HAS_FLAVOR",
 "strength": 0.75,
 "confidence": 0.5,
 "evidence": "derived",
@@ -213295,8 +213295,8 @@
 },
 {
 "s": "ing:bacon",
-"t": "fla:fatty",
-"type": "HAS_FLAVOR",
+"t": "fla:meaty",
+"type": "HAS_AROMA",
 "strength": 0.75,
 "confidence": 0.5,
 "evidence": "derived",
@@ -222887,7 +222887,7 @@
 },
 {
 "s": "ing:blue_cheese",
-"t": "fla:salty",
+"t": "fla:fatty",
 "type": "HAS_FLAVOR",
 "strength": 0.59,
 "confidence": 0.5,
@@ -222909,7 +222909,7 @@
 },
 {
 "s": "ing:blue_cheese",
-"t": "fla:fatty",
+"t": "fla:salty",
 "type": "HAS_FLAVOR",
 "strength": 0.59,
 "confidence": 0.5,
@@ -263543,8 +263543,8 @@
 },
 {
 "s": "ing:lettuce",
-"t": "fla:sweet",
-"type": "HAS_FLAVOR",
+"t": "fla:earthy",
+"type": "HAS_AROMA",
 "strength": 0.22,
 "confidence": 0.5,
 "evidence": "derived",
@@ -263554,8 +263554,8 @@
 },
 {
 "s": "ing:lettuce",
-"t": "fla:earthy",
-"type": "HAS_AROMA",
+"t": "fla:sweet",
+"type": "HAS_FLAVOR",
 "strength": 0.22,
 "confidence": 0.5,
 "evidence": "derived",
@@ -275566,7 +275566,7 @@
 },
 {
 "s": "ing:oat",
-"t": "fla:nutty",
+"t": "fla:malty",
 "type": "HAS_AROMA",
 "strength": 0.22,
 "confidence": 0.5,
@@ -275577,7 +275577,7 @@
 },
 {
 "s": "ing:oat",
-"t": "fla:malty",
+"t": "fla:nutty",
 "type": "HAS_AROMA",
 "strength": 0.22,
 "confidence": 0.5,
@@ -276083,6 +276083,17 @@
 },
 {
 "s": "ing:oatmeal",
+"t": "fla:malty",
+"type": "HAS_AROMA",
+"strength": 0.2,
+"confidence": 0.5,
+"evidence": "derived",
+"source": "Ahn et al. 2011 (extended import)",
+"notes": "Inferred from category prior and molecule-similar curated ingredients (date, beetroot, corn)",
+"provenance": "derived:molecule_neighbours"
+},
+{
+"s": "ing:oatmeal",
 "t": "fla:nutty",
 "type": "HAS_AROMA",
 "strength": 0.2,
@@ -276096,17 +276107,6 @@
 "s": "ing:oatmeal",
 "t": "fla:sweet",
 "type": "HAS_FLAVOR",
-"strength": 0.2,
-"confidence": 0.5,
-"evidence": "derived",
-"source": "Ahn et al. 2011 (extended import)",
-"notes": "Inferred from category prior and molecule-similar curated ingredients (date, beetroot, corn)",
-"provenance": "derived:molecule_neighbours"
-},
-{
-"s": "ing:oatmeal",
-"t": "fla:malty",
-"type": "HAS_AROMA",
 "strength": 0.2,
 "confidence": 0.5,
 "evidence": "derived",

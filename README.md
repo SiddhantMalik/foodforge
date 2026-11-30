@@ -292,7 +292,7 @@ Rejected candidates and the reasons are shown in the trace.
 
 ```bash
 python scripts/import_datasets.py --extended   # re-download and re-derive (optional)
-python scripts/seed_graph.py --reset           # rebuild the Relate graph
+python scripts/seed_graph.py --reset --export  # rebuild the Relate graph and the committed seed_graph.json
 ```
 
 ## API

@@ -240,8 +240,8 @@ def add_extended_layer(nodes: dict, edges: list) -> dict:
             for f, w in cur_flav[cid].items():
                 inferred[f] += w * j / tot
         prior = FLAVOR_OVERRIDE.get(name) or PRIOR.get(cat, {})
-        flav = {f: 0.65 * prior.get(f, 0) + 0.35 * inferred.get(f, 0) for f in set(prior) | set(inferred)}
-        flav = dict(sorted(((f, round(w, 2)) for f, w in flav.items() if w >= 0.15), key=lambda x: -x[1])[:6])
+        flav = {f: 0.65 * prior.get(f, 0) + 0.35 * inferred.get(f, 0) for f in sorted(set(prior) | set(inferred))}
+        flav = dict(sorted(((f, round(w, 2)) for f, w in flav.items() if w >= 0.15), key=lambda x: (-x[1], x[0]))[:6])
         textures = TEXTURE_OVERRIDE.get(name) or TEXTURE.get(cat, [])
         roles = ROLE_OVERRIDE.get(name) or ROLES.get(cat, ["umami_booster"])
         techs = TECH_OVERRIDE.get(name) or TECHNIQUES.get(cat, ["raw"])

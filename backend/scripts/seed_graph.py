@@ -3,8 +3,11 @@
     python scripts/seed_graph.py           # seed only if the store is empty
     python scripts/seed_graph.py --reset   # wipe and rebuild (keeps nothing, incl. saved creations)
 
-It also writes ``data/seed_graph.json``, the exact node and edge list loaded into
-Relate, so judges can inspect the ontology without running anything.
+    python scripts/seed_graph.py --export  # also rewrite the committed data/seed_graph.json
+
+``data/seed_graph.json`` is the exact node and edge list loaded into Relate, committed so judges can
+inspect the ontology without running anything. It is only rewritten with --export, so a normal
+seed (run.sh, Docker) never modifies tracked files.
 """
 from __future__ import annotations
 
@@ -23,9 +26,11 @@ from app.seed_data import build_seed_graph  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reset", action="store_true")
+    ap.add_argument("--export", action="store_true", help="rewrite data/seed_graph.json")
     args = ap.parse_args()
     graph = build_seed_graph()
-    (ROOT / "data" / "seed_graph.json").write_text(json.dumps(graph, indent=0))
+    if args.export:
+        (ROOT / "data" / "seed_graph.json").write_text(json.dumps(graph, indent=0))
     gs = GraphService()
     try:
         if args.reset:
