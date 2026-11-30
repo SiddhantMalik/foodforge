@@ -22,7 +22,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 INSTRUCTIONS = """FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
 Nodes: Ingredient, Flavor, Compound, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
 Ids are prefixed: ing:mango, fla:sour, cmp:..., cui:indian, tech:..., tex:...
-Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids, similar_ingredients for substitutes,
+Call schema first if you will write Cypher. Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids, similar_ingredients for substitutes,
 pairings to see known and graph-discovered partners, explain_combination to score a set of ingredients
 with the paths that connect them, invent_dishes to run the full invention pipeline, and cypher for
 anything else (read-only). Cite path ids (P1, P2...) and evidence tiers when you explain a claim."""
@@ -67,6 +67,39 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         s = get_engine().gs.stats()
         s.pop("path", None)
         return s
+
+    @mcp.tool()
+    def schema() -> dict:
+        """The graph's schema, read live from Relate: node labels with counts, relationship types with
+        the labels they connect, property keys, and indexes. Read this before writing Cypher."""
+        gs = get_engine().gs
+        rels = gs.query("MATCH (a)-[r]->(b) WITH type(r) AS t, [l IN labels(a) WHERE l <> 'Entity'][0] AS f, "
+                        "[l IN labels(b) WHERE l <> 'Entity'][0] AS to, count(*) AS c "
+                        "RETURN t, f, to, c ORDER BY c DESC")
+        return {
+            "labels": {r["label"]: r["c"] for r in gs.query(
+                "MATCH (n:Entity) UNWIND labels(n) AS label WITH label WHERE label <> 'Entity' "
+                "RETURN label, count(*) AS c ORDER BY c DESC")},
+            "relationships": [f"(:{r['f']})-[:{r['t']}]->(:{r['to']}) x{r['c']}" for r in rels],
+            "property_keys": [r["propertyKey"] for r in gs.query("CALL db.propertyKeys() YIELD propertyKey RETURN propertyKey")],
+            "indexes": [{k: i[k] for k in ("name", "type", "labelsOrTypes", "properties")}
+                        for i in gs.query("SHOW INDEXES") if i["type"] != "LOOKUP"],
+            "conventions": "Every node also has label Entity and a unique `id` (ing:, fla:, cmp:, tex:, tec:, cui:). "
+                           "Edges carry strength, confidence, evidence (documented|dataset|culinary|principle|derived|"
+                           "hypothesis|user), source, notes, provenance. Ingredient.profile is a vector (index "
+                           "ingredient_profile) for db.index.vector.queryNodes.",
+        }
+
+    @mcp.tool()
+    def path_between(a: str, b: str, max_paths: int = 3) -> dict:
+        """Why two ingredients go together (or how they could): the strongest graph paths between them,
+        mechanistic first (shared compounds, flavor balance, umami synergy), then associative
+        (recipe co-occurrence, bridge ingredients). Works for pairs that never co-occur in recipes."""
+        ids = [x if x.startswith("ing:") else f"ing:{x.lower().replace(' ', '_')}" for x in (a, b)]
+        paths = get_engine().r.connect_pairs([tuple(ids)], per_pair=max(1, min(max_paths, 6)))
+        found = paths.get(tuple(sorted(ids)), [])
+        return {"a": ids[0], "b": ids[1], "paths": [_compact_path(p.to_dict()) for p in found],
+                "connected": bool(found)}
 
     @mcp.tool()
     def find_ingredients(query: str, limit: int = 10) -> list[dict]:

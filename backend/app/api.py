@@ -211,6 +211,23 @@ def similar(ingredient_id: str, diets: str = "", allergens: str = "", limit: int
         iid, limit, [d for d in diets.split(",") if d], [a for a in allergens.split(",") if a])}
 
 
+@app.get("/api/graph/impossible-pairs")
+def impossible_pairs(limit: int = Query(10, le=40)):
+    """Pairs that never appear together in 57k recipes (no CO_OCCURS_WITH, no PAIRS_WITH) yet share
+    many aroma compounds (SHARES_COMPOUND_WITH): the graph's best case for something new."""
+    rows = gs().query(
+        "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) "
+        "WHERE a.id < b.id AND a.category <> b.category "
+        "AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) "
+        "AND NOT (a.category IN $proteins AND b.category IN $proteins) "
+        "AND NOT a.category IN $skip AND NOT b.category IN $skip "
+        "RETURN a.id AS a, a.name AS a_name, b.id AS b, b.name AS b_name, s.strength AS strength "
+        "ORDER BY strength DESC LIMIT $limit",
+        {"limit": limit, "proteins": ["meat", "poultry", "seafood", "fish"], "skip": ["herb", "spice", "condiment"]},
+        tag="explore:impossible_pairs")
+    return {"pairs": rows}
+
+
 @app.get("/api/graph/dishes")
 def reference_dishes():
     rows = gs().query("MATCH (d:Dish) OPTIONAL MATCH (d)-[:USED_IN_CUISINE]->(c:Cuisine) "

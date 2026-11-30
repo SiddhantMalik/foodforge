@@ -50,3 +50,15 @@ def test_ratings_write_back_and_change_ranking(client):
     again = client.post("/api/generate", json=body).json()
     top = again["dishes"][0]
     assert top["feedback"]["pairs"] > 0 and top["feedback"]["score"] > 0
+
+
+def test_impossible_pairs_never_cooccur(client):
+    from app.api import STATE
+    pairs = client.get("/api/graph/impossible-pairs").json()["pairs"]
+    assert len(pairs) >= 5
+    for p in pairs:
+        n = STATE["gs"].query("MATCH (a {id:$a})-[r:CO_OCCURS_WITH|PAIRS_WITH]-(b {id:$b}) RETURN count(r) AS c",
+                              {"a": p["a"], "b": p["b"]})[0]["c"]
+        assert n == 0
+    r = client.post("/api/generate", json={"want": [pairs[0]["a"], pairs[0]["b"]], "creativity": 4}).json()
+    assert r["dishes"] and all({pairs[0]["a"], pairs[0]["b"]} <= {i["id"] for i in d["ingredients"]} for d in r["dishes"])

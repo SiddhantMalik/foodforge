@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wand2, RotateCcw, Sparkles } from "lucide-react";
+import { Wand2, RotateCcw, Sparkles, Shuffle } from "lucide-react";
 import { api, GenerateResponse, IngredientLite, Meta } from "../lib/api";
 import { usePersistent } from "../lib/store";
 import IngredientPicker, { PickerState } from "../components/IngredientPicker";
@@ -54,8 +54,23 @@ export default function Studio() {
     });
   };
 
+  const [pairs, setPairs] = useState<{ a: string; a_name: string; b: string; b_name: string; strength: number }[]>([]);
+  useEffect(() => { api.impossiblePairs().then((r) => setPairs(r.pairs)).catch(() => {}); }, []);
+  const [impossible, setImpossible] = useState<string | null>(null);
+
+  // one click: two ingredients that never meet in 57k recipes, but share aroma compounds
+  const inventImpossible = async () => {
+    if (!pairs.length) return;
+    const p = pairs[Math.floor(Math.random() * Math.min(8, pairs.length))];
+    const next = { ...EMPTY, creativity: 4, picker: { have: [], want: [p.a, p.b], avoid: [] } };
+    setForm(next); setBusy(true); setErr(null); setImpossible(`${p.a_name.split(" (")[0]} × ${p.b_name.split(" (")[0]}`);
+    try {
+      setRes(await api.generate({ want: [p.a, p.b], creativity: 4 }));
+    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+  };
+
   const generate = async () => {
-    setBusy(true); setErr(null);
+    setBusy(true); setErr(null); setImpossible(null);
     try {
       const r = await api.generate({
         have: form.picker.have, want: form.picker.want, avoid: form.picker.avoid, diets: form.diets, allergens: form.allergens,
@@ -192,7 +207,14 @@ export default function Studio() {
             <p className="eyebrow mb-4">Nothing invented yet</p>
             <h2 className="max-w-xl font-serif text-4xl font-light text-cream-50">Give FoodForge a few ingredients and a direction.</h2>
             <p className="mt-4 max-w-lg text-cream-400">It will traverse Relate for flavor, compound, texture and technique relationships, then return three scored inventions with the paths that justify them.</p>
-            <div className="mt-8 grid w-full max-w-2xl gap-2">
+            {pairs.length > 0 && (
+              <button type="button" onClick={inventImpossible}
+                className="mt-8 flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-saffron-400/40 bg-saffron-400/10 px-5 py-4 text-left hover:bg-saffron-400/15">
+                <Shuffle size={18} className="shrink-0 text-saffron-300" />
+                <span><b className="text-cream-50">Invent from an impossible pair</b>
+                  <span className="block text-[13px] text-cream-300">Two ingredients that never appear together in 57,691 recipes, yet share aroma compounds, like {pairs.slice(3, 5).map((p) => `${p.a_name.split(" (")[0].toLowerCase()} + ${p.b_name.split(" (")[0].toLowerCase()}`).join(" or ")}.</span></span>
+              </button>)}
+            <div className="mt-3 grid w-full max-w-2xl gap-2">
               {EXAMPLES.map((e) => (
                 <button key={e} type="button" onClick={() => parseText(e)} className="rounded-xl border hairline bg-coal-850 px-4 py-3 text-left text-sm text-cream-300 hover:border-saffron-400/40 hover:text-cream-50">“{e}”</button>
               ))}
@@ -209,7 +231,7 @@ export default function Studio() {
           <>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="eyebrow">Three inventions · {res.request.creativity && meta?.creativity_levels[res.request.creativity - 1]?.name}</p>
+                <p className="eyebrow">{impossible ? `Impossible pair · ${impossible} · never together in 57k recipes` : <>Three inventions · {res.request.creativity && meta?.creativity_levels[res.request.creativity - 1]?.name}</>}</p>
                 <h2 className="mt-1 font-serif text-3xl text-cream-50">From {res.dishes[0]?.ingredients.filter((i) => i.anchor).map((i) => i.name.toLowerCase()).join(", ") || "your ingredients"}</h2>
               </div>
               <div className="font-mono text-[11px] text-cream-400">{res.dishes[0]?.generator}</div>

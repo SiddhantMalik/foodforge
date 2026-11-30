@@ -51,7 +51,7 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 | **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
 | **Inspect the store** | `python backend/scripts/query.py --stats` or any Cypher query, opened `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (36 end-to-end tests on a freshly seeded store, including 12 golden requests). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (39 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
 ---
 
@@ -139,6 +139,7 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
   Candidates are ranked by noisy-or support across all paths that reach them.
 - **Hybrid retrieval (vectors + graph).** At seed time every ingredient gets a `profile` vector, built from its own edges: flavors, aromas, textures, compounds and culinary roles, weighted by edge strength. The vector is written back onto the node, and a Relate `VECTOR INDEX` (cosine) is built over it. `similar()` runs one Cypher statement. It calls `db.index.vector.queryNodes`, filters by diet and allergens on the node, and re-ranks with graph evidence: a documented `REPLACES` edge, and the traits both ingredients share. This powers "like cream but vegan" (→ coconut milk, a documented swap that shares sweet, rich and silky), the "or use your lime" swaps on shopping lists, vegan remixes when no curated swap exists, and the `similar_ingredients` MCP tool.
 - **Explanation.** `connect_pairs` runs one `UNWIND $pairs` query to find the strongest mechanistic and associative path between every ingredient pair in a dish. Those paths become P1…Pn, which the recipe writer must cite.
+- **Impossible pairs.** `/api/graph/impossible-pairs` finds ingredients with no `CO_OCCURS_WITH` or `PAIRS_WITH` edge (never together in 57,691 recipes) but a strong `SHARES_COMPOUND_WITH` edge. Examples: matcha + parmesan (L-theanine → umami), mango + matcha, parmesan + strawberry. One click in the studio invents dishes around such a pair.
 - **Remix.** Remixes re-run traversal under modified constraints:
   - Vegan swaps use `REPLACES` edges tagged with a diet.
   - Cuisine shifts re-weight `USED_IN_CUISINE`.
@@ -159,6 +160,8 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 | `graph_overview` | Node and relationship counts |
 | `find_ingredients` | Name → ingredient ids, with category and diet tags |
 | `similar_ingredients` | Substitutes by hybrid retrieval (vector index + graph evidence), filtered by diet and allergens |
+| `schema` | Labels, relationship patterns, property keys and indexes, read live from Relate |
+| `path_between` | The strongest paths between two ingredients, mechanistic first, even for pairs no recipe combines |
 | `pairings` | Known partners and partners discovered only through multi-hop paths, with evidence |
 | `explain_combination` | Compatibility and novelty scores for a set, plus the strongest path between each pair |
 | `invent_dishes` | The full invention pipeline from free text; every claim cites a path |
@@ -274,6 +277,7 @@ python scripts/seed_graph.py --reset           # rebuild the Relate graph
 | GET | `/api/dishes/{id}`, `/api/dishes/{id}/graph` | dish detail and reasoning subgraph |
 | POST | `/api/dishes/{id}/remix` | `{modifier, cuisine?}`, returns new dish, alternatives and path diff |
 | POST | `/api/compatibility` | score any ingredient set and show pair paths |
+| GET | `/api/graph/impossible-pairs` | never co-occur in recipes, yet share compounds |
 | GET | `/api/graph/similar/{id}?diets=&allergens=` | hybrid vector + graph substitutes |
 | GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
 | POST | `/api/dishes/{id}/rate` | `{rating: 1 or -1}`, written back as `RATED_TOGETHER` edges |

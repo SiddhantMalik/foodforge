@@ -37,3 +37,17 @@ async def test_invent_dishes_tool(tools):
     out = await call(tools, "invent_dishes", {"request": "mango and mushroom, Japanese", "count": 1})
     d = out["dishes"][0]
     assert d["ingredients"] and d["evidence_paths"] and d["why_it_works"]
+
+
+@pytest.mark.anyio
+async def test_schema_tool(tools):
+    out = await call(tools, "schema", {})
+    assert out["labels"]["Ingredient"] >= 100
+    assert any("HAS_FLAVOR" in r for r in out["relationships"])
+    assert any(i["name"] == "ingredient_profile" for i in out["indexes"])
+
+
+@pytest.mark.anyio
+async def test_path_between_unusual_pair(tools):
+    out = await call(tools, "path_between", {"a": "dark_chocolate", "b": "kimchi"})
+    assert out["connected"] and out["paths"]

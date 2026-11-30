@@ -106,6 +106,7 @@ export const api = {
       `/api/graph/node/${encodeURIComponent(id)}/neighborhood?limit=${limit}${types.length ? `&types=${types.join(",")}` : ""}`),
   node: (id: string) => req<{ node: GNode; degree: Record<string, number> }>(`/api/graph/node/${encodeURIComponent(id)}`),
   similar: (id: string, diets = "") => req<{ ingredient: string; similar: Similar[] }>(`/api/graph/similar/${encodeURIComponent(id)}?limit=8&diets=${diets}`),
+  impossiblePairs: () => req<{ pairs: { a: string; a_name: string; b: string; b_name: string; strength: number }[] }>("/api/graph/impossible-pairs?limit=12"),
   pairings: (id: string) => req<{ direct: any[]; discovered: any[]; pattern_counts: Record<string, number> }>(`/api/graph/pairings/${encodeURIComponent(id)}?limit=10`),
   referenceDishes: () => req<{ dishes: { id: string; name: string; ingredients: string[]; cuisines: string[] }[] }>("/api/graph/dishes"),
   compatibility: (ingredients: string[], cuisines: string[] = []) =>
