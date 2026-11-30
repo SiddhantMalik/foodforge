@@ -272,33 +272,100 @@ def name_dish(dish: dict) -> str:
     return " ".join(parts).replace("  ", " ")
 
 
-def template_recipe(dish: dict) -> dict:
-    ings = dish["ingredients"]
-    order = ["aromatic", "acid", "sauce", "base", "protein", "vegetable", "fat", "crunch", "dessert", "garnish"]
+def _clean(name: str) -> str:
+    """'Mushroom (cremini)' -> 'mushroom', 'Pumpkin / squash' -> 'pumpkin', 'Fresh chili' stays."""
+    return re.sub(r"\s*\(.*?\)", "", name).split(" / ")[0].strip().lower()
+
+
+RAW_STEP = {  # raw prep depends on the ingredient's job in the dish
+    "sauce": "Purée or finely dice {x} for the sauce.",
+    "acid": "Juice, zest or finely slice {x}; keep it for finishing.",
+    "garnish": "Pick, slice or tear {x} for garnish just before serving.",
+    "crunch": "Slice {x} thinly so it stays crisp.",
+    "vegetable": "Slice {x} into bite-size pieces.",
+    "protein": "Slice {x} thinly against the grain and keep it cold.",
+}
+SIMMER_TOGETHER = {"simmering", "braising", "poaching", "reduction"}
+SEASONING_CATS = {"spice", "salt", "sweetener", "condiment"}
+
+
+def _template_steps(ings: list[dict]) -> list[str]:
+    """A cook's order: start the slowest thing, build aromatics, cook mains, finish sauce, crunch, garnish.
+    Raw seasonings get no prep line, and things simmered together share one step."""
     steps = []
+    by = lambda pred: [i for i in ings if pred(i)]
+    names = lambda items: _and_list([_clean(i["name"]) for i in items])
+
+    base = by(lambda i: i["component"] == "base")
+    for i in base:
+        if i["technique"] in ("simmering", "steaming", "poaching"):
+            steps.append(f"Start the {_clean(i['name'])} first: rinse, then cook in salted water until just tender; keep warm.")
+        else:
+            steps.append(STEP.get(i["technique"], "Prepare {x}.").format(x=_clean(i["name"])))
+
+    slow = by(lambda i: i["component"] not in ("base",) and i["technique"] in
+              ("braising", "roasting", "confit", "smoking", "sous_vide", "baking", "marinating", "curing", "pickling"))
+    for i in slow:
+        steps.append(STEP[i["technique"]].format(x=_clean(i["name"])))
+
+    arom = by(lambda i: i["component"] == "aromatic" and i["technique"] != "raw")
+    raw_arom = by(lambda i: i["component"] == "aromatic" and i["technique"] == "raw")
+    if arom or raw_arom:
+        steps.append(f"Warm a little oil in a wide pan and cook {names(arom + raw_arom)} until fragrant, 1–2 min.")
+
+    quick_mains = by(lambda i: i["component"] in ("protein", "vegetable", "dessert") and i not in slow
+                     and i["technique"] not in SIMMER_TOGETHER and i["technique"] != "raw")
+    for tech in dict.fromkeys(i["technique"] for i in quick_mains):
+        steps.append(STEP.get(tech, "Cook {x}.").format(x=names([i for i in quick_mains if i["technique"] == tech])))
+
+    simmered = by(lambda i: i["component"] != "base" and i not in slow and i["technique"] in SIMMER_TOGETHER)
+    if simmered:
+        liquids = [i for i in simmered if i["component"] in ("sauce", "acid", "fat")]
+        solids = [i for i in simmered if i not in liquids]
+        if liquids and solids:
+            steps.append(f"Add {names(liquids)} to the pan with a splash of water, then {names(solids)}; "
+                         f"simmer gently for 8–12 min until it thickens and everything is tender.")
+        else:
+            steps.append(f"Add {names(simmered)} with a splash of water and simmer gently until saucy, 8–12 min.")
+
+    for i in by(lambda i: i["technique"] == "raw" and i["component"] in RAW_STEP
+                and i["category"] not in SEASONING_CATS and i not in raw_arom):
+        steps.append(RAW_STEP[i["component"]].format(x=_clean(i["name"])))
+
+    other = by(lambda i: i not in base + slow + arom + raw_arom + quick_mains + simmered and i["technique"] != "raw"
+               and i["technique"] not in SIMMER_TOGETHER)
+    for tech in dict.fromkeys(i["technique"] for i in other):
+        steps.append(STEP.get(tech, "Prepare {x}.").format(x=names([i for i in other if i["technique"] == tech])))
+
+    raw_sauce = by(lambda i: i["technique"] == "raw" and i["component"] in ("sauce", "acid", "fat"))
+    if raw_sauce:
+        together = " together" if len(raw_sauce) > 1 else ""
+        steps.append(f"Stir {names(raw_sauce)}{together} with a pinch of salt; taste and balance sweet, sour and salty.")
+    seasonings = by(lambda i: i["technique"] == "raw" and i["category"] in SEASONING_CATS)
+    steps.append(f"Season with salt{' and ' + names(seasonings) if seasonings else ''}; taste once more before plating.")
+    return steps
+
+
+def template_recipe(dish: dict) -> dict:
+    ings = [{**i, "category": i.get("category", "")} for i in dish["ingredients"]]
+    order = ["aromatic", "acid", "sauce", "base", "protein", "vegetable", "fat", "crunch", "dessert", "garnish"]
     comps = []
     for comp in order:
         group = [i for i in ings if i["component"] == comp]
-        if not group:
-            continue
         by_tech = {}
         for i in group:
             by_tech.setdefault(i["technique"], []).append(i)
         for tech, items in by_tech.items():
-            names = " and ".join(i["name"].lower() for i in items)
-            steps.append(STEP.get(tech, "Prepare {x}.").format(x=names))
-            comps.append({"component": comp, "name": f"{TECH_ADJ.get(tech, '').strip()} {names}".strip(),
+            nm = _and_list([_clean(i["name"]) for i in items])
+            comps.append({"component": comp, "name": f"{TECH_ADJ.get(tech, '').strip()} {nm}".strip(),
                           "ingredient_ids": [i["id"] for i in items], "technique": items[0]["technique_name"]})
-    sauce = [i["name"].lower() for i in ings if i["component"] in ("sauce", "acid", "fat")]
-    if sauce:
-        steps.append(f"Whisk together {', '.join(sauce)} with a pinch of salt; taste and balance sweet, sour and salty.")
-    steps.append("Season everything with salt; taste once more for balance before plating.")
-    base = [i["name"].lower() for i in ings if i["component"] == "base"]
-    mains = [i["name"].lower() for i in ings if i["component"] in ("protein", "vegetable", "dessert")]
-    crunch = [i["name"].lower() for i in ings if i["component"] in ("crunch", "garnish")]
-    plating = (f"Spread {' and '.join(base) or 'the sauce'} on a warm plate, arrange {' and '.join(mains)} on top, "
-               f"spoon the sauce around rather than over, and finish with {', '.join(crunch) or 'fresh herbs'} "
-               f"for height and contrast.")
+    steps = _template_steps(ings)
+    base = [_clean(i["name"]) for i in ings if i["component"] == "base"]
+    mains = [_clean(i["name"]) for i in ings if i["component"] in ("protein", "vegetable", "dessert")]
+    crunch = [_clean(i["name"]) for i in ings if i["component"] in ("crunch", "garnish")]
+    plating = (f"Spread {_and_list(base) if base else 'the sauce'} on a warm plate, arrange "
+               f"{_and_list(mains) if mains else 'the main elements'} on top, spoon the sauce around rather than over, "
+               f"and finish with {_and_list(crunch) if crunch else 'fresh herbs'} for height and contrast.")
     why = [{"text": f"{p['label']}: {p['text']}." + (" (hypothesis)" if set(p['evidence']) & {'hypothesis', 'derived'}
                                                       else ""), "path_ids": [p["id"]]}
            for p in dish["paths"][:5]]
