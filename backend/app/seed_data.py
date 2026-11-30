@@ -992,6 +992,8 @@ def build_seed_graph() -> dict:
                 edges.append(_edge(f"dish:{did}", "SERVED_WITH", target, 0.8, 0.85, "culinary"))
 
     _add_dataset_layer(nodes, edges)
+    from .extended_layer import add_extended_layer
+    add_extended_layer(nodes, edges)
 
     # sanity: drop edges pointing at unknown nodes, loudly
     missing = [(e["s"], e["t"]) for e in edges if e["s"] not in nodes or e["t"] not in nodes]

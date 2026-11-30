@@ -45,8 +45,8 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 |---|---|
 | **What it does** | Turns "I have mango, mushrooms and paneer" into new dishes whose every claim cites a path in a food knowledge graph. |
 | **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
-| **Why that mode** | The whole graph (433 nodes, ~9.3k relationships) is small, read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in under a second, with no server to run. Saved dishes are written back into the same file. |
-| **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes (Ahn et al. 2011). Every edge carries strength, confidence and an evidence tier. |
+| **Why that mode** | The whole graph (1,567 nodes, ~31k relationships) is read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Saved dishes are written back into the same file. |
+| **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 139 hand-curated ingredients and 147 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
 | **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
@@ -195,6 +195,7 @@ Relate allows one writer per store, so stop the web API before using stdio on th
 | Exact node and edge list loaded into Relate | `backend/data/seed_graph.json` |
 | Curated ontology tables | `backend/app/seed_data.py` |
 | Derived Ahn et al. 2011 layer (co-occurrence, shared compounds) | `backend/data/datasets/ahn2011_derived.json` |
+| Extended Ahn et al. layer (147 more ingredients, 987 molecules, region stats) | `backend/data/datasets/ahn2011_extended.json`, loaded by `backend/app/extended_layer.py` |
 
 Try these on the snapshot:
 
@@ -204,18 +205,23 @@ cd backend
 python scripts/query.py --db data/snapshot/foodforge.rl "MATCH p=(:Ingredient {id:'ing:mango'})-[:HAS_FLAVOR]->(:Flavor)-[:BALANCES]-(:Flavor)<-[:HAS_FLAVOR]-(:Ingredient {id:'ing:mushroom'}) RETURN [n IN nodes(p) | n.name] AS path LIMIT 3"
 # vector search: what plays the role of fish sauce?
 python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient {id:'ing:fish_sauce'}) CALL db.index.vector.queryNodes('ingredient_profile', 5, a.profile) YIELD node, score RETURN node.name AS name, score"
+# imported ingredients: where their inferred flavors came from
+python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (i:Ingredient {curated:false})-[r:HAS_FLAVOR]->(f) RETURN i.name, f.name, r.strength, i.derived_from LIMIT 5"
+# the molecules cheddar and parmesan share
+python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (:Ingredient {id:'ing:cheddar_cheese'})-[:CONTAINS_MOLECULE]->(m:Molecule)<-[:CONTAINS_MOLECULE]-(:Ingredient {id:'ing:parmesan'}) RETURN m.name LIMIT 10"
 # pairs no recipe combines, but chemistry does
 python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) WHERE a.id < b.id AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) RETURN a.name, b.name, s.strength ORDER BY s.strength DESC LIMIT 5"
 ```
 
 ## Graph ontology
 
-**Nodes (433, plus saved creations):**
+**Nodes (1,567, plus saved creations):**
 
 | Label | Count |
 |---|---|
-| Ingredient | 139 |
-| Compound | 70 |
+| Molecule (dataset flavor compounds) | 987 |
+| Ingredient | 286 (139 curated, 147 imported) |
+| Compound (curated, with flavor links) | 70 |
 | Dish (reference) | 42 |
 | Flavor | 40 |
 | Role | 33 |
@@ -227,7 +233,7 @@ python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s
 | Diet | 7 |
 | Creation | saved dishes |
 
-**Relationships (~9,300):** `PAIRS_WITH`, `CO_OCCURS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+**Relationships (~31,000):** `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (9.3k), `PAIRS_WITH`, `CO_OCCURS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
 
 Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
 
@@ -282,9 +288,10 @@ Rejected candidates and the reasons are shown in the trace.
 - **Ahn et al. 2011, "Flavor network and the principles of food pairing".** Published in *Sci. Rep.* 1:196, doi:10.1038/srep00196. The data, 56k recipes (57,691 in the dataset) and an ingredient–compound table, comes from [Zenodo 11449658](https://zenodo.org/records/11449658) under **CC BY 4.0**.
   - `backend/scripts/import_datasets.py` downloads it and maps 103 FoodForge ingredients to dataset names. Some mappings are approximate (e.g. paneer → cottage cheese), and those are flagged on the node.
   - It writes `backend/data/datasets/ahn2011_derived.json`, which is committed so seeding works offline. That file holds per-ingredient recipe prevalence, `CO_OCCURS_WITH` edges (count, lift, shared compounds) and the top-10 `SHARES_COMPOUND_WITH` edges by Jaccard.
+  - `--extended` also builds the extended layer from the paper's supplementary files (fetched from a public GitHub mirror when Zenodo is unreachable). It adds every dataset ingredient used in at least 25 recipes that FoodForge has not curated (147 after dropping generic entries like "fruit" or "meat"), with region over-representation mapped to cuisines, `CO_OCCURS_WITH` edges (top 30 per ingredient), `SHARES_COMPOUND_WITH` edges and `CONTAINS_MOLECULE` edges. Imported ingredients get `curated: false`. Their flavors are inferred from the five curated ingredients sharing the most molecules, blended with a category prior, and tagged `evidence: derived`. Their roles and techniques are category defaults. Their allergens are a keyword heuristic, so they carry `allergens_verified: false` and no allergen-free diet tags: under any allergy or allergen diet filter they are excluded from inventions and substitutions. Spirits and rare items stay in the graph but are never added to a dish (`invent_ok: false`).
 
 ```bash
-python scripts/import_datasets.py              # re-download and re-derive (optional)
+python scripts/import_datasets.py --extended   # re-download and re-derive (optional)
 python scripts/seed_graph.py --reset           # rebuild the Relate graph
 ```
 
@@ -334,8 +341,9 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 
 ## Known limitations
 
-- **Graph size.** 139 ingredients and 433 nodes. Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
+- **Graph size.** 286 ingredients, of which 147 are imported with inferred attributes (see Data sources). Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
 - **Approximate dataset mappings.** Some Ahn et al. names map loosely, for example paneer to cottage cheese. Those nodes are flagged.
+- **Imported ingredients are inferred, not curated.** The 147 dataset ingredients have real recipe and molecule data, but their flavors, roles and techniques are inferred, and their allergen data is unverified. They are labelled in the explorer and excluded whenever an allergy filter is on.
 - **Heuristic scores.** Compatibility, novelty and time estimates are FoodForge heuristics, not validated food science. Time is estimated as the longest technique, plus prep per element.
 - **Template writer.** Without an LLM key, the method is assembled from technique templates. It is correct but plain. With Gemini, the prose is better and still validated against the graph.
 - **Single writer.** Relate allows one writer per store, so the stdio MCP server and the web API can't share one `.rl` file at the same time. The hosted `/mcp/` endpoint shares the API's connection instead.

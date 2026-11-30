@@ -6,6 +6,7 @@ from .ontology import DIETS
 MIN_COMPATIBILITY = 0.42
 MIN_GRAPH_STRENGTH = 0.22
 MIN_FLAVOR = 0.25
+ALLERGEN_DIETS = {"gluten_free", "dairy_free", "nut_free", "egg_free"}
 
 
 def ingredient_allowed(props: dict, constraints: dict) -> tuple[bool, str]:
@@ -15,6 +16,10 @@ def ingredient_allowed(props: dict, constraints: dict) -> tuple[bool, str]:
     for d in constraints.get("diets", []):
         if d in DIETS and d not in props.get("diets", []):
             return False, f"{props['name']} is not {DIETS[d].lower()}"
+    # dataset-imported ingredients have heuristic allergen data: never trust it under an allergy filter
+    if props.get("allergens_verified") is False and (
+            constraints.get("allergens") or set(constraints.get("diets", [])) & ALLERGEN_DIETS):
+        return False, f"{props['name']} has unverified allergen data"
     bad = set(constraints.get("allergens", [])) & set(props.get("allergens", []))
     if bad:
         return False, f"{props['name']} contains allergen {', '.join(sorted(bad))}"

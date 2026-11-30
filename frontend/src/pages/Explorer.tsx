@@ -203,6 +203,7 @@ export default function Explorer() {
                   <span className="font-mono text-[11px] text-forest-300">{Math.round(x.similarity * 100)}%</span>
                 </div>
                 <div className="mt-1 text-[11.5px] text-cream-400">{x.documented_swap && <span className="text-saffron-300">documented swap · </span>}
+                  {x.curated === false && <span className="text-cream-500">dataset · </span>}
                   {x.shared_traits.length ? `shares ${x.shared_traits.join(", ").toLowerCase()}` : x.category}</div>
               </button>))}
           </div>
@@ -245,9 +246,12 @@ function PairList({ title, sub, items, onPath, onGo, active, accent }: {
 }
 
 function Props({ n }: { n: GNode }) {
-  const keys = ["category", "description", "aroma", "season", "compound_class", "region", "difficulty", "commonness", "recipe_count", "recipe_prevalence", "dataset_compound_count", "allergens", "diets", "kind"];
+  const keys = ["source", "category", "description", "aroma", "season", "compound_class", "region", "difficulty", "commonness", "recipe_count", "recipe_prevalence", "dataset_compound_count", "allergens", "diets", "derived_from", "cas", "kind"];
   return (
     <dl className="mt-3 space-y-1 text-[12px]">
+      {n.curated === false && <p className="rounded-md border border-saffron-500/40 px-2 py-1 text-[11.5px] text-saffron-300">
+        Imported from the Ahn et al. flavor-network dataset. Flavors and roles are inferred from molecule-similar curated
+        ingredients; allergens are unverified, so it is excluded whenever an allergy filter is on.</p>}
       {keys.filter((k) => n[k] != null && n[k] !== "" && !(Array.isArray(n[k]) && !n[k].length)).map((k) => (
         <div key={k} className="flex gap-2"><dt className="w-24 shrink-0 text-cream-400">{k.replace(/_/g, " ")}</dt>
           <dd className="text-cream-200">{Array.isArray(n[k]) ? n[k].join(", ").replace(/_/g, " ") : String(n[k])}</dd></div>

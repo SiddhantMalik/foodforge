@@ -14,6 +14,12 @@ is reproducible offline):
 Usage:
     python scripts/import_datasets.py                 # downloads into data/raw/
     python scripts/import_datasets.py --from-dir PATH # use an already-extracted copy
+    python scripts/import_datasets.py --extended      # + the extended layer (all common dataset ingredients)
+
+The extended layer (data/datasets/ahn2011_extended.json) adds every dataset ingredient used in at least
+EXT_MIN_RECIPES recipes that FoodForge has not curated, plus the 1,107 flavor compounds. It reads the
+paper's supplementary files (srep00196-s3.csv: 56,498 recipes with region; ingr_info / comp_info /
+ingr_comp .tsv), fetched from Zenodo or, if that is unreachable, a public GitHub mirror of the same files.
 """
 from __future__ import annotations
 
@@ -84,6 +90,99 @@ MAPPING: dict[str, tuple[list[str], bool]] = {
     "dark_chocolate": (["cocoa"], True), "coffee": (["coffee"], False),
     "matcha": (["green_tea"], True),
 }
+
+
+MIRROR = "https://raw.githubusercontent.com/lingcheng99/Flavor-Network/master/data/"
+MIRROR_FILES = ["srep00196-s3.csv", "ingr_info.tsv", "comp_info.tsv", "ingr_comp.tsv"]
+EXT_DIR = ROOT / "data" / "raw" / "ahn2011_supplementary"
+EXT_OUT = ROOT / "data" / "datasets" / "ahn2011_extended.json"
+EXT_MIN_RECIPES = 25
+
+# Ahn region -> FoodForge cuisines it informs
+REGION_CUISINES = {
+    "SouthAsian": ["indian"], "EastAsian": ["chinese", "japanese", "korean"],
+    "SoutheastAsian": ["thai", "vietnamese", "indonesian"], "LatinAmerican": ["mexican", "latin_american"],
+    "MiddleEastern": ["levantine", "persian", "turkish"], "SouthernEuropean": ["italian", "mediterranean", "spanish", "greek"],
+    "WesternEuropean": ["french"], "NorthernEuropean": ["nordic"], "African": ["north_african"],
+    "EasternEuropean": [], "NorthAmerican": [],
+}
+
+
+def fetch_supplementary(dest: Path) -> Path:
+    """The paper's supplementary files, from a GitHub mirror (Zenodo serves them zipped)."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in MIRROR_FILES:
+        if not (dest / f).exists():
+            print(f"Downloading {MIRROR}{f} ...")
+            with urllib.request.urlopen(MIRROR + f, timeout=60) as r:
+                (dest / f).write_bytes(r.read())
+    return dest
+
+
+def derive_extended(src: Path) -> dict:
+    curated_names = {n for names, _ in MAPPING.values() for n in names}
+    ingr = {r[0]: (r[1], r[2]) for r in _tsv(src / "ingr_info.tsv") if len(r) >= 3}
+    comp = {r[0]: (r[1], r[2] if len(r) > 2 else "") for r in _tsv(src / "comp_info.tsv") if len(r) >= 2}
+    by_name = {name: (iid, cat) for iid, (name, cat) in ingr.items()}
+    mols = defaultdict(set)
+    for r in _tsv(src / "ingr_comp.tsv"):
+        if len(r) >= 2 and r[0] in ingr and ingr[r[0]][0] != "farnesol":
+            mols[ingr[r[0]][0]].add(r[1])
+
+    recipes = []
+    for line in (src / "srep00196-s3.csv").read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split(",") if p.strip()]
+        if len(parts) >= 2:
+            recipes.append((parts[0], sorted(set(parts[1:]))))
+    n = len(recipes)
+    freq, region_freq, region_total = Counter(), defaultdict(Counter), Counter()
+    for reg, ings in recipes:
+        region_total[reg] += 1
+        for i in ings:
+            freq[i] += 1
+            region_freq[i][reg] += 1
+
+    new = sorted(i for i, c in freq.items() if c >= EXT_MIN_RECIPES and i not in curated_names and i in by_name)
+    # every dataset name FoodForge knows (curated mappings + new), for co-occurrence and compounds
+    known = set(new) | (curated_names & set(freq))
+    pair = Counter()
+    for _, ings in recipes:
+        ks = [i for i in ings if i in known]
+        for a, b in combinations(ks, 2):
+            if a in new or b in new:
+                pair[(a, b)] += 1
+
+    ingredients = {}
+    for name in new:
+        regions = {}
+        for reg, c in region_freq[name].items():
+            share, base = c / freq[name], region_total[reg] / n
+            if c >= 8 and share >= 1.5 * base:
+                regions[reg] = round(share / base, 2)
+        ingredients[name] = {"dataset_id": by_name[name][0], "dataset_category": by_name[name][1],
+                             "recipe_count": freq[name], "recipe_prevalence": round(freq[name] / n, 6),
+                             "regions": regions, "molecules": sorted(mols.get(name, ()), key=int)}
+    curated_molecules = {name: sorted(mols.get(name, ()), key=int) for name in sorted(curated_names) if mols.get(name)}
+
+    cooc = []
+    for (a, b), c in pair.items():
+        if c < 5:
+            continue
+        lift = (c / n) / ((freq[a] / n) * (freq[b] / n))
+        cooc.append({"a": a, "b": b, "count": c, "lift": round(lift, 3),
+                     "shared_compounds": len(mols.get(a, set()) & mols.get(b, set()))})
+    used = set().union(*(set(v["molecules"]) for v in ingredients.values()), *(set(v) for v in curated_molecules.values()))
+    return {
+        "source": "Ahn, Ahnert, Bagrow & Barabási (2011) Flavor network and the principles of food pairing. "
+                  "Sci. Rep. 1:196, supplementary data (CC BY 4.0)",
+        "license": "CC BY 4.0", "n_recipes": n, "min_recipes": EXT_MIN_RECIPES,
+        "ingredients": ingredients, "curated_molecules": curated_molecules,
+        "molecules": {m: {"name": comp[m][0], "cas": comp[m][1]} for m in sorted(used, key=int) if m in comp},
+        "cooccurrence": sorted(cooc, key=lambda p: -p["count"]),
+        "region_cuisines": REGION_CUISINES,
+    }
 
 
 def fetch(dest: Path) -> Path:
@@ -193,7 +292,18 @@ def derive(src: Path) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from-dir", type=Path, help="already-extracted dataset directory")
+    ap.add_argument("--extended", action="store_true", help="also build the extended layer")
+    ap.add_argument("--extended-only", action="store_true", help="only build the extended layer")
+    ap.add_argument("--supplementary-dir", type=Path, help="directory with srep00196-s3.csv and the .tsv files")
     args = ap.parse_args()
+    if args.extended or args.extended_only:
+        ext = derive_extended(args.supplementary_dir or fetch_supplementary(EXT_DIR))
+        EXT_OUT.parent.mkdir(parents=True, exist_ok=True)
+        EXT_OUT.write_text(json.dumps(ext, separators=(",", ":")))
+        print(f"extended: recipes={ext['n_recipes']} new_ingredients={len(ext['ingredients'])} "
+              f"molecules={len(ext['molecules'])} cooccurrence_pairs={len(ext['cooccurrence'])}")
+        if args.extended_only:
+            return
     src = args.from_dir or fetch(RAW)
     data = derive(src)
     OUT.parent.mkdir(parents=True, exist_ok=True)

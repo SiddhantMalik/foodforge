@@ -78,7 +78,7 @@ export default function Landing() {
       <section className="border-y hairline bg-coal-950">
         <div className="mx-auto grid max-w-[1300px] grid-cols-2 gap-px px-6 md:grid-cols-5">
           {[
-            [fmt(stats?.nodes?.Ingredient), "ingredients"], [fmt(stats?.nodes?.Compound), "aroma & taste compounds"],
+            [fmt(stats?.nodes?.Ingredient), "ingredients"], [fmt((stats?.nodes?.Compound ?? 0) + (stats?.nodes?.Molecule ?? 0)), "flavor compounds & molecules"],
             [fmt(stats?.total_relationships), "typed relationships"], ["57,691", "recipes analysed (Ahn et al.)"],
             [fmt(stats?.nodes?.Technique), "techniques"],
           ].map(([v, l]) => (

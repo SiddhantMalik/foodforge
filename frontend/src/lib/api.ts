@@ -18,7 +18,7 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export type NodeKind =
-  | "Ingredient" | "Flavor" | "Texture" | "Technique" | "Cuisine" | "Compound" | "Component"
+  | "Ingredient" | "Flavor" | "Texture" | "Technique" | "Cuisine" | "Compound" | "Molecule" | "Component"
   | "Role" | "Diet" | "Dish" | "Creation" | "Equipment" | "Entity";
 
 export interface GNode { id: string; name: string; kind: NodeKind; anchor?: boolean; component?: string; [k: string]: any }
@@ -57,7 +57,7 @@ export interface Dish {
   staples?: string[]; rating?: number;
   feedback?: { score: number; pairs: number; liked: [string, string, number][]; disliked: [string, string, number][] };
 }
-export interface Similar { id: string; name: string; category: string; similarity: number; documented_swap: boolean; shared_traits: string[]; rank: number }
+export interface Similar { id: string; name: string; category: string; curated?: boolean; similarity: number; documented_swap: boolean; shared_traits: string[]; rank: number }
 export interface TraceStep { step: string; ms: number; [k: string]: any }
 export interface GenerateResponse {
   request: any; dishes: Dish[]; rejected: { ingredients: string[]; compatibility: number; novelty: number; reasons: string[] }[];

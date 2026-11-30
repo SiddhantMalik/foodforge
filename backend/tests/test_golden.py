@@ -75,9 +75,9 @@ def test_golden_request(client, results, text, limit, allergens, cuisine, mine):
 
 
 def test_unrecognised_ingredients_are_reported(client):
-    r = client.post("/api/generate", json={"text": "tofu, broccoli, chiken and garlic"}).json()
+    r = client.post("/api/generate", json={"text": "tofu, dragonfruit, chiken and garlic"}).json()
     texts = {u["text"]: u["did_you_mean"] for u in r["unrecognised"]}
-    assert "broccoli" in texts and texts.get("chiken") == "ing:chicken"
+    assert "dragonfruit" in texts and texts.get("chiken") == "ing:chicken"
 
 
 def test_impossible_time_limit_says_so(client):

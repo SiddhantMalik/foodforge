@@ -136,6 +136,7 @@ class GraphService:
     PROFILE_BLOCKS = (  # relationship -> (target label, weight of that block in the vector)
         ("HAS_FLAVOR", "Flavor", 1.0), ("HAS_AROMA", "Flavor", 0.8), ("HAS_TEXTURE", "Texture", 0.5),
         ("CONTAINS_COMPOUND", "Compound", 0.6), ("HAS_CULINARY_ROLE", "Role", 0.4),
+        ("CONTAINS_MOLECULE", "Molecule", 0.35),
     )
 
     def build_profiles(self) -> dict:

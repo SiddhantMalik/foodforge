@@ -20,8 +20,10 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 INSTRUCTIONS = """FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
-Nodes: Ingredient, Flavor, Compound, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
-Ids are prefixed: ing:mango, fla:sour, cmp:..., cui:indian, tech:..., tex:...
+Nodes: Ingredient, Flavor, Compound, Molecule, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation.
+Ids are prefixed: ing:mango, fla:sour, cpd:..., mol:..., cui:indian, tec:..., tex:...
+Ingredients with curated=false were imported from the Ahn et al. (2011) flavor network: their flavors and roles are
+inferred (evidence 'derived') and their allergens are unverified (allergens_verified=false), so say so when you cite them.
 Call schema first if you will write Cypher. Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids, similar_ingredients for substitutes,
 pairings to see known and graph-discovered partners, explain_combination to score a set of ingredients
 with the paths that connect them, invent_dishes to run the full invention pipeline, and cypher for
@@ -84,7 +86,8 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
             "property_keys": [r["propertyKey"] for r in gs.query("CALL db.propertyKeys() YIELD propertyKey RETURN propertyKey")],
             "indexes": [{k: i[k] for k in ("name", "type", "labelsOrTypes", "properties")}
                         for i in gs.query("SHOW INDEXES") if i["type"] != "LOOKUP"],
-            "conventions": "Every node also has label Entity and a unique `id` (ing:, fla:, cmp:, tex:, tec:, cui:). "
+            "conventions": "Every node also has label Entity and a unique `id` (ing:, fla:, cpd:, mol:, tex:, tec:, cui:). "
+                           "Molecule nodes are the dataset's 1,107-compound flavor table, linked by CONTAINS_MOLECULE. "
                            "Edges carry strength, confidence, evidence (documented|dataset|culinary|principle|derived|"
                            "hypothesis|user), source, notes, provenance. Ingredient.profile is a vector (index "
                            "ingredient_profile) for db.index.vector.queryNodes.",

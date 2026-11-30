@@ -10,6 +10,7 @@ export const KIND_STYLE: Record<string, { color: string; bg: string; label: stri
   Technique: { color: "#e8a283", bg: "#3b2116", label: "Technique" },
   Cuisine: { color: "#c3aed3", bg: "#2b2234", label: "Cuisine" },
   Compound: { color: "#7cc9c2", bg: "#14302e", label: "Compound" },
+  Molecule: { color: "#5fa8a2", bg: "#10282a", label: "Flavor molecule (dataset)" },
   Component: { color: "#b8aa8f", bg: "#23201a", label: "Dish component" },
   Role: { color: "#9c9381", bg: "#23201a", label: "Culinary role" },
   Diet: { color: "#9c9381", bg: "#23201a", label: "Diet" },

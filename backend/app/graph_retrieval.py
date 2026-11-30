@@ -285,11 +285,12 @@ class GraphRetriever:
         "CALL db.index.vector.queryNodes('ingredient_profile', $k, a.profile) YIELD node AS b, score "
         "WITH a, b, score WHERE b <> a "
         "AND all(d IN $diets WHERE d IN b.diets) AND none(x IN $allergens WHERE x IN b.allergens) "
+        "AND (size($allergens) = 0 OR coalesce(b.allergens_verified, true)) "
         "AND (size($among) = 0 OR b.id IN $among) "
         "OPTIONAL MATCH (a)-[rep:REPLACES]-(b) "
         "OPTIONAL MATCH (a)-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]->(f)<-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]-(b) "
         "WITH b, score, count(DISTINCT rep) > 0 AS swap, collect(DISTINCT f.name) AS shared "
-        "RETURN b.id AS id, b.name AS name, b.category AS category, score AS similarity, swap AS documented_swap, "
+        "RETURN b.id AS id, b.name AS name, b.category AS category, coalesce(b.curated, true) AS curated, score AS similarity, swap AS documented_swap, "
         "shared[..5] AS shared_traits, score + CASE WHEN swap THEN 0.15 ELSE 0 END + 0.02 * size(shared) AS rank "
         "ORDER BY rank DESC LIMIT $limit"
     )
@@ -300,7 +301,7 @@ class GraphRetriever:
         by diet and allergens and re-ranked with graph evidence: a documented REPLACES edge and the
         flavors, aromas and textures the two share. Answers "what is like X, but vegan?"."""
         rows = self.gs.query(self.SIMILAR, {
-            "id": ingredient, "k": 60 if among else 30, "limit": limit, "diets": diets or [],
+            "id": ingredient, "k": 120 if among else 60, "limit": limit, "diets": diets or [],
             "allergens": allergens or [], "among": among or []}, tag="hybrid:similar")
         for r in rows:
             r["similarity"] = round(r["similarity"], 3)
@@ -308,7 +309,9 @@ class GraphRetriever:
         return rows
 
     def neighborhood(self, node_id: str, rel_types: list[str] | None = None, limit: int = 40) -> dict:
-        rel_filter = "AND type(r) IN $types" if rel_types else "AND NOT type(r) IN ['CO_OCCURS_WITH','HAS_DIETARY_PROPERTY']"
+        # by default hide the bulky edges (recipe co-occurrence, diets, the ~50 dataset molecules per ingredient)
+        hidden = "'CO_OCCURS_WITH','HAS_DIETARY_PROPERTY'" + ("" if node_id.startswith("mol:") else ",'CONTAINS_MOLECULE'")
+        rel_filter = "AND type(r) IN $types" if rel_types else f"AND NOT type(r) IN [{hidden}]"
         rows = self.gs.query(
             f"MATCH (a:Entity {{id: $id}})-[r]-(b:Entity) WHERE true {rel_filter} "
             "RETURN properties(b) AS b, labels(b) AS lb, type(r) AS t, properties(r) AS p, startNode(r).id AS s "

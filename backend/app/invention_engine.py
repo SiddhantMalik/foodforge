@@ -102,6 +102,8 @@ class InventionEngine:
             p = ctx["ingredients"].get(c)
             if not p:
                 continue
+            if p.get("invent_ok") is False and c not in (prefer or []):
+                continue  # dataset-only entries (spirits, rare items) stay in the graph, not on the plate
             ok, why = ingredient_allowed(p, req)
             if ok:
                 allowed.append(c)
