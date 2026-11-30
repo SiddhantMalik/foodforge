@@ -42,6 +42,32 @@ CREATIVITY_WORDS = [
 DIET_WORDS = {"vegan": "vegan", "vegetarian": "vegetarian", "veggie": "vegetarian", "pescatarian": "pescatarian",
               "gluten-free": "gluten_free", "gluten free": "gluten_free", "dairy-free": "dairy_free",
               "dairy free": "dairy_free", "nut-free": "nut_free", "nut free": "nut_free", "egg-free": "egg_free"}
+ALLERGEN_WORDS = {
+    "nut": ["tree_nut", "peanut"], "nuts": ["tree_nut", "peanut"], "tree nut": ["tree_nut"], "tree nuts": ["tree_nut"],
+    "peanut": ["peanut"], "peanuts": ["peanut"], "dairy": ["dairy"], "lactose": ["dairy"], "milk": ["dairy"],
+    "egg": ["egg"], "eggs": ["egg"], "gluten": ["gluten"], "wheat": ["gluten"], "celiac": ["gluten"],
+    "coeliac": ["gluten"], "soy": ["soy"], "soya": ["soy"], "sesame": ["sesame"], "fish": ["fish"],
+    "shellfish": ["shellfish"], "seafood": ["fish", "shellfish"], "mustard": ["mustard"],
+}
+_ALLERGEN_ALT = "|".join(sorted((re.escape(k) for k in ALLERGEN_WORDS), key=len, reverse=True))
+ALLERGY_PATTERNS = [
+    rf"(?<![a-z])({_ALLERGEN_ALT})[\s-]*(?:allerg(?:y|ies|ic)|intoleran(?:t|ce))",
+    rf"allergic to (?:all |any )?({_ALLERGEN_ALT})(?![a-z])",
+    rf"(?<![a-z])({_ALLERGEN_ALT})[\s-]free(?![a-z])",
+    rf"(?:no|without|avoid|avoiding|zero) ({_ALLERGEN_ALT})(?![a-z])",
+    r"(celiac|coeliac)",
+]
+# words that are part of a request but not ingredients (so they are not reported as unrecognised)
+STOPWORDS = set("""i im i'm ive i've have got some a an the and or with my me we our want would like make
+cook cooking need something dish dishes meal recipe recipes for in of to that is are it this please can
+you using use left leftover leftovers fridge pantry also plus just only under less than within about
+around minute minutes min mins hour hours hr quick easy simple fast something inspired style styled
+flavour flavor flavors flavours taste tasty dinner lunch breakfast brunch dessert snack starter main
+appetizer tonight today allergy allergic allergies intolerant intolerance free no without avoid not
+hate creative fun twist bold unusual experimental wild crazy classic familiar traditional comfort
+restaurant quality fine dining impressive chef weeknight healthy light spicy sweet sour savory savoury
+crunchy creamy fresh new some few bit lot lots food foods idea ideas people person kids family
+guests guest serve serves serving servings party night week anything everything stuff things""".split())
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
 
 
@@ -126,6 +152,13 @@ class IngredientService:
                 if name in m.group(1) and iid not in avoid:
                     avoid.append(iid)
         found = [f for f in found if f not in avoid]
+        allergens = []
+        for pat in ALLERGY_PATTERNS:
+            for m in re.finditer(pat, t):
+                for a in ALLERGEN_WORDS.get(m.group(1), ["gluten"] if m.group(1) in ("celiac", "coeliac") else []):
+                    if a not in allergens:
+                        allergens.append(a)
+        unrecognised = self._unrecognised(consumed, names)
         cuisines = [v for k, v in CUISINE_WORDS.items() if re.search(r"(?<![a-z])" + re.escape(k), t)]
         diets = sorted({v for k, v in DIET_WORDS.items() if k in t})
         creativity = None
@@ -137,12 +170,42 @@ class IngredientService:
         difficulty = "advanced" if any(w in t for w in ["restaurant", "fine dining", "impressive", "chef"]) else \
             "easy" if any(w in t for w in ["easy", "quick", "weeknight", "simple"]) else None
         mins = None
-        m = re.search(r"(\d+)\s*(?:min|minutes)", t)
+        m = re.search(r"(\d+)\s*(?:min|mins|minute|minutes)(?![a-z])", t)
         if m:
             mins = int(m.group(1))
-        return {"ingredients": found, "avoid": avoid, "cuisines": sorted(set(cuisines)), "diets": diets,
+        m = re.search(r"(\d+(?:\.\d+)?|an?|one)\s*(?:hour|hours|hr|hrs)(?![a-z])", t)
+        if m and not mins:
+            mins = int(60 * (1 if m.group(1) in ("a", "an", "one") else float(m.group(1))))
+        if "half an hour" in t or "half hour" in t:
+            mins = 30
+        return {"ingredients": found, "avoid": avoid, "allergens": allergens, "unrecognised": unrecognised, "cuisines": sorted(set(cuisines)), "diets": diets,
                 "creativity": creativity, "meal_type": meal, "difficulty": difficulty, "max_minutes": mins,
                 "restaurant_quality": "restaurant" in t}
+
+    def _unrecognised(self, leftover: str, names: list[tuple[str, str]]) -> list[dict]:
+        """Words left after matching that look like ingredients the graph doesn't know.
+
+        Returned with the closest graph ingredient, if any, so the UI can say "did you mean ...?"
+        instead of silently dropping them."""
+        import difflib
+        words = set(CUISINE_WORDS) | set(DIET_WORDS) | set(MEALS) | set(ALLERGEN_WORDS)
+        for _, ws in CREATIVITY_WORDS:
+            words |= set(ws)
+        known = {n for n, _ in names}
+        out, seen = [], set()
+        for seg in re.split(r"[,;.:!?()/]| and | or | with | plus |&|\n", leftover):
+            toks = [w for w in re.findall(r"[a-z][a-z'-]*", seg)
+                    if w not in STOPWORDS and w not in words and not w.endswith("-inspired") and len(w) > 2]
+            if not toks or len(toks) > 3:
+                continue
+            phrase = " ".join(toks)
+            if phrase in seen or phrase in known:
+                continue
+            seen.add(phrase)
+            close = difflib.get_close_matches(phrase, list(known), n=1, cutoff=0.78)
+            sugg = next((iid for n, iid in names if close and n == close[0]), None)
+            out.append({"text": phrase, "did_you_mean": sugg})
+        return out[:8]
 
     # ------------------------------------------------------------------ meta
     def meta(self) -> dict:

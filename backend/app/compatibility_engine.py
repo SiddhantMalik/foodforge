@@ -229,14 +229,19 @@ def _equipment_ok(tech: dict, equipment: list[str] | None) -> bool:
 
 
 def estimate_minutes(dish: dict, tables: dict) -> int:
-    """Steps run in parallel: the longest active technique, plus 3 min prep per ingredient.
+    """Steps run in parallel: the longest technique, plus prep (3 min for a main element, 1 min for a
+    garnish, seasoning or other quick addition), plus 3 min for each extra technique that takes real time.
 
     Fermentation is assumed to use store-bought fermented products, so it adds no time.
     """
     tinfo = tables["techniques"]
-    times = [tinfo[t]["minutes"] for t in set(dish["techniques"].values()) if t != "fermentation"]
-    longest = max(times, default=15)
-    return int(longest + 3 * len(dish["ingredients"]) + 4 * max(0, len(set(dish["techniques"].values())) - 2))
+    techs = {t for t in dish["techniques"].values() if t != "fermentation"}
+    longest = max((tinfo[t]["minutes"] for t in techs), default=10)
+    comps = dish.get("components") or {}
+    prep = sum(3 if comps.get(i, "protein") in ("protein", "vegetable", "base", "dessert", "sauce") else 1
+               for i in dish["ingredients"])
+    slow_extra = max(0, sum(1 for t in techs if tinfo[t]["minutes"] > 10) - 1)
+    return int(longest + prep + 3 * slow_extra)
 
 
 def difficulty_label(level: int) -> str:

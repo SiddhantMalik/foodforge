@@ -33,7 +33,12 @@ export default function DishCard({ dish, index = 0 }: { dish: Dish; index?: numb
             <div className="font-mono text-[11px] leading-relaxed text-cream-200">{mech.text}</div>
           </div>
         )}
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        {dish.coverage && dish.coverage.of > 0 && (
+          <div className="mt-4 text-[12px] text-cream-300" title={dish.coverage.missing.length ? `Not used: ${dish.coverage.missing.join(", ")}` : "Uses everything you listed"}>
+            Uses <b className="text-saffron-300">{dish.coverage.used.length}/{dish.coverage.of}</b> of your ingredients
+            {dish.coverage.missing.length > 0 && <span className="text-cream-400"> · skips {dish.coverage.missing.join(", ")}</span>}
+          </div>)}
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {dish.ingredients.map((i) => (
             <span key={i.id} className={i.anchor ? "rounded-full bg-saffron-400/15 px-2 py-0.5 text-[11px] text-saffron-300" : "rounded-full bg-coal-700 px-2 py-0.5 text-[11px] text-cream-300"}>{i.name}</span>
           ))}

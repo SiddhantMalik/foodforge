@@ -42,6 +42,9 @@ def validate_dish(dish: dict, compat: dict, ctx: dict, constraints: dict) -> lis
         reasons.append("ingredients are too weakly connected in the graph")
     if s["flavor_coherence"] < MIN_FLAVOR:
         reasons.append("flavor profile lacks balance")
+    limit = constraints.get("max_minutes")
+    if limit and compat["minutes"] > limit:
+        reasons.append(f"takes about {compat['minutes']} min, over your {limit} min limit")
     comps = set(dish["components"].values())
     if not ({"base", "protein", "vegetable", "dessert"} & comps):
         reasons.append("no substantial main element (base / protein / vegetable)")

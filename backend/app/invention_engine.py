@@ -120,6 +120,8 @@ class InventionEngine:
             reasons = validate_dish(dish, compat, ctx, req)
             fit = 1 - min(1.0, abs(nov["novelty"] - target) * 2.2)
             rank = 0.62 * compat["compatibility"] + 0.38 * fit
+            if req["have"]:  # dishes that use more of what the user has rank higher
+                rank += 0.3 * len(set(dish["ingredients"]) & set(req["have"])) / len(req["have"])
             if req["cuisines"] and force_cuisine:
                 rank += 0.35 * compat["subscores"]["cuisine_coherence"]
             if prefer:
@@ -131,28 +133,40 @@ class InventionEngine:
         step("score", scored=len(scored) + len(rejected), passed=len(scored), rejected=len(rejected),
              weights=weights, creativity_target=target)
 
-        chosen = []
-        for rec in scored:
-            s = set(rec["dish"]["ingredients"])
-            if all(len(s & set(c["dish"]["ingredients"])) / len(s | set(c["dish"]["ingredients"])) < 0.55
-                   for c in chosen):
-                chosen.append(rec)
-            if len(chosen) == count:
-                break
-        step("select", chosen=len(chosen))
+        chosen = self._select_diverse(scored, count, ctx)
+        warnings = []
+        if not chosen and req.get("max_minutes"):
+            # nothing fits the clock: show the quickest otherwise-valid dishes and say so, rather than nothing
+            near = [r for r in rejected if all("min limit" in x for x in r["reasons"])]
+            near.sort(key=lambda r: (r["compat"]["minutes"], -r["rank"]))
+            chosen = self._select_diverse(near, count, ctx)
+            if chosen:
+                warnings.append(f"Nothing in the graph fits {req['max_minutes']} min with these ingredients; "
+                                f"these are the quickest we found ({chosen[0]['compat']['minutes']}+ min).")
+        step("select", chosen=len(chosen), warnings=warnings)
 
         # 9-10. explain + write
         dishes = [self._materialise(rec, req, ctx, tables) for rec in chosen]
         with ThreadPoolExecutor(max_workers=3) as ex:
             recipes = list(ex.map(rg.write_recipe, dishes))
+        seen_names = set()
         for d, recipe in zip(dishes, recipes):
             self._merge_recipe(d, recipe)
+            if d["name"].lower() in seen_names:  # two dishes can share a template name: tell them apart
+                extra = next((i["name"].split(" (")[0] for i in d["ingredients"]
+                              if i["name"].split(" (")[0].lower() not in d["name"].lower()), None)
+                if extra:
+                    d["name"] = f"{d['name']} with {extra}"
+                    d["graph"]["nodes"][0]["name"] = d["name"]
+            seen_names.add(d["name"].lower())
             self.cache[d["id"]] = d
         step("write", generator=rg.provider_label())
 
         queries = self.gs.query_log[qlog_start:]
         return {
             "request": req,
+            "unrecognised": req.get("unrecognised", []),
+            "warnings": warnings,
             "dishes": dishes,
             "rejected": [{"ingredients": [tables["names"].get(i, i) for i in r["dish"]["ingredients"]],
                           "compatibility": r["compat"]["compatibility"], "novelty": r["novelty"]["novelty"],
@@ -162,6 +176,36 @@ class InventionEngine:
                               "queries": queries[:40]},
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
         }
+
+    @staticmethod
+    def _signature(rec, ctx) -> tuple:
+        """What makes two dishes feel the same: their base (rice, noodles...) and their main technique."""
+        d = rec["dish"]
+        base = next((i for i in d["ingredients"] if d["components"].get(i) == "base"), None)
+        main = next((i for c in ("protein", "vegetable", "dessert") for i in d["ingredients"]
+                     if d["components"].get(i) == c), None)
+        return base, d["techniques"].get(main) if main else None
+
+    def _select_diverse(self, scored, count, ctx) -> list:
+        """Pick the best dishes that differ: low ingredient overlap, and a different base or main
+        technique from every dish already picked. Relax the second rule only if that leaves too few."""
+        def jaccard(a, b):
+            a, b = set(a["dish"]["ingredients"]), set(b["dish"]["ingredients"])
+            return len(a & b) / len(a | b)
+
+        def differs(a, b, need):  # need = how many of (base, main technique) must differ
+            sa, sb = self._signature(a, ctx), self._signature(b, ctx)
+            return sum(x != y or x is None for x, y in zip(sa, sb)) >= need
+
+        chosen = []
+        for need, max_overlap in ((2, 0.5), (1, 0.55), (0, 0.6)):
+            for rec in scored:
+                if len(chosen) == count:
+                    break
+                if rec in chosen or any(jaccard(rec, c) >= max_overlap or not differs(rec, c, need) for c in chosen):
+                    continue
+                chosen.append(rec)
+        return chosen
 
     # ================================================================== remix
     REMIXES = {
@@ -290,7 +334,8 @@ class InventionEngine:
         r["diets"] = sorted(set((r.get("diets") or []) + parsed.get("diets", [])))
         if "vegan" in r["diets"]:
             r["diets"] = sorted(set(r["diets"]) | {"vegetarian"})
-        r["allergens"] = r.get("allergens") or []
+        r["allergens"] = sorted(set((r.get("allergens") or []) + parsed.get("allergens", [])))
+        r["unrecognised"] = parsed.get("unrecognised", [])
         r["cuisines"] = [c.replace("cui:", "") for c in (r.get("cuisines") or []) + parsed.get("cuisines", [])]
         r["cuisines"] = list(dict.fromkeys(r["cuisines"]))
         r["creativity"] = int(r.get("creativity") or parsed.get("creativity") or 2)
@@ -300,6 +345,10 @@ class InventionEngine:
         r["difficulty_level"] = DIFFICULTY.get(r["difficulty"], 3)
         r["max_minutes"] = r.get("max_minutes") or parsed.get("max_minutes")
         r["max_ingredients"] = r.get("max_ingredients") or MAX_ING.get(r["difficulty"], 8)
+        if r["max_minutes"]:
+            r["max_minutes"] = max(10, int(r["max_minutes"]))
+            # estimate_minutes = longest technique + 3 min prep per ingredient: leave room for a quick technique
+            r["max_ingredients"] = max(3, min(r["max_ingredients"], (r["max_minutes"] - 5) // 3))
         r["restaurant_quality"] = bool(r.get("restaurant_quality") or parsed.get("restaurant_quality"))
         r["equipment"] = fix(r.get("equipment") or [], "equ:") or None
         r["flavors"] = [f.replace("fla:", "") for f in r.get("flavors") or []]
@@ -324,7 +373,13 @@ class InventionEngine:
             if req["cuisines"]:
                 hit = any(f"cui:{x}" in attrs.get("USED_IN_CUISINE", {}) for x in req["cuisines"])
                 if req.get("cuisine_strict"):  # cuisine remix: the target tradition must dominate
+                    if not hit and req["creativity"] < 4:
+                        continue
                     score *= 1.9 if hit else 0.45
+                elif not hit and req["creativity"] <= 2:
+                    continue  # familiar / creative: stay inside the requested tradition(s)
+                elif not hit and req["creativity"] == 3:
+                    score *= 0.35
                 else:
                     score *= (1.25 - 0.08 * req["creativity"]) if hit else (0.85 + 0.03 * req["creativity"])
             for f in req["flavors"] + req.get("required_flavors", []):
@@ -369,9 +424,10 @@ class InventionEngine:
             if len(have) <= 2:
                 picked = list(have)
             else:
-                hi = max(2, min(len(have), max_ing - 2))
-                lo = min(hi, 2 if not prefer else max(2, int(len(have) * 0.6)))
-                k = rng.randint(lo, hi)
+                # the user's ingredients come first: use all of them when they fit, else most of them
+                hi = max(2, min(len(have), max_ing - 1))
+                lo = min(hi, max(2, -(-len(have) * 3 // 4)))
+                k = hi if rng.random() < 0.6 else rng.randint(lo, hi)
                 picked = rng.sample(have, k)
             chosen = list(dict.fromkeys(must + picked))
             comps = {}
@@ -433,6 +489,8 @@ class InventionEngine:
                 continue
             seen.add(key)
             techs = {i: self._pick_technique(ctx, tables, i, comps[i], req, rng) for i in chosen}
+            if req.get("max_minutes"):
+                chosen, comps, techs = self._fit_time(chosen, comps, techs, req, ctx, tables, anchors)
             out.append({"ingredients": chosen, "anchors": [a for a in chosen if a in anchors],
                         "components": comps, "techniques": techs, "cuisines": req["cuisines"] or
                         self._infer_cuisines(chosen, ctx)})
@@ -469,6 +527,11 @@ class InventionEngine:
             # supporting components get quick techniques (dehydration allowed at avant-garde level)
             quick = QUICK_TECH | ({"dehydration", "gelling"} if req["creativity"] >= 4 else set())
             opts = [t for t in opts if t in quick] or ["raw"]
+        if req.get("max_minutes"):
+            budget = req["max_minutes"] - 3 * req["max_ingredients"]
+            fast = [t for t in opts if t == "fermentation" or tables["techniques"][t]["minutes"] <= budget]
+            # nothing fits: fall back to the quickest options this ingredient has (raw always qualifies)
+            opts = fast or sorted(opts, key=lambda t: tables["techniques"][t]["minutes"])[:1]
         lam = LAMBDA[req["creativity"]]
         weights = []
         for t in opts:
@@ -492,6 +555,35 @@ class InventionEngine:
         if sum(weights) <= 0:
             return opts[0]
         return rng.choices(opts, weights=weights, k=1)[0]
+
+    def _fit_time(self, chosen, comps, techs, req, ctx, tables, anchors):
+        """Make a composed dish fit the time limit: first swap the slowest technique for the quickest one
+        that ingredient allows, then drop the least important non-user ingredient. Stops when it fits."""
+        tinfo = tables["techniques"]
+        chosen, comps, techs = list(chosen), dict(comps), dict(techs)
+
+        def minutes():
+            return estimate_minutes({"ingredients": chosen, "techniques": techs, "components": comps}, tables)
+
+        for _ in range(12):
+            if minutes() <= req["max_minutes"]:
+                break
+            slow = max(chosen, key=lambda i: tinfo[techs[i]]["minutes"] if techs[i] != "fermentation" else 0)
+            attrs = ctx["attrs"][slow]
+            opts = [t.split(":")[1] for t in list(attrs.get("COOKED_BY", {})) + list(attrs.get("TRANSFORMED_BY", {}))]
+            opts = [t for t in opts if t in tinfo] + ["raw"] * (comps[slow] not in MAIN_COMPONENTS)
+            quickest = min(opts, key=lambda t: tinfo[t]["minutes"], default=techs[slow])
+            if tinfo[quickest]["minutes"] < tinfo[techs[slow]]["minutes"]:
+                techs[slow] = quickest
+                continue
+            extras = [i for i in chosen if i not in anchors and comps[i] not in MAIN_COMPONENTS]
+            if not extras or len(chosen) <= 3:
+                break
+            drop = extras[-1]
+            chosen.remove(drop)
+            comps.pop(drop)
+            techs.pop(drop)
+        return chosen, comps, techs
 
     @staticmethod
     def _infer_cuisines(ids, ctx) -> list[str]:
@@ -564,6 +656,9 @@ class InventionEngine:
             "compatibility": compat, "novelty": nov,
             "difficulty": difficulty_label(difficulty), "difficulty_level": difficulty,
             "minutes": compat["minutes"],
+            "coverage": {"used": [i for i in req["have"] + req["must_use"] if i in dish["ingredients"]],
+                         "missing": [names.get(i, i) for i in req["have"] if i not in dish["ingredients"]],
+                         "of": len(req["have"] + req["must_use"])},
             "paths": path_dicts,
             "substitutions": [{"for": s["for_name"], "for_id": s["for_id"], "use": s["use_name"], "use_id": s["use_id"],
                                "notes": s["notes"], "diet": s["prov"].split(":")[-1] if s["prov"] else "-"}
@@ -629,7 +724,10 @@ class InventionEngine:
         d["texture_profile_text"] = recipe.get("texture_profile", "")
         d["why_it_works"] = recipe.get("why_it_works", [])
         try:
-            d["minutes"] = int(recipe.get("estimated_minutes") or d["minutes"])
+            llm_minutes = int(recipe.get("estimated_minutes") or d["minutes"])
+            limit = (d.get("request") or {}).get("max_minutes")
+            # the graph estimate already passed the time gate; don't let the writer's guess break it
+            d["minutes"] = min(llm_minutes, limit) if limit else llm_minutes
         except (TypeError, ValueError):
             pass
         d["generator"] = recipe.get("generator")

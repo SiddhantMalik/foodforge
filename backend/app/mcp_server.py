@@ -49,6 +49,7 @@ def _compact_dish(d: dict) -> dict:
         "scores": d.get("scores"),
         "novelty": d.get("novelty", {}).get("label"),
         "minutes": d.get("minutes"),
+        "uses_your_ingredients": d.get("coverage"),
         "difficulty": d.get("difficulty"),
         "why_it_works": d.get("why_it_works"),
         "instructions": d.get("instructions"),
@@ -119,7 +120,9 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         res = eng.generate(req, count=max(1, min(int(count), 3)))
         return {"dishes": [_compact_dish(d) for d in res["dishes"]],
                 "rejected": [{"name": r.get("name"), "reasons": r.get("reasons")} for r in res.get("rejected", [])[:5]],
-                "graph_queries": len(res.get("graph_queries", [])),
+                "unrecognised": res.get("unrecognised", []),
+                "warnings": res.get("warnings", []),
+                "graph_queries": (res.get("graph_queries") or {}).get("count"),
                 "elapsed_ms": res.get("elapsed_ms"),
                 "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
 

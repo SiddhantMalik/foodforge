@@ -52,12 +52,15 @@ export interface Dish {
   why_it_works: { text: string; path_ids: string[] }[]; recipe_components: any[];
   graph: { nodes: GNode[]; edges: GEdge[]; dish_node: string };
   generator: string; request: any; parent_id?: string; remix?: { modifier: string; label: string };
+  coverage?: { used: string[]; missing: string[]; of: number };
 }
 export interface TraceStep { step: string; ms: number; [k: string]: any }
 export interface GenerateResponse {
   request: any; dishes: Dish[]; rejected: { ingredients: string[]; compatibility: number; novelty: number; reasons: string[] }[];
   trace: TraceStep[]; graph_queries: { count: number; total_ms: number; queries: { tag: string; ms: number; rows: number; cypher: string }[] };
   elapsed_ms: number;
+  unrecognised?: { text: string; did_you_mean: string | null }[];
+  warnings?: string[];
 }
 export interface RemixResponse {
   original_id: string; dish: Dish; alternatives: Dish[];

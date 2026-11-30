@@ -23,7 +23,7 @@ jobs:
           cache: pip
       - name: Install backend
         working-directory: backend
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: pip install -r requirements-dev.txt
       - name: Seed the Relate graph
         working-directory: backend
         run: python scripts/seed_graph.py --reset

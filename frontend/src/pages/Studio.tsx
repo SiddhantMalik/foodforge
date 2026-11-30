@@ -187,6 +187,20 @@ export default function Studio() {
               </div>
               <div className="font-mono text-[11px] text-cream-400">{res.dishes[0]?.generator}</div>
             </div>
+            {(res.warnings?.length || res.unrecognised?.length) ? (
+              <div className="space-y-1.5 rounded-xl border border-saffron-400/30 bg-saffron-400/5 p-4 text-[13px] text-cream-200">
+                {res.warnings?.map((w) => <div key={w}>{w}</div>)}
+                {!!res.unrecognised?.length && (
+                  <div>Not in the graph yet, so not used:{" "}
+                    {res.unrecognised.map((u, i) => (
+                      <span key={u.text}>{i > 0 && ", "}<b className="text-cream-50">{u.text}</b>
+                        {u.did_you_mean && <> (did you mean{" "}
+                          <button className="text-saffron-300 underline decoration-dotted"
+                            onClick={() => set({ picker: { ...form.picker, have: [...new Set([...form.picker.have, u.did_you_mean!])] } })}>
+                            {u.did_you_mean.replace("ing:", "").replace(/_/g, " ")}</button>?)</>}
+                      </span>))}
+                  </div>)}
+              </div>) : null}
             {res.dishes.length === 0 && <div className="rounded-xl border hairline p-6 text-cream-300">No plausible dish passed validation. Try relaxing constraints or adding an ingredient.</div>}
             <div className="grid gap-5 xl:grid-cols-3 md:grid-cols-2">
               {res.dishes.map((d, i) => <DishCard key={d.id} dish={d} index={i} />)}

@@ -156,7 +156,7 @@ Relate allows one writer per store, so stop the web API before using stdio on th
 
 ## Graph ontology
 
-**Nodes (434):**
+**Nodes (433, plus saved creations):**
 
 | Label | Count |
 |---|---|
