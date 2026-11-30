@@ -49,7 +49,7 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 | **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes (Ahn et al. 2011). Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
-| **Inspect the store** | `python backend/scripts/query.py --stats` or any Cypher query, opened `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
+| **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
 | **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (39 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
@@ -185,6 +185,28 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 ```
 
 Relate allows one writer per store, so stop the web API before using stdio on the same file, or set `FOODFORGE_DB` to a copy.
+
+## Where the data lives
+
+| What | Where |
+|---|---|
+| Live Relate store (single file, written by the app: saved dishes, ratings) | `backend/data/foodforge.rl` (created on first run, gitignored) |
+| Committed snapshot of a freshly seeded store, for inspection | `backend/data/snapshot/foodforge.rl` |
+| Exact node and edge list loaded into Relate | `backend/data/seed_graph.json` |
+| Curated ontology tables | `backend/app/seed_data.py` |
+| Derived Ahn et al. 2011 layer (co-occurrence, shared compounds) | `backend/data/datasets/ahn2011_derived.json` |
+
+Try these on the snapshot:
+
+```bash
+cd backend
+# the mango → sour ↔ umami ← mushroom chain from the landing page
+python scripts/query.py --db data/snapshot/foodforge.rl "MATCH p=(:Ingredient {id:'ing:mango'})-[:HAS_FLAVOR]->(:Flavor)-[:BALANCES]-(:Flavor)<-[:HAS_FLAVOR]-(:Ingredient {id:'ing:mushroom'}) RETURN [n IN nodes(p) | n.name] AS path LIMIT 3"
+# vector search: what plays the role of fish sauce?
+python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient {id:'ing:fish_sauce'}) CALL db.index.vector.queryNodes('ingredient_profile', 5, a.profile) YIELD node, score RETURN node.name AS name, score"
+# pairs no recipe combines, but chemistry does
+python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) WHERE a.id < b.id AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) RETURN a.name, b.name, s.strength ORDER BY s.strength DESC LIMIT 5"
+```
 
 ## Graph ontology
 

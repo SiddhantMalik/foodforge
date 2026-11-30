@@ -10,3 +10,4 @@ backend/data/*.rl
 backend/data/*.rl.*
 backend/data/cache
 backend/data/raw
+backend/data/snapshot
