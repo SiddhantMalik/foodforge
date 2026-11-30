@@ -754,7 +754,7 @@ class InventionEngine:
             llm_minutes = int(recipe.get("estimated_minutes") or d["minutes"])
             limit = (d.get("request") or {}).get("max_minutes")
             # the graph estimate already passed the time gate; don't let the writer's guess break it
-            d["minutes"] = min(llm_minutes, limit) if limit else llm_minutes
+            d["minutes"] = d["minutes"] if limit and llm_minutes > limit else llm_minutes
         except (TypeError, ValueError):
             pass
         d["generator"] = recipe.get("generator")

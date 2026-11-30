@@ -15,6 +15,30 @@ ingredients + constraints
 > **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
 > Live demo: _coming soon_ · Demo video: _coming soon_ · MCP endpoint for agents: `<demo-url>/mcp/`
 
+## Who it's for
+
+| User | The problem | What FoodForge does |
+|---|---|---|
+| **Home cooks with a half-full fridge** | "I have chicken, rice, spinach and yogurt. Again." Recipe sites want you to shop for their recipe. | *Cook from my fridge* uses what you have, adds at most N items, and gives a shopping list for the rest. Allergies, diets and time limits are hard rules, not suggestions. |
+| **Chefs and menu developers** | Pairing ideas from memory or a chatbot can't be checked. | Every pairing comes with the graph path behind it and its evidence tier (food-science fact, recipe data, curated, or hypothesis), so R&D starts from something verifiable. |
+| **AI agents** | LLMs invent plausible food facts. | The MCP server gives agents a grounded food graph: they answer from Relate and cite the paths they used. |
+
+### Case studies (real output, template writer, no LLM)
+
+**1. Vegan, nut allergy, Thai, four things in the fridge.**
+*"Vegan dinner, I have a nut allergy. Tofu, spinach, coconut milk and rice, Thai"*
+→ the request is parsed to `diets: vegan`, `allergens: peanut, tree_nut`, `cuisine: thai`. The first dish, **Coconut Milk–Mango Steamed Tofu Pilaf**, uses all 4 of your ingredients and is tagged vegan and nut-free. Why it works, path P1: *Coconut milk →CONTAINS_COMPOUND→ δ-lactones →RELATED_TO→ Nutty ←HAS_AROMA← Basmati rice*. You get the nutty note without nuts.
+
+**2. A 20-minute weeknight dinner.**
+*"20 minute weeknight dinner: chicken, garlic, lemon, spinach"*
+→ `max_minutes: 20` is a hard limit. Slow techniques are swapped for fast ones (seared, not braised) and extras are trimmed. When nothing can honestly fit, FoodForge says so: "these are the quickest we found (25+ min)". It never quietly hands you a 50-minute recipe.
+
+**3. Leftovers, nothing to buy.**
+*"leftovers in my fridge: eggs, potato, onion, feta, spinach"*
+→ fridge mode turns on from the wording. **Onion–Tomato Seared Egg Hash** uses 5 of your 5 ingredients, and the shopping list is *mushroom, tomato*. Salt, oil and garlic are assumed. Set "buy at most 0" and every dish uses only what you have.
+
+On every dish page you can scale servings, copy the recipe or the shopping list, and print a clean recipe card.
+
 ## At a glance (for judges)
 
 | | |
@@ -274,6 +298,14 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
   src/pages/                 Landing, Studio, DishPage, Explorer, Saved
   src/components/            GraphCanvas, DishGraph, PlateArt, TracePanel, IngredientPicker, DishCard, ui/
 ```
+
+## Known limitations
+
+- **Graph size.** 139 ingredients and 433 nodes. Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
+- **Approximate dataset mappings.** Some Ahn et al. names map loosely, for example paneer to cottage cheese. Those nodes are flagged.
+- **Heuristic scores.** Compatibility, novelty and time estimates are FoodForge heuristics, not validated food science. Time is estimated as the longest technique, plus prep per element.
+- **Template writer.** Without an LLM key, the method is assembled from technique templates. It is correct but plain. With Gemini, the prose is better and still validated against the graph.
+- **Single writer.** Relate allows one writer per store, so the stdio MCP server and the web API can't share one `.rl` file at the same time. The hosted `/mcp/` endpoint shares the API's connection instead.
 
 ## Tools and AI used
 
