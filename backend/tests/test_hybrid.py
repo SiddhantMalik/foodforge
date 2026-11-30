@@ -35,3 +35,18 @@ def test_vegan_remix_removes_animal_products(client):
     new = r.get("dish", r)
     ids = {i["id"] for i in new["ingredients"]}
     assert not ids & {"ing:paneer", "ing:cream"}
+
+
+def test_ratings_write_back_and_change_ranking(client):
+    from app.api import STATE
+    body = {"have": ["tofu", "mushroom", "ginger"], "seed": 9}
+    first = client.post("/api/generate", json=body).json()
+    liked = first["dishes"][-1]  # rate the lowest-ranked dish up a few times
+    for _ in range(4):
+        r = client.post(f"/api/dishes/{liked['id']}/rate", json={"rating": 1}).json()
+    assert r["pairs_updated"] >= 3
+    n = STATE["gs"].query("MATCH ()-[r:RATED_TOGETHER]->() WHERE r.score >= 4 RETURN count(r) AS c")[0]["c"]
+    assert n >= 3
+    again = client.post("/api/generate", json=body).json()
+    top = again["dishes"][0]
+    assert top["feedback"]["pairs"] > 0 and top["feedback"]["score"] > 0

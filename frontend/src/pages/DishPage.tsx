@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Bookmark, Check, ChefHat, Clock, Copy, Flame, GitBranch, Minus, Network, Plus, Printer, ShoppingBasket, Shuffle, Sparkles, Wand2, Zap } from "lucide-react";
+import { ArrowLeft, Bookmark, Check, ThumbsDown, ThumbsUp, ChefHat, Clock, Copy, Flame, GitBranch, Minus, Network, Plus, Printer, ShoppingBasket, Shuffle, Sparkles, Wand2, Zap } from "lucide-react";
 import { api, Dish, GEdge, GNode, Meta, RemixResponse } from "../lib/api";
 import PlateArt from "../components/PlateArt";
 import DishGraph from "../components/DishGraph";
@@ -55,6 +55,8 @@ export default function DishPage() {
     } catch (e: any) { setErr(e.message); } finally { setBusy(null); }
   };
   const save = async () => { if (dish) { await api.save(dish.id); setSaved(true); } };
+  const [rated, setRated] = useState<{ rating: number; pairs_updated: number } | null>(null);
+  const rate = async (r: 1 | -1) => { if (dish) setRated(await api.rate(dish.id, r)); };
   const showPath = (pid: string) => { setActivePath(pid); graphRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   // merged graph for remix diff: union of original + remixed, with edge tones
@@ -119,6 +121,13 @@ export default function DishPage() {
               <option value="">{busy === "change_cuisine" ? "Re-traversing…" : "Change cuisine…"}</option>
               {meta?.cuisines.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
+            <div className="flex items-center gap-1 rounded-full border hairline p-1" title="Your rating is written into the graph and shapes future inventions">
+              <button type="button" aria-label="I like this" onClick={() => rate(1)}
+                className={`grid h-8 w-8 place-items-center rounded-full ${rated?.rating === 1 ? "bg-forest-400/30 text-forest-300" : "text-cream-300 hover:bg-coal-700"}`}><ThumbsUp size={14} /></button>
+              <button type="button" aria-label="Not for me" onClick={() => rate(-1)}
+                className={`grid h-8 w-8 place-items-center rounded-full ${rated?.rating === -1 ? "bg-ember-400/30 text-ember-300" : "text-cream-300 hover:bg-coal-700"}`}><ThumbsDown size={14} /></button>
+            </div>
+            {rated && <span className="text-[11.5px] text-cream-400">Remembered: {rated.pairs_updated} ingredient pairs updated in the graph</span>}
             <Button variant={saved ? "secondary" : "outline"} onClick={save}>{saved ? <Check size={14} /> : <Bookmark size={14} />}{saved ? "Saved to graph" : "Save dish"}</Button>
             <Button variant="ghost" onClick={() => graphRef.current?.scrollIntoView({ behavior: "smooth" })}><Network size={14} />Explore its graph</Button>
           </div>

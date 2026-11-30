@@ -138,6 +138,16 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                 "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
 
     @mcp.tool()
+    def rate_dish(dish_id: str, liked: bool) -> dict:
+        """Record that the user liked (or disliked) a dish from invent_dishes. This writes RATED_TOGETHER
+        edges between its ingredients in Relate, and future inventions rank those pairings up or down."""
+        eng = get_engine()
+        dish = eng.cache.get(dish_id)
+        if not dish:
+            raise ToolError(f"Unknown dish id {dish_id}; use an id returned by invent_dishes.")
+        return eng.rate(dish, 1 if liked else -1)
+
+    @mcp.tool()
     def cypher(query: str, params: dict | None = None, limit: int = 50) -> dict:
         """Run a read-only openCypher query against the Relate store. Writes are refused by the engine
         (EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction).

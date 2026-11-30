@@ -128,6 +128,9 @@ class InventionEngine:
                 if n_extra > req["max_extra"]:
                     reasons.append(f"needs {n_extra} ingredients you don't have (limit {req['max_extra']})")
                 rank -= 0.05 * n_extra
+            fb = self._feedback(dish["ingredients"], ctx)
+            if fb["pairs"]:  # the graph remembers what people liked: rated pairs nudge the ranking
+                rank += 0.15 * fb["score"]
             if req["have"]:  # dishes that use more of what the user has rank higher
                 rank += 0.3 * len(set(dish["ingredients"]) & set(req["have"])) / len(req["have"])
             if req["cuisines"] and force_cuisine:
@@ -135,7 +138,7 @@ class InventionEngine:
             if prefer:
                 overlap = len(set(dish["ingredients"]) & set(prefer)) / max(1, len(set(prefer)))
                 rank += 0.2 * overlap
-            rec = {"dish": dish, "compat": compat, "novelty": nov, "rank": rank, "reasons": reasons}
+            rec = {"dish": dish, "compat": compat, "novelty": nov, "rank": rank, "reasons": reasons, "feedback": fb}
             (rejected if reasons else scored).append(rec)
         scored.sort(key=lambda x: -x["rank"])
         step("score", scored=len(scored) + len(rejected), passed=len(scored), rejected=len(rejected),
@@ -191,6 +194,40 @@ class InventionEngine:
                               "queries": queries[:40]},
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
         }
+
+    @staticmethod
+    def _feedback(ids, ctx) -> dict:
+        """Mean user feedback over the dish's ingredient pairs, from RATED_TOGETHER edges in the context."""
+        vals, liked, disliked = [], [], []
+        for a, b in combinations(sorted(ids), 2):
+            for e in ctx["pairs"].get((a, b), []):
+                if e["type"] == "RATED_TOGETHER" and e.get("count"):
+                    v = math.tanh(e["score"] / 2)
+                    vals.append(v)
+                    (liked if v > 0 else disliked).append([a, b, e["score"]])
+        return {"score": round(sum(vals) / len(vals), 3) if vals else 0.0, "pairs": len(vals),
+                "liked": liked[:5], "disliked": disliked[:5]}
+
+    def rate(self, dish: dict, rating: int) -> dict:
+        """Write a thumbs up/down back into the graph: one RATED_TOGETHER edge per ingredient pair,
+        accumulating a score that future inventions read when ranking."""
+        rating = 1 if rating > 0 else -1
+        ids = sorted(i["id"] for i in dish["ingredients"])
+        pairs = [{"a": a, "b": b} for a, b in combinations(ids, 2)]
+        rows = self.gs.query(
+            "UNWIND $pairs AS p MATCH (a:Ingredient {id: p.a}) MATCH (b:Ingredient {id: p.b}) "
+            "MERGE (a)-[r:RATED_TOGETHER]->(b) "
+            "ON CREATE SET r.score = 0, r.count = 0, r.evidence = 'user', r.source = 'FoodForge ratings', "
+            "r.confidence = 0.5, r.provenance = 'user:rating', r.notes = 'thumbs up/down on generated dishes' "
+            "SET r.score = r.score + $rating, r.count = r.count + 1, "
+            "r.strength = 0.5 + 0.5 * tanh(toFloat(r.score + $rating) / 3.0) "
+            "RETURN count(r) AS edges", {"pairs": pairs, "rating": rating}, tag="feedback:rate")
+        if dish.get("id"):
+            self.gs.query("MATCH (c:Creation {id: $id}) SET c.rating = coalesce(c.rating, 0) + $rating",
+                          {"id": f"creation:{dish['id']}", "rating": rating}, tag="feedback:creation")
+        dish["rating"] = dish.get("rating", 0) + rating
+        self.cache[dish["id"]] = dish
+        return {"rating": rating, "pairs_updated": rows[0]["edges"] if rows else 0, "dish_rating": dish["rating"]}
 
     @staticmethod
     def _signature(rec, ctx) -> tuple:
@@ -692,6 +729,7 @@ class InventionEngine:
             "compatibility": compat, "novelty": nov,
             "difficulty": difficulty_label(difficulty), "difficulty_level": difficulty,
             "minutes": compat["minutes"],
+            "feedback": rec.get("feedback"),
             "shopping_list": [{"id": i, "name": names.get(i, i)} for i in dish["ingredients"]
                               if i not in req["have"] and i not in req["must_use"] and i not in STAPLES],
             "staples": [names.get(i, i) for i in dish["ingredients"] if i in STAPLES

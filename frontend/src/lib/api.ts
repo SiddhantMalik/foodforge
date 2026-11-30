@@ -54,7 +54,8 @@ export interface Dish {
   generator: string; request: any; parent_id?: string; remix?: { modifier: string; label: string };
   coverage?: { used: string[]; missing: string[]; of: number };
   shopping_list?: { id: string; name: string; swap_from_your_kitchen?: { id: string; name: string; similarity: number; shared_traits: string[] } }[];
-  staples?: string[];
+  staples?: string[]; rating?: number;
+  feedback?: { score: number; pairs: number; liked: [string, string, number][]; disliked: [string, string, number][] };
 }
 export interface Similar { id: string; name: string; category: string; similarity: number; documented_swap: boolean; shared_traits: string[]; rank: number }
 export interface TraceStep { step: string; ms: number; [k: string]: any }
@@ -95,6 +96,7 @@ export const api = {
   dish: (id: string) => req<Dish>(`/api/dishes/${id}`),
   remix: (id: string, modifier: string, cuisine?: string) =>
     req<RemixResponse>(`/api/dishes/${id}/remix`, { method: "POST", body: JSON.stringify({ modifier, cuisine }) }),
+  rate: (id: string, rating: 1 | -1) => req<{ rating: number; pairs_updated: number; dish_rating: number }>(`/api/dishes/${id}/rate`, { method: "POST", body: JSON.stringify({ rating }) }),
   save: (dish_id: string) => req<{ saved: boolean; id: string }>("/api/creations", { method: "POST", body: JSON.stringify({ dish_id }) }),
   creations: () => req<{ creations: { id: string; name: string; saved_at: number; novelty: number; compatibility: number; cuisine: string; ingredients: string[]; plate: DishIngredient[] }[] }>("/api/creations"),
   deleteCreation: (id: string) => req(`/api/creations/${id}`, { method: "DELETE" }),

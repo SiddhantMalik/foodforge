@@ -324,6 +324,17 @@ def delete_creation(dish_id: str):
 app.mount("/mcp", MCP_APP)
 
 
+class RateRequest(BaseModel):
+    rating: int = Field(..., description="1 = thumbs up, -1 = thumbs down")
+
+
+@app.post("/api/dishes/{dish_id}/rate")
+def rate(dish_id: str, body: RateRequest):
+    """Thumbs up/down. Writes RATED_TOGETHER edges between the dish's ingredients; later inventions
+    read them when ranking, so the graph learns what people like."""
+    return engine().rate(_dish(dish_id), body.rating)
+
+
 # ------------------------------------------------------------------ static frontend (production build)
 DIST = ROOT.parent / "frontend" / "dist"
 DIST_RESOLVED = DIST.resolve()

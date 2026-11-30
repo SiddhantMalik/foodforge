@@ -38,6 +38,10 @@ export default function DishCard({ dish, index = 0 }: { dish: Dish; index?: numb
             Uses <b className="text-saffron-300">{dish.coverage.used.length}/{dish.coverage.of}</b> of your ingredients
             {dish.coverage.missing.length > 0 && <span className="text-cream-400"> · skips {dish.coverage.missing.join(", ")}</span>}
           </div>)}
+        {dish.feedback && dish.feedback.pairs > 0 && (
+          <div className={`mt-1 text-[12px] ${dish.feedback.score > 0 ? "text-forest-300" : "text-ember-300"}`}>
+            {dish.feedback.score > 0 ? "Boosted" : "Lowered"} by ratings on {dish.feedback.pairs} ingredient pair{dish.feedback.pairs > 1 ? "s" : ""}
+          </div>)}
         {dish.shopping_list && (
           <div className="mt-1 text-[12px] text-cream-400">
             {dish.shopping_list.length === 0 ? <span className="text-forest-300">Nothing to buy</span>

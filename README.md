@@ -51,7 +51,7 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 | **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
 | **Inspect the store** | `python backend/scripts/query.py --stats` or any Cypher query, opened `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (35 end-to-end tests on a freshly seeded store, including 12 golden requests). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (36 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
 ---
 
@@ -144,6 +144,7 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
   - Cuisine shifts re-weight `USED_IN_CUISINE`.
 
   The UI then diffs added, removed and kept edges.
+- **Learning from ratings.** A thumbs up or down on a dish (in the UI, or the `rate_dish` MCP tool) MERGEs a `RATED_TOGETHER` edge between every pair of its ingredients and accumulates a score. The next invention reads those edges in its context query and nudges ranking by the mean feedback of a dish's pairs. Cards say "Boosted by ratings on N ingredient pairs". The graph remembers what people liked.
 - **Write-back.** Saving a dish creates a `Creation` node, with `USED_IN_DISH` edges from its ingredients and a `RELATED_TO` edge to its parent when it is a remix.
 - **Transparency.** Each generation returns the Cypher it sent, with timings and row counts. The trace panel in the studio shows them. A typical run is 55–65 Relate queries in ~200 ms.
 
@@ -161,6 +162,7 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 | `pairings` | Known partners and partners discovered only through multi-hop paths, with evidence |
 | `explain_combination` | Compatibility and novelty scores for a set, plus the strongest path between each pair |
 | `invent_dishes` | The full invention pipeline from free text; every claim cites a path |
+| `rate_dish` | Thumbs up/down on an invented dish; writes `RATED_TOGETHER` edges that shape future rankings |
 | `cypher` | Any read-only Cypher. Relate refuses writes: EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction with a 5 s timeout |
 
 **Hosted (streamable HTTP):** the web app serves the tools at `/mcp/`, e.g. `http://localhost:8000/mcp/`.
@@ -274,6 +276,7 @@ python scripts/seed_graph.py --reset           # rebuild the Relate graph
 | POST | `/api/compatibility` | score any ingredient set and show pair paths |
 | GET | `/api/graph/similar/{id}?diets=&allergens=` | hybrid vector + graph substitutes |
 | GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
+| POST | `/api/dishes/{id}/rate` | `{rating: 1 or -1}`, written back as `RATED_TOGETHER` edges |
 | POST/GET/DELETE | `/api/creations` | saved dishes in Relate |
 
 Remix modifiers: `more_experimental`, `more_traditional`, `more_indian|japanese|mexican|mediterranean`, `change_cuisine`, `more_spicy`, `more_acidic`, `more_crunchy`, `more_creamy`, `vegan`, `higher_protein`, `fewer_ingredients`, `simpler`, `faster`.
