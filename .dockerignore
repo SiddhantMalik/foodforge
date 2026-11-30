@@ -1,0 +1,12 @@
+.git
+.env
+**/.env
+backend/.venv
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/tsconfig.tsbuildinfo
+backend/data/*.rl
+backend/data/*.rl.*
+backend/data/cache
+backend/data/raw

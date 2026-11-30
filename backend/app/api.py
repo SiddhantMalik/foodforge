@@ -302,10 +302,14 @@ def delete_creation(dish_id: str):
 
 # ------------------------------------------------------------------ static frontend (production build)
 DIST = ROOT.parent / "frontend" / "dist"
+DIST_RESOLVED = DIST.resolve()
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def spa(full_path: str):
-        f = DIST / full_path
-        return FileResponse(f if f.is_file() else DIST / "index.html")
+        # resolve and keep inside DIST so "../" paths can't read files like .env
+        f = (DIST / full_path).resolve()
+        if f.is_file() and f.is_relative_to(DIST_RESOLVED):
+            return FileResponse(f)
+        return FileResponse(DIST / "index.html")

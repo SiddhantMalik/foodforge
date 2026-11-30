@@ -40,6 +40,17 @@ npm run dev                                    # http://localhost:5173 (proxies 
 
 Production-style single process: run `npm run build` in `frontend/`. FastAPI then serves `frontend/dist` at http://localhost:8000.
 
+### Docker / deploy
+
+The `Dockerfile` builds the frontend, installs the backend, seeds the Relate graph at build time, and serves everything from one process on `$PORT`.
+
+```bash
+docker build -t foodforge .
+docker run -p 8000:8000 foodforge          # http://localhost:8000
+```
+
+**Render (free):** `render.yaml` is a Render Blueprint. In Render, choose *New → Blueprint*, pick this repo, and deploy. Optionally set `GEMINI_API_KEY` in the service's environment. The free disk is ephemeral, so saved creations reset on each redeploy or restart; the seeded graph is rebuilt into the image every deploy.
+
 ### Environment variables
 
 Copy `.env.example` to `.env` at the repo root or in `backend/`. Every variable is optional.
