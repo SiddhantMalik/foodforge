@@ -288,10 +288,18 @@ class GraphRetriever:
         "AND (size($allergens) = 0 OR coalesce(b.allergens_verified, true)) "
         "AND (size($among) = 0 OR b.id IN $among) "
         "OPTIONAL MATCH (a)-[rep:REPLACES]-(b) "
+        "WITH a, b, score, count(DISTINCT rep) > 0 AS swap, "
+        "size([c IN coalesce(a.components, []) WHERE c IN coalesce(b.components, [])]) AS shared_comp, "
+        "a.category = b.category AS same_cat "
+        # a substitute has to do the same job in the dish: same kind of ingredient, a shared dish component
+        # (protein, fat, acid...), or a documented swap. Vector similarity alone is not enough.
+        "WHERE swap OR same_cat OR shared_comp > 0 "
         "OPTIONAL MATCH (a)-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]->(f)<-[:HAS_FLAVOR|HAS_AROMA|HAS_TEXTURE]-(b) "
-        "WITH b, score, count(DISTINCT rep) > 0 AS swap, collect(DISTINCT f.name) AS shared "
-        "RETURN b.id AS id, b.name AS name, b.category AS category, coalesce(b.curated, true) AS curated, score AS similarity, swap AS documented_swap, "
-        "shared[..5] AS shared_traits, score + CASE WHEN swap THEN 0.15 ELSE 0 END + 0.02 * size(shared) AS rank "
+        "WITH b, score, swap, shared_comp, same_cat, collect(DISTINCT f.name) AS shared "
+        "RETURN b.id AS id, b.name AS name, b.category AS category, coalesce(b.curated, true) AS curated, "
+        "score AS similarity, swap AS documented_swap, shared[..5] AS shared_traits, "
+        "score + CASE WHEN swap THEN 0.15 ELSE 0 END + 0.02 * size(shared) + 0.06 * shared_comp "
+        "+ CASE WHEN same_cat THEN 0.05 ELSE 0 END AS rank "
         "ORDER BY rank DESC LIMIT $limit"
     )
 

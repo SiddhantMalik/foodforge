@@ -51,6 +51,7 @@ CATEGORY_OVERRIDE = {
     "chicken_liver": "poultry", "chicken_broth": "poultry", "milk": "dairy", "buttermilk": "dairy",
     "sauerkraut": "fermented", "katsuobushi": "seafood", "gelatin": "meat", "beef_broth": "meat",
     "galanga": "spice", "horseradish": "condiment", "oat": "grain", "oatmeal": "grain",
+    "kidney_bean": "legume", "lima_bean": "legume", "red_bean": "legume",
 }
 NON_FOOD_FOR_INVENTION = {"beverage"}  # in the graph, but never added by the inventor
 
@@ -255,7 +256,8 @@ def add_extended_layer(nodes: dict, edges: list) -> dict:
         common = info["recipe_count"] >= 60
         nodes[iid] = {
             "id": iid, "label": "Ingredient", "name": DISPLAY.get(name, name.replace("_", " ").capitalize()),
-            "category": cat, "flavor_profile": [f"{k}:{v}" for k, v in flav.items()], "textures": textures,
+            "category": cat,
+            "components": sorted({nodes[f"rol:{r}"]["component"] for r in roles if f"rol:{r}" in nodes}), "flavor_profile": [f"{k}:{v}" for k, v in flav.items()], "textures": textures,
             "cuisines": cuisines, "techniques": techs, "roles": roles, "culinary_role": roles[0],
             "allergens": allergens, "allergens_verified": False, "diets": diets, "season": "year-round",
             "curated": False, "source": "dataset", "invent_ok": common and cat not in NON_FOOD_FOR_INVENTION,
@@ -291,21 +293,16 @@ def add_extended_layer(nodes: dict, edges: list) -> dict:
                                provenance="dataset:ahn2011:ingr_comp"))
         added[name] = mols
 
-    # recipe co-occurrence between extended and curated/extended ingredients (top 30 per ingredient)
+    # recipe co-occurrence between extended and curated/extended ingredients: every pair seen in >= 5 recipes,
+    # so a missing edge really means "(almost) never together", which the impossible-pairs query relies on
     name_to_id = {**curated_by_name, **{nm: f"ing:{nm}" for nm in added}}
-    per = defaultdict(list)
+    keep = {}
     for p in data["cooccurrence"]:
         a, b = name_to_id.get(p["a"]), name_to_id.get(p["b"])
-        if not a or not b or a == b or a not in nodes or b not in nodes:
-            continue
-        if p["lift"] < 1.0 and p["count"] < 40:
-            continue
-        per[a].append((p["count"], a, b, p))
-        per[b].append((p["count"], a, b, p))
-    keep = {}
-    for lst in per.values():
-        for c, a, b, p in sorted(lst, key=lambda x: -x[0])[:30]:
-            keep[tuple(sorted((a, b)))] = p
+        if a and b and a != b and a in nodes and b in nodes:
+            key = tuple(sorted((a, b)))
+            if key not in keep or p["count"] > keep[key]["count"]:
+                keep[key] = p
     for (a, b), p in keep.items():
         e = _edge(a, "CO_OCCURS_WITH", b, min(1.0, math.log1p(p["count"]) / math.log1p(2000)), 0.9, "dataset",
                   f"Co-occurs in {p['count']} of {n_recipes:,} recipes (lift {p['lift']}); "

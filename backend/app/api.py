@@ -213,17 +213,28 @@ def similar(ingredient_id: str, diets: str = "", allergens: str = "", limit: int
 
 @app.get("/api/graph/impossible-pairs")
 def impossible_pairs(limit: int = Query(10, le=40)):
-    """Pairs that never appear together in 57k recipes (no CO_OCCURS_WITH, no PAIRS_WITH) yet share
-    many aroma compounds (SHARES_COMPOUND_WITH): the graph's best case for something new."""
+    """Pairs that recipes avoid but chemistry supports, ranked by surprise x support.
+
+    Surprise: how often the two *should* meet by chance in 56k recipes (prevalence a x prevalence b x
+    recipes) while they never do (no CO_OCCURS_WITH or PAIRS_WITH edge). Two rare ingredients that never
+    meet are not surprising, so pairs expected fewer than 3 times are skipped. "Never" means fewer than 5 recipes. Support: the strength of
+    their SHARES_COMPOUND_WITH edge. Approximate dataset mappings (e.g. paneer) are excluded."""
     rows = gs().query(
         "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) "
         "WHERE a.id < b.id AND a.category <> b.category "
+        "AND a.recipe_prevalence IS NOT NULL AND b.recipe_prevalence IS NOT NULL "
+        "AND NOT coalesce(a.dataset_approximate, false) AND NOT coalesce(b.dataset_approximate, false) "
+        "AND coalesce(a.invent_ok, true) AND coalesce(b.invent_ok, true) "
         "AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) "
         "AND NOT (a.category IN $proteins AND b.category IN $proteins) "
         "AND NOT a.category IN $skip AND NOT b.category IN $skip "
-        "RETURN a.id AS a, a.name AS a_name, b.id AS b, b.name AS b_name, s.strength AS strength "
-        "ORDER BY strength DESC LIMIT $limit",
-        {"limit": limit, "proteins": ["meat", "poultry", "seafood", "fish"], "skip": ["herb", "spice", "condiment"]},
+        "WITH a, b, s, $n * a.recipe_prevalence * b.recipe_prevalence AS expected WHERE expected >= 3 "
+        "RETURN a.id AS a, a.name AS a_name, b.id AS b, b.name AS b_name, s.strength AS strength, "
+        "round(expected * 10) / 10 AS expected_together, s.count AS shared_compounds, "
+        "s.strength * log(1 + expected) AS surprise_x_support "
+        "ORDER BY surprise_x_support DESC LIMIT $limit",
+        {"limit": limit, "n": 56498, "proteins": ["meat", "poultry", "seafood", "fish"],
+         "skip": ["herb", "spice", "condiment", "oil", "beverage"]},
         tag="explore:impossible_pairs")
     return {"pairs": rows}
 

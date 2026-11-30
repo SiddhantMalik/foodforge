@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 
 from . import recipe_generator as rg
-from .compatibility_engine import equipment_ok, difficulty_label, estimate_minutes, load_weights, pair_connection, score_dish
+from .compatibility_engine import equipment_ok, technique_minutes, difficulty_label, estimate_minutes, load_weights, pair_connection, score_dish
 from .graph_retrieval import GraphRetriever, Path
 from .graph_service import GraphService, edge_out
 from .ingredient_service import IngredientService
@@ -40,6 +40,8 @@ QUICK_TECH = {"raw", "toasting", "tempering", "pickling", "frying", "charring", 
 # what most kitchens already have: never counted as "extra" in fridge mode, left off shopping lists
 STAPLES = {"ing:flaky_salt", "ing:black_pepper", "ing:olive_oil", "ing:garlic", "ing:onion", "ing:jaggery",
            "ing:cumin", "ing:turmeric", "ing:chili"}
+HARD_REASONS = ("allergen", "is not ", "avoid list", "equipment", "missing required", "conflicting",
+                "base (", "drifts away", "unverified")
 RAW_UNSAFE = {"meat", "poultry", "egg", "legume", "grain"}
 GENERAL_COOKING = ["frying", "simmering", "steaming", "roasting", "baking", "grilling", "poaching", "sous_vide"]
 DESSERT_SAFE = {"fruit", "dairy", "nut", "chocolate", "sweetener", "plant_milk", "seed", "egg", "flower", "oil"}
@@ -73,6 +75,12 @@ class InventionEngine:
         resolved = self.gs.get_nodes(anchors)
         missing = [a for a in anchors if a not in resolved]
         anchors = [a for a in anchors if a in resolved]
+        started_from = []
+        if not anchors and not missing and (req["cuisines"] or req["diets"] or req["meal_type"]):
+            # "vegan Japanese dinner" with no ingredients: start from that tradition's own staples
+            anchors = started_from = self._starter_anchors(req)
+            resolved = self.gs.get_nodes(anchors)
+            req["must_use"] = list(anchors)
         if not anchors:
             raise ValueError("No recognised ingredients. Add at least one ingredient from the graph.")
         blocked = []
@@ -125,6 +133,10 @@ class InventionEngine:
             compat = score_dish(dish, ctx, tables, req, weights)
             nov = score_novelty(dish, compat, ctx, tables)
             reasons = validate_dish(dish, compat, ctx, req)
+            if req["cuisines"]:
+                drift = self._cuisine_drift(dish, ctx, tables, req)
+                if drift:
+                    reasons.append(drift)
             fit = 1 - min(1.0, abs(nov["novelty"] - target) * 2.2)
             rank = 0.62 * compat["compatibility"] + 0.38 * fit
             if req["fridge_mode"]:
@@ -149,7 +161,9 @@ class InventionEngine:
              weights=weights, creativity_target=target)
 
         chosen = self._select_diverse(scored, count, ctx)
-        warnings = []
+        warnings = ([f"You didn't name ingredients, so these start from {' and '.join(resolved[a]['name'] for a in started_from)}, "
+                     f"staples of the cuisine you asked for."] if started_from else []) + [f"Left out {resolved[b['id']]['name']}: {b['reason'].split(' ', 1)[1] if ' ' in b['reason'] else b['reason']}."
+                    for b in blocked]
         if not chosen and req.get("max_minutes"):
             # nothing fits the clock: show the quickest otherwise-valid dishes and say so, rather than nothing
             near = [r for r in rejected if all("min limit" in x for x in r["reasons"])]
@@ -158,6 +172,15 @@ class InventionEngine:
             if chosen:
                 warnings.append(f"Nothing in the graph fits {req['max_minutes']} min with these ingredients; "
                                 f"these are the quickest we found ({chosen[0]['compat']['minutes']}+ min).")
+        if not chosen:
+            # nothing passed every check: show the closest dish that breaks only soft rules (balance, plausibility,
+            # time), and say exactly what is off. Never relax allergens, diets, the avoid list or equipment.
+            near = [r for r in rejected if not any(h in x for x in r["reasons"] for h in HARD_REASONS)]
+            near.sort(key=lambda r: (len(r["reasons"]), -r["rank"]))
+            chosen = self._select_diverse(near, 1, ctx)
+            if chosen:
+                warnings.append("No dish passed every check. Closest match shown; it " +
+                                "; ".join(chosen[0]["reasons"]) + ".")
         step("select", chosen=len(chosen), warnings=warnings)
 
         # 9-10. explain + write
@@ -412,7 +435,7 @@ class InventionEngine:
         if r["max_minutes"]:
             r["max_minutes"] = max(10, int(r["max_minutes"]))
             # estimate_minutes = longest technique + 3 min prep per ingredient: leave room for a quick technique
-            r["max_ingredients"] = max(3, min(r["max_ingredients"], (r["max_minutes"] - 5) // 3))
+            r["max_ingredients"] = max(4, min(r["max_ingredients"], r["max_minutes"] // 3))
         r["restaurant_quality"] = bool(r.get("restaurant_quality") or parsed.get("restaurant_quality"))
         r["equipment"] = fix(r.get("equipment") or [], "equ:") or None
         r["flavors"] = [f.replace("fla:", "") for f in r.get("flavors") or []]
@@ -444,8 +467,8 @@ class InventionEngine:
                     continue  # familiar / creative: stay inside the requested tradition(s)
                 elif not hit and req["creativity"] == 3:
                     score *= 0.35
-                else:
-                    score *= (1.25 - 0.08 * req["creativity"]) if hit else (0.85 + 0.03 * req["creativity"])
+                else:  # avant-garde: off-cuisine twists allowed, but the requested tradition leads
+                    score *= (1.25 - 0.08 * req["creativity"]) if hit else 0.5
             for f in req["flavors"] + req.get("required_flavors", []):
                 fl = {**attrs.get("HAS_FLAVOR", {}), **attrs.get("HAS_AROMA", {})}
                 if fl.get(f"fla:{f}", {}).get("strength", 0) >= 0.5:
@@ -608,10 +631,10 @@ class InventionEngine:
             quick = QUICK_TECH | ({"dehydration", "gelling"} if req["creativity"] >= 4 else set())
             opts = [t for t in opts if t in quick] or ["raw"]
         if req.get("max_minutes"):
-            budget = req["max_minutes"] - 3 * req["max_ingredients"]
-            fast = [t for t in opts if t == "fermentation" or tables["techniques"][t]["minutes"] <= budget]
+            budget = req["max_minutes"] - 4  # the longest technique plus ~3 min of first prep must fit
+            fast = [t for t in opts if t == "fermentation" or technique_minutes(i, t, tables["techniques"]) <= budget]
             # nothing fits: fall back to the quickest options this ingredient has (raw always qualifies)
-            opts = fast or sorted(opts, key=lambda t: tables["techniques"][t]["minutes"])[:1]
+            opts = fast or sorted(opts, key=lambda t: technique_minutes(i, t, tables["techniques"]))[:1]
         lam = LAMBDA[req["creativity"]]
         weights = []
         for t in opts:
@@ -621,7 +644,7 @@ class InventionEngine:
                 weights.append(0.0)
                 continue
             w = (1 - lam) * info["commonness"] + lam * (1 - info["commonness"]) + 0.05
-            if req.get("max_minutes") and info["minutes"] > req["max_minutes"] and t != "fermentation":
+            if req.get("max_minutes") and technique_minutes(i, t, tables["techniques"]) > req["max_minutes"] and t != "fermentation":
                 w *= 0.1
             if t == "fermentation":
                 w *= 0.6  # assume store-bought fermented products
@@ -635,6 +658,53 @@ class InventionEngine:
         if sum(weights) <= 0:
             return opts[0]
         return rng.choices(opts, weights=weights, k=1)[0]
+
+    def _starter_anchors(self, req) -> list[str]:
+        """Two well-connected curated ingredients for the request: a main (protein or vegetable) and a
+        flavor element, used in the requested cuisine and allowed by the diet and allergen filters."""
+        rows = self.gs.query(
+            "MATCH (i:Ingredient) WHERE coalesce(i.curated, true) "
+            "AND (size($cuisines) = 0 OR any(c IN $cuisines WHERE c IN i.cuisines)) "
+            "RETURN properties(i) AS p, COUNT { (i)-[:PAIRS_WITH|CO_OCCURS_WITH]-() } AS degree ORDER BY degree DESC",
+            {"cuisines": req["cuisines"]}, tag="starter:anchors")
+        ok = [r["p"] for r in rows if ingredient_allowed(r["p"], req)[0]]
+        dessert = req["meal_type"] == "dessert"
+
+        def first(pred, skip=None):
+            return next((p for p in ok if p is not skip and pred(p)), None)
+
+        comps = lambda p: set(p.get("components", []))
+        if dessert:
+            main = first(lambda p: "dessert" in comps(p))
+            accent = first(lambda p: p.get("category") in ("fruit", "sweetener", "nut", "flower"), main)
+        else:
+            main = first(lambda p: "protein" in comps(p)) or first(lambda p: "vegetable" in comps(p))
+            accent = first(lambda p: comps(p) & {"acid", "sauce", "aromatic"} and p.get("category") != "spice", main)
+        return [p["id"] for p in (main, accent) if p]
+
+    @staticmethod
+    def _cuisine_drift(dish, ctx, tables, req) -> str:
+        """A requested cuisine gates the dish at every creativity level: its base (rice, tortilla, noodles...)
+        must belong to that tradition, and at least half of the defining ingredients must too. Staples and
+        ingredients with no cuisine data count as neutral."""
+        want = {f"cui:{c}" for c in req["cuisines"]}
+        ok = set(want)
+        for c in want:
+            ok |= set(tables["cuisine_related"].get(c, []))
+        names = ", ".join(tables["names"].get(c, c) for c in sorted(want))
+        counted = hits = 0
+        for i in dish["ingredients"]:
+            cu = set(ctx["attrs"][i].get("USED_IN_CUISINE", {}))
+            if i in STAPLES or not cu:
+                continue
+            in_c = bool(cu & ok)
+            if dish["components"].get(i) == "base" and not in_c and i not in req["have"] + req["must_use"]:
+                return f"its base ({tables['names'].get(i, i)}) is not from {names} cooking"
+            counted += 1
+            hits += in_c
+        if counted and hits / counted < 0.5:
+            return f"drifts away from {names}: only {hits} of {counted} ingredients belong to it"
+        return ""
 
     @staticmethod
     def _fallback_techniques(category, tables, req) -> list[str]:
@@ -658,14 +728,20 @@ class InventionEngine:
         for _ in range(12):
             if minutes() <= req["max_minutes"]:
                 break
-            slow = max(chosen, key=lambda i: tinfo[techs[i]]["minutes"] if techs[i] != "fermentation" else 0)
+            slow = max(chosen, key=lambda i: technique_minutes(i, techs[i], tinfo) if techs[i] != "fermentation" else 0)
             attrs = ctx["attrs"][slow]
             opts = [t.split(":")[1] for t in list(attrs.get("COOKED_BY", {})) + list(attrs.get("TRANSFORMED_BY", {}))]
             opts = [t for t in opts if t in tinfo and equipment_ok(tinfo[t], req["equipment"])]
             opts += ["raw"] * (comps[slow] not in MAIN_COMPONENTS)
-            quickest = min(opts, key=lambda t: tinfo[t]["minutes"], default=techs[slow])
-            if tinfo[quickest]["minutes"] < tinfo[techs[slow]]["minutes"]:
+            quickest = min(opts, key=lambda t: technique_minutes(slow, t, tinfo), default=techs[slow])
+            if technique_minutes(slow, quickest, tinfo) < technique_minutes(slow, techs[slow], tinfo):
                 techs[slow] = quickest
+                continue
+            if slow not in anchors and len(chosen) > 3:
+                # the slowest element can't be made quicker and isn't the user's: leave it out
+                chosen.remove(slow)
+                comps.pop(slow)
+                techs.pop(slow)
                 continue
             extras = [i for i in chosen if i not in anchors and comps[i] not in MAIN_COMPONENTS]
             if not extras or len(chosen) <= 3:

@@ -58,7 +58,7 @@ export default function IngredientPicker({ all, value, onChange, diets }: {
         <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream-400" />
         <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
           onKeyDown={(e) => { if (e.key === "Enter" && results[0]) { add(results[0].id); e.preventDefault(); } }}
-          placeholder={mode === "have" ? "Search 139 ingredients…" : "Ingredient to avoid…"}
+          placeholder={mode === "have" ? "Search ingredients (cheddar, miso, mango…)" : "Ingredient to avoid…"}
           className="h-10 w-full rounded-xl border hairline bg-coal-800 pl-9 pr-3 text-sm text-cream-50 placeholder:text-cream-400/60 focus:border-saffron-400/60 focus:outline-none" />
         {open && results.length > 0 && (
           <div className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border hairline bg-coal-800 p-1 shadow-2xl scroll-thin">

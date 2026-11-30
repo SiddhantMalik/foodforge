@@ -68,6 +68,8 @@ hate creative fun twist bold unusual experimental wild crazy classic familiar tr
 restaurant quality fine dining impressive chef weeknight healthy light spicy sweet sour savory savoury
 crunchy creamy fresh new some few bit lot lots food foods idea ideas people person kids family
 guests guest serve serves serving servings party night week anything everything stuff things""".split())
+HEAD_SUFFIXES = {"cheese", "sausage"}
+AMBIGUOUS_HEADS = {"goat", "cream", "blue", "pork", "smoked"}
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
 
 
@@ -134,6 +136,10 @@ class IngredientService:
             base = re.sub(r"\(.*?\)", "", p["name"]).strip().lower()
             names.append((base, p["id"]))
             names.append((p["id"][4:].replace("_", " "), p["id"]))
+            # "cheddar" -> Cheddar cheese, "gruyere" -> Gruyere cheese (head word is unambiguous)
+            head, _, tail = base.rpartition(" ")
+            if tail in HEAD_SUFFIXES and head and head not in AMBIGUOUS_HEADS and " " not in head:
+                names.append((head, p["id"]))
         for k, v in ALIASES.items():
             names.append((k, f"ing:{v}"))
         names.sort(key=lambda x: -len(x[0]))
@@ -207,6 +213,9 @@ class IngredientService:
             seen.add(phrase)
             close = difflib.get_close_matches(phrase, list(known), n=1, cutoff=0.78)
             sugg = next((iid for n, iid in names if close and n == close[0]), None)
+            if not sugg:  # a word of a longer name, e.g. "sesame" -> "black sesame seed"
+                sugg = next((iid for n, iid in sorted(names, key=lambda x: len(x[0]))
+                             if re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", n)), None)
             out.append({"text": phrase, "did_you_mean": sugg})
         return out[:8]
 

@@ -45,13 +45,13 @@ On every dish page you can scale servings, copy the recipe or the shopping list,
 |---|---|
 | **What it does** | Turns "I have mango, mushrooms and paneer" into new dishes whose every claim cites a path in a food knowledge graph. |
 | **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
-| **Why that mode** | The whole graph (1,567 nodes, ~31k relationships) is read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Saved dishes are written back into the same file. |
+| **Why that mode** | The whole graph (1,567 nodes, ~35k relationships) is read-heavy and ships with the app. A single file is one artifact to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Saved dishes are written back into the same file. |
 | **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 139 hand-curated ingredients and 147 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | An MCP server (`backend/app/mcp_server.py`) gives any agent the same graph: `find_ingredients`, `similar_ingredients`, `pairings`, `explain_combination`, `invent_dishes` and a read-only `cypher` tool. |
 | **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (39 end-to-end tests on a freshly seeded store, including 12 golden requests). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (62 end-to-end tests on a freshly seeded store, including 12 golden requests). |
 
 ---
 
@@ -139,7 +139,7 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
   Candidates are ranked by noisy-or support across all paths that reach them.
 - **Hybrid retrieval (vectors + graph).** At seed time every ingredient gets a `profile` vector, built from its own edges: flavors, aromas, textures, compounds and culinary roles, weighted by edge strength. The vector is written back onto the node, and a Relate `VECTOR INDEX` (cosine) is built over it. `similar()` runs one Cypher statement. It calls `db.index.vector.queryNodes`, filters by diet and allergens on the node, and re-ranks with graph evidence: a documented `REPLACES` edge, and the traits both ingredients share. This powers "like cream but vegan" (→ coconut milk, a documented swap that shares sweet, rich and silky), the "or use your lime" swaps on shopping lists, vegan remixes when no curated swap exists, and the `similar_ingredients` MCP tool.
 - **Explanation.** `connect_pairs` runs one `UNWIND $pairs` query to find the strongest mechanistic and associative path between every ingredient pair in a dish. Those paths become P1…Pn, which the recipe writer must cite.
-- **Impossible pairs.** `/api/graph/impossible-pairs` finds ingredients with no `CO_OCCURS_WITH` or `PAIRS_WITH` edge (never together in 57,691 recipes) but a strong `SHARES_COMPOUND_WITH` edge. Examples: matcha + parmesan (L-theanine → umami), mango + matcha, parmesan + strawberry. One click in the studio invents dishes around such a pair.
+- **Impossible pairs.** `/api/graph/impossible-pairs` ranks pairs by surprise × support. Surprise: given how common each ingredient is, the pair should meet in at least 3 of the 56k recipes by chance, yet they share no `CO_OCCURS_WITH` (fewer than 5 recipes) or `PAIRS_WITH` edge. Support: the strength of their `SHARES_COMPOUND_WITH` edge. Rare pairs that never meet, and loosely mapped ingredients like paneer, are skipped. Top results include parmesan + strawberry (80 shared molecules, expected together 58 times) and parmesan + peach. One click in the studio invents dishes around such a pair.
 - **Remix.** Remixes re-run traversal under modified constraints:
   - Vegan swaps use `REPLACES` edges tagged with a diet.
   - Cuisine shifts re-weight `USED_IN_CUISINE`.
@@ -233,7 +233,7 @@ python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s
 | Diet | 7 |
 | Creation | saved dishes |
 
-**Relationships (~31,000):** `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (9.3k), `PAIRS_WITH`, `CO_OCCURS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+**Relationships (~35,000):** `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
 
 Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
 
@@ -344,7 +344,7 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 - **Graph size.** 286 ingredients, of which 147 are imported with inferred attributes (see Data sources). Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
 - **Approximate dataset mappings.** Some Ahn et al. names map loosely, for example paneer to cottage cheese. Those nodes are flagged.
 - **Imported ingredients are inferred, not curated.** The 147 dataset ingredients have real recipe and molecule data, but their flavors, roles and techniques are inferred, and their allergen data is unverified. They are labelled in the explorer and excluded whenever an allergy filter is on.
-- **Heuristic scores.** Compatibility, novelty and time estimates are FoodForge heuristics, not validated food science. Time is estimated as the longest technique, plus prep per element.
+- **Heuristic scores.** Compatibility, novelty and time estimates are FoodForge heuristics, not validated food science. Time is estimated as a cook works: prep the slowest element, run the longest technique, and do the rest of the prep while it cooks. Delicate ingredients (eggs, greens, seafood) cook in a fraction of a technique's typical time.
 - **Template writer.** Without an LLM key, the method is assembled from technique templates. It is correct but plain. With Gemini, the prose is better and still validated against the graph.
 - **Single writer.** Relate allows one writer per store, so the stdio MCP server and the web API can't share one `.rl` file at the same time. The hosted `/mcp/` endpoint shares the API's connection instead.
 

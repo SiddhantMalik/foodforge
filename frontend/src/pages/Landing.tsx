@@ -59,11 +59,11 @@ export default function Landing() {
             <p className="mt-2 text-[12px] text-cream-400/80">A real path retrieved from Relate, and the reason mango, miso and mushroom can share a plate.</p>
           </div>
 
-          <div className="relative h-[520px] animate-rise [animation-delay:150ms]">
+          <div className="relative h-[600px] animate-rise [animation-delay:150ms]">
             {HERO_DISHES.map((d, i) => (
               <figure key={d.seed} className="absolute transition-transform duration-700 hover:-translate-y-2"
-                style={{ left: ["8%", "50%", "2%"][i], top: ["0%", "26%", "52%"][i], zIndex: 3 - i }}>
-                <PlateArt seed={d.seed} ingredients={d.ingredients} size={[300, 250, 220][i]} />
+                style={{ left: ["0%", "52%", "26%"][i], top: ["0%", "4%", "57%"][i], zIndex: 3 - i }}>
+                <PlateArt seed={d.seed} ingredients={d.ingredients} size={[260, 240, 210][i]} />
                 <figcaption className="mt-1 ml-6">
                   <span className="eyebrow text-[9.5px] text-saffron-300">{d.tag}</span>
                   <div className="font-serif text-[17px] text-cream-100">{d.name}</div>

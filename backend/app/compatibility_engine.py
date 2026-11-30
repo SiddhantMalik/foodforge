@@ -237,20 +237,37 @@ def equipment_ok(tech: dict, equipment: list[str] | None) -> bool:
 _equipment_ok = equipment_ok
 
 
+# delicate ingredients cook in a fraction of a technique's typical time (a fried egg is not a 15-min job)
+QUICK_COOKING = {"ing:egg", "ing:spinach", "ing:shrimp", "ing:white_fish", "ing:salmon", "ing:tofu", "ing:paneer",
+                 "ing:peas", "ing:bell_pepper", "ing:zucchini", "ing:mushroom", "ing:shiitake", "ing:scallop",
+                 "ing:prawn", "ing:squid", "ing:watercress", "ing:kale", "ing:rice_noodles", "ing:asparagus",
+                 "ing:broccoli", "ing:crab", "ing:clam", "ing:mussel"}
+QUICK_TECHNIQUES = {"frying", "searing", "stir_frying", "poaching", "steaming", "simmering", "grilling", "deep_frying"}
+
+
+def technique_minutes(ingredient: str, tech: str, tinfo: dict) -> float:
+    m = tinfo[tech]["minutes"]
+    if ingredient in QUICK_COOKING and tech in QUICK_TECHNIQUES:
+        return max(3, m * 0.4)
+    return m
+
+
 def estimate_minutes(dish: dict, tables: dict) -> int:
-    """Steps run in parallel: the longest technique, plus prep (3 min for a main element, 1 min for a
-    garnish, seasoning or other quick addition), plus 3 min for each extra technique that takes real time.
+    """Steps run in parallel, as a cook would: prep the slowest element first (3 min), run the longest
+    technique, and do the remaining prep (3 min per main element, 1 min per garnish or seasoning) while it
+    cooks. Prep only adds time when it outlasts ~60% of the cooking time. Each extra technique that takes
+    real time adds 2 min of juggling.
 
     Fermentation is assumed to use store-bought fermented products, so it adds no time.
     """
     tinfo = tables["techniques"]
-    techs = {t for t in dish["techniques"].values() if t != "fermentation"}
-    longest = max((tinfo[t]["minutes"] for t in techs), default=10)
+    mins = {i: technique_minutes(i, t, tinfo) for i, t in dish["techniques"].items() if t != "fermentation"}
+    longest = max(mins.values(), default=10)
     comps = dish.get("components") or {}
     prep = sum(3 if comps.get(i, "protein") in ("protein", "vegetable", "base", "dessert", "sauce") else 1
                for i in dish["ingredients"])
-    slow_extra = max(0, sum(1 for t in techs if tinfo[t]["minutes"] > 10) - 1)
-    return int(longest + prep + 3 * slow_extra)
+    slow_extra = max(0, len({dish["techniques"][i] for i, m in mins.items() if m > 10}) - 1)
+    return int(round(longest + 3 + max(0.0, prep - 3 - 0.6 * longest) + 2 * slow_extra))
 
 
 def difficulty_label(level: int) -> str:
