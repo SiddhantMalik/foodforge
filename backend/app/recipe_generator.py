@@ -238,6 +238,15 @@ QTY_BY_CATEGORY = {"spice": "1 tsp", "herb": "a small handful (10 g)", "allium":
                    "seaweed": "1 sheet / 5 g", "nut": "30 g", "seed": "2 tbsp"}
 
 
+def _and_list(xs: list[str]) -> str:
+    xs = [re.sub(r"\s*\(.*?\)", "", x) for x in xs]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else "its ingredients"
+
+
+def _article(word: str) -> str:
+    return "An" if word[:1].lower() in "aeiou" else "A"
+
+
 def name_dish(dish: dict) -> str:
     ings = dish["ingredients"]
     by_comp = {}
@@ -256,7 +265,7 @@ def name_dish(dish: dict) -> str:
                else "Parfait" if cats & {"dairy", "plant_milk"} else "Plated Dessert")
     def short(i):
         n = re.sub(r"\s*\(.*?\)", "", i["name"]).replace("Fresh ", "").split(" / ")[0]
-        return n[:1].upper() + n[1:]
+        return " ".join(w[:1].upper() + w[1:] for w in n.split())  # title case: "Red Lentils"
     accent = "–".join(short(a) for a in accents[:2])
     adj = TECH_ADJ.get(hero["technique"], "")
     parts = [p for p in [accent, adj, short(hero), fmt] if p]
@@ -297,8 +306,8 @@ def template_recipe(dish: dict) -> dict:
     flavor_profile = ", ".join(f"{k} ({v:.1f})" for k, v in list(vec.items())[:6])
     return {
         "name": name_dish(dish),
-        "description": (f"A {dish['novelty']['label'].lower()} {', '.join(dish['cuisine_names']) or 'fusion'}-inspired "
-                        f"dish built from graph connections between {', '.join(i['name'] for i in ings if i['anchor'])}."),
+        "description": (f"{_article(dish['novelty']['label'])} {dish['novelty']['label'].lower()} {', '.join(dish['cuisine_names']) or 'fusion'}-inspired "
+                        f"dish built from graph connections between {_and_list([i['name'] for i in ings if i['anchor']])}."),
         "cuisine_inspiration": ", ".join(dish["cuisine_names"]) or "Fusion",
         "ingredients": [{"ingredient_id": i["id"], "name": i["name"], "quantity": i["quantity"], "prep": ""}
                         for i in ings] + [{"ingredient_id": "pantry", "name": "salt", "quantity": "to taste", "prep": ""}],
