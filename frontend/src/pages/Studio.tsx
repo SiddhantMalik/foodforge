@@ -1,0 +1,201 @@
+import { useEffect, useState } from "react";
+import { Wand2, RotateCcw, Sparkles } from "lucide-react";
+import { api, GenerateResponse, IngredientLite, Meta } from "../lib/api";
+import { usePersistent } from "../lib/store";
+import IngredientPicker, { PickerState } from "../components/IngredientPicker";
+import DishCard from "../components/DishCard";
+import TracePanel from "../components/TracePanel";
+import { Button, Chip, Label, Spinner } from "../components/ui";
+
+const EXAMPLES = [
+  "I have mango, mushrooms, paneer, and rice. Create something unusual, vegetarian, Indian-inspired, and restaurant-quality.",
+  "Miso, dark chocolate and hazelnut for an experimental dessert",
+  "Quick weeknight dinner with chickpeas, tahini and lemon, vegan, 30 minutes",
+  "Salmon, yuzu and beetroot, Nordic meets Japanese",
+];
+const FLAVOR_PICKS = ["sweet", "sour", "salty", "bitter", "umami", "spicy", "fatty", "smoky", "fermented", "floral", "earthy", "citrusy", "nutty", "herbal"];
+const TEXTURE_PICKS = ["crispy", "crunchy", "creamy", "silky", "chewy", "tender", "airy", "juicy", "flaky"];
+
+interface Form {
+  text: string; picker: PickerState; cuisines: string[]; diets: string[]; allergens: string[]; meal_type: string;
+  flavors: string[]; textures: string[]; max_minutes: number; difficulty: string; equipment: string[]; creativity: number;
+}
+const EMPTY: Form = { text: "", picker: { have: [], want: [], avoid: [] }, cuisines: [], diets: [], allergens: [], meal_type: "dinner",
+  flavors: [], textures: [], max_minutes: 0, difficulty: "intermediate", equipment: [], creativity: 2 };
+
+const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+
+export default function Studio() {
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [all, setAll] = useState<IngredientLite[]>([]);
+  const [form, setForm] = usePersistent<Form>("ff-form", EMPTY);
+  const [res, setRes] = usePersistent<GenerateResponse | null>("ff-results", null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const set = (p: Partial<Form>) => setForm({ ...form, ...p });
+
+  useEffect(() => {
+    api.meta().then(setMeta).catch((e) => setErr(`Backend unreachable: ${e.message}`));
+    api.ingredients().then((r) => setAll(r.ingredients)).catch(() => {});
+  }, []);
+
+  const parseText = async (text: string) => {
+    const p = await api.parse(text);
+    setForm({
+      ...form, text,
+      picker: { have: Array.from(new Set([...form.picker.have, ...p.ingredients])).filter((x) => !form.picker.want.includes(x)), want: form.picker.want, avoid: Array.from(new Set([...form.picker.avoid, ...p.avoid])) },
+      cuisines: Array.from(new Set([...form.cuisines, ...p.cuisines])), diets: Array.from(new Set([...form.diets, ...p.diets])),
+      creativity: p.creativity ?? form.creativity, meal_type: p.meal_type ?? form.meal_type,
+      difficulty: p.difficulty ?? form.difficulty, max_minutes: p.max_minutes ?? form.max_minutes,
+    });
+  };
+
+  const generate = async () => {
+    setBusy(true); setErr(null);
+    try {
+      const r = await api.generate({
+        have: form.picker.have, want: form.picker.want, avoid: form.picker.avoid, diets: form.diets, allergens: form.allergens,
+        cuisines: form.cuisines, meal_type: form.meal_type, flavors: form.flavors, textures: form.textures,
+        max_minutes: form.max_minutes || null, difficulty: form.difficulty, equipment: form.equipment, creativity: form.creativity,
+        restaurant_quality: /restaurant|fine dining/i.test(form.text),
+      });
+      setRes(r);
+    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+  };
+
+  const nIng = form.picker.have.length + form.picker.want.length;
+  const level = meta?.creativity_levels.find((c) => c.level === form.creativity);
+
+  return (
+    <div className="mx-auto grid max-w-[1500px] gap-6 px-5 py-6 lg:grid-cols-[400px_1fr]">
+      {/* LEFT PANEL */}
+      <aside className="h-fit space-y-6 rounded-3xl border hairline bg-coal-850 p-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-auto scroll-thin">
+        <div className="flex items-center justify-between">
+          <h1 className="font-serif text-2xl text-cream-50">Invention studio</h1>
+          <button type="button" onClick={() => { setForm(EMPTY); setRes(null); }} className="text-cream-400 hover:text-cream-100" title="Reset"><RotateCcw size={15} /></button>
+        </div>
+
+        <div>
+          <Label hint="parsed against the graph">Describe it</Label>
+          <textarea value={form.text} onChange={(e) => set({ text: e.target.value })} rows={3}
+            placeholder="I have mango, mushrooms, paneer and rice…"
+            className="w-full resize-none rounded-xl border hairline bg-coal-800 p-3 text-sm text-cream-50 placeholder:text-cream-400/60 focus:border-saffron-400/60 focus:outline-none" />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <Button size="sm" variant="outline" disabled={!form.text.trim()} onClick={() => parseText(form.text)}><Sparkles size={12} />Extract</Button>
+            {!form.text && EXAMPLES.slice(0, 2).map((e) => (
+              <button key={e} type="button" onClick={() => parseText(e)} className="truncate rounded-full bg-coal-800 px-2.5 py-1 text-[11px] text-cream-400 hover:text-cream-100" style={{ maxWidth: 160 }}>{e}</button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <Label hint="★ = must use">Ingredients</Label>
+          <IngredientPicker all={all} value={form.picker} onChange={(picker) => set({ picker })} diets={form.diets} />
+        </div>
+
+        <div>
+          <Label hint={level?.description}>Creativity · <span className="text-saffron-300">{level?.name}</span></Label>
+          <input type="range" min={1} max={4} value={form.creativity} onChange={(e) => set({ creativity: Number(e.target.value) })} className="ff-range w-full" />
+          <div className="mt-1.5 flex justify-between text-[10.5px] text-cream-400">{meta?.creativity_levels.map((c) => <span key={c.level}>{c.name}</span>)}</div>
+        </div>
+
+        <div>
+          <Label>Cuisine inspiration</Label>
+          <div className="flex flex-wrap gap-1.5">{meta?.cuisines.map((c) => (
+            <Chip key={c.id} active={form.cuisines.includes(c.id.slice(4))} onClick={() => set({ cuisines: toggle(form.cuisines, c.id.slice(4)) })}>{c.name}</Chip>))}</div>
+        </div>
+
+        <div>
+          <Label>Dietary</Label>
+          <div className="flex flex-wrap gap-1.5">{meta?.diets.map((d) => (
+            <Chip key={d.id} active={form.diets.includes(d.id)} onClick={() => set({ diets: toggle(form.diets, d.id) })}>{d.name}</Chip>))}</div>
+          <div className="mt-3 mb-1.5 text-[11px] text-cream-400">Allergens to exclude</div>
+          <div className="flex flex-wrap gap-1.5">{meta?.allergens.map((a) => (
+            <Chip key={a} active={form.allergens.includes(a)} onClick={() => set({ allergens: toggle(form.allergens, a) })}>{a.replace("_", " ")}</Chip>))}</div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <Label>Meal</Label>
+            <select value={form.meal_type} onChange={(e) => set({ meal_type: e.target.value })}
+              className="h-9 w-full rounded-lg border hairline bg-coal-800 px-2 text-sm text-cream-100">
+              {meta?.meal_types.map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
+          </div>
+          <div>
+            <Label>Difficulty</Label>
+            <select value={form.difficulty} onChange={(e) => set({ difficulty: e.target.value })}
+              className="h-9 w-full rounded-lg border hairline bg-coal-800 px-2 text-sm text-cream-100">
+              {["easy", "intermediate", "advanced"].map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <Label hint={form.max_minutes ? `${form.max_minutes} min` : "any"}>Cooking time</Label>
+          <input type="range" min={0} max={180} step={15} value={form.max_minutes} onChange={(e) => set({ max_minutes: Number(e.target.value) })} className="ff-range w-full" />
+        </div>
+
+        <div>
+          <Label>Flavor direction</Label>
+          <div className="flex flex-wrap gap-1.5">{FLAVOR_PICKS.map((f) => (
+            <Chip key={f} active={form.flavors.includes(f)} onClick={() => set({ flavors: toggle(form.flavors, f) })}>{f}</Chip>))}</div>
+          <div className="mt-3 mb-1.5 text-[11px] text-cream-400">Desired texture</div>
+          <div className="flex flex-wrap gap-1.5">{TEXTURE_PICKS.map((t) => (
+            <Chip key={t} active={form.textures.includes(t)} onClick={() => set({ textures: toggle(form.textures, t) })}>{t}</Chip>))}</div>
+        </div>
+
+        <div>
+          <Label hint={form.equipment.length ? `${form.equipment.length} selected` : "all available"}>Equipment</Label>
+          <div className="flex flex-wrap gap-1.5">{meta?.equipment.map((e) => (
+            <Chip key={e.id} active={form.equipment.includes(e.id)} onClick={() => set({ equipment: toggle(form.equipment, e.id) })}>{e.name}</Chip>))}</div>
+        </div>
+
+        <Button size="lg" className="sticky bottom-0 w-full shadow-2xl" disabled={busy || nIng === 0} onClick={generate}>
+          {busy ? <><Spinner /> Traversing the graph…</> : <><Wand2 size={16} /> Invent dishes</>}
+        </Button>
+        {nIng === 0 && <p className="-mt-3 text-center text-[11px] text-cream-400">Add at least one ingredient to begin.</p>}
+      </aside>
+
+      {/* MAIN */}
+      <section className="min-w-0 space-y-6">
+        {err && <div className="rounded-xl border border-ember-500/40 bg-ember-500/10 p-4 text-sm text-ember-300">{err}</div>}
+        {!res && !busy && (
+          <div className="flex min-h-[70vh] flex-col items-center justify-center rounded-3xl border border-dashed border-cream-100/10 p-10 text-center">
+            <p className="eyebrow mb-4">Nothing invented yet</p>
+            <h2 className="max-w-xl font-serif text-4xl font-light text-cream-50">Give FoodForge a few ingredients and a direction.</h2>
+            <p className="mt-4 max-w-lg text-cream-400">It will traverse Relate for flavor, compound, texture and technique relationships, then return three scored inventions with the paths that justify them.</p>
+            <div className="mt-8 grid w-full max-w-2xl gap-2">
+              {EXAMPLES.map((e) => (
+                <button key={e} type="button" onClick={() => parseText(e)} className="rounded-xl border hairline bg-coal-850 px-4 py-3 text-left text-sm text-cream-300 hover:border-saffron-400/40 hover:text-cream-50">“{e}”</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {busy && (
+          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-cream-400">
+            <Spinner className="h-8 w-8 text-saffron-400" />
+            <div className="font-mono text-xs">retrieving neighborhoods → exploring indirect paths → scoring → writing recipes</div>
+          </div>
+        )}
+        {res && !busy && (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Three inventions · {res.request.creativity && meta?.creativity_levels[res.request.creativity - 1]?.name}</p>
+                <h2 className="mt-1 font-serif text-3xl text-cream-50">From {res.dishes[0]?.ingredients.filter((i) => i.anchor).map((i) => i.name.toLowerCase()).join(", ") || "your ingredients"}</h2>
+              </div>
+              <div className="font-mono text-[11px] text-cream-400">{res.dishes[0]?.generator}</div>
+            </div>
+            {res.dishes.length === 0 && <div className="rounded-xl border hairline p-6 text-cream-300">No plausible dish passed validation. Try relaxing constraints or adding an ingredient.</div>}
+            <div className="grid gap-5 xl:grid-cols-3 md:grid-cols-2">
+              {res.dishes.map((d, i) => <DishCard key={d.id} dish={d} index={i} />)}
+            </div>
+            <TracePanel res={res} />
+            <p className="text-[11px] text-cream-400/80">{res.dishes[0]?.novelty.caveat} Compatibility scores are FoodForge heuristics, not validated science.</p>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}

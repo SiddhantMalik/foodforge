@@ -1,0 +1,122 @@
+"""Relate-backed graph service.
+
+Relate connections are thread-affine (``relate.threadsafety == 1``), so one worker
+thread owns the connection and every query is submitted to it. This is the pattern
+recommended in the Relate Python docs. FastAPI's sync endpoints run in a threadpool,
+which is why the indirection is needed.
+"""
+from __future__ import annotations
+
+import atexit
+import logging
+import os
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+import relate
+
+from .ontology import EDGE_PROPS
+
+log = logging.getLogger("foodforge.graph")
+
+DEFAULT_DB = Path(__file__).resolve().parents[1] / "data" / "foodforge.rl"
+
+
+class GraphService:
+    def __init__(self, path: str | os.PathLike | None = None):
+        self.path = str(path or os.getenv("FOODFORGE_DB", DEFAULT_DB))
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="relate")
+        self._conn = self._pool.submit(relate.connect, self.path).result()
+        self.query_log: list[dict] = []  # recent queries (shown in the UI's "graph trace")
+        self._closed = False
+        # Relate's native handle must be closed before interpreter shutdown
+        atexit.register(self.close)
+
+    # ------------------------------------------------------------------ core
+    def _run(self, cypher: str, params: dict | None) -> list[dict]:
+        cur = self._conn.execute(cypher, params or {})
+        return [dict(r) for r in cur]
+
+    def query(self, cypher: str, params: dict | None = None, tag: str | None = None) -> list[dict]:
+        t0 = time.perf_counter()
+        rows = self._pool.submit(self._run, cypher, params).result()
+        ms = (time.perf_counter() - t0) * 1000
+        if tag:
+            self.query_log.append({"tag": tag, "ms": round(ms, 2), "rows": len(rows),
+                                   "cypher": " ".join(cypher.split())})
+            self.query_log = self.query_log[-200:]
+        return rows
+
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+        self._pool.submit(self._conn.close).result()
+        self._pool.shutdown()
+
+    # ------------------------------------------------------------------ seeding
+    def count_nodes(self) -> int:
+        return self.query("MATCH (n) RETURN count(n) AS c")[0]["c"]
+
+    def stats(self) -> dict:
+        labels = self.query("MATCH (n:Entity) UNWIND labels(n) AS l WITH l WHERE l <> 'Entity' "
+                            "RETURN l AS label, count(*) AS c")
+        rels = self.query("MATCH ()-[r]->() RETURN type(r) AS t, count(*) AS c")
+        return {"path": self.path,
+                "nodes": {r["label"]: r["c"] for r in labels},
+                "relationships": {r["t"]: r["c"] for r in rels},
+                "total_nodes": sum(r["c"] for r in labels),
+                "total_relationships": sum(r["c"] for r in rels)}
+
+    def reset(self):
+        self.query("MATCH (n) DETACH DELETE n")
+
+    def seed(self, graph: dict, batch: int = 2000) -> dict:
+        """Write nodes then edges with UNWIND batches (one statement per label/type)."""
+        t0 = time.perf_counter()
+        try:
+            self.query("CREATE INDEX entity_id IF NOT EXISTS FOR (n:Entity) ON (n.id)")
+        except relate.RelateError as e:  # index DDL is an optimisation only
+            log.warning("index creation skipped: %s", e)
+        by_label = defaultdict(list)
+        for n in graph["nodes"]:
+            props = {k: v for k, v in n.items() if k != "label" and v is not None}
+            by_label[n["label"]].append(props)
+        for label, rows in by_label.items():
+            for i in range(0, len(rows), batch):
+                self.query(f"UNWIND $rows AS r CREATE (n:Entity:{label}) SET n += r", {"rows": rows[i:i + batch]})
+        by_type = defaultdict(list)
+        for e in graph["edges"]:
+            props = {k: v for k, v in e.items() if k not in ("s", "t", "type")}
+            by_type[e["type"]].append({"s": e["s"], "t": e["t"], "props": props})
+        for rtype, rows in by_type.items():
+            for i in range(0, len(rows), batch):
+                self.query(f"UNWIND $rows AS r MATCH (a:Entity {{id: r.s}}) MATCH (b:Entity {{id: r.t}}) "
+                           f"CREATE (a)-[e:{rtype}]->(b) SET e += r.props", {"rows": rows[i:i + batch]})
+        return {"nodes": len(graph["nodes"]), "edges": len(graph["edges"]),
+                "seconds": round(time.perf_counter() - t0, 2),
+                "by_label": Counter(n["label"] for n in graph["nodes"])}
+
+    # ------------------------------------------------------------------ helpers
+    def get_nodes(self, ids: list[str]) -> dict[str, dict]:
+        rows = self.query("MATCH (n:Entity) WHERE n.id IN $ids RETURN properties(n) AS p, labels(n) AS l",
+                          {"ids": list(ids)})
+        return {r["p"]["id"]: node_out(r["p"], r["l"]) for r in rows}
+
+
+def node_out(props: dict, labels: list[str]) -> dict:
+    kind = next((l for l in labels if l != "Entity"), "Entity")
+    return {**props, "kind": kind}
+
+
+def edge_out(src: str, rtype: str, dst: str, props: dict) -> dict:
+    out = {"source": src, "target": dst, "type": rtype}
+    for k in EDGE_PROPS + ["count", "lift", "shared_compounds"]:
+        if k in props:
+            # the stored "source" property is the evidence source, not the edge's start node
+            out["evidence_source" if k == "source" else k] = props[k]
+    return out

@@ -1,0 +1,226 @@
+# FoodForge
+
+**Where ingredients become inventions.**
+
+FoodForge is a culinary invention engine. It is not a recipe chatbot. You give it ingredients and constraints, and it walks a food knowledge graph stored in **Relate**: flavors, aroma compounds, textures, techniques, cuisines, culinary roles, real recipe co-occurrence, and substitutions. It composes, scores and validates candidate dishes, and only then writes recipes. Every "why it works" claim cites a real graph path you can click and trace.
+
+```
+ingredients + constraints
+   → parse → resolve to ontology nodes → multi-hop graph retrieval (Relate/Cypher)
+   → constraint filtering → component-based composition → compatibility + novelty scoring
+   → validation & diversity selection → LLM / template writes the recipe FROM the graph context
+   → interactive reasoning graph, remixes with path diffs, persistence back into Relate
+```
+
+---
+
+## Quick start
+
+Requirements: Python 3.10+ and Node 18+.
+
+```bash
+./run.sh            # installs deps if missing, seeds the graph if empty, starts API :8000 + web :5173
+```
+
+Or step by step:
+
+```bash
+# backend
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/seed_graph.py --reset           # builds data/foodforge.rl (~0.5 s)
+uvicorn app.api:app --port 8000 --reload
+
+# frontend (new terminal)
+cd frontend
+npm install
+npm run dev                                    # http://localhost:5173 (proxies /api → :8000)
+```
+
+Production-style single process: run `npm run build` in `frontend/`. FastAPI then serves `frontend/dist` at http://localhost:8000.
+
+### Environment variables
+
+Copy `.env.example` to `.env` at the repo root or in `backend/`. Every variable is optional.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | – | Enables Gemini recipe writing |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model id |
+| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | – / OpenAI / `gpt-4o-mini` | Any OpenAI-compatible endpoint (alternative) |
+| `LLM_PROVIDER` | auto | `gemini`, `openai` or `none` |
+| `FOODFORGE_DB` | `backend/data/foodforge.rl` | Relate database file |
+| `FOODFORGE_WEIGHTS` | see below | Compatibility weights, e.g. `flavor_coherence=.3,graph_strength=.25` |
+| `FOODFORGE_CACHE_DIR` | `backend/data/cache` | Unsaved generated dishes (survive restarts) |
+| `CORS_ORIGINS` | `*` | API CORS |
+
+**No LLM key?** FoodForge still works. A deterministic template writer builds the recipe from the same graph context: components, techniques, paths. The LLM is only a writer. It never chooses ingredients, and its output is validated:
+- Unknown ingredients are stripped.
+- Missing ones are re-added.
+- Claims that don't cite a real path id are dropped.
+
+If no cited claims remain, FoodForge falls back to the template.
+
+---
+
+## How Relate is used
+
+Relate (`relate-db`) is an embedded property-graph database queried with Cypher. FoodForge uses it as the **only** source of culinary knowledge at inference time:
+
+- **Storage.** The `backend/data/foodforge.rl` file persists across restarts. Seeding uses batched `UNWIND $rows CREATE (n:Entity:Label) SET n += r` per label and per relationship type, plus indexes on `id`.
+- **Retrieval.** `graph_retrieval.py` holds 12 named multi-hop Cypher path patterns. Each is anchored on the user's ingredients:
+  - `direct_pairing`
+  - `recipe_cooccurrence` (lift ≥ 1 over 57k recipes)
+  - `rare_but_shared`: the recipes rarely combine them, yet they share many compounds
+  - `shared_compounds_dataset`
+  - `enhances`
+  - `bridge_pairing`: A→X→B through a bridge ingredient
+  - `flavor_balance`: A→Sour—BALANCES→Umami←B
+  - `flavor_harmony`
+  - `shared_compound`: via named aroma compounds
+  - `compound_to_flavor`
+  - `umami_synergy`: glutamate × nucleotides
+  - `texture_contrast`
+
+  Candidates are ranked by noisy-or support across all paths that reach them.
+- **Explanation.** `connect_pairs` runs one `UNWIND $pairs` query to find the strongest mechanistic and associative path between every ingredient pair in a dish. Those paths become P1…Pn, which the recipe writer must cite.
+- **Remix.** Remixes re-run traversal under modified constraints:
+  - Vegan swaps use `REPLACES` edges tagged with a diet.
+  - Cuisine shifts re-weight `USED_IN_CUISINE`.
+
+  The UI then diffs added, removed and kept edges.
+- **Write-back.** Saving a dish creates a `Creation` node, with `USED_IN_DISH` edges from its ingredients and a `RELATED_TO` edge to its parent when it is a remix.
+- **Transparency.** Each generation returns the Cypher it sent, with timings and row counts. The trace panel in the studio shows them. A typical run is 55–65 Relate queries in ~200 ms.
+
+Relate connections are thread-affine, so `GraphService` funnels every query through a single-worker executor. The connection is closed `atexit`.
+
+## Graph ontology
+
+**Nodes (434):**
+
+| Label | Count |
+|---|---|
+| Ingredient | 139 |
+| Compound | 70 |
+| Dish (reference) | 42 |
+| Flavor | 40 |
+| Role | 33 |
+| Technique | 31 |
+| Texture | 25 |
+| Cuisine | 22 |
+| Equipment | 14 |
+| Component | 10 |
+| Diet | 7 |
+| Creation | saved dishes |
+
+**Relationships (~9,300):** `PAIRS_WITH`, `CO_OCCURS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+
+Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
+
+| Tier | Meaning |
+|---|---|
+| `documented` | Food-science facts, e.g. compound content |
+| `dataset` | Derived from the Ahn et al. recipe/compound data |
+| `culinary` | Curated cookbook-level pairings |
+| `principle` | Taste-balance rules |
+| `derived` | Computed in-graph, e.g. shared named compounds |
+| `hypothesis` | Speculative |
+| `user` / `generated` | Saved creations, dish scaffolding |
+
+## Scoring
+
+**Compatibility** is a weighted sum. Weights can be overridden with `FOODFORGE_WEIGHTS`.
+
+| Sub-score | Weight | What it measures |
+|---|---|---|
+| flavor_coherence | .25 | Taste balance rules hit, conflicts, flavor-vector spread |
+| graph_strength | .20 | Mean strongest path strength across ingredient pairs, direct or indirect |
+| technique_compat | .15 | Technique ↔ ingredient and technique ↔ cuisine fit |
+| texture_balance | .15 | Diversity and `CONTRASTS_WITH` hits |
+| cuisine_coherence | .10 | Coherence with the requested cuisine(s) |
+| feasibility | .15 | Time, difficulty, equipment |
+
+**Novelty** is separate from compatibility:
+
+| Signal | Weight |
+|---|---|
+| Pair unfamiliarity (inverse recipe co-occurrence) | .38 |
+| Path indirectness | .17 |
+| Distance from the 42 reference dishes | .20 |
+| Cuisine spread | .10 |
+| Technique rarity | .15 |
+
+The creativity slider sets a novelty target: 1 Familiar → .30, 2 Creative → .48, 3 Experimental → .64, 4 Avant-garde → .80. Labels are Familiar, Unexpected, Experimental and Highly unconventional.
+
+A candidate must clear all of these to be shown:
+- compatibility ≥ .42
+- graph support ≥ .22
+- flavor ≥ .25
+- every hard constraint (diet, allergens, avoid list, equipment, time)
+
+Rejected candidates and the reasons are shown in the trace.
+
+> These are FoodForge heuristics, not validated food science. Novelty means "unusual relative to this graph and its recipe data", not "never cooked anywhere".
+
+## Data sources
+
+- **Curated ontology (FoodForge v1).** Hand-built tables in `backend/app/seed_data.py`: ingredients, flavors, textures, techniques, cuisines, roles, compounds, ~720 pairings, substitutions, conflicts and reference dishes.
+- **Ahn et al. 2011, "Flavor network and the principles of food pairing".** Published in *Sci. Rep.* 1:196, doi:10.1038/srep00196. The data, 56k recipes (57,691 in the dataset) and an ingredient–compound table, comes from [Zenodo 11449658](https://zenodo.org/records/11449658) under **CC BY 4.0**.
+  - `backend/scripts/import_datasets.py` downloads it and maps 103 FoodForge ingredients to dataset names. Some mappings are approximate (e.g. paneer → cottage cheese), and those are flagged on the node.
+  - It writes `backend/data/datasets/ahn2011_derived.json`, which is committed so seeding works offline. That file holds per-ingredient recipe prevalence, `CO_OCCURS_WITH` edges (count, lift, shared compounds) and the top-10 `SHARES_COMPOUND_WITH` edges by Jaccard.
+
+```bash
+python scripts/import_datasets.py              # re-download and re-derive (optional)
+python scripts/seed_graph.py --reset           # rebuild the Relate graph
+```
+
+## API
+
+| Method | Path | |
+|---|---|---|
+| GET | `/api/health`, `/api/meta`, `/api/graph/stats`, `/api/graph/queries` | status, ontology lists, counts, query log |
+| GET | `/api/ingredients`, `/api/ingredients/search?q=`, `/api/ingredients/suggest?ids=&diets=` | ingredient catalog and graph-based suggestions |
+| POST | `/api/parse` | free text → structured request |
+| POST | `/api/generate` | the full invention pipeline (3 dishes + trace) |
+| GET | `/api/dishes/{id}`, `/api/dishes/{id}/graph` | dish detail and reasoning subgraph |
+| POST | `/api/dishes/{id}/remix` | `{modifier, cuisine?}`, returns new dish, alternatives and path diff |
+| POST | `/api/compatibility` | score any ingredient set and show pair paths |
+| GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
+| POST/GET/DELETE | `/api/creations` | saved dishes in Relate |
+
+Remix modifiers: `more_experimental`, `more_traditional`, `more_indian|japanese|mexican|mediterranean`, `change_cuisine`, `more_spicy`, `more_acidic`, `more_crunchy`, `more_creamy`, `vegan`, `higher_protein`, `fewer_ingredients`, `simpler`, `faster`.
+
+## Project layout
+
+```
+backend/
+  app/
+    ontology.py              node labels, relationship schema, evidence tiers, components
+    seed_data.py             curated tables + dataset layer → seed graph
+    graph_service.py         Relate connection, Cypher execution, query log
+    graph_retrieval.py       multi-hop path patterns, discovery, pair connection, context
+    compatibility_engine.py  compatibility scoring
+    novelty_engine.py        novelty scoring and explanation
+    validation.py            hard constraints and thresholds
+    ingredient_service.py    search, suggestions, free-text parsing
+    invention_engine.py      the pipeline, composition, remix, diffs
+    recipe_generator.py      Gemini / OpenAI-compatible / template writers + validation
+    api.py                   FastAPI routes
+  scripts/seed_graph.py, scripts/import_datasets.py
+  data/foodforge.rl          the Relate database (generated)
+frontend/                    React + TypeScript + Vite + Tailwind + React Flow
+  src/pages/                 Landing, Studio, DishPage, Explorer, Saved
+  src/components/            GraphCanvas, DishGraph, PlateArt, TracePanel, IngredientPicker, DishCard, ui/
+```
+
+## Demo script (3 minutes)
+
+1. **Landing.** Show the live node and relationship counts read from Relate, and the mango → sour → umami ← mushroom chain.
+2. **Studio.** Click the example *"I have mango, mushrooms, paneer, and rice… Indian-inspired"*, set creativity to Experimental and invent. Point at the novelty, flavor, graph and overall rings. Open **Graph reasoning trace**: the steps, the matched patterns, the rejected inventions, and the actual Cypher.
+3. **Dish page.** Click a `P2` citation in *Why it works*; the path lights up in the graph. Click a node, then **Expand connected nodes**.
+4. **Remix.** Click *More Japanese*: miso, shiitake, soy and rice vinegar come in through `USED_IN_CUISINE`. Show the green/red edge diff, then try *Vegan* (cream → coconut milk via `REPLACES`).
+5. **Explorer.** Search *mango* and compare *Known pairings* with *Discovered through the graph*. Click a discovered path to trace it. Use the compatibility analyzer on mango + mushroom.
+6. **Save.** Saving writes a `Creation` node back into Relate. It persists across restarts.
+
+**Why graph vs. prompt?** A plain LLM prompt gives fluent but unverifiable pairings. Here, candidates exist only if a path connects them, scores come from edge metadata, and every explanation cites a path id that can be checked against the graph and its evidence tier. Change the graph and the inventions change.
