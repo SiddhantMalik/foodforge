@@ -30,10 +30,12 @@ def test_make_satay_nut_free_and_vegan(client):
 def test_swaps_do_the_same_job(client):
     r = client.post("/api/adapt", json={"ingredients": ["cream", "parmesan", "fish_sauce", "honey"], "diets": ["vegan"]}).json()
     got = {s["replace"]["id"]: s["with"]["id"] for s in r["swaps"]}
-    assert got == {"ing:cream": "ing:coconut_milk", "ing:parmesan": "ing:miso", "ing:fish_sauce": "ing:soy_sauce",
-                   "ing:honey": "ing:jaggery"}
+    # miso and soy sauce would bring soy and gluten into a recipe that had neither, so cleaner swaps win
+    assert got["ing:cream"] == "ing:coconut_milk" and got["ing:honey"] == "ing:jaggery"
+    assert got["ing:parmesan"] == "ing:nutritional_yeast" and got["ing:fish_sauce"] not in ("ing:soy_sauce", "ing:miso")
     for s in r["swaps"]:
         assert s["with"]["documented_swap"] or s["with"]["same_roles"]
+        assert not s["with"]["adds_allergens"]
 
 
 def test_paste_a_recipe(client):
@@ -101,8 +103,9 @@ def test_blocked_ingredient_is_swapped_not_dropped(client):
     r = client.post("/api/generate", json={"text": "Dairy-free paneer-style curry", "seed": 1, "count": 1}).json()
     assert r["dishes"]
     used = {i["id"] for i in r["dishes"][0]["ingredients"]}
-    assert "ing:paneer" not in used and "ing:tofu" in used
-    assert any(w.startswith("Swapped Paneer for Tofu") for w in r["warnings"])
+    # tofu would add soy, so the documented coconut-milk swap is used instead
+    assert "ing:paneer" not in used and "ing:coconut_milk" in used
+    assert any(w.startswith("Swapped Paneer for Coconut milk") for w in r["warnings"])
 
 
 def test_allergy_words_are_not_ingredients(client):

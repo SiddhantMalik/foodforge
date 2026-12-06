@@ -27,6 +27,7 @@ from itertools import combinations
 from pathlib import Path
 
 from .ontology import COMPONENTS, DIETS
+from .staples import STAPLE_DISHES, STAPLE_INGREDIENTS, STAPLE_NON_VEGETARIAN, STAPLE_REPLACES
 
 SOURCE = "FoodForge curated ontology v1"
 
@@ -510,7 +511,7 @@ coffee|Coffee|beverage|bitter:.8 roasty:1 cocoa:.3 fruity:.2|smooth|italian lati
 matcha|Matcha|beverage|bitter:.5 umami:.5 green:.8 astringent:.4|grainy|japanese|whipping|bitter_accent dessert_base|-|year-round|catechins theanine|grassy umami
 flaky_salt|Flaky sea salt|condiment|salty:1|crunchy|french nordic|raw|salt_source crunch_element|-|year-round|-|clean salinity
 """
-NON_VEGETARIAN = {"fish_sauce", "kimchi"}  # contain fish/shellfish products
+NON_VEGETARIAN = {"fish_sauce", "kimchi"} | STAPLE_NON_VEGETARIAN  # contain fish/shellfish/meat products
 NOT_VEGAN_EXTRA = {"honey"}
 # ingredients whose techniques are transformative -> TRANSFORMED_BY instead of COOKED_BY
 TRANSFORMATIVE = {"fermentation", "pickling", "curing", "dehydration", "smoking", "candying", "confit", "puffing", "gelling"}
@@ -893,7 +894,7 @@ def build_seed_graph() -> dict:
 
     # ingredients
     compound_members = defaultdict(list)
-    for r in _rows(INGREDIENTS):
+    for r in _rows(INGREDIENTS + STAPLE_INGREDIENTS):
         (iid, name, cat, flv, tex, cuis, techs, roles, allergens, season, cpds, aroma) = r.split("|")
         allergen_list = [] if allergens == "-" else allergens.split()
         flavor_w = {k: float(v) for k, v in (p.split(":") for p in flv.split())}
@@ -964,7 +965,7 @@ def build_seed_graph() -> dict:
             edges.append(_edge(f"ing:{key[0]}", "PAIRS_WITH", f"ing:{key[1]}", s, 0.85, "culinary",
                                "Classic pairing"))
 
-    for r in _rows(REPLACES):
+    for r in _rows(REPLACES + STAPLE_REPLACES):
         a, b, tag, *note = r.split(" ")
         edges.append(_edge(f"ing:{a}", "REPLACES", f"ing:{b}", 0.75, 0.8, "culinary", " ".join(note),
                            provenance=f"seed:replaces:{tag}"))
@@ -982,7 +983,7 @@ def build_seed_graph() -> dict:
 
     # reference dishes
     dish_ids = set()
-    for r in _rows(DISHES):
+    for r in _rows(DISHES + STAPLE_DISHES):
         did, name, cuis, ings, served = r.split("|")
         dish_ids.add(did)
         node(f"dish:{did}", "Dish", name, ingredients=ings.split(), cuisines=cuis.split(), reference=True)
@@ -991,7 +992,7 @@ def build_seed_graph() -> dict:
         for i in ings.split():
             edges.append(_edge(f"ing:{i}", "USED_IN_DISH", f"dish:{did}", 0.9, 0.9, "culinary",
                                "Traditional component of a reference dish"))
-    for r in _rows(DISHES):
+    for r in _rows(DISHES + STAPLE_DISHES):
         did, _, _, _, served = r.split("|")
         if served != "-":
             for s in served.split():

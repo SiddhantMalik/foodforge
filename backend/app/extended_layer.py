@@ -201,6 +201,11 @@ def add_extended_layer(nodes: dict, edges: list) -> dict:
             for nm in info["dataset_names"]:
                 curated_by_name.setdefault(nm, f"ing:{fid}")
     curated_mols = defaultdict(set)
+    # a hand-verified staple with the same id replaces the imported node but keeps its molecules and edges
+    for nm, info in data["ingredients"].items():
+        if nodes.get(f"ing:{nm}", {}).get("label") == "Ingredient":
+            curated_by_name.setdefault(nm, f"ing:{nm}")
+            curated_mols[f"ing:{nm}"] |= set(info["molecules"])
     for nm, mols in data["curated_molecules"].items():
         if nm in curated_by_name and curated_by_name[nm] in nodes:
             curated_mols[curated_by_name[nm]] |= set(mols)
@@ -222,7 +227,7 @@ def add_extended_layer(nodes: dict, edges: list) -> dict:
 
     added = {}
     for name, info in data["ingredients"].items():
-        if name in EXCLUDE:
+        if name in EXCLUDE or f"ing:{name}" in nodes:
             continue
         cat = CATEGORY_OVERRIDE.get(name) or CATEGORY.get(info["dataset_category"], "condiment")
         iid = f"ing:{name}"

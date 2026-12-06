@@ -327,14 +327,15 @@ def adapt(body: AdaptRequest):
     """Safe substitution: swap what breaks the diets/allergies for ingredients that do the same job,
     with the graph evidence for each swap."""
     g = engine().grounding
-    items = body.ingredients or (engine().ingredients.parse_text(body.text)["ingredients"] if body.text else [])
-    if not items:
+    parsed = engine().ingredients.parse_text(body.text) if body.text else None
+    items = body.ingredients or (parsed["ingredients"] if parsed else [])
+    unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
+    if not items and not unrecognised:
         raise HTTPException(422, "Give ingredients or recipe text.")
     diets, allergens, avoid = _with_profile(body)
-    if body.text:
-        parsed = engine().ingredients.parse_text(body.text)
+    if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
-    return g.adapt(items, diets, allergens, avoid)
+    return g.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
 
 
 @app.post("/api/recipe/analyze")

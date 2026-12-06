@@ -84,12 +84,14 @@ export interface IngredientLite { id: string; name: string; category?: string; d
 
 export interface PathLite { id?: string; kind: string; label: string; text: string; score: number; evidence: string[] }
 export interface SwapOption { id: string; name: string; score: number; documented_swap: string | null; profile_similarity: number;
-  same_roles: string[]; shared_traits: string[]; shared_molecules: number; fits_rest_of_recipe: number; curated: boolean }
+  same_roles: string[]; shared_traits: string[]; shared_molecules: number; fits_rest_of_recipe: number; curated: boolean; adds_allergens: string[] }
 export interface AdaptResult {
   constraints: { diets: string[]; allergens: string[]; avoid: string[] };
   kept: { id: string; name: string }[]; result: { id: string; name: string }[]; unknown: string[];
   swaps: { replace: { id: string; name: string }; because: string; with: SwapOption; alternatives: SwapOption[]; paths: PathLite[]; why: string }[];
   removed: { id: string; name: string; because: string; note: string }[]; warnings: string[];
+  status: "safe" | "unverified" | "unsafe"; verified: boolean;
+  flagged_unknown: { text: string; because: string; note: string }[];
 }
 export interface RecipeAnalysis {
   ingredients: { id: string; name: string }[]; unrecognised: { text: string; did_you_mean: string | null }[];

@@ -8,10 +8,33 @@ from __future__ import annotations
 
 from itertools import combinations
 
+from .staples import ALLERGEN_HINTS
 from .validation import ALLERGEN_DIETS, ingredient_allowed
 
 ME = "person:me"
 DEFAULT_PERSON = {"id": ME, "name": "My household", "allergens": [], "diets": []}
+
+
+# the US top 9 (plus mustard): a swap must never quietly bring one of these into a recipe
+MAJOR_ALLERGENS = {"dairy", "egg", "fish", "shellfish", "tree_nut", "peanut", "gluten", "soy", "sesame", "mustard"}
+DIET_ALLERGENS = {"dairy_free": {"dairy"}, "gluten_free": {"gluten"}, "nut_free": {"tree_nut", "peanut"},
+                  "egg_free": {"egg"}, "vegan": {"dairy", "egg"}}
+DIET_FORBIDS_KIND = {"vegetarian": {"meat", "fish", "seafood"}, "vegan": {"meat", "fish", "seafood"},
+                     "pescatarian": {"meat"}}
+
+
+def hint_for(text: str) -> tuple[set[str], set[str]]:
+    """Allergens (and meat/fish kinds) a word almost certainly implies, even if the graph lacks it."""
+    t = text.lower()
+    allergens, kinds = set(), set()
+    for key, (alls, kind) in ALLERGEN_HINTS.items():
+        if key in t:
+            allergens |= set(alls)
+            if kind:
+                kinds.add(kind)
+    if "fish" in allergens:
+        kinds.add("fish")
+    return allergens, kinds
 
 
 def _ing(x: str) -> str:
@@ -54,20 +77,56 @@ class Grounding:
             {"id": iid, "ids": ids}, tag="swap:evidence")
         return {r["id"]: r for r in rows}
 
-    def adapt(self, ingredients: list[str], diets=None, allergens=None, avoid=None, alternatives: int = 3) -> dict:
+    def adapt(self, ingredients: list[str], diets=None, allergens=None, avoid=None, alternatives: int = 3,
+              unrecognised: list[str] | None = None) -> dict:
         """Make a set of ingredients safe for the given diets and allergies.
 
         A swap must (1) pass every constraint, with verified allergen data, (2) do the same job in the
-        dish (a documented REPLACES edge, or a shared culinary role / dish component), and is ranked by
-        profile similarity, documented status, shared roles, shared flavor molecules and how well it
-        connects to the rest of the recipe. Nothing is swapped on vector similarity alone."""
+        dish (a documented REPLACES edge, or a shared culinary role / dish component), (3) not bring in a
+        major allergen the recipe didn't already have (unless nothing else works, and then it says so),
+        and is ranked by profile similarity, documented status, shared roles, shared flavor molecules and
+        how well it connects to the rest of the recipe. Nothing is swapped on vector similarity alone.
+
+        Anything the graph can't identify is never called safe: it is listed under ``unknown`` and the
+        result's ``status`` becomes ``unverified`` (or ``unsafe`` when the word itself implies an allergen
+        or meat the constraints rule out, e.g. "anchovy paste" under a fish allergy)."""
         props = self._props()
-        ids = [i for i in dict.fromkeys(_ing(x) for x in ingredients) if i in props]
-        unknown = [x for x in ingredients if _ing(x) not in props]
+        ids, unknown = [], []
+        for x in ingredients:
+            iid = _ing(x)
+            if iid in props:
+                ids.append(iid)
+                continue
+            parsed = self.e.ingredients.parse_text(str(x)) if str(x).strip() else {"ingredients": []}
+            if parsed["ingredients"]:
+                ids += parsed["ingredients"]
+                unknown += [u["text"] for u in parsed.get("unrecognised", [])]
+            else:
+                unknown.append(str(x).strip())
+        ids = list(dict.fromkeys(ids))
+        unknown = [u for u in dict.fromkeys(unknown + list(unrecognised or [])) if u]
         cons = {"diets": sorted(set(diets or [])), "allergens": sorted(set(allergens or [])),
                 "avoid": [_ing(a) for a in (avoid or [])]}
         if "vegan" in cons["diets"]:
             cons["diets"] = sorted(set(cons["diets"]) | {"vegetarian"})
+        # what the recipe already contains; a swap may not add a major allergen outside this set
+        recipe_allergens = set()
+        for i in ids:
+            recipe_allergens |= set(props[i].get("allergens") or [])
+        banned = set(cons["allergens"])
+        for d in cons["diets"]:
+            banned |= DIET_ALLERGENS.get(d, set())
+        flagged = []
+        for u in unknown:
+            alls, kinds = hint_for(u)
+            recipe_allergens |= alls
+            hit = sorted(alls & banned)
+            hit_k = sorted({k for d in cons["diets"] for k in DIET_FORBIDS_KIND.get(d, set()) & kinds})
+            if hit or hit_k:
+                why = (f"usually contains {', '.join(a.replace('_', ' ') for a in hit)}" if hit
+                       else f"is {' / '.join(hit_k)}, which your diet rules out")
+                flagged.append({"text": u, "because": why,
+                                "note": f"FoodForge doesn't have \"{u}\" in its graph, but it {why}. Leave it out or replace it."})
         keep, swaps, removed = [], [], []
         for iid in ids:
             p = props[iid]
@@ -84,14 +143,23 @@ class Grounding:
                 shared_comp = set(cp.get("components") or []) & set(p.get("components") or [])
                 if not info["documented"] and not shared_comp:
                     continue  # does a different job in the dish
-                pool.append((cid, info, shared_comp))
-            pool.sort(key=lambda x: -(x[1]["similarity"] + (0.4 if x[1]["documented"] else 0)))
-            pool = pool[:10]
-            ev = self._evidence(iid, [c for c, _, _ in pool]) if pool else {}
+                # never make an ingredient less vegetarian/vegan than the one it replaces (no bacon for cheddar)
+                if any(d in (p.get("diets") or []) and d not in (cp.get("diets") or [])
+                       for d in ("vegan", "vegetarian", "pescatarian")):
+                    continue
+                adds = sorted((set(cp.get("allergens") or []) & MAJOR_ALLERGENS) - recipe_allergens)
+                if cp.get("allergens_verified") is False:
+                    adds = adds or ["unverified allergen data"]
+                pool.append((cid, info, shared_comp, adds))
+            # anything that adds an allergen sorts last and is only used when nothing clean does the job
+            pool.sort(key=lambda x: (bool(x[3]), -(x[1]["similarity"] + (1.0 if x[1]["documented"] else 0))))
+            clean = [x for x in pool if not x[3]]
+            pool = (clean[:10] + [x for x in pool if x[3]][:max(0, 10 - len(clean[:10]))])
+            ev = self._evidence(iid, [c for c, *_ in pool]) if pool else {}
             rest = [k for k in ids if k != iid]
-            fit = self._fit_with(rest, [c for c, _, _ in pool]) if pool and rest else {}
+            fit = self._fit_with(rest, [c for c, *_ in pool]) if pool and rest else {}
             options = []
-            for cid, info, shared_comp in pool:
+            for cid, info, shared_comp, adds in pool:
                 e = ev.get(cid, {"mols": 0, "roles": [], "traits": []})
                 score = (0.45 * info["similarity"] + (0.6 if info["documented"] else 0)
                          + 0.05 * min(3, len(e["roles"])) + 0.1 * min(1.0, e["mols"] / 40)
@@ -102,9 +170,12 @@ class Grounding:
                     "same_roles": e["roles"], "shared_traits": e["traits"][:6], "shared_molecules": e["mols"],
                     "fits_rest_of_recipe": round(fit.get(cid, 0), 2),
                     "curated": props[cid].get("curated", True),
+                    "adds_allergens": adds,
                 })
             # keep only real substitutes: documented, same culinary role, or a close profile in the same slot
             options = [o for o in options if o["documented_swap"] or o["same_roles"] or o["profile_similarity"] >= 0.65]
+            if any(not o["adds_allergens"] for o in options):
+                options = [o for o in options if not o["adds_allergens"]]
             options.sort(key=lambda o: -o["score"])
             options = [o for o in options if o["score"] >= 0.6 * options[0]["score"]][:alternatives] if options else []
             if options:
@@ -118,11 +189,28 @@ class Grounding:
                                 "note": "No substitute in the graph does the same job and passes your constraints; leave it out."})
         unverified = [{"id": i, "name": props[i]["name"]} for i in keep if props[i].get("allergens_verified") is False]
         final = keep + [s["with"]["id"] for s in swaps]
-        return {"constraints": cons, "kept": [{"id": i, "name": props[i]["name"]} for i in keep],
-                "swaps": swaps, "removed": removed, "unknown": unknown,
+        warnings = []
+        if unverified and (cons["allergens"] or set(cons["diets"]) & ALLERGEN_DIETS):
+            warnings.append(f"Allergen data for {', '.join(u['name'] for u in unverified)} is not verified; check labels.")
+        for sw in swaps:
+            if sw["with"]["adds_allergens"]:
+                warnings.append(f"Swapping {sw['replace']['name']} for {sw['with']['name']} adds "
+                                f"{', '.join(a.replace('_', ' ') for a in sw['with']['adds_allergens'])}, which the recipe "
+                                f"didn't have. Nothing else in the graph does the same job; check it's safe for everyone eating.")
+        for f in flagged:
+            warnings.append(f["note"])
+        others = [u for u in unknown if u not in {f["text"] for f in flagged}]
+        if others:
+            warnings.append(f"Couldn't verify {', '.join(others)}: not in the graph, so FoodForge can't check "
+                            "allergens or diets for it. Check the label before calling this safe.")
+        risky_swap = any(sw["with"]["adds_allergens"] for sw in swaps)
+        status = "unsafe" if flagged else "unverified" if (unknown or risky_swap or
+                                                           (unverified and warnings)) else "safe"
+        return {"constraints": cons, "status": status, "verified": status == "safe",
+                "kept": [{"id": i, "name": props[i]["name"]} for i in keep],
+                "swaps": swaps, "removed": removed, "unknown": unknown, "flagged_unknown": flagged,
                 "result": [{"id": i, "name": props[i]["name"]} for i in final],
-                "warnings": ([f"Allergen data for {', '.join(u['name'] for u in unverified)} is not verified; check labels."]
-                             if unverified and (cons["allergens"] or set(cons["diets"]) & ALLERGEN_DIETS) else [])}
+                "warnings": warnings}
 
     def _fit_with(self, rest: list[str], cands: list[str]) -> dict[str, float]:
         rows = self.gs.query(
@@ -182,7 +270,8 @@ class Grounding:
             tw.append({"id": c, "name": cp["name"], "support": round(s, 3), "path": paths[0].to_dict()})
             if len(tw) >= twists:
                 break
-        safe = self.adapt(ids, diets, allergens, avoid) if (diets or allergens or avoid) else None
+        safe = (self.adapt(ids, diets, allergens, avoid, unrecognised=[u["text"] for u in parsed["unrecognised"]])
+                if (diets or allergens or avoid) else None)
         return {"ingredients": [{"id": i, "name": props[i]["name"]} for i in ids],
                 "unrecognised": parsed["unrecognised"], "compatibility": res["compatibility"],
                 "novelty": res["novelty"], "why_it_works": why, "twists": tw, "safe_version": safe,

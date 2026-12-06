@@ -8,7 +8,7 @@ from .graph_service import GraphService
 from .ontology import CREATIVITY_LEVELS, DIETS
 
 ALIASES = {
-    "beans": "black_beans", "noodle bowl": "rice_noodles", "noodles": "rice_noodles",
+    "beans": "black_beans", "noodle bowl": "rice_noodles",
     "peanut butter": "peanut", "brown sugar": "jaggery", "palm sugar": "jaggery", "chicken thighs": "chicken",
     "chicken breast": "chicken", "spring onion": "scallion", "spring onions": "scallion", "green onion": "scallion",
     "double cream": "cream", "heavy cream": "cream", "cilantro leaves": "cilantro", "plain flour": "wheat",
@@ -16,18 +16,30 @@ ALIASES = {
     "rice": "basmati", "mushrooms": "mushroom", "chilli": "chili", "chillies": "chili", "chilies": "chili",
     "chiles": "chili", "green chili": "chili", "coriander": "cilantro", "coriander leaves": "cilantro",
     "aubergine": "eggplant", "brinjal": "eggplant", "chickpea": "chickpeas", "garbanzo": "chickpeas",
-    "prawn": "shrimp", "prawns": "shrimp", "curd": "yogurt", "dahi": "yogurt", "cottage cheese": "paneer",
+    "curd": "yogurt", "dahi": "yogurt", "cottage cheese": "paneer",
     "chocolate": "dark_chocolate", "dark chocolate": "dark_chocolate", "lentil": "lentils", "dal": "lentils",
     "parmesan": "parmesan", "parmigiano": "parmesan", "tomatoes": "tomato", "potatoes": "potato",
     "onions": "onion", "peanuts": "peanut", "cashews": "cashew", "almonds": "almond", "walnuts": "walnut",
-    "pistachios": "pistachio", "hazelnuts": "hazelnut", "dates": "date", "eggs": "egg", "noodles": "rice_noodles",
+    "pistachios": "pistachio", "hazelnuts": "hazelnut", "dates": "date", "eggs": "egg",
     "tortilla": "corn_tortilla", "tortillas": "corn_tortilla", "naan": "flatbread", "pita": "flatbread",
     "bread": "sourdough", "fish": "white_fish", "seaweed": "nori", "palm sugar": "jaggery",
-    "sugar": "jaggery", "salt": "flaky_salt", "pepper": "black_pepper", "sesame seeds": "sesame",
+    "sugar": "sugar", "salt": "flaky_salt", "pepper": "black_pepper", "sesame seeds": "sesame",
     "coconut cream": "coconut_milk", "squash": "pumpkin", "beet": "beetroot", "beets": "beetroot",
-    "scallop": "shrimp", "jalapeno": "chili", "cream cheese": "cream", "kaffir lime": "lime_leaf",
+    "scallop": "shrimp", "jalapeno": "chili", "cream cheese": "cream_cheese", "kaffir lime": "lime_leaf",
     "methi": "fenugreek", "hing": "asafoetida", "mint leaves": "mint", "green tea": "matcha",
     "sticky rice": "jasmine_rice", "jasmine rice": "jasmine_rice", "basmati rice": "basmati",
+    # staples; an unspecified "noodles" is assumed to be wheat and egg, so it is never wrongly called gluten-free
+    "noodles": "egg_noodle", "pasta": "spaghetti", "linguine": "spaghetti", "fettuccine": "spaghetti",
+    "tagliatelle": "spaghetti", "bucatini": "spaghetti", "rigatoni": "penne", "fusilli": "penne",
+    "elbow macaroni": "macaroni", "pecorino romano": "pecorino", "romaine lettuce": "romaine",
+    "anchovies": "anchovy", "anchovy fillets": "anchovy", "pignoli": "pine_nut", "worcestershire sauce": "worcestershire",
+    "lea & perrins": "worcestershire", "mayo": "mayonnaise", "dijon": "dijon_mustard", "mustard": "dijon_mustard",
+    "chicken stock": "chicken_broth", "vegetable broth": "vegetable_stock", "veg stock": "vegetable_stock",
+    "bread crumbs": "breadcrumbs", "oatmeal": "oats", "porridge oats": "oats", "whole milk": "milk",
+    "skim milk": "milk", "caster sugar": "sugar", "granulated sugar": "sugar", "white sugar": "sugar",
+    "parmigiano-reggiano": "parmesan", "nooch": "nutritional_yeast", "string beans": "green_beans",
+    "egg yolk": "egg", "egg yolks": "egg", "yolk": "egg", "yolks": "egg", "egg white": "egg", "egg whites": "egg",
+    "anchovy paste": "anchovy", "beansprouts": "bean_sprouts", "gluten-free pasta": "gluten_free_pasta", "gluten free pasta": "gluten_free_pasta",
 }
 CUISINE_WORDS = {
     "indian": "indian", "south indian": "south_indian", "japanese": "japanese", "korean": "korean",
@@ -59,7 +71,7 @@ ALLERGY_PATTERNS = [
     rf"(?<![a-z])({_ALLERGEN_ALT})[\s-]*(?:allerg(?:y|ies|ic)|intoleran(?:t|ce))",
     rf"allergic to (?:all |any )?({_ALLERGEN_ALT})(?![a-z])",
     rf"(?<![a-z])({_ALLERGEN_ALT})[\s-]free(?![a-z])",
-    rf"(?:no|without|avoid|avoiding|zero) ({_ALLERGEN_ALT})(?![a-z])",
+    rf"(?<![a-z])(?:no|without|avoid|avoiding|zero) ({_ALLERGEN_ALT})(?![a-z])",
     rf"(?:can'?t|cannot|can not|don'?t|do not|mustn'?t) (?:have|eat|tolerate|do) (?:any )?({_ALLERGEN_ALT})(?![a-z])",
     r"(celiac|coeliac)",
 ]
@@ -78,7 +90,8 @@ tbsp tsp tablespoon tablespoons teaspoon teaspoons cup cups gram grams kg ml lit
 pinch handful large small medium chopped sliced minced diced grated crushed ground whole finely roughly
 thighs breast breasts fillet fillets cloves clove piece pieces bunch can tin to taste juice zest of
 serve garnish optional room temperature heat oil pan bowl stir add mix cook until golden minutes
-recipe ingredients method step steps thumb knob splash dash drizzle""".split())
+recipe ingredients method step steps thumb knob splash dash drizzle salad soup sauce dressing paste stew
+bake casserole topping filling side""".split())
 HEAD_SUFFIXES = {"cheese", "sausage"}
 AMBIGUOUS_HEADS = {"goat", "cream", "blue", "pork", "smoked"}
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
@@ -88,12 +101,23 @@ class IngredientService:
     def __init__(self, gs: GraphService, retriever: GraphRetriever):
         self.gs, self.r = gs, retriever
         self._index = None
+        self._dish_words = None
 
     def index(self) -> list[dict]:
         if self._index is None:
             rows = self.gs.query("MATCH (i:Ingredient) RETURN properties(i) AS p ORDER BY i.name", tag="ingredients:index")
             self._index = [r["p"] for r in rows]
         return self._index
+
+    def dish_words(self) -> set[str]:
+        """Words from reference dish names ("caesar", "carbonara", "pesto"): a dish name in a pasted recipe
+        is not an unknown ingredient. Words that imply an allergen ("cheese") are never skipped."""
+        if self._dish_words is None:
+            from .staples import ALLERGEN_HINTS
+            rows = self.gs.query("MATCH (d:Dish) RETURN d.name AS n", tag="ingredients:dishes")
+            words = {w for r in rows for w in re.findall(r"[a-z]+", (r["n"] or "").lower()) if len(w) > 2}
+            self._dish_words = {w for w in words if not any(k in w for k in ALLERGEN_HINTS)}
+        return self._dish_words
 
     def all_ingredients(self) -> list[dict]:
         keep = ("id", "name", "category", "roles", "components", "diets", "allergens", "cuisines", "textures",
@@ -141,6 +165,7 @@ class IngredientService:
     def parse_text(self, text: str) -> dict:
         t = " " + text.lower() + " "
         # quantities like "2 cloves garlic" are units, not the spice
+        t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " ", t)
         t = re.sub(r"\b(\d+|a|few|two|three|four)\s+cloves?\s+(of\s+)?(?=garlic)", " ", t)
         found = []
         idx = self.index()
@@ -169,7 +194,7 @@ class IngredientService:
                     found.append(iid)
                 consumed = re.sub(pat, " ", consumed)
         avoid = []
-        for m in re.finditer(r"(?:no|without|avoid|not|hate)\s+([a-z ]+?)(?:[,.;]|$| and )", t):
+        for m in re.finditer(r"(?<![a-z])(?:no|without|avoid|not|hate)\s+([a-z ]+?)(?:[,.;]|$| and )", t):
             for name, iid in names:
                 if name in m.group(1) and iid not in avoid:
                     avoid.append(iid)
@@ -224,7 +249,7 @@ class IngredientService:
             if not toks or len(toks) > 3:
                 continue
             phrase = " ".join(toks)
-            if phrase in seen or phrase in known:
+            if phrase in seen or phrase in known or all(w in self.dish_words() for w in toks):
                 continue
             seen.add(phrase)
             close = difflib.get_close_matches(phrase, list(known), n=1, cutoff=0.78)

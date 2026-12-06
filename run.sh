@@ -7,7 +7,7 @@ cd "$ROOT/backend"
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt   # quick no-op when already up to date
 # reseed when the store is missing or the seed data changed since it was built (e.g. after git pull)
-SEED_VERSION="$(cat app/seed_data.py app/extended_layer.py data/datasets/*.json | md5sum | cut -d' ' -f1)"
+SEED_VERSION="$(cat app/seed_data.py app/staples.py app/extended_layer.py data/datasets/*.json | md5sum | cut -d' ' -f1)"
 if [ ! -e data/foodforge.rl ] || [ "$(cat data/.seed_version 2>/dev/null)" != "$SEED_VERSION" ]; then
   echo "Seeding the Relate graph (seed data changed or store missing; saved dishes are reset) ..."
   .venv/bin/python scripts/seed_graph.py --reset

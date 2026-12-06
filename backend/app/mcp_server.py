@@ -185,25 +185,29 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         the recipe text. Every swap must pass the constraints with verified allergen data and do the same
         job in the dish (documented REPLACES edge or shared culinary role); each comes with its evidence
         (documented swap, shared roles, shared flavors, shared molecules) and graph paths. Ingredients with
-        no safe substitute are listed under 'removed'. use_profile adds the household's stored allergies,
+        no safe substitute are listed under 'removed'. Anything it can't identify is listed under 'unknown'
+        and the answer's 'status' is then 'unverified' (or 'unsafe' if the word implies a ruled-out allergen):
+        only status 'safe' means every ingredient was checked. use_profile adds the household's stored allergies,
         diets and dislikes. Example: ingredients=['chicken','peanut','coconut milk'], allergens=['peanut']."""
         g = get_engine().grounding
         eng = get_engine()
         items = list(ingredients or [])
         diets, allergens, avoid = list(diets or []), list(allergens or []), list(avoid or [])
+        unrecognised = []
         if recipe_text:
             parsed = eng.ingredients.parse_text(recipe_text)
             items += parsed["ingredients"]
             diets += parsed["diets"]
             allergens += parsed["allergens"]
+            unrecognised = [u["text"] for u in parsed["unrecognised"]]
         if use_profile:
             p = g.profile()
             diets += p["diets"]
             allergens += p["allergens"]
             avoid += [d["id"] for d in p["dislikes"]]
-        if not items:
+        if not items and not unrecognised:
             raise ToolError("Give ingredients or recipe_text.")
-        res = g.adapt(items, diets, allergens, avoid)
+        res = g.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
         for s_ in res["swaps"]:
             s_["paths"] = [_compact_path(p) for p in s_["paths"]]
         return res
