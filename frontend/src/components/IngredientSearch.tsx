@@ -13,13 +13,13 @@ export default function IngredientSearch({ onPick, placeholder = "Search ingredi
   }, [q]);
   return (
     <div className="relative">
-      <div className="flex items-center gap-2 rounded-xl border hairline bg-coal-900/60 px-3 py-2">
+      <div className="flex items-center gap-2 rounded-md border hairline bg-coal-900/60 px-3 py-2">
         <Search size={14} className="text-cream-400" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
+        <input aria-label={placeholder || "Search ingredients"} value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder}
           className="w-full bg-transparent text-[13.5px] text-cream-100 outline-none placeholder:text-cream-500" />
       </div>
       {opts.length > 0 && (
-        <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border hairline bg-coal-850 shadow-xl">
+        <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-md border hairline bg-coal-850 shadow-xl">
           {opts.map((o) => (
             <button key={o.id} type="button" onClick={() => { onPick(o); setQ(""); setOpts([]); }}
               className="flex w-full items-center justify-between px-3 py-2 text-left text-[13px] text-cream-200 hover:bg-coal-700">

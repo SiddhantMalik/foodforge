@@ -9,8 +9,8 @@ import { kindStyle } from "../lib/theme";
 export const edgeKey = (e: GEdge) => `${e.source}|${e.type}|${e.target}`;
 
 const EVIDENCE_COLOR: Record<string, string> = {
-  documented: "#5fb3ad", dataset: "#e6b84f", culinary: "#5f9c76", principle: "#b8aa8f",
-  derived: "#dc8160", hypothesis: "#dc8160", generated: "#57503f", user: "#b8aa8f",
+  documented: "#13827a", dataset: "#c98a1a", culinary: "#2e8a5a", principle: "#a19f99",
+  derived: "#cf4a2c", hypothesis: "#cf4a2c", generated: "#c9c8c3", user: "#a19f99",
 };
 
 type NodeData = { node: GNode; dim: boolean; hot: boolean; selected: boolean };
@@ -21,13 +21,12 @@ function EntityNode({ data }: NodeProps<Node<NodeData>>) {
   const isDish = node.kind === "Creation";
   return (
     <div
-      className="rounded-full border px-3 py-1.5 text-[12px] shadow-lg transition-all duration-300"
+      className="rounded-md border px-2.5 py-1.5 text-[12px] shadow-sm transition-all duration-300"
       style={{
-        background: isDish ? "#f4efe6" : st.bg, color: isDish ? "#161410" : st.color,
-        borderColor: selected ? "#f4efe6" : hot ? st.color : `${st.color}44`,
-        opacity: dim ? 0.18 : 1, boxShadow: hot ? `0 0 0 3px ${st.color}22, 0 8px 24px #0008` : undefined,
-        fontWeight: isDish || node.anchor ? 600 : 500, fontFamily: isDish ? "Fraunces, serif" : undefined,
-        fontSize: isDish ? 14 : undefined, maxWidth: 200,
+        background: isDish ? "#111110" : st.bg, color: isDish ? "#ffffff" : st.color,
+        borderColor: selected ? "#111110" : hot ? st.color : `${st.color}40`,
+        opacity: dim ? 0.18 : 1, boxShadow: hot ? `0 0 0 3px ${st.color}22, 0 4px 12px #0000001a` : undefined,
+        fontWeight: isDish || node.anchor ? 600 : 500, fontSize: isDish ? 13 : undefined, maxWidth: 200,
       }}
       title={`${st.label}: ${node.name}`}
     >
@@ -35,7 +34,7 @@ function EntityNode({ data }: NodeProps<Node<NodeData>>) {
       <div className="flex items-center gap-1.5 whitespace-nowrap">
         {!isDish && <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: st.color }} />}
         <span className="truncate">{node.name}</span>
-        {node.anchor && <span className="ml-0.5 rounded-full bg-saffron-400/20 px-1.5 text-[9px] text-saffron-300">yours</span>}
+        {node.anchor && <span className="ml-0.5 rounded-full bg-saffron-400/20 px-1.5 text-[11px] text-saffron-300">yours</span>}
       </div>
       <Handle type="source" position={Position.Bottom} className="!opacity-0 !pointer-events-none" style={{ top: "50%" }} />
     </div>
@@ -142,7 +141,7 @@ function Inner(p: GraphCanvasProps) {
     const k = edgeKey(e);
     const hot = !p.highlightEdges || p.highlightEdges.has(k);
     const tone = p.edgeTone?.[k];
-    const col = tone === "added" ? "#8fbf9f" : tone === "removed" ? "#dc8160" : EVIDENCE_COLOR[e.evidence || "culinary"] || "#57503f";
+    const col = tone === "added" ? "#2e8a5a" : tone === "removed" ? "#cf4a2c" : EVIDENCE_COLOR[e.evidence || "culinary"] || "#a19f99";
     const showLabel = p.showLabels === "all" || (!!p.highlightEdges && hot) || !!tone;
     return {
       id: k, source: e.source, target: e.target, type: "default",
@@ -167,9 +166,9 @@ function Inner(p: GraphCanvasProps) {
       onNodeClick={(_, n) => p.onNodeClick?.((n.data as NodeData).node)}
       onEdgeClick={(_, e) => p.onEdgeClick?.(e.data as unknown as GEdge)}
     >
-      <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#2e2a22" />
+      <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#d7d6d2" />
       <Controls showInteractive={false} position="bottom-right" />
-      {p.minimap && <MiniMap pannable zoomable nodeColor={(n) => kindStyle((n.data as NodeData).node.kind).color} maskColor="#0f0e0cbb" />}
+      {p.minimap && <MiniMap pannable zoomable nodeColor={(n) => kindStyle((n.data as NodeData).node.kind).color} maskColor="#f8f8f7cc" />}
     </ReactFlow>
   );
 }

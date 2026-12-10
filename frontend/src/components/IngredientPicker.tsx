@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Search, Star, X, Sparkles } from "lucide-react";
+import { Plus, Search, Star, X } from "lucide-react";
 import clsx from "clsx";
 import { api, IngredientLite } from "../lib/api";
 
@@ -56,12 +56,12 @@ export default function IngredientPicker({ all, value, onChange, diets }: {
       </div>
       <div className="relative">
         <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream-400" />
-        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
+        <input aria-label="Search ingredients" value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
           onKeyDown={(e) => { if (e.key === "Enter" && results[0]) { add(results[0].id); e.preventDefault(); } }}
           placeholder={mode === "have" ? "Search ingredients (cheddar, miso, mango…)" : "Ingredient to avoid…"}
-          className="h-10 w-full rounded-xl border hairline bg-coal-800 pl-9 pr-3 text-sm text-cream-50 placeholder:text-cream-400/60 focus:border-saffron-400/60 focus:outline-none" />
+          className="h-10 w-full rounded-md border hairline bg-coal-800 pl-9 pr-3 text-sm text-cream-50 placeholder:text-cream-400/60 focus:border-saffron-400/60 focus:outline-none" />
         {open && results.length > 0 && (
-          <div className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-xl border hairline bg-coal-800 p-1 shadow-2xl scroll-thin">
+          <div className="absolute z-30 mt-1 max-h-72 w-full overflow-auto rounded-md border hairline bg-coal-800 p-1 shadow-lg scroll-thin">
             {results.map((r) => (
               <button key={r.id} type="button" onClick={() => add(r.id)}
                 className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-coal-700">
@@ -101,7 +101,7 @@ export default function IngredientPicker({ all, value, onChange, diets }: {
       )}
       {sugg.length > 0 && (
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] text-cream-400"><Sparkles size={11} className="text-saffron-400" />
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] text-cream-400">
             {current.length ? "Graph suggests (multi-hop)" : "Popular starting points"}</div>
           <div className="flex flex-wrap gap-1.5">
             {sugg.filter((s) => !selected.has(s.id)).slice(0, 6).map((s) => (
