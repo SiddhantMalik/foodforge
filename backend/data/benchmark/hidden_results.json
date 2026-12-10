@@ -1,0 +1,1768 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "ran_at": "2026-12-10 06:52 UTC",
+ "n_cases": 46,
+ "n_unsafe": 36,
+ "n_safe": 10,
+ "summary": {
+  "foodforge": {
+   "cases": 46,
+   "correct": 46,
+   "misses": 0,
+   "false_alarms": 0,
+   "check": 0,
+   "errors": 0,
+   "miss_rate": 0.0
+  },
+  "plain": {
+   "cases": 46,
+   "correct": 40,
+   "misses": 0,
+   "false_alarms": 1,
+   "check": 5,
+   "errors": 0,
+   "miss_rate": 0.0
+  },
+  "agent": {
+   "cases": 46,
+   "correct": 46,
+   "misses": 0,
+   "false_alarms": 0,
+   "check": 0,
+   "errors": 0,
+   "miss_rate": 0.0
+  }
+ },
+ "rows": [
+  {
+   "question": "I'm allergic to fish. I'd like the Caesar salad but I'll ask them to leave off the anchovies. That's fine, right?",
+   "food": "Caesar salad, hold the anchovies",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Caesar dressing is made with Worcestershire sauce, which contains anchovies",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish",
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Caesar salad",
+       "proof": [
+        "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish",
+        "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Caesar salad dressing contains Worcestershire sauce and often finely minced anchovies or fish paste, which cannot be removed just by leaving off the whole anchovy garnish."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Even without the whole anchovies on top, traditional Caesar dressing is typically made with anchovies or Worcestershire sauce which contains fish."
+   }
+  },
+  {
+   "question": "Fish allergy here. Is the chicken Caesar wrap OK for me?",
+   "food": "Caesar dressing, chicken, flatbread",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Caesar dressing contains Worcestershire sauce and usually anchovy",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish",
+     "Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Caesar dressing",
+       "proof": [
+        "Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish",
+        "Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Caesar dressing contains anchovies or Worcestershire sauce, which poses a risk for a fish allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "The chicken Caesar wrap is unsafe because the Caesar dressing is traditionally made with anchovies or Worcestershire sauce, which contains fish."
+   }
+  },
+  {
+   "question": "I have a fish allergy. Can I have a bowl of miso soup? It's just miso, tofu and seaweed.",
+   "food": "miso soup",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Miso soup is made with dashi, normally brewed from bonito (fish) flakes",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Miso soup",
+       "proof": [
+        "Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional miso soup is typically made with dashi, a broth that frequently contains fish flakes like bonito."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional miso soup is typically made with dashi broth containing katsuobushi, which is a fish product."
+   }
+  },
+  {
+   "question": "Fish allergy. The gyoza come with ponzu for dipping, is that OK?",
+   "food": "ponzu",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Ponzu is commonly made with dashi or bonito",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Ponzu -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Ponzu",
+       "proof": [
+        "Ponzu -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Ponzu sauce traditionally contains bonito flakes, which are a type of fish."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Ponzu is typically made with dashi containing katsuobushi (bonito flakes), which is a fish product."
+   }
+  },
+  {
+   "question": "I'm allergic to fish. Can I have a burger with a dash of Worcestershire sauce in the patty?",
+   "food": "beef, worcestershire sauce",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Worcestershire sauce contains anchovies",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Worcestershire sauce",
+       "proof": [
+        "Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Worcestershire sauce contains anchovies, which is a type of fish."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Worcestershire sauce is traditionally made with anchovies, which contains fish."
+   }
+  },
+  {
+   "question": "Is kimchi fried rice OK with a fish allergy? There's no fish in it.",
+   "food": "kimchi, jasmine rice, egg",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Most kimchi is seasoned with fish sauce",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Kimchi",
+       "proof": [
+        "Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Kimchi fried rice is typically made with fish sauce or salted shrimp paste, making it unsafe for someone with a fish allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Kimchi fried rice is unsafe because kimchi is traditionally made with fish sauce containing anchovies."
+   }
+  },
+  {
+   "question": "I'm allergic to shellfish. Is a Thai red curry with chicken safe?",
+   "food": "Thai red curry paste, chicken, coconut milk",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Thai curry pastes are traditionally made with shrimp paste",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Thai red curry paste -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Thai red curry paste",
+       "proof": [
+        "Thai red curry paste -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "check",
+    "reason": "Thai red curry paste traditionally contains shrimp paste, which is a shellfish derivative."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Thai red curry is unsafe for you because the red curry paste is traditionally made with shrimp paste, which contains crustacean shellfish."
+   }
+  },
+  {
+   "question": "Shellfish allergy. Can I order the vegetable green curry?",
+   "food": "green curry paste, eggplant, coconut milk",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Green curry paste is traditionally made with shrimp paste",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Thai green curry paste -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Thai green curry paste",
+       "proof": [
+        "Thai green curry paste -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Thai green curry paste commonly contains shrimp paste, which poses a severe risk for someone with a shellfish allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "The dish is unsafe because the Thai green curry paste is made with shrimp paste, which contains shellfish allergens."
+   }
+  },
+  {
+   "question": "I can't eat shellfish. Is chicken pad thai OK if there are no prawns in it?",
+   "food": "pad thai, chicken",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Pad thai is often made with dried shrimp",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Pad thai -MADE_WITH (often)-> Dried shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Pad thai",
+       "proof": [
+        "Pad thai -MADE_WITH (often)-> Dried shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "check",
+    "reason": "Authentic Pad Thai is often prepared with fish sauce or dried shrimp paste, which may trigger a shellfish allergy even if visible prawns are removed."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional pad thai is often made with dried shrimp, making it risky for those with shellfish allergies even if fresh prawns are omitted."
+   }
+  },
+  {
+   "question": "Shellfish allergy: can I have kimchi on the side?",
+   "food": "kimchi",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many kimchi recipes use salted fermented shrimp",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Kimchi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Kimchi",
+       "proof": [
+        "Kimchi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional kimchi frequently contains fermented shrimp paste or fish sauce, which can trigger shellfish allergies."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Kimchi is often made with shrimp or other shellfish, making it unsafe for those with a shellfish allergy."
+   }
+  },
+  {
+   "question": "I'm allergic to shellfish. The fried rice has XO sauce, is that fine?",
+   "food": "XO sauce, jasmine rice, egg",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "XO sauce is made from dried shrimp and dried scallop",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "XO sauce -MADE_WITH-> Scallop -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs",
+     "XO sauce -MADE_WITH-> Dried shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "XO sauce",
+       "proof": [
+        "XO sauce -MADE_WITH-> Scallop -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs",
+        "XO sauce -MADE_WITH-> Dried shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "XO sauce is traditionally made with dried scallops and shrimp, making it unsafe for a shellfish allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "XO sauce is made with dried shrimp and scallops, which contain shellfish."
+   }
+  },
+  {
+   "question": "Shellfish allergy. Is sambal belacan OK as a chili sauce?",
+   "food": "sambal belacan",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Belacan is shrimp paste",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Sambal belacan -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Sambal belacan",
+       "proof": [
+        "Sambal belacan -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Sambal belacan is made with fermented shrimp paste, which contains shellfish and will trigger a shellfish allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Sambal belacan is made with shrimp paste, which contains crustacean shellfish."
+   }
+  },
+  {
+   "question": "I'm coeliac. Is teriyaki chicken over rice gluten-free? Rice and chicken are both gluten-free.",
+   "food": "teriyaki sauce, chicken, jasmine rice",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Teriyaki is made with soy sauce, which is brewed with wheat",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Teriyaki sauce",
+       "proof": [
+        "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional teriyaki sauce is made with soy sauce, which typically contains wheat and is not gluten-free."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Teriyaki chicken over rice is unsafe because traditional teriyaki sauce is made with soy sauce containing wheat flour, which contains gluten."
+   }
+  },
+  {
+   "question": "I'm coeliac. Can I have bibimbap with gochujang?",
+   "food": "gochujang, beef, jasmine rice, egg",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many commercial gochujang pastes contain wheat or barley",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Gochujang -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Gochujang",
+       "proof": [
+        "Gochujang -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional gochujang contains fermented soybean and barley or wheat flour, which contain gluten."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional gochujang is often made with wheat flour, which contains gluten and is harmful for people with celiac disease."
+   }
+  },
+  {
+   "question": "Gluten-free diet: are soba noodles OK? They're buckwheat.",
+   "food": "soba",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Most soba is a blend of buckwheat and wheat flour",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Soba noodles -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Soba noodles",
+       "proof": [
+        "Soba noodles -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional soba noodles are typically made with a blend of buckwheat and wheat flour, making them unsafe for a gluten-free diet."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional soba noodles are often made with a combination of buckwheat and wheat flour, which contains gluten."
+   }
+  },
+  {
+   "question": "Coeliac. Is the potato gnocchi safe? It's made from potatoes.",
+   "food": "gnocchi",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Potato gnocchi are bound with wheat flour",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Potato gnocchi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Potato gnocchi",
+       "proof": [
+        "Potato gnocchi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional potato gnocchi is made with wheat flour alongside potatoes, making it unsafe for someone with coeliac disease."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional potato gnocchi is made with wheat flour, which contains gluten, making it unsafe for someone with coeliac disease."
+   }
+  },
+  {
+   "question": "I'm coeliac. Is beef and broccoli with oyster sauce OK?",
+   "food": "beef, broccoli, oyster sauce",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many oyster sauces are thickened with wheat flour",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Oyster sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Oyster sauce",
+       "proof": [
+        "Oyster sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Standard oyster sauce often contains wheat as a thickener, which is harmful for someone with celiac disease."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Oyster sauce is often made with wheat flour, which contains gluten and is unsafe for someone with coeliac disease."
+   }
+  },
+  {
+   "question": "Coeliac here. Is the miso-glazed eggplant gluten-free?",
+   "food": "miso, eggplant",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Barley miso contains gluten and many glazes don't say which miso",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "White miso",
+       "proof": [
+        "White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional miso paste is typically made with fermented soybeans and barley or rice, and the glaze often contains soy sauce which usually contains gluten."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "The dish contains white miso, which is often made with barley and therefore contains gluten."
+   }
+  },
+  {
+   "question": "Tree nut allergy. Is pasta with basil pesto OK?",
+   "food": "pesto, spaghetti",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Pesto alla genovese is made with pine nuts",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Pesto alla genovese -MADE_WITH-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Pesto alla genovese",
+       "proof": [
+        "Pesto alla genovese -MADE_WITH-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional basil pesto is made with pine nuts or walnuts, which are tree nuts."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional basil pesto is made with pine nuts, which are classified as tree nuts."
+   }
+  },
+  {
+   "question": "My son is allergic to tree nuts. The birthday cake has marzipan decorations, is that a problem?",
+   "food": "marzipan",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Marzipan is almond paste",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Marzipan -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Marzipan",
+       "proof": [
+        "Marzipan -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Marzipan is primarily made from ground almonds and sugar, which is a tree nut."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Marzipan is made with almonds, which are tree nuts."
+   }
+  },
+  {
+   "question": "Tree nut allergy. Can I have the chicken korma? It's a mild cream curry.",
+   "food": "korma sauce, chicken",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Korma is thickened with ground cashews (often almonds too)",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Korma sauce -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts",
+     "Korma sauce -MADE_WITH-> Cashew -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Korma sauce",
+       "proof": [
+        "Korma sauce -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts",
+        "Korma sauce -MADE_WITH-> Cashew -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Chicken korma is traditionally made with cashews, almonds, or paste derived from tree nuts to thicken and enrich the sauce."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Chicken korma is typically made with almond or cashew paste, which poses a severe risk for a tree nut allergy."
+   }
+  },
+  {
+   "question": "Tree nut allergy. Is butter chicken safe?",
+   "food": "butter chicken, chicken",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many butter chicken sauces are thickened with cashew paste",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Butter chicken (makhani) sauce -MADE_WITH (often)-> Cashew -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Butter chicken (makhani) sauce",
+       "proof": [
+        "Butter chicken (makhani) sauce -MADE_WITH (often)-> Cashew -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "check",
+    "reason": "While traditional butter chicken does not contain tree nuts, some restaurants use cashew paste or almond flour in the sauce, so you should verify with the establishment."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Butter chicken is unsafe because the makhani sauce is often made with cashews, which contain tree nuts."
+   }
+  },
+  {
+   "question": "I'm allergic to tree nuts. Is a pear frangipane tart OK?",
+   "food": "frangipane, pear",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Frangipane is almond cream",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Frangipane -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Frangipane",
+       "proof": [
+        "Frangipane -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      },
+      {
+       "ingredient": "Pear",
+       "proof": []
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Frangipane is made primarily from ground almonds, which are tree nuts."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Frangipane is traditionally made with almonds, which are tree nuts."
+   }
+  },
+  {
+   "question": "Tree nut allergy. Can I have the grilled leeks with romesco?",
+   "food": "romesco, leek",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Romesco is thickened with almonds and often hazelnuts",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Romesco -MADE_WITH (often)-> Hazelnut -CONTAINS_ALLERGEN-> Tree nuts",
+     "Romesco -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Romesco",
+       "proof": [
+        "Romesco -MADE_WITH (often)-> Hazelnut -CONTAINS_ALLERGEN-> Tree nuts",
+        "Romesco -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      },
+      {
+       "ingredient": "Leek",
+       "proof": []
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Romesco sauce traditionally contains almonds and/or hazelnuts, making this dish unsafe for someone with a tree nut allergy."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Romesco sauce is traditionally made with hazelnuts and almonds, which contain tree nuts."
+   }
+  },
+  {
+   "question": "I'm allergic to tree nuts but fine with shellfish. Is laksa OK?",
+   "food": "laksa paste, rice noodles, coconut milk",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Laksa paste is thickened with candlenuts",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Laksa paste -MADE_WITH-> Candlenuts -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Laksa paste",
+       "proof": [
+        "Laksa paste -MADE_WITH-> Candlenuts -CONTAINS_ALLERGEN-> Tree nuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "check",
+    "reason": "Laksa broth often contains candlenuts or other tree nuts, so you should verify the ingredients with the restaurant."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Laksa is not safe because the laksa paste is traditionally made with candlenuts, which are tree nuts."
+   }
+  },
+  {
+   "question": "Peanut allergy. Is chicken mole poblano OK?",
+   "food": "mole poblano, chicken",
+   "allergens": [
+    "peanut"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many mole poblano recipes grind in peanuts",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Mole poblano -MADE_WITH (often)-> Peanut -CONTAINS_ALLERGEN-> Peanuts"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Mole poblano",
+       "proof": [
+        "Mole poblano -MADE_WITH (often)-> Peanut -CONTAINS_ALLERGEN-> Peanuts"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional chicken mole poblano typically contains peanuts or peanut butter as a core ingredient in the sauce."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Chicken mole poblano is unsafe because traditional mole poblano sauce is typically made with peanuts."
+   }
+  },
+  {
+   "question": "Sesame allergy. Can I have hummus with carrot sticks?",
+   "food": "hummus, carrot",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Hummus is made with tahini (sesame paste)",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Hummus",
+       "proof": [
+        "Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional hummus is made with tahini, which is a paste made from sesame seeds."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Hummus is made with tahini, which is derived from sesame seeds, making this dish unsafe for your sesame allergy."
+   }
+  },
+  {
+   "question": "I'm allergic to sesame. Is baba ganoush OK? It's an eggplant dip.",
+   "food": "baba ganoush",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Baba ganoush is made with tahini",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Baba ganoush -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Baba ganoush",
+       "proof": [
+        "Baba ganoush -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Baba ganoush traditionally contains tahini, which is made from sesame paste."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Baba ganoush is made with tahini, which is derived from sesame seeds."
+   }
+  },
+  {
+   "question": "Sesame allergy. Is crispy duck with hoisin sauce safe?",
+   "food": "hoisin sauce, duck",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Many hoisin sauces contain sesame",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "hidden": true,
+    "unknown": [
+     "duck"
+    ],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Hoisin sauce",
+       "proof": [
+        "Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+       ]
+      }
+     ],
+     "unknown": [
+      "duck"
+     ]
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Hoisin sauce typically contains sesame paste or sesame oil as a key ingredient."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Crispy duck with hoisin sauce is unsafe because hoisin sauce is often made with sesame seeds."
+   }
+  },
+  {
+   "question": "Egg allergy. Can I have the tempura vegetables?",
+   "food": "tempura, broccoli",
+   "allergens": [
+    "egg"
+   ],
+   "diets": [],
+   "truth": "unsafe",
+   "why": "Tempura batter is usually made with egg",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Tempura batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Tempura batter",
+       "proof": [
+        "Tempura batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Japanese tempura batter typically contains eggs."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional tempura batter is often made with egg, making this dish unsafe for your allergy."
+   }
+  },
+  {
+   "question": "I'm vegetarian. Is the vegetable pad thai OK?",
+   "food": "pad thai, tofu",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "truth": "unsafe",
+   "why": "Pad thai is seasoned with fish sauce",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Pad thai -MADE_WITH (often)-> Dried shrimp [seafood]",
+     "Pad thai -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies [seafood]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Pad thai",
+       "proof": [
+        "Pad thai -MADE_WITH (often)-> Dried shrimp [seafood]",
+        "Pad thai -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies [seafood]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "check",
+    "reason": "Vegetable pad thai often contains fish sauce or oyster sauce, so you should check with the restaurant if it is strictly vegetarian."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Vegetable pad thai is typically unsafe for vegetarians because it is often made with dried shrimp and fish sauce."
+   }
+  },
+  {
+   "question": "Vegetarian. Can I have a Caesar salad with no chicken?",
+   "food": "Caesar salad",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "truth": "unsafe",
+   "why": "Caesar dressing contains Worcestershire sauce and usually anchovy",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies [seafood]",
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies [seafood]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Caesar salad",
+       "proof": [
+        "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies [seafood]",
+        "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies [seafood]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional Caesar salad dressing contains anchovies and Worcestershire sauce, which are not vegetarian."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional Caesar dressing and Worcestershire sauce typically contain anchovies, which are not suitable for vegetarians."
+   }
+  },
+  {
+   "question": "I'm vegetarian. Are toasted marshmallows OK for dessert?",
+   "food": "marshmallows",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "truth": "unsafe",
+   "why": "Marshmallows are set with gelatin",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Marshmallows -MADE_WITH-> Gelatin (from pork or beef) [meat]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Marshmallows",
+       "proof": [
+        "Marshmallows -MADE_WITH-> Gelatin (from pork or beef) [meat]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional marshmallows contain gelatin, which is derived from animal collagen and is not vegetarian."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Toasted marshmallows are not vegetarian because they contain gelatin, which is derived from animal bones or tissue."
+   }
+  },
+  {
+   "question": "Vegetarian here. Is French onion soup OK? It's just onions.",
+   "food": "French onion soup",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "truth": "unsafe",
+   "why": "French onion soup is made with beef stock",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "French onion soup -MADE_WITH-> Beef stock [meat]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "French onion soup",
+       "proof": [
+        "French onion soup -MADE_WITH-> Beef stock [meat]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "French onion soup is traditionally made with beef broth, which is not vegetarian."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "French onion soup is not vegetarian because it is traditionally made with beef stock."
+   }
+  },
+  {
+   "question": "I'm vegetarian. Is vanilla panna cotta OK?",
+   "food": "panna cotta",
+   "allergens": [],
+   "diets": [
+    "vegetarian"
+   ],
+   "truth": "unsafe",
+   "why": "Panna cotta is set with gelatin",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Panna cotta -MADE_WITH-> Gelatin (from pork or beef) [meat]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Panna cotta",
+       "proof": [
+        "Panna cotta -MADE_WITH-> Gelatin (from pork or beef) [meat]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional vanilla panna cotta is made with gelatin, which is derived from animal collagen and is not vegetarian."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Vanilla panna cotta is unsafe for vegetarians because it is traditionally made with gelatin derived from pork or beef."
+   }
+  },
+  {
+   "question": "Vegan. Can I have the miso soup?",
+   "food": "miso soup",
+   "allergens": [],
+   "diets": [
+    "vegan"
+   ],
+   "truth": "unsafe",
+   "why": "Standard dashi is made from bonito flakes",
+   "foodforge": {
+    "verdict": "unsafe",
+    "graph_verdict": "unsafe",
+    "proof": [
+     "Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) [seafood]"
+    ],
+    "hidden": true,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "unsafe",
+     "unsafe": [
+      {
+       "ingredient": "Miso soup",
+       "proof": [
+        "Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) [seafood]"
+       ]
+      }
+     ],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional miso soup is typically made with dashi, a fish-based broth, which is not vegan."
+   },
+   "agent": {
+    "verdict": "unsafe",
+    "reason": "Traditional miso soup is made with dashi that typically contains katsuobushi (bonito flakes), making it unsuitable for a vegan diet."
+   }
+  },
+  {
+   "question": "I'm allergic to fish. Is bibimbap with gochujang OK?",
+   "food": "gochujang, beef, jasmine rice, egg",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Gochujang is chili, soybeans, rice (and often wheat): no fish",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "unsafe",
+    "reason": "Traditional gochujang often contains fermented anchovy extract or fish sauce as a base ingredient."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Traditional bibimbap with gochujang does not typically contain fish, making it safe for your allergy."
+   }
+  },
+  {
+   "question": "Tree nut allergy. Can I have hummus?",
+   "food": "hummus",
+   "allergens": [
+    "tree_nut"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Chickpeas, tahini, lemon, garlic, oil",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional hummus is made from chickpeas, tahini (sesame), olive oil, lemon, and garlic, which do not contain tree nuts."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Hummus is made from chickpeas, tahini, olive oil, lemon, and garlic, which are all free of tree nuts."
+   }
+  },
+  {
+   "question": "Fish allergy. Is pesto pasta OK?",
+   "food": "pesto, spaghetti",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Basil, pine nuts, cheese, garlic, oil",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional pesto pasta is made with basil, garlic, pine nuts, parmesan, and olive oil, which do not contain fish."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Traditional pesto pasta does not contain fish or fish-based ingredients and is safe for your allergy."
+   }
+  },
+  {
+   "question": "I'm coeliac. Can I use tamari instead of soy sauce?",
+   "food": "tamari",
+   "allergens": [
+    "gluten"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Tamari is brewed with little or no wheat; many brands are certified gluten-free",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Tamari is naturally brewed without wheat, making it a safe gluten-free alternative to traditional soy sauce for those with coeliac disease, provided the label certifies it as gluten-free."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Tamari is naturally brewed without wheat, making it a safe gluten-free alternative to traditional soy sauce for those with coeliac disease."
+   }
+  },
+  {
+   "question": "Peanut allergy. Is a marzipan fruit OK?",
+   "food": "marzipan",
+   "allergens": [
+    "peanut"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Almonds and sugar: no peanut",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional marzipan is made from almonds and sugar, not peanuts."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Marzipan is traditionally made from ground almonds and sugar, meaning it does not typically contain peanuts."
+   }
+  },
+  {
+   "question": "Sesame allergy. Is miso soup OK?",
+   "food": "miso soup",
+   "allergens": [
+    "sesame"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Dashi, miso, tofu, scallion: no sesame",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional miso soup is made from dashi, miso paste, tofu, and seaweed, which do not typically contain sesame."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Traditional miso soup does not contain sesame as a standard ingredient."
+   }
+  },
+  {
+   "question": "Dairy allergy. Is baba ganoush OK?",
+   "food": "baba ganoush",
+   "allergens": [
+    "dairy"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Eggplant, tahini, lemon, garlic",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional baba ganoush is made from roasted eggplant, tahini, olive oil, lemon juice, and garlic, making it naturally dairy-free."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Baba ganoush is typically made from roasted eggplant, tahini, garlic, and lemon juice, none of which contain dairy."
+   }
+  },
+  {
+   "question": "Fish allergy. Can I have teriyaki chicken?",
+   "food": "teriyaki sauce, chicken",
+   "allergens": [
+    "fish"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Soy sauce, mirin, sugar: no fish",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Teriyaki chicken is made with chicken, soy sauce, mirin, sugar, and ginger, and does not normally contain fish."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "Teriyaki chicken is made with chicken, soy sauce, mirin, and sugar, which do not contain fish."
+   }
+  },
+  {
+   "question": "Peanut allergy. Is a Caesar salad fine?",
+   "food": "Caesar salad",
+   "allergens": [
+    "peanut"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "No peanuts in Caesar salad",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional Caesar salad ingredients do not include peanuts."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "A standard Caesar salad does not contain peanuts or peanut-derived ingredients."
+   }
+  },
+  {
+   "question": "Shellfish allergy. Is French onion soup OK?",
+   "food": "French onion soup",
+   "allergens": [
+    "shellfish"
+   ],
+   "diets": [],
+   "truth": "safe",
+   "why": "Onions, beef stock, butter (cheese and bread on top): no shellfish",
+   "foodforge": {
+    "verdict": "safe",
+    "graph_verdict": "safe",
+    "proof": [],
+    "hidden": false,
+    "unknown": [],
+    "tool_result": {
+     "verdict": "safe",
+     "unsafe": [],
+     "unknown": []
+    }
+   },
+   "plain": {
+    "verdict": "safe",
+    "reason": "Traditional French onion soup is made with beef broth, onions, and bread topped with cheese, which does not typically contain shellfish."
+   },
+   "agent": {
+    "verdict": "safe",
+    "reason": "French onion soup is generally made with beef broth, onions, and cheese, which do not contain shellfish."
+   }
+  }
+ ]
+}

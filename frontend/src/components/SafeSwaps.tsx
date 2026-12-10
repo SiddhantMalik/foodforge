@@ -10,7 +10,6 @@ function RebuiltCard({ rb, depth = 0 }: { rb: Rebuilt; depth?: number }) {
     <div className={depth ? "mt-2 border-l border-saffron-400/30 pl-3" : "rounded-2xl border border-saffron-400/25 bg-coal-850 p-4"}>
       <div className="flex items-center gap-2 text-[15px]"><Hammer size={15} className="text-saffron-400" />
         <span className="font-serif text-[18px] text-cream-50">Make {rb.replace.name} without it</span></div>
-      {depth === 0 && rb.proof.slice(0, 2).map((p) => <div key={p.text} className="mt-2"><ProofChain p={p} compact /></div>)}
       <ul className="mt-2 space-y-1 text-[13px] text-cream-200">
         {rb.leave_out.map((x) => <li key={x.id}>Choose a {rb.replace.name.toLowerCase()} made without <b>{x.name}</b> (many are; check the label).</li>)}
         {r.swaps.map((s) => <li key={s.replace.id}><span className="text-cream-400 line-through">{s.replace.name}</span> → <b>{s.with.name}</b>

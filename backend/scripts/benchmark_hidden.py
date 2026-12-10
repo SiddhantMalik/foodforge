@@ -150,7 +150,7 @@ def call_llm(provider: str, system: str, user: str) -> str:
     if provider == "gemini":
         model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
         r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                       params={"key": os.environ["GEMINI_API_KEY"]}, timeout=60,
+                       headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=60,
                        json={"systemInstruction": {"parts": [{"text": system}]},
                              "contents": [{"role": "user", "parts": [{"text": user}]}],
                              "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
@@ -178,7 +178,7 @@ def ask(provider: str, user: str, pace: float) -> dict:
             break
         except Exception as e:  # rate limits: back off and retry; anything else is recorded
             if attempt == 3 or not re.search(r"429|503|500|timed? ?out", str(e), re.I):
-                return {"verdict": "error", "reason": f"{type(e).__name__}: {e}"}
+                return {"verdict": "error", "reason": f"{type(e).__name__}: {str(e).split(' for url ')[0]}"}
             time.sleep(20 * (attempt + 1))
     time.sleep(pace)
     m = re.search(r"\{.*\}", raw, re.S)

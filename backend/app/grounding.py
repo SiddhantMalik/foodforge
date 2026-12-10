@@ -215,7 +215,9 @@ class Grounding:
             r["nodes"][-1]["id"] = f"alg:{r['allergen']}"
             allergens.setdefault(r["allergen"], []).append(_path_text(r["nodes"], r["rels"]))
         return {"food": props[iid]["name"], "id": iid, "found": True, "composite": bool(props[iid].get("made_with")),
-                "made_with": [{"chain": r["chain"], "certainty": r["certainty"], "note": r["note"]} for r in rows],
+                # depth-first order, so each food is listed right under the food it is part of
+                "made_with": [{"chain": r["chain"], "certainty": r["certainty"], "note": r["note"]}
+                              for r in sorted(rows, key=lambda r: r["chain"])],
                 "allergens": {k: v[:3] for k, v in sorted(allergens.items())},
                 "diets": props[iid].get("diets") or []}
 

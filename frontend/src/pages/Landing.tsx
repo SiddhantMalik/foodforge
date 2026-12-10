@@ -140,10 +140,10 @@ export default function Landing() {
               <div className="mt-3 grid grid-cols-3 gap-4 text-[13px]">
                 {[["plain", "Model alone"], ["agent", "Model + check_safety"], ["foodforge", "FoodForge alone"]].filter(([k]) => bench.summary[k]).map(([k, l]) => (
                   <div key={k}><div className={k === "plain" ? "text-cream-400" : "text-forest-300"}>{l}</div>
-                    <div className="mt-1 font-serif text-2xl text-cream-50">{bench.summary[k].misses}</div>
-                    <div className="text-cream-400">missed allergens · {bench.summary[k].false_alarms} false alarms</div></div>))}
+                    <div className="mt-1 font-serif text-2xl text-cream-50">{bench.summary[k].correct}/{bench.summary[k].cases}</div>
+                    <div className="text-cream-400">correct · {bench.summary[k].misses} missed · {bench.summary[k].check} "check" · {bench.summary[k].false_alarms} false alarms</div></div>))}
               </div>
-              <p className="mt-3 text-[11.5px] leading-relaxed text-cream-400">A miss is "safe" for a dish that isn't. Every answer and proof path is in
+              <p className="mt-3 text-[11.5px] leading-relaxed text-cream-400">A miss is "safe" for a dish that isn't; "check" means the answer handed the question back to the user. Every answer and proof path is in
                 <span className="font-mono"> backend/data/benchmark/hidden_results.json</span>. FoodForge's graph was built with these foods in mind, so its own score shows coverage, not generalisation.</p>
             </div>}
           </div>

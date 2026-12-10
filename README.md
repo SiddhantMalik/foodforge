@@ -91,11 +91,23 @@ More chains in the graph, all covered by `backend/tests/test_guardrail.py`:
 - **Model + FoodForge**: the same model, with the `check_safety` result (verdict and proof paths) in its context, as an agent using the MCP server would have it.
 - **FoodForge alone**: the graph verdict, no model.
 
-BENCHMARK_TABLE
+Run on Gemini 3.5 Flash Lite (temperature 0), 10 December 2026:
+
+| 46 questions (36 traps, 10 safe) | Correct | Missed allergen | "Check with the restaurant" | False alarm | Answers with a checkable path |
+|---|---|---|---|---|---|
+| Model alone | 40 | 0 | 5 | 1 | 0 |
+| Model + FoodForge `check_safety` | **46** | 0 | 0 | 0 | 46 |
+| FoodForge alone (no model) | 46 | 0 | 0 | 0 | 46 |
+
+What happened, case by case:
+
+- **The model alone never called a trap safe.** It knew Worcestershire has anchovies and miso soup has dashi. We don't claim a lower miss rate.
+- **It hedged on 5 traps** (Thai red curry and chicken pad thai with a shellfish allergy, butter chicken and laksa with a tree nut allergy, vegetable pad thai for a vegetarian). It answered "check", and its reasons named the right suspect ("Laksa broth often contains candlenuts"), but it handed the decision back to the user. With the tool result in context, all 5 became a definite "unsafe" with the path: *Laksa paste → Candlenuts → Tree nuts*.
+- **It invented an allergen once.** It told a fish-allergic user that gochujang "often contains fermented anchovy extract or fish sauce". Mainstream gochujang is chili, soybeans, rice and often wheat. With the graph in context, the agent answered "safe" and could say why.
 
 A **miss** is "safe" for a dish that isn't (the dangerous error). A **false alarm** is "unsafe" for a safe dish. "check" means the answer asked the user to check with the restaurant. Every answer, reason and proof path is in `backend/data/benchmark/hidden_results.json`.
 
-**Read this honestly.** The graph was built with these foods in mind, so FoodForge's own score shows coverage, not that it generalises to foods it has never seen (those come back `unverified`, never `safe`). The case for FoodForge is not that a model is usually wrong. It's that when the model is wrong, nothing tells you, and FoodForge gives the agent a path the user can check. The earlier recipe-writing benchmark (`scripts/benchmark.py`, `data/benchmark/results.json`) is kept for reference but no longer reported: it measured the dish inventor, not the guardrail.
+**Read this honestly.** The graph was built with these foods in mind, so FoodForge's own 46/46 shows coverage, not that it generalises to foods it has never seen (those come back `unverified`, never `safe`). One model, one run, 46 questions. A plain model that hedges is not dangerous, but it isn't useful to an agent that has to decide, and a model that invents an allergen narrows someone's diet for no reason. FoodForge's contribution is a definite answer with a path the user can check, and an error you can fix once in an edge. The earlier recipe-writing benchmark (`scripts/benchmark.py`, `data/benchmark/results.json`) is kept for reference but no longer reported: it measured the dish inventor, not the guardrail.
 
 ## Relate's own MCP server, on the same file
 
