@@ -22,10 +22,12 @@ export default function Profile() {
   const [rel, setRel] = useState("pairs");
   const [hh, setHh] = useState(getHousehold());
   const [all, setAll] = useState<{ household: string; allergens: string[] }[]>([]);
+  const [persistent, setPersistent] = useState(true);
   const load = () => { api.profile().then(setP).catch(() => {}); api.households().then((r) => setAll(r.households)).catch(() => {}); };
   const switchTo = (h: string) => { setHousehold(h); setHh(getHousehold()); load(); };
   useEffect(() => {
     api.meta().then(setMeta).catch(() => {});
+    api.health().then((h) => setPersistent(h.persistent !== false)).catch(() => {});
     load();
     api.userPairings().then((r) => setEdges(r.edges)).catch(() => {});
   }, []);
@@ -41,6 +43,7 @@ export default function Profile() {
         <span className="font-mono text-cream-300"> LIKES</span>, <span className="font-mono text-cream-300">DISLIKES</span> and
         <span className="font-mono text-cream-300"> HAS_IN_PANTRY</span> edges, in the same Relate store (Directory mode) as the food graph. Agents pick one with
         the <span className="font-mono text-cream-300">household</span> argument. Allergies and diets become hard constraints on every safety check.</p>
+      {!persistent && <p className="mt-3 max-w-2xl rounded-xl border border-saffron-400/30 px-3 py-2 text-[12.5px] text-saffron-300">This is the hosted demo: households, pairings and ratings are kept while the server instance is warm and reset after it restarts. Run it locally or in Docker for a store that persists.</p>}
       <div className="mt-6 flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-[12px] text-cream-400">Active household:</span>
         {all.map((h) => <Chip key={h.household} active={h.household === hh} onClick={() => switchTo(h.household)}>{h.household}{h.allergens.length ? ` · ${h.allergens.join(", ").replace(/_/g, " ")}` : ""}</Chip>)}

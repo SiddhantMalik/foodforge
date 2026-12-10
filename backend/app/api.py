@@ -155,7 +155,7 @@ class SaveRequest(BaseModel):
 def health():
     g = gs()
     return {"status": "ok", "graph_backend": f"Relate (relate-db) embedded store at {Path(g.path).name}",
-            "relate_mode": g.mode, "households": len(engine().grounding.households()),
+            "relate_mode": g.mode, "persistent": os.getenv("FOODFORGE_EPHEMERAL") != "1", "households": len(engine().grounding.households()),
             "nodes": g.count_nodes(), "llm": rg.provider_label(), "time": time.time()}
 
 

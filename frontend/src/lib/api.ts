@@ -140,7 +140,7 @@ export const api = {
   userPairings: () => req<{ edges: UserEdge[] }>("/api/graph/user-pairings"),
   addPairing: (a: string, b: string, relation: string) => req<{ edges: UserEdge[] }>("/api/graph/user-pairings", { method: "POST", body: JSON.stringify({ a, b, relation }) }),
   removePairing: (a: string, b: string) => req<{ edges: UserEdge[] }>(`/api/graph/user-pairings?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`, { method: "DELETE" }),
-  health: () => req<{ status: string; nodes: number; llm: string; graph_backend: string }>("/api/health"),
+  health: () => req<{ status: string; nodes: number; llm: string; graph_backend: string; persistent?: boolean }>("/api/health"),
   meta: () => req<Meta>("/api/meta"),
   stats: () => req<{ nodes: Record<string, number>; relationships: Record<string, number>; total_nodes: number; total_relationships: number }>("/api/graph/stats"),
   ingredients: () => req<{ ingredients: IngredientLite[] }>("/api/ingredients"),

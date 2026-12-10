@@ -181,6 +181,8 @@ class Grounding:
                                  "proof": proofs.get(iid, [])})
         flagged = self._flag_unknown(unknown, allergens, diets)
         verdict = "unsafe" if (findings or flagged) else "unverified" if unknown else "safe"
+        if verdict == "safe" and not diets and not allergens:
+            verdict = "no_constraints"  # nothing was checked, so never report "safe"
         return {"verdict": verdict, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
                 "unsafe": findings, "flagged_unknown": flagged, "unknown": unknown,
                 "checked": [{"id": i, "name": props[i]["name"],

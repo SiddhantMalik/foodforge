@@ -61,6 +61,7 @@ export default function Guardrail() {
           {res && <>
             <Card className={unsafe ? "border-ember-500/40 p-5" : "p-5"}>
               {unsafe ? <div className="flex items-center gap-2 font-serif text-2xl text-ember-200"><ShieldAlert size={22} />Not safe as made</div>
+                : !res.constraints.allergens.length && !res.constraints.diets.length ? <div className="flex items-center gap-2 font-serif text-2xl text-saffron-300"><ShieldQuestion size={22} />Nothing to check against: pick an allergy or a diet</div>
                 : res.status === "safe" ? <div className="flex items-center gap-2 font-serif text-2xl text-forest-300"><ShieldCheck size={22} />Safe: every ingredient was checked</div>
                 : <div className="flex items-center gap-2 font-serif text-2xl text-saffron-300"><ShieldQuestion size={22} />Not verified</div>}
               {hidden.length > 0 && <p className="mt-1 text-[13px] text-cream-300">{hidden.length === 1 ? "The allergen is" : "Allergens are"} hidden inside something the dish is made from. A tag on the dish would not show you why; the path does.</p>}

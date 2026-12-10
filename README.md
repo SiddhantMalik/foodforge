@@ -13,7 +13,7 @@ Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MAD
 Before an agent recommends food to someone with an allergy, it calls `check_safety` over **MCP**. One variable-length Cypher query walks every chain from the dish to the allergens the user rules out. If a path exists, the verdict is *unsafe* and **the path is the proof**. `make_safe` then returns a safe version: the composite is rebuilt from its own parts with the offending part swapped by a documented substitute (*"make the dressing with tamarind instead of Worcestershire, and choose one made without anchovies"*).
 
 > **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
-> Live demo: _coming soon_ · Demo video: _coming soon_ · MCP endpoint for agents: `<demo-url>/mcp/`
+> Live demo: [foodforge.sidmalik.dev](https://foodforge.sidmalik.dev) · Demo video: _coming soon_ · MCP endpoint for agents: `https://foodforge.sidmalik.dev/mcp/`
 
 ## The query
 
@@ -260,6 +260,12 @@ npm run dev                                    # http://localhost:5173 (proxies 
 ```
 
 Production-style single process: run `npm run build` in `frontend/`. FastAPI then serves `frontend/dist` at http://localhost:8000.
+
+### Vercel (the hosted demo)
+
+`vercel.json` builds the frontend as static files and runs the FastAPI app (API and MCP) as one Python function, `api/index.py`. Import the repo at vercel.com/new and deploy; no settings are needed. Optionally add `GEMINI_API_KEY` as an environment variable.
+
+Vercel's filesystem is read-only except `/tmp`, so each cold start copies the prebuilt Relate Directory store from `backend/data/snapshot/foodforge` into `/tmp`. Safety checks, the graph and MCP work fully. Household profiles, pairings and ratings work too, but reset when the instance is recycled, and the Household page says so. For a store that persists, use Docker on a host with a disk (below).
 
 ### Docker / deploy
 
