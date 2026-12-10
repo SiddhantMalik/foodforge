@@ -1,7 +1,10 @@
-"""Vercel entry point: the FastAPI app (API + MCP) as one Python function.
+"""Vercel entry point for the `backend` service: the FastAPI app (API + MCP).
+
+vercel.json routes /api/* and /mcp to this service with the original path, and the app's routes
+already live under /api and /mcp, so nothing is rewritten here.
 
 Vercel's filesystem is read-only except /tmp, and /tmp lasts only as long as one function instance.
-So each cold start copies the prebuilt Relate Directory store from backend/data/snapshot into /tmp.
+So each cold start copies the prebuilt Relate Directory store from data/snapshot into /tmp.
 Safety checks, the graph and MCP work fully; household profiles, ratings and saved dishes work too,
 but reset when the instance is recycled. For a store that persists, run the Docker image on a host
 with a disk (see README, "Setup and run").
@@ -12,8 +15,7 @@ import sys
 from contextlib import AsyncExitStack
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-BACKEND = ROOT / "backend"
+BACKEND = Path(__file__).resolve().parent
 STORE = Path(os.getenv("FOODFORGE_DB", "/tmp/foodforge"))
 if not STORE.exists():
     shutil.copytree(BACKEND / "data" / "snapshot" / "foodforge", STORE)

@@ -263,7 +263,7 @@ Production-style single process: run `npm run build` in `frontend/`. FastAPI the
 
 ### Vercel (the hosted demo)
 
-`vercel.json` builds the frontend as static files and runs the FastAPI app (API and MCP) as one Python function, `api/index.py`. Import the repo at vercel.com/new and deploy; no settings are needed. Optionally add `GEMINI_API_KEY` as an environment variable.
+`vercel.json` deploys the repo as one Vercel project with two [services](https://vercel.com/docs/services): `frontend` (the Vite app in `frontend/`, served at `/`) and `backend` (the FastAPI app in `backend/`, entry point `backend/vercel_app.py`, served at `/api/*` and `/mcp`). The browser calls the API on the same domain, so the services need no bindings. Import the repo at vercel.com/new and deploy; no settings are needed. Optionally add `GEMINI_API_KEY` as an environment variable. Run both locally with `vercel dev`.
 
 Vercel's filesystem is read-only except `/tmp`, so each cold start copies the prebuilt Relate Directory store from `backend/data/snapshot/foodforge` into `/tmp`. Safety checks, the graph and MCP work fully. Household profiles, pairings and ratings work too, but reset when the instance is recycled, and the Household page says so. For a store that persists, use Docker on a host with a disk (below).
 
