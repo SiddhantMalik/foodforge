@@ -85,11 +85,31 @@ export interface IngredientLite { id: string; name: string; category?: string; d
 export interface PathLite { id?: string; kind: string; label: string; text: string; score: number; evidence: string[] }
 export interface SwapOption { id: string; name: string; score: number; documented_swap: string | null; profile_similarity: number;
   same_roles: string[]; shared_traits: string[]; shared_molecules: number; fits_rest_of_recipe: number; curated: boolean; adds_allergens: string[] }
+export interface ProofPath {
+  kind: "allergen" | "diet"; allergen?: string; diet?: string; hops: number; hidden: boolean; certainty: "always" | "often";
+  nodes: { id: string | null; name: string }[]; rels: { type: string; certainty: string; note: string | null }[]; text: string;
+  ingredient?: { id: string; name: string };
+}
+export interface Rebuilt {
+  replace: { id: string; name: string }; because: string; proof: ProofPath[]; made_with: string[];
+  leave_out: { id: string; name: string }[]; summary: string; recipe: AdaptResult;
+}
+export interface CheckResult {
+  verdict: "safe" | "unsafe" | "unverified"; safe: boolean; constraints: { diets: string[]; allergens: string[] };
+  unsafe: { id: string; name: string; because: string; hidden: boolean; proof: ProofPath[] }[];
+  flagged_unknown: { text: string; because: string; note: string }[]; unknown: string[];
+  checked: { id: string; name: string; made_with: string[] }[]; query: string;
+}
+export interface MadeOf {
+  food: string; id: string; found: boolean; composite: boolean; diets: string[];
+  made_with: { chain: string[]; certainty: string; note: string }[]; allergens: Record<string, string[]>;
+}
 export interface AdaptResult {
   constraints: { diets: string[]; allergens: string[]; avoid: string[] };
+  proof: ProofPath[]; hidden_allergens: ProofPath[]; rebuilt: Rebuilt[];
   kept: { id: string; name: string }[]; result: { id: string; name: string }[]; unknown: string[];
-  swaps: { replace: { id: string; name: string }; because: string; with: SwapOption; alternatives: SwapOption[]; paths: PathLite[]; why: string }[];
-  removed: { id: string; name: string; because: string; note: string }[]; warnings: string[];
+  swaps: { replace: { id: string; name: string }; because: string; with: SwapOption; alternatives: SwapOption[]; paths: PathLite[]; why: string; proof: ProofPath[] }[];
+  removed: { id: string; name: string; because: string; note: string; proof: ProofPath[] }[]; warnings: string[];
   status: "safe" | "unverified" | "unsafe"; verified: boolean;
   flagged_unknown: { text: string; because: string; note: string }[];
 }
@@ -107,6 +127,8 @@ export interface UserEdge { a: string; a_name: string; b: string; b_name: string
 export const api = {
   benchmark: () => req<any>("/api/benchmark"),
   adapt: (body: any) => req<AdaptResult>("/api/adapt", { method: "POST", body: JSON.stringify(body) }),
+  check: (body: any) => req<CheckResult>("/api/check", { method: "POST", body: JSON.stringify(body) }),
+  madeOf: (food: string) => req<MadeOf>(`/api/made-of?food=${encodeURIComponent(food)}`),
   analyzeRecipe: (body: any) => req<RecipeAnalysis>("/api/recipe/analyze", { method: "POST", body: JSON.stringify(body) }),
   profile: () => req<Profile>("/api/profile"),
   updateProfile: (body: any) => req<Profile>("/api/profile", { method: "PUT", body: JSON.stringify(body) }),

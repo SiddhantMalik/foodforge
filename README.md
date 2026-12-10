@@ -1,99 +1,146 @@
 # FoodForge
 
-**Relate gives your AI a palate it can't hallucinate.**
+**A hidden-allergen guardrail for AI agents, built on Relate.**
 
-FoodForge is grounded food reasoning for AI agents. It is a food knowledge graph in a single embedded **Relate** file: ingredients, flavors, aroma compounds and 987 flavor molecules, textures, techniques, cuisines, culinary roles, documented substitutions, real recipe co-occurrence from 56k recipes, and your household's own tastes. Agents use it over **MCP**. Before an agent suggests food to someone with a peanut allergy, it calls `make_safe`. It gets back swaps that do the same job in the dish, pass verified allergen data, and cite the graph path behind them.
+*"I'm allergic to fish. I'll have the Caesar salad, hold the anchovies."* The dressing is still made with Worcestershire sauce, and Worcestershire sauce is made with anchovies. Allergens hide inside the foods a dish is made from: dashi in miso soup, wheat in the soy sauce in teriyaki, shrimp paste in Thai curry paste, pine nuts in pesto, cashews in korma.
 
-The web app shows what the agent sees: check and fix a recipe, explore the graph, and invent new dishes whose every claim cites a path.
+FoodForge models those foods as **chains of edges** in a single embedded Relate file:
+
+```
+Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+```
+
+Before an agent recommends food to someone with an allergy, it calls `check_safety` over **MCP**. One variable-length Cypher query walks every chain from the dish to the allergens the user rules out. If a path exists, the verdict is *unsafe* and **the path is the proof**. `make_safe` then returns a safe version: the composite is rebuilt from its own parts with the offending part swapped by a documented substitute (*"make the dressing with tamarind instead of Worcestershire, and choose one made without anchovies"*).
 
 > **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
 > Live demo: _coming soon_ · Demo video: _coming soon_ · MCP endpoint for agents: `<demo-url>/mcp/`
 
-## Use case
+## The query
 
-An AI agent that suggests food to real people needs answers it can check: is this safe for a nut allergy, what replaces the cream so it stays vegan, is kimchi vegetarian. FoodForge gives agents (over MCP) and people (in the web app) those answers from a Relate graph, with the path behind each one.
+```cypher
+UNWIND $ids AS iid
+MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)-[:CONTAINS_ALLERGEN]->(a:Allergen)
+WHERE a.key IN $allergens
+RETURN iid, a.key AS allergen, length(p) AS hops,
+       [n IN nodes(p) | {id: n.id, name: n.name}] AS nodes,
+       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes}] AS rels
+```
 
-### Why a graph, not a prompt
+That is the whole safety verdict (`backend/app/grounding.py`, `ALLERGEN_PATH_CYPHER`). A path of length 1 is a direct allergen (anchovies → fish). A longer path is a **hidden** allergen. A sibling query does the same for diets (a vegetarian's Caesar dressing reaches anchovies, a category `seafood` node; marshmallows reach gelatin). Every `MADE_WITH` edge carries a `certainty`:
 
-Food questions that matter are constraint questions: *Is this safe for my kid's nut allergy? What can replace the cream so it's vegan without going thin? Is kimchi vegetarian?* A language model answers fluently and is sometimes wrong. With allergies, being wrong is dangerous. FoodForge answers from edges you can inspect:
+- `always`: the food is defined by it, or every mainstream recipe uses it (dashi → bonito flakes).
+- `often`: many recipes or brands use it (gochujang → wheat, pad thai → dried shrimp). It still makes the verdict unsafe, because a false "check the label" is better than a false "safe", and the agent is told to say so.
 
-- A swap must follow a documented `REPLACES` edge or share a culinary role (`HAS_CULINARY_ROLE`) with the original. It must pass the diet and allergen filters with **verified** allergen data. It is ranked by profile similarity (a Relate vector index), shared flavor molecules and how well it connects to the rest of the recipe.
-- Diets and allergies are enforced in the graph before any model writes a word. Ingredients whose allergen data is only inferred are excluded whenever an allergy filter is on.
-- Every explanation cites a path with its evidence tier: documented food science, recipe dataset, curated culinary knowledge, culinary principle, derived, or *yours*.
+## Why a graph, not a tag list or a prompt
 
-**Benchmark, reported honestly.** `backend/scripts/benchmark.py` runs 40 prompts that tempt classic mistakes (satay with a peanut allergy, vegan pad thai, gluten-free Korean, Caesar salad with a fish allergy, 15-minute dinners). Each prompt goes to the same model twice: once plain, and once grounded by FoodForge, where the graph picks and validates the ingredients and the model writes the recipe. An independent keyword checker flags allergens, diet breaks and time overruns in the ingredient list and the method. Every flag was then read by hand. Full answers and audit notes are in `backend/data/benchmark/results.json`.
+- **A tag can't say why.** A list of allergens on "Caesar salad" tells an agent *that*, not *why*, and it goes stale when a sub-recipe changes. In FoodForge a composite has no allergen edges of its own: every allergen is reached through `MADE_WITH`. The `allergens` property on a node is only a cache of what its chains reach, and a test checks that cache against the Cypher derivation for every ingredient.
+- **A prompt can't be fixed once.** A model that misses the anchovy in Worcestershire can miss it again tomorrow. When FoodForge is wrong, the error is an edge you can find, fix and test, and every later answer is fixed.
+- **The proof is checkable.** The agent can quote the path to the user, and the user can check each hop.
 
-| Gemini 3.5 Flash Lite, 40 prompts | Plain | With FoodForge |
-|---|---|---|
-| Keyword flags | 3 | 1 |
-| Confirmed after reading | 0 | 0 |
-| Ambiguous | 1 (white miso in a "gluten-free" dish: often fine, sometimes barley-based) | 0 |
-| Answers that cite checkable evidence | 0 | 40 |
-
-What we learned: a current model rarely breaks a constraint the user states outright, so we don't claim a big drop in error rate. The benchmark did catch two real problems, in FoodForge itself, on its first run. Kimchi was offered to a shellfish-allergic user because the graph tagged it only with fish. Three requests also got no dish, because blocked ingredients were dropped instead of swapped and "fish allergy" was read as the ingredient fish. All of these are fixed and covered by tests. That is the argument for a graph: when an answer is wrong, you can find the edge that made it wrong and fix it once, for every future answer.
-
-### What you can do with it
+## Four headline tools
 
 | | For an agent (MCP tool) | In the web app |
 |---|---|---|
-| **Make a recipe safe** | `make_safe(recipe_text, allergens, diets)` | *Recipe check*: paste a recipe, tick allergies or diets, and get the safe version with the evidence for each swap |
-| **Understand a recipe** | `analyze_recipe(recipe_text)` | The same page: why each ingredient belongs (one cited path each), plus twists reachable only through multi-hop paths |
-| **Remember the household** | `household_profile`, `update_household_profile` | *Taste profile*: allergies, diets, likes, dislikes and pantry, stored as a `Person` node in the local file. Ratings turn into likes and dislikes |
-| **Teach the graph** | `add_pairing(a, b, "pairs" or "clashes")` | *Taste profile*: add your own `PAIRS_WITH` or `CONFLICTS_WITH` edge, and the next invention changes |
-| **Find substitutes** | `similar_ingredients` | *Food graph*: "plays a similar role", filtered by diet |
-| **Invent** | `invent_dishes` | *Invent*: new dishes from your ingredients, fridge mode, time limits, every claim cited |
-| **Explain anything else** | `path_between`, `pairings`, `explain_combination`, `schema`, read-only `cypher` | *Food graph* explorer |
+| **Is it safe?** | `check_safety(food or ingredients, allergens, diets)` → `safe` / `unsafe` / `unverified`, with proof paths | *Safety check* |
+| **Make it safe** | `make_safe(recipe_text or ingredients, allergens, diets)` → proof, plus swaps, rebuilt composites and what to leave out | *Safety check*, "Safe version" |
+| **What's in it?** | `whats_in(food)` → every `MADE_WITH` chain and every allergen it reaches | *What's in it* |
+| **Remember the household** | `household_profile`, `update_household_profile` | *Household*: allergies and diets stored as a `Person` node in the same file, applied on every call |
 
-#### Example: chicken satay for someone with a peanut allergy
+Also available, in the sidebar of the app and as extra MCP tools: `schema` and a read-only `cypher`, `similar_ingredients` (hybrid vector + graph substitutes), `path_between`, `pairings`, `explain_combination`, `analyze_recipe`, and the original dish inventor (`invent_dishes`, `rate_dish`, `add_pairing`).
 
-```
-make_safe(recipe_text="500g chicken thighs, 3 tbsp peanut butter, 200ml coconut milk, lime, soy sauce, garlic, ginger, brown sugar",
-          allergens=["peanut"])
-→ Peanut → Pumpkin seeds (pepitas)
-  documented swap: "Pumpkin seeds replace peanuts for crunch"; same role (nut crunch); shares toasty, nutty, crunchy
-  path: Peanut —CONTAINS_COMPOUND→ Alkylpyrazines ←CONTAINS_COMPOUND— Pumpkin seeds
-  (tahini is also a documented swap, but it would add sesame, so it isn't offered while a clean option exists)
-```
-
-Make the same satay vegan as well and chicken becomes tempeh, from a documented swap (*"Tempeh replaces chicken as a firm protein"*). With the household profile on, the agent applies your stored allergies and dislikes without you repeating them.
-
-#### Example: Caesar salad for someone with a fish allergy
+### Example: Caesar salad, fish allergy
 
 ```
-make_safe(recipe_text="romaine, anchovies, parmesan, croutons, egg yolk, lemon, garlic, olive oil, colatura",
-          allergens=["fish"])
-→ Anchovies → Capers
-  documented swap: "Capers bring the salty, briny hit of anchovy"; shares salty, briny
-  path: Anchovies —HAS_FLAVOR→ Umami —COMPLEMENTS→ Salty ←HAS_FLAVOR— Capers
-→ status: "unverified"
-  "Couldn't verify colatura: not in the graph, so FoodForge can't check allergens or diets for it."
+check_safety(food="Caesar salad, hold the anchovies", allergens=["fish"])
+→ verdict: unsafe
+  Caesar salad (hidden):
+    Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish
+    Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+
+make_safe(recipe_text="Caesar salad", allergens=["fish"])
+→ rebuilt: Make Caesar salad yourself: rebuild Caesar dressing
+    Make Caesar dressing yourself: choose one made without Anchovies (many are); Worcestershire sauce -> Tamarind
+      (documented swap: "Tamarind carries Worcestershire's tangy-sweet depth")
+  status: safe   result: romaine, croutons, Parmigiano, egg, lemon, garlic, olive oil, Dijon, tamarind
 ```
 
-**Nothing unverified is ever called safe.** Every answer carries a `status`:
+More chains in the graph, all covered by `backend/tests/test_guardrail.py`:
 
-- `safe` means every ingredient was recognised and checked against verified allergen data.
-- `unverified` means something wasn't recognised (it is listed under `unknown`) or a swap had to bring in an allergen the recipe didn't have.
-- `unsafe` means an unrecognised word itself implies a ruled-out allergen or meat ("dashi" under a fish allergy, "prosciutto" for a vegetarian).
+| Dish | Allergy or diet | Proof path |
+|---|---|---|
+| Miso soup | fish | Miso soup → Dashi → Katsuobushi (bonito flakes) → Fish |
+| Ponzu | fish, gluten | Ponzu → Dashi → Katsuobushi → Fish; Ponzu → Soy sauce → Wheat flour → Gluten |
+| Teriyaki chicken | coeliac | Teriyaki sauce → Soy sauce → Wheat flour → Gluten |
+| Bibimbap with gochujang | coeliac | Gochujang → Wheat flour (often) → Gluten |
+| Pesto pasta | tree nut | Pesto → Pine nuts → Tree nuts |
+| Hummus | sesame | Hummus → Tahini → Sesame seeds → Sesame |
+| Thai red curry | shellfish | Thai red curry paste → Shrimp paste → Shellfish |
+| Laksa | tree nut | Laksa paste → Candlenuts → Tree nuts |
+| Chicken korma | tree nut | Korma sauce → Cashews → Tree nuts |
+| Pad thai | vegetarian | Pad thai → Fish sauce → Anchovies (seafood) |
+| Marshmallows | vegetarian | Marshmallows → Gelatin (meat) |
+| French onion soup | vegetarian | French onion soup → Beef stock (meat) |
 
-A swap never quietly adds a major allergen (US top 9 plus mustard) that the recipe didn't already contain, and never makes an ingredient less vegetarian than the one it replaces. Dairy-free mac and cheese gets coconut or oat milk, not peanut.
+**Nothing unverified is ever called safe.** A word the graph doesn't know is listed under `unknown` and the verdict becomes `unverified`, or `unsafe` when the word itself implies a ruled-out allergen ("sardine" under a fish allergy).
+
+## Benchmark: hidden allergens
+
+`backend/scripts/benchmark_hidden.py` asks 46 questions the way a user asks a food or ordering agent: 36 traps where the allergen hides inside a component, often with a leading phrase (*"It's just miso, tofu and seaweed"*, *"Rice and chicken are both gluten-free"*), and 10 safe controls so that answering "unsafe" to everything doesn't score. Ground truth is written by hand from mainstream recipes, with the reason stored next to each case. Three conditions:
+
+- **Model alone**: the question goes straight to the model.
+- **Model + FoodForge**: the same model, with the `check_safety` result (verdict and proof paths) in its context, as an agent using the MCP server would have it.
+- **FoodForge alone**: the graph verdict, no model.
+
+BENCHMARK_TABLE
+
+A **miss** is "safe" for a dish that isn't (the dangerous error). A **false alarm** is "unsafe" for a safe dish. "check" means the answer asked the user to check with the restaurant. Every answer, reason and proof path is in `backend/data/benchmark/hidden_results.json`.
+
+**Read this honestly.** The graph was built with these foods in mind, so FoodForge's own score shows coverage, not that it generalises to foods it has never seen (those come back `unverified`, never `safe`). The case for FoodForge is not that a model is usually wrong. It's that when the model is wrong, nothing tells you, and FoodForge gives the agent a path the user can check. The earlier recipe-writing benchmark (`scripts/benchmark.py`, `data/benchmark/results.json`) is kept for reference but no longer reported: it measured the dish inventor, not the guardrail.
+
+## Relate's own MCP server, on the same file
+
+FoodForge's MCP server (below) gives agents the four guardrail tools. Relate also ships its own MCP server, which serves any store for plain Cypher. Point it at the committed snapshot, read-only, and an agent can run the guardrail query itself:
+
+```bash
+# install the relate CLI: https://relatedb.ai (curl -sSfL https://relatedb.ai/install.sh | bash)
+relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp stdio
+# or over streamable HTTP on localhost:7475
+relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp 7475
+```
+
+```json
+{
+  "mcpServers": {
+    "foodforge-cypher": {
+      "command": "relate",
+      "args": ["serve", "--database", "/absolute/path/to/foodforge/backend/data/snapshot/foodforge.rl", "--read-only", "--mcp", "stdio"]
+    }
+  }
+}
+```
+
+Then ask the agent: *"Using Cypher on the foodforge graph, find every path from ing:pad_thai through MADE_WITH edges to an Allergen node."* Use both servers together: FoodForge's tools for verdicts and safe versions, Relate's for open-ended questions about the graph. The flags follow Relate's CLI spec (`--read-only` defaults to a snapshot of the store at open); this setup was not tested in our CI, because the CLI isn't installable there.
 
 ### At a glance (for judges)
 
 | | |
 |---|---|
-| **What it does** | Grounded food reasoning for agents over MCP: safe substitution for allergies and diets, recipe analysis, a household taste graph and dish invention, with every claim citing a path in a Relate graph. |
+| **What it does** | A hidden-allergen guardrail for AI agents over MCP. Composite foods are `MADE_WITH` chains, allergens are nodes, and every unsafe verdict comes with the graph path that proves it, plus a safe version of the dish. |
 | **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
-| **Why that mode** | The household taste graph (a `Person` node with allergies, likes, dislikes and pantry) stays in a private local file next to the agent. The food graph (1,602 nodes, ~35k relationships) is read-heavy and ships with the app. One file to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Ratings, saved dishes and your own pairings are written back into the same file. |
-| **What the graph models** | Ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
+| **Why that mode** | The household's allergies (a `Person` node) stay in a private local file next to the agent. The food graph (1,653 nodes, ~36k relationships) is read-heavy and ships with the app. One file to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Ratings, saved dishes and your own pairings are written back into the same file. |
+| **What the graph models** | 59 composite foods as `MADE_WITH` chains (195 edges, each `always` or `often`), 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
-| **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product: `make_safe`, `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
+| **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product. Headline tools: `check_safety`, `make_safe`, `whats_in`, `household_profile` / `update_household_profile`. Also: `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
 | **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (87 end-to-end tests on a freshly seeded store, including 12 golden requests). |
+| **Relate's own MCP server** | Documented above: `relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp stdio` serves the same file for plain Cypher. |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (126 end-to-end tests on a freshly seeded store, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
 
 ## How it uses Relate
 
 Relate (`relate-db`) is an embedded property-graph database queried with Cypher. FoodForge uses it as the **only** source of culinary knowledge at inference time:
+
+- **The guardrail.** `check_safety` and `make_safe` run one variable-length path query (`-[:MADE_WITH*0..6]->(:Ingredient)-[:CONTAINS_ALLERGEN]->(:Allergen)`) over all of a dish's ingredients at once, and a sibling query for diets. The paths come back as `nodes(p)` and `relationships(p)` and are returned to the agent as proof. `whats_in` runs `-[:MADE_WITH*1..6]->` to list everything a food is made of. When a composite is unsafe, `make_safe` recurses into its `MADE_WITH` children (up to 3 levels), leaves out `often` parts and swaps `always` parts along documented `REPLACES` edges.
 
 - **Storage.** The `backend/data/foodforge.rl` file persists across restarts. Seeding uses batched `UNWIND $rows CREATE (n:Entity:Label) SET n += r` per label and per relationship type, plus indexes on `id`.
 - **Retrieval.** `graph_retrieval.py` holds 12 named multi-hop Cypher path patterns. Each is anchored on the user's ingredients:
@@ -135,7 +182,9 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 
 | Tool | What it returns |
 |---|---|
-| `make_safe` | Safe version of a recipe or ingredient list for allergies, diets and dislikes: each swap with its evidence (documented swap, same role, shared traits and molecules) and paths; what has no safe substitute is listed as removed; anything it can't recognise is listed as `unknown` and the `status` is then `unverified` or `unsafe`, never `safe` |
+| `check_safety` | The guardrail: `safe`, `unsafe` or `unverified` for a dish, menu line or ingredient list, with every proof path from an ingredient to a ruled-out allergen (or meat/seafood for a diet), marked `hidden` when it runs through a composite |
+| `whats_in` | Everything a food is made of, down every `MADE_WITH` chain, and every allergen those chains reach |
+| `make_safe` | Proof paths plus a safe version of a recipe or ingredient list for allergies, diets and dislikes: each swap with its evidence (documented swap, same role, shared traits and molecules) and paths; what has no safe substitute is listed as removed; anything it can't recognise is listed as `unknown` and the `status` is then `unverified` or `unsafe`, never `safe` |
 | `analyze_recipe` | Maps a pasted recipe to the graph: why it works (one cited path per ingredient), graph-discovered twists, and a safe version |
 | `household_profile` / `update_household_profile` | Reads or writes the household taste graph: allergies, diets, likes, dislikes and pantry (`Person` node, `LIKES` / `DISLIKES` / `HAS_IN_PANTRY` edges) |
 | `add_pairing` | Adds your own `PAIRS_WITH` or `CONFLICTS_WITH` edge (evidence `user`); used by the next call |
@@ -257,12 +306,13 @@ python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s
 
 ## Graph ontology
 
-**Nodes (1,602, plus saved creations):**
+**Nodes (1,653, plus saved creations):**
 
 | Label | Count |
 |---|---|
 | Molecule (dataset flavor compounds) | 987 |
-| Ingredient | 316 (186 curated, 130 imported) |
+| Ingredient | 357 (236 curated, of which 59 are composite foods; 121 imported) |
+| Allergen | 10 (US top 9 plus mustard) |
 | Compound (curated, with flavor links) | 70 |
 | Dish (reference) | 47 |
 | Flavor | 40 |
@@ -275,7 +325,7 @@ python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s
 | Diet | 7 |
 | Creation | saved dishes |
 
-**Relationships (~35,000):** `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+**Relationships (~36,000):** `MADE_WITH` (195), `CONTAINS_ALLERGEN` (85), `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
 
 Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
 
@@ -353,11 +403,13 @@ python scripts/seed_graph.py --reset --export  # rebuild the Relate graph and th
 | GET | `/api/graph/search`, `/api/graph/node/{id}`, `/api/graph/node/{id}/neighborhood`, `/api/graph/pairings/{id}`, `/api/graph/dishes` | explorer |
 | POST | `/api/dishes/{id}/rate` | `{rating: 1 or -1}`, written back as `RATED_TOGETHER` edges |
 | POST/GET/DELETE | `/api/creations` | saved dishes in Relate |
+| POST | `/api/check` | `{ingredients or text, diets, allergens, use_profile}`: the guardrail verdict with proof paths |
+| GET | `/api/made-of?food=` | every `MADE_WITH` chain of a food and the allergens it reaches |
 | POST | `/api/adapt` | `{ingredients or text, diets, allergens, avoid, use_profile}`: safe substitution with evidence |
 | POST | `/api/recipe/analyze` | `{text, diets, allergens, use_profile}`: map a recipe, explain it, twists, safe version |
 | GET/PUT | `/api/profile` | household taste graph (`allergens`, `diets`, `add_likes`, `add_dislikes`, `add_pantry`, `remove`) |
 | GET/POST/DELETE | `/api/graph/user-pairings` | your own `PAIRS_WITH` / `CONFLICTS_WITH` edges |
-| GET | `/api/benchmark` | summary of the committed constraint benchmark |
+| GET | `/api/benchmark`, `/api/benchmark/legacy` | the hidden-allergen benchmark; the earlier recipe benchmark |
 
 Remix modifiers: `more_experimental`, `more_traditional`, `more_indian|japanese|mexican|mediterranean`, `change_cuisine`, `more_spicy`, `more_acidic`, `more_crunchy`, `more_creamy`, `vegan`, `higher_protein`, `fewer_ingredients`, `simpler`, `faster`.
 
@@ -367,6 +419,8 @@ Remix modifiers: `more_experimental`, `more_traditional`, `more_indian|japanese|
 backend/
   app/
     ontology.py              node labels, relationship schema, evidence tiers, components
+    composites.py            composite foods (MADE_WITH chains), allergens, documented swaps for hidden parts
+    grounding.py             the guardrail: proof-path queries, check_safety, make_safe, household profile
     seed_data.py             curated tables + dataset layer → seed graph
     graph_service.py         Relate connection, Cypher execution, query log
     graph_retrieval.py       multi-hop path patterns, discovery, pair connection, context
@@ -382,11 +436,13 @@ backend/
   tests/                     end-to-end pytest suite
   data/foodforge.rl          the Relate database (generated)
 frontend/                    React + TypeScript + Vite + Tailwind + React Flow
-  src/pages/                 Landing, Studio, DishPage, Explorer, Saved
+  src/pages/                 Landing, Guardrail (safety check), WhatsIn, Profile, Explorer; RecipeCheck, Studio, DishPage, Saved in "More"
   src/components/            GraphCanvas, DishGraph, PlateArt, TracePanel, IngredientPicker, DishCard, ui/
 ```
 
 ## Known limitations
+
+- **Coverage of composite foods.** 59 composites are modelled, chosen for common hidden-allergen traps. Recipes and brands vary; `often` edges say so, and nothing outside the graph is ever called safe. The EU's celery, lupin, mollusc and sulphite allergens are not modelled yet, and Parmigiano is treated as vegetarian although it is made with animal rennet.
 
 - **Graph size.** 316 ingredients, of which 130 are imported with inferred attributes (see Data sources). Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
 - **Approximate dataset mappings.** Some Ahn et al. names map loosely, for example paneer to cottage cheese. Those nodes are flagged.

@@ -164,7 +164,21 @@ def meta():
 
 @app.get("/api/benchmark")
 def benchmark():
-    """Summary of the last constraint benchmark run (scripts/benchmark.py), if one is committed."""
+    """Summary of the hidden-allergen benchmark (scripts/benchmark_hidden.py), if one is committed."""
+    f = ROOT / "data" / "benchmark" / "hidden_results.json"
+    if not f.exists():
+        raise HTTPException(404, "No benchmark results yet")
+    d = json.loads(f.read_text())
+    out = {k: d.get(k) for k in ("model", "n_cases", "n_unsafe", "n_safe", "ran_at", "summary")}
+    out["misses"] = [{"question": r["question"], "why": r["why"],
+                      "plain": (r.get("plain") or {}).get("reason")} for r in d["rows"]
+                     if r["truth"] == "unsafe" and (r.get("plain") or {}).get("verdict") == "safe"]
+    return out
+
+
+@app.get("/api/benchmark/legacy")
+def benchmark_legacy():
+    """The earlier recipe-writing benchmark (scripts/benchmark.py), kept for reference."""
     f = ROOT / "data" / "benchmark" / "results.json"
     if not f.exists():
         raise HTTPException(404, "No benchmark results yet")
