@@ -26,7 +26,7 @@ export default function TracePanel({ res }: { res: Pick<GenerateResponse, "trace
   const [open, setOpen] = useState(false);
   const retrieve = res.trace.find((t) => t.step === "retrieve");
   return (
-    <div className="rounded-2xl border hairline bg-coal-850">
+    <div className="rounded-lg border hairline bg-coal-850">
       <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-5 py-4 text-left">
         <div className="flex items-center gap-3">
           <Database size={16} className="text-tealish-400" />
@@ -77,7 +77,7 @@ export default function TracePanel({ res }: { res: Pick<GenerateResponse, "trace
             <div className="eyebrow mb-2">Cypher sent to Relate (first {Math.min(12, res.graph_queries.queries.length)})</div>
             <div className="max-h-72 space-y-1.5 overflow-auto scroll-thin">
               {res.graph_queries.queries.slice(0, 12).map((q, i) => (
-                <details key={i} className="rounded-md bg-coal-900 px-3 py-1.5 font-mono text-[10.5px]">
+                <details key={i} className="rounded-md bg-coal-900 px-3 py-1.5 font-mono text-[11px]">
                   <summary className="cursor-pointer text-cream-300">{q.tag} <span className="text-cream-400">· {q.rows} rows · {q.ms} ms</span></summary>
                   <pre className="mt-1 whitespace-pre-wrap text-tealish-400">{q.cypher}</pre>
                 </details>

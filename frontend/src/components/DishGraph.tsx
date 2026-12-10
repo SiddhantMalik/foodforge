@@ -71,7 +71,7 @@ export default function DishGraph({ graph, paths, activePath, onActivePath, edge
   const kinds = Array.from(new Set(nodes.map((n) => n.kind)));
 
   return (
-    <div className="overflow-hidden rounded-3xl border hairline bg-coal-950">
+    <div className="overflow-hidden rounded-lg border hairline bg-coal-950">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b hairline px-5 py-3">
         <KindLegend kinds={kinds} hidden={hidden} onToggle={(k) => { const h = new Set(hidden); h.has(k) ? h.delete(k) : h.add(k); setHidden(h); }} />
         <div className="flex items-center gap-2">
@@ -87,19 +87,19 @@ export default function DishGraph({ graph, paths, activePath, onActivePath, edge
           edgeTone={edgeTone} height={height} showLabels={edges.length < 26 ? "all" : "highlighted"} />
         <aside className="max-h-[640px] space-y-4 overflow-auto border-l hairline p-4 scroll-thin">
           {edgeInfo && (
-            <div className="rounded-xl border border-saffron-500/30 bg-coal-850 p-3 text-[12px]">
+            <div className="rounded-md border border-saffron-500/30 bg-coal-850 p-3 text-[12px]">
               <div className="eyebrow mb-1">Relationship</div>
               <div className="font-mono text-cream-100">{edgeInfo.type}</div>
               <EdgeMeta e={edgeInfo} />
             </div>
           )}
           {sel ? (
-            <div className="rounded-xl border hairline bg-coal-850 p-3">
-              <div className="text-[10px] uppercase tracking-widest" style={{ color: kindStyle(sel.kind).color }}>{kindStyle(sel.kind).label}</div>
-              <div className="font-serif text-xl text-cream-50">{sel.name}</div>
+            <div className="rounded-md border hairline bg-coal-850 p-3">
+              <div className="text-[11px] font-medium" style={{ color: kindStyle(sel.kind).color }}>{kindStyle(sel.kind).label}</div>
+              <div className="font-semibold tracking-tight text-[18px] text-cream-50">{sel.name}</div>
               {selInfo?.node && <NodeProps n={selInfo.node} />}
               {selInfo && <div className="mt-2 flex flex-wrap gap-1">{Object.entries(selInfo.degree).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => (
-                <span key={k} className="rounded bg-coal-900 px-1.5 py-0.5 font-mono text-[10px] text-cream-400">{k.toLowerCase()} {v}</span>))}</div>}
+                <span key={k} className="rounded bg-coal-900 px-1.5 py-0.5 font-mono text-[11px] text-cream-400">{k.toLowerCase()} {v}</span>))}</div>}
               {sel.kind !== "Creation" && <Button size="sm" variant="secondary" className="mt-3 w-full" onClick={expand}><Expand size={13} />Expand connected nodes</Button>}
             </div>
           ) : (
@@ -111,8 +111,8 @@ export default function DishGraph({ graph, paths, activePath, onActivePath, edge
               {paths.map((p) => (
                 <button key={p.id} type="button" onClick={() => { setSel(null); onActivePath(activePath === p.id ? null : p.id); }}
                   className={`w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${activePath === p.id ? "border-saffron-400/60 bg-saffron-400/10" : "hairline bg-coal-850 hover:border-cream-100/20"}`}>
-                  <div className="flex items-center justify-between"><span className="font-mono text-[10px] text-saffron-300">{p.id} · {p.label}</span>
-                    <span className="font-mono text-[10px] text-cream-400">{Math.round(p.score * 100)}%</span></div>
+                  <div className="flex items-center justify-between"><span className="font-mono text-[11px] text-saffron-300">{p.id} · {p.label}</span>
+                    <span className="font-mono text-[11px] text-cream-400">{Math.round(p.score * 100)}%</span></div>
                   <div className="mt-0.5 text-[11.5px] leading-snug text-cream-200">{p.text}</div>
                 </button>
               ))}
@@ -129,11 +129,11 @@ export function EdgeMeta({ e }: { e: GEdge }) {
   const ev = EVIDENCE_STYLE[e.evidence || ""];
   return (
     <div className="mt-1 space-y-0.5 text-cream-300">
-      {ev && <span className={`inline-block rounded-full border px-2 py-0.5 text-[10px] ${ev.cls}`}>{ev.label}</span>}
+      {ev && <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] ${ev.cls}`}>{ev.label}</span>}
       {e.strength != null && <div>strength {e.strength} · confidence {e.confidence ?? "—"}</div>}
       {e.count != null && <div>{e.count} recipes · lift {e.lift}</div>}
       {e.notes && <div className="text-cream-400">{e.notes}</div>}
-      {e.provenance && <div className="font-mono text-[10px] text-cream-400/70">{e.provenance}</div>}
+      {e.provenance && <div className="font-mono text-[11px] text-cream-400">{e.provenance}</div>}
     </div>
   );
 }

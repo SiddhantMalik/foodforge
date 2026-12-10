@@ -8,8 +8,8 @@ function Items({ items, onRemove }: { items: { id: string; name: string; source?
   if (!items.length) return <p className="mt-2 text-[12.5px] text-cream-500">None yet.</p>;
   return <div className="mt-2 flex flex-wrap gap-1.5">{items.map((i) => (
     <span key={i.id} className="flex items-center gap-1 rounded-full bg-coal-700 px-2.5 py-0.5 text-[12px] text-cream-200">
-      {i.name}{i.source === "ratings" && <span className="text-[10px] text-cream-500">from ratings</span>}
-      <button type="button" onClick={() => onRemove(i.id)} className="text-cream-400 hover:text-ember-300"><X size={12} /></button>
+      {i.name}{i.source === "ratings" && <span className="text-[11px] text-cream-500">from ratings</span>}
+      <button type="button" aria-label={`Remove ${i.name}`} onClick={() => onRemove(i.id)} className="text-cream-400 hover:text-ember-300"><X size={12} /></button>
     </span>))}</div>;
 }
 
@@ -38,17 +38,17 @@ export default function Profile() {
   return (
     <main className="mx-auto max-w-[1100px] px-5 pb-24 pt-10">
       <p className="eyebrow">Household</p>
-      <h1 className="font-serif text-5xl font-light text-cream-50">Households in the shared store</h1>
+      <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Households in the shared store</h1>
       <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Every household is a <span className="font-mono text-cream-300">Person</span> node with
         <span className="font-mono text-cream-300"> LIKES</span>, <span className="font-mono text-cream-300">DISLIKES</span> and
         <span className="font-mono text-cream-300"> HAS_IN_PANTRY</span> edges, in the same Relate store (Directory mode) as the food graph. Agents pick one with
         the <span className="font-mono text-cream-300">household</span> argument. Allergies and diets become hard constraints on every safety check.</p>
-      {!persistent && <p className="mt-3 max-w-2xl rounded-xl border border-saffron-400/30 px-3 py-2 text-[12.5px] text-saffron-300">This is the hosted demo: households, pairings and ratings are kept while the server instance is warm and reset after it restarts. Run it locally or in Docker for a store that persists.</p>}
+      {!persistent && <p className="mt-3 max-w-2xl rounded-md border border-saffron-400/30 px-3 py-2 text-[12.5px] text-saffron-300">This is the hosted demo: households, pairings and ratings are kept while the server instance is warm and reset after it restarts. Run it locally or in Docker for a store that persists.</p>}
       <div className="mt-6 flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-[12px] text-cream-400">Active household:</span>
         {all.map((h) => <Chip key={h.household} active={h.household === hh} onClick={() => switchTo(h.household)}>{h.household}{h.allergens.length ? ` · ${h.allergens.join(", ").replace(/_/g, " ")}` : ""}</Chip>)}
-        <input placeholder="new household id" onKeyDown={(e) => { if (e.key === "Enter") { const v = (e.target as HTMLInputElement).value; if (v) { switchTo(v); api.updateProfile({}).then(load); } } }}
-          className="ml-2 w-44 rounded-full border hairline bg-coal-900/60 px-3 py-1 text-[12px] text-cream-100 outline-none" />
+        <input aria-label="New household id" placeholder="new household id" onKeyDown={(e) => { if (e.key === "Enter") { const v = (e.target as HTMLInputElement).value; if (v) { switchTo(v); api.updateProfile({}).then(load); } } }}
+          className="ml-2 w-44 rounded-full border hairline bg-white px-3 py-1 text-[12px] text-cream-100 outline-none" />
       </div>
       {p && <div className="mt-8 grid gap-5 md:grid-cols-2">
         <Card className="p-5"><Label>Allergies</Label>
@@ -77,12 +77,12 @@ export default function Profile() {
             <Chip active={rel === "pairs"} onClick={() => setRel("pairs")}>go together</Chip>
             <Chip active={rel === "clashes"} onClick={() => setRel("clashes")}>clash</Chip>
             <button type="button" disabled={!a || !b} onClick={() => a && b && api.addPairing(a.id, b.id, rel).then((r) => { setEdges(r.edges); setA(null); setB(null); })}
-              className="ml-auto rounded-full bg-saffron-400 px-4 py-1.5 text-[13px] text-coal-900 disabled:opacity-40">Add edge</button>
+              className="ml-auto rounded-md bg-cream-50 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-cream-200 disabled:opacity-40">Add edge</button>
           </div>
           <div className="mt-3 space-y-1">{edges.map((e) => (
             <div key={e.a + e.b} className="flex items-center justify-between rounded-lg bg-coal-900/60 px-3 py-1.5 font-mono text-[11.5px] text-cream-300">
               <span>{e.a_name} —{e.relation}→ {e.b_name}</span>
-              <button type="button" onClick={() => api.removePairing(e.a, e.b).then((r) => setEdges(r.edges))} className="text-cream-400 hover:text-ember-300"><X size={12} /></button>
+              <button type="button" aria-label={`Remove ${e.a_name} and ${e.b_name} edge`} onClick={() => api.removePairing(e.a, e.b).then((r) => setEdges(r.edges))} className="text-cream-400 hover:text-ember-300"><X size={12} /></button>
             </div>))}</div>
         </Card>
       </div>}

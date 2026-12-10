@@ -7,9 +7,9 @@ import ProofChain from "./ProofChain";
 function RebuiltCard({ rb, depth = 0 }: { rb: Rebuilt; depth?: number }) {
   const r = rb.recipe;
   return (
-    <div className={depth ? "mt-2 border-l border-saffron-400/30 pl-3" : "rounded-2xl border border-saffron-400/25 bg-coal-850 p-4"}>
+    <div className={depth ? "mt-2 border-l border-saffron-400/30 pl-3" : "rounded-lg border border-saffron-400/25 bg-coal-850 p-4"}>
       <div className="flex items-center gap-2 text-[15px]"><Hammer size={15} className="text-saffron-400" />
-        <span className="font-serif text-[18px] text-cream-50">Make {rb.replace.name} without it</span></div>
+        <span className="font-semibold tracking-tight text-[18px] text-cream-50">Make {rb.replace.name} without it</span></div>
       <ul className="mt-2 space-y-1 text-[13px] text-cream-200">
         {rb.leave_out.map((x) => <li key={x.id}>Choose a {rb.replace.name.toLowerCase()} made without <b>{x.name}</b> (many are; check the label).</li>)}
         {r.swaps.map((s) => <li key={s.replace.id}><span className="text-cream-400 line-through">{s.replace.name}</span> → <b>{s.with.name}</b>
@@ -27,7 +27,7 @@ export function PathLine({ text, evidence }: { text: string; evidence: string[] 
     <div className="mt-1.5 rounded-lg bg-coal-900/70 px-2.5 py-1.5 font-mono text-[11px] leading-relaxed text-cream-300">
       {text}
       <span className="ml-2">{evidence.filter(Boolean).map((e) => (
-        <span key={e} className={`ml-1 rounded border px-1 text-[10px] ${EVIDENCE_STYLE[e]?.cls ?? "text-cream-400 border-cream-400/30"}`}>{EVIDENCE_STYLE[e]?.label ?? e}</span>))}</span>
+        <span key={e} className={`ml-1 rounded border px-1 text-[11px] ${EVIDENCE_STYLE[e]?.cls ?? "text-cream-400 border-cream-400/30"}`}>{EVIDENCE_STYLE[e]?.label ?? e}</span>))}</span>
     </div>
   );
 }
@@ -48,10 +48,10 @@ export default function SafeSwaps({ res }: { res: AdaptResult }) {
       {res.swaps.length === 0 && res.removed.length === 0 && !(res.rebuilt ?? []).length && res.status === "safe" && <p className="mt-3 text-[13.5px] text-cream-300">Nothing needs changing: every ingredient was checked and passes.</p>}
       <div className="mt-3 space-y-3">
         {res.swaps.map((s) => (
-          <div key={s.replace.id} className="rounded-2xl border hairline bg-coal-850 p-4">
+          <div key={s.replace.id} className="rounded-lg border hairline bg-coal-850 p-4">
             <div className="flex flex-wrap items-center gap-2 text-[15px]">
               <span className="text-cream-400 line-through">{s.replace.name}</span><ArrowRight size={15} className="text-saffron-400" />
-              <span className="font-serif text-[19px] text-cream-50">{s.with.name}</span>
+              <span className="font-semibold tracking-tight text-[19px] text-cream-50">{s.with.name}</span>
               {!s.with.curated && <span className="text-[11px] text-cream-500">dataset ingredient</span>}
               {s.with.adds_allergens?.length > 0 && <span className="rounded border border-ember-500/40 px-1.5 text-[11px] text-ember-300">adds {s.with.adds_allergens.join(", ").replace(/_/g, " ")}</span>}
             </div>
@@ -63,11 +63,11 @@ export default function SafeSwaps({ res }: { res: AdaptResult }) {
           </div>))}
         {(res.rebuilt ?? []).map((rb) => <RebuiltCard key={rb.replace.id} rb={rb} />)}
         {res.removed.map((r) => (
-          <div key={r.id} className="flex gap-2 rounded-2xl border border-ember-500/30 bg-coal-850 p-4 text-[13px] text-cream-300">
+          <div key={r.id} className="flex gap-2 rounded-lg border border-ember-500/30 bg-coal-850 p-4 text-[13px] text-cream-300">
             <TriangleAlert size={16} className="mt-0.5 shrink-0 text-ember-400" /><span><b className="text-cream-100">{r.name}</b>: {r.because}. {r.note}</span>
           </div>))}
         {(res.flagged_unknown ?? []).map((f) => (
-          <div key={f.text} className="flex gap-2 rounded-2xl border border-ember-500/30 bg-coal-850 p-4 text-[13px] text-cream-300">
+          <div key={f.text} className="flex gap-2 rounded-lg border border-ember-500/30 bg-coal-850 p-4 text-[13px] text-cream-300">
             <TriangleAlert size={16} className="mt-0.5 shrink-0 text-ember-400" /><span><b className="text-cream-100">{f.text}</b>: {f.note}</span>
           </div>))}
         {res.warnings.filter((w) => !(res.flagged_unknown ?? []).some((f) => f.note === w)).map((w) => <p key={w} className="text-[12.5px] text-saffron-300">{w}</p>)}

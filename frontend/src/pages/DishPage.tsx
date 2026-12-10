@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Bookmark, Check, ThumbsDown, ThumbsUp, ChefHat, Clock, Copy, Flame, GitBranch, Minus, Network, Plus, Printer, ShoppingBasket, Shuffle, Sparkles, Wand2, Zap } from "lucide-react";
+import { ArrowLeft, Bookmark, Check, ThumbsDown, ThumbsUp, ChefHat, Clock, Copy, Flame, GitBranch, Minus, Network, Plus, Printer, ShoppingBasket, Shuffle, Zap } from "lucide-react";
 import { api, Dish, GEdge, GNode, Meta, RemixResponse } from "../lib/api";
 import PlateArt from "../components/PlateArt";
 import DishGraph from "../components/DishGraph";
@@ -100,7 +100,7 @@ export default function DishPage() {
             <Badge>Creativity · {dish.creativity_name}</Badge>
             {dish.remix && <Badge tone="saffron"><GitBranch size={11} />Remix: {dish.remix.label}</Badge>}
           </div>
-          <h1 className="mt-4 font-serif text-5xl font-light leading-[1.05] text-cream-50 md:text-6xl">{dish.name}</h1>
+          <h1 className="mt-4 text-[34px] font-semibold leading-[1.1] tracking-tight text-cream-50 md:text-[44px]">{dish.name}</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-cream-300">{dish.description}</p>
           <div className="mt-5 flex gap-5 text-[13px] text-cream-300">
             <span className="flex items-center gap-1.5"><Clock size={14} />{dish.minutes} min</span>
@@ -108,14 +108,14 @@ export default function DishPage() {
             <span className="flex items-center gap-1.5"><Network size={14} />{dish.paths.length} graph paths</span>
           </div>
           <div className="mt-7 flex gap-6">
-            <ScoreRing value={dish.scores.novelty} label="Novelty" color="#dc8160" size={74} />
-            <ScoreRing value={dish.scores.flavor_coherence} label="Flavor coherence" color="#e6b84f" size={74} />
-            <ScoreRing value={dish.scores.graph_support} label="Graph support" color="#5f9c76" size={74} />
-            <ScoreRing value={dish.scores.compatibility} label="Compatibility" color="#d6cbb5" size={74} />
+            <ScoreRing value={dish.scores.novelty} label="Novelty" color="#cf4a2c" size={74} />
+            <ScoreRing value={dish.scores.flavor_coherence} label="Flavor coherence" color="#c98a1a" size={74} />
+            <ScoreRing value={dish.scores.graph_support} label="Graph support" color="#2e8a5a" size={74} />
+            <ScoreRing value={dish.scores.compatibility} label="Compatibility" color="#111110" size={74} />
           </div>
           <div className="mt-8 flex flex-wrap gap-2">
             <Button onClick={() => doRemix("more_experimental")} disabled={!!busy}>{busy === "more_experimental" ? <Spinner /> : <Zap size={14} />}Increase novelty</Button>
-            <Button variant="outline" onClick={() => doRemix("simpler")} disabled={!!busy}>{busy === "simpler" ? <Spinner /> : <Sparkles size={14} />}Make it simpler</Button>
+            <Button variant="outline" onClick={() => doRemix("simpler")} disabled={!!busy}>{busy === "simpler" ? <Spinner /> : <Minus size={14} />}Make it simpler</Button>
             <select disabled={!!busy} value="" onChange={(e) => e.target.value && doRemix("change_cuisine", e.target.value)}
               className="h-10 rounded-full border border-cream-100/15 bg-coal-850 px-4 text-sm text-cream-100">
               <option value="">{busy === "change_cuisine" ? "Re-traversing…" : "Change cuisine…"}</option>
@@ -134,95 +134,95 @@ export default function DishPage() {
         </div>
       </section>
 
-      {err && <div className="mt-6 rounded-xl border border-ember-500/40 bg-ember-500/10 p-3 text-sm text-ember-300">{err}</div>}
+      {err && <div className="mt-6 rounded-md border border-ember-500/40 bg-ember-500/10 p-3 text-sm text-ember-300">{err}</div>}
 
       {/* NOVELTY */}
       <Card className="mt-10 grid gap-6 p-6 md:grid-cols-[1fr_340px]">
         <div>
           <div className="eyebrow mb-2">Why it's {dish.novelty.label.toLowerCase()}</div>
-          <p className="font-serif text-[21px] leading-snug text-cream-100">{dish.novelty.explanation}</p>
+          <p className="font-semibold tracking-tight text-[21px] leading-snug text-cream-100">{dish.novelty.explanation}</p>
           <p className="mt-3 text-[11.5px] text-cream-400">{dish.novelty.caveat}</p>
         </div>
         <div className="space-y-2.5">
-          {Object.entries(dish.novelty.signals).map(([k, v]) => <ScoreBar key={k} label={k.replace(/_/g, " ")} value={v} color="#dc8160" />)}
+          {Object.entries(dish.novelty.signals).map(([k, v]) => <ScoreBar key={k} label={k.replace(/_/g, " ")} value={v} color="#cf4a2c" />)}
         </div>
       </Card>
 
       {/* RECIPE + ANALYSIS */}
       <section className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <div className="paper print-area rounded-3xl p-8 shadow-2xl md:p-10">
-          <h1 className="print-only mb-4 font-serif text-4xl text-coal-900">{dish.name}</h1>
+        <div className="print-area rounded-lg border hairline bg-white p-6 md:p-10">
+          <h1 className="print-only mb-4 font-semibold tracking-tight text-[28px] text-cream-50">{dish.name}</h1>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-coal-500">Recipe · {dish.generator}</div>
+            <div className="text-[12.5px] font-medium text-cream-400">Recipe · {dish.generator}</div>
             <div className="no-print flex items-center gap-2">
               <button type="button" onClick={() => copy("recipe", recipeText(dish, servings))} title="Copy recipe as text"
-                className="flex items-center gap-1 rounded-full border border-coal-900/15 px-2.5 py-1 text-[11.5px] text-coal-700 hover:bg-coal-900/5">
+                className="flex items-center gap-1 rounded-full border border-cream-100/15 px-2.5 py-1 text-[11.5px] text-cream-200 hover:bg-coal-800">
                 {copied === "recipe" ? <Check size={12} /> : <Copy size={12} />}Copy</button>
               <button type="button" onClick={() => window.print()} title="Print or save as PDF"
-                className="flex items-center gap-1 rounded-full border border-coal-900/15 px-2.5 py-1 text-[11.5px] text-coal-700 hover:bg-coal-900/5">
+                className="flex items-center gap-1 rounded-full border border-cream-100/15 px-2.5 py-1 text-[11.5px] text-cream-200 hover:bg-coal-800">
                 <Printer size={12} />Print</button>
             </div>
           </div>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-serif text-3xl text-coal-900">Ingredients</h2>
-            <div className="flex items-center gap-2 text-[13px] text-coal-700">
+            <h2 className="font-semibold tracking-tight text-[24px] text-cream-50">Ingredients</h2>
+            <div className="flex items-center gap-2 text-[13px] text-cream-200">
               <span>Serves</span>
               <button type="button" aria-label="Fewer servings" onClick={() => setServings(Math.max(1, servings - 1))}
-                className="no-print grid h-7 w-7 place-items-center rounded-full border border-coal-900/15 hover:bg-coal-900/5"><Minus size={13} /></button>
-              <span className="w-5 text-center font-mono text-[15px] text-coal-900">{servings}</span>
+                className="no-print grid h-7 w-7 place-items-center rounded-full border border-cream-100/15 hover:bg-coal-800"><Minus size={13} /></button>
+              <span className="w-5 text-center font-mono text-[15px] text-cream-50">{servings}</span>
               <button type="button" aria-label="More servings" onClick={() => setServings(Math.min(12, servings + 1))}
-                className="no-print grid h-7 w-7 place-items-center rounded-full border border-coal-900/15 hover:bg-coal-900/5"><Plus size={13} /></button>
+                className="no-print grid h-7 w-7 place-items-center rounded-full border border-cream-100/15 hover:bg-coal-800"><Plus size={13} /></button>
             </div>
           </div>
           <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {grouped.map(([comp, items]) => (
               <div key={comp}>
-                <div className="mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-forest-700">{COMPONENT_LABEL[comp] || comp}</div>
+                <div className="mb-1.5 text-[12px] font-semibold text-forest-300">{COMPONENT_LABEL[comp] || comp}</div>
                 {items.map((i) => (
-                  <div key={i.id} className="flex items-baseline justify-between gap-3 border-b border-coal-900/10 py-1.5 text-[14px]">
-                    <span className="text-coal-900">{i.name}{i.anchor && <span className="ml-1.5 text-[10px] text-saffron-600">★</span>}
-                      <span className="block text-[11.5px] text-coal-500">{i.technique_name}{i.prep ? ` · ${i.prep}` : ""}</span></span>
-                    <span className="shrink-0 font-mono text-[12px] text-coal-600">{scaleQty(i.quantity, factor)}</span>
+                  <div key={i.id} className="flex items-baseline justify-between gap-3 border-b border-cream-100/10 py-1.5 text-[14px]">
+                    <span className="text-cream-50">{i.name}{i.anchor && <span className="ml-1.5 text-[11px] text-saffron-600">★</span>}
+                      <span className="block text-[11.5px] text-cream-400">{i.technique_name}{i.prep ? ` · ${i.prep}` : ""}</span></span>
+                    <span className="shrink-0 font-mono text-[12px] text-cream-300">{scaleQty(i.quantity, factor)}</span>
                   </div>
                 ))}
               </div>
             ))}
           </div>
-          {dish.pantry && dish.pantry.length > 0 && <p className="mt-3 text-[12px] text-coal-500">Pantry: {dish.pantry.map((p: any) => `${p.name} (${p.quantity})`).join(", ")}</p>}
+          {dish.pantry && dish.pantry.length > 0 && <p className="mt-3 text-[12px] text-cream-400">Pantry: {dish.pantry.map((p: any) => `${p.name} (${p.quantity})`).join(", ")}</p>}
           {dish.shopping_list && (
-            <div className="mt-6 rounded-2xl border border-coal-900/10 bg-coal-900/[0.03] p-4">
+            <div className="mt-6 rounded-lg border border-cream-100/10 bg-coal-900 p-4">
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-forest-700"><ShoppingBasket size={13} />Shopping list</div>
+                <div className="flex items-center gap-2 text-[12px] font-semibold text-forest-300"><ShoppingBasket size={13} />Shopping list</div>
                 {dish.shopping_list.length > 0 && (
                   <button type="button" onClick={() => copy("list", shoppingText(dish, factor))}
-                    className="no-print flex items-center gap-1 text-[11.5px] text-coal-600 hover:text-coal-900">
+                    className="no-print flex items-center gap-1 text-[11.5px] text-cream-300 hover:text-cream-50">
                     {copied === "list" ? <Check size={12} /> : <Copy size={12} />}Copy list</button>)}
               </div>
               {dish.shopping_list.length === 0
-                ? <p className="mt-2 text-[13.5px] text-coal-700">Nothing to buy: this uses only what you have{dish.staples?.length ? ` plus staples (${dish.staples.map(short).join(", ")})` : ""}.</p>
-                : <ul className="mt-2 space-y-1 text-[13.5px] text-coal-800">
+                ? <p className="mt-2 text-[13.5px] text-cream-200">Nothing to buy: this uses only what you have{dish.staples?.length ? ` plus staples (${dish.staples.map(short).join(", ")})` : ""}.</p>
+                : <ul className="mt-2 space-y-1 text-[13.5px] text-cream-100">
                     {dish.shopping_list.map((x) => {
                       const ing = dish.ingredients.find((i) => i.id === x.id);
                       const sub = dish.substitutions.find((s) => s.for_id === x.id);
                       return <li key={x.id} className="flex justify-between gap-3"><span>{short(x.name)}
                         {x.swap_from_your_kitchen
-                          ? <span className="text-[11.5px] text-forest-700"> · or use your {short(x.swap_from_your_kitchen.name).toLowerCase()} ({Math.round(x.swap_from_your_kitchen.similarity * 100)}% similar{x.swap_from_your_kitchen.shared_traits.length ? `: ${x.swap_from_your_kitchen.shared_traits.slice(0, 2).join(", ").toLowerCase()}` : ""})</span>
-                          : sub && <span className="text-[11.5px] text-coal-500"> · or use {short(sub.use)}</span>}</span>
-                        <span className="font-mono text-[12px] text-coal-500">{ing ? scaleQty(ing.quantity, factor) : ""}</span></li>;
+                          ? <span className="text-[11.5px] text-forest-300"> · or use your {short(x.swap_from_your_kitchen.name).toLowerCase()} ({Math.round(x.swap_from_your_kitchen.similarity * 100)}% similar{x.swap_from_your_kitchen.shared_traits.length ? `: ${x.swap_from_your_kitchen.shared_traits.slice(0, 2).join(", ").toLowerCase()}` : ""})</span>
+                          : sub && <span className="text-[11.5px] text-cream-400"> · or use {short(sub.use)}</span>}</span>
+                        <span className="font-mono text-[12px] text-cream-400">{ing ? scaleQty(ing.quantity, factor) : ""}</span></li>;
                     })}
-                    {!!dish.staples?.length && <li className="pt-1 text-[11.5px] text-coal-500">Assumed in your kitchen: {dish.staples.map(short).join(", ")}</li>}
+                    {!!dish.staples?.length && <li className="pt-1 text-[11.5px] text-cream-400">Assumed in your kitchen: {dish.staples.map(short).join(", ")}</li>}
                   </ul>}
             </div>)}
-          <h2 className="mt-10 font-serif text-3xl text-coal-900">Method</h2>
+          <h2 className="mt-10 font-semibold tracking-tight text-[24px] text-cream-50">Method</h2>
           <ol className="mt-4 space-y-4">
             {dish.instructions.map((s, i) => (
-              <li key={i} className="grid grid-cols-[32px_1fr] gap-3 text-[15px] leading-relaxed text-coal-800">
-                <span className="font-serif text-2xl leading-none text-saffron-600">{i + 1}</span><span>{s}</span>
+              <li key={i} className="grid grid-cols-[32px_1fr] gap-3 text-[15px] leading-relaxed text-cream-100">
+                <span className="font-semibold tracking-tight text-[20px] leading-none text-saffron-600">{i + 1}</span><span>{s}</span>
               </li>
             ))}
           </ol>
-          <h2 className="mt-10 font-serif text-3xl text-coal-900">Plating</h2>
-          <p className="mt-3 text-[15px] italic leading-relaxed text-coal-700">{dish.plating}</p>
+          <h2 className="mt-10 font-semibold tracking-tight text-[24px] text-cream-50">Plating</h2>
+          <p className="mt-3 text-[15px] italic leading-relaxed text-cream-200">{dish.plating}</p>
         </div>
 
         <div className="space-y-6">
@@ -235,7 +235,7 @@ export default function DishPage() {
                   {w.text}{" "}
                   {w.path_ids.map((p) => (
                     <button key={p} type="button" onClick={() => showPath(p)}
-                      className="ml-0.5 rounded bg-saffron-400/15 px-1.5 py-0.5 font-mono text-[10.5px] text-saffron-300 hover:bg-saffron-400/30">{p}</button>
+                      className="ml-0.5 rounded bg-saffron-400/15 px-1.5 py-0.5 font-mono text-[11px] text-saffron-300 hover:bg-saffron-400/30">{p}</button>
                   ))}
                 </div>
               ))}
@@ -244,10 +244,10 @@ export default function DishPage() {
 
           <Card className="p-6">
             <div className="mb-4 flex items-baseline justify-between"><div className="eyebrow">Compatibility breakdown</div>
-              <span className="text-[10.5px] text-cream-400">FoodForge heuristic</span></div>
+              <span className="text-[11px] text-cream-400">FoodForge heuristic</span></div>
             <div className="space-y-3">
               {Object.entries(dish.compatibility.subscores).map(([k, v]) => (
-                <ScoreBar key={k} label={`${SUBSCORE_LABEL[k] ?? k} · w ${Math.round((dish.compatibility.weights[k] ?? 0) * 100)}%`} value={v} color="#5f9c76" />
+                <ScoreBar key={k} label={`${SUBSCORE_LABEL[k] ?? k} · w ${Math.round((dish.compatibility.weights[k] ?? 0) * 100)}%`} value={v} color="#2e8a5a" />
               ))}
             </div>
           </Card>
@@ -294,7 +294,7 @@ export default function DishPage() {
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="eyebrow">The reasoning behind the dish</p>
-            <h2 className="font-serif text-4xl font-light text-cream-50">Its graph</h2>
+            <h2 className="text-[28px] font-semibold tracking-tight text-cream-50 md:text-[32px]">Its graph</h2>
           </div>
           <p className="max-w-md text-[12.5px] text-cream-400">A focused subgraph: only the relationships that justified this invention. Nodes marked “yours” came from your request.</p>
         </div>
@@ -304,7 +304,7 @@ export default function DishPage() {
       {/* REMIX */}
       <section className="mt-14">
         <p className="eyebrow">Remix</p>
-        <h2 className="font-serif text-4xl font-light text-cream-50">Push it somewhere new</h2>
+        <h2 className="text-[28px] font-semibold tracking-tight text-cream-50 md:text-[32px]">Push it somewhere new</h2>
         <p className="mt-2 max-w-2xl text-[13.5px] text-cream-400">Remixing re-runs graph traversal with modified constraints. It doesn't rewrite text: diets swap through REPLACES edges, "more acidic" retrieves sour ingredients connected to the dish, cuisine shifts re-weight USED_IN_CUISINE.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-4">
           {REMIX_GROUPS.map(([g, mods]) => (
@@ -327,8 +327,8 @@ export default function DishPage() {
               <div className="flex items-center gap-6">
                 <PlateArt seed={remix.dish.id} ingredients={remix.dish.ingredients} size={120} />
                 <div>
-                  <Badge tone="saffron"><Wand2 size={11} />{remix.dish.remix?.label}</Badge>
-                  <div className="mt-2 font-serif text-3xl text-cream-50">{remix.dish.name}</div>
+                  <Badge tone="saffron">{remix.dish.remix?.label}</Badge>
+                  <div className="mt-2 font-semibold tracking-tight text-[24px] text-cream-50">{remix.dish.name}</div>
                   <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
                     {remix.diff.ingredients_added.map((x) => <span key={x} className="rounded-full bg-forest-700/60 px-2 py-0.5 text-forest-300">+ {x}</span>)}
                     {remix.diff.ingredients_removed.map((x) => <span key={x} className="rounded-full bg-ember-500/15 px-2 py-0.5 text-ember-300 line-through">{x}</span>)}

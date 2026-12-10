@@ -35,17 +35,17 @@ export default function Guardrail() {
   const hidden = res?.hidden_allergens ?? [];
 
   return (
-    <main className="mx-auto max-w-[1300px] px-5 pb-24 pt-10">
+    <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10">
       <p className="eyebrow">Safety check</p>
-      <h1 className="font-serif text-5xl font-light text-cream-50">Is it safe? Show me the path.</h1>
+      <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Is it safe? Show me the path.</h1>
       <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Type a dish, a menu line or a recipe. FoodForge walks the graph from each food through
         everything it is made of (one variable-length Cypher query in Relate) and stops at any allergen you rule out. The path it finds is the proof.</p>
       <div className="mt-5 flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <Chip key={e.label} onClick={() => pick(e)}>{e.label}</Chip>)}</div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Card className="self-start p-5">
           <Label>Dish, menu line or recipe</Label>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4}
-            className="mt-2 w-full rounded-xl border hairline bg-coal-900/60 p-3 font-mono text-[12.5px] text-cream-100 outline-none" />
+          <textarea aria-label="Dish, menu line or recipe" value={text} onChange={(e) => setText(e.target.value)} rows={4}
+            className="mt-2 w-full rounded-md border hairline bg-white p-3 font-mono text-[12.5px] text-cream-100 outline-none" />
           <div className="mt-4"><Label>Allergies</Label>
             <div className="mt-2 flex flex-wrap gap-1.5">{meta?.allergens.map((a) => <Chip key={a} active={allergens.includes(a)} onClick={() => setAllergens(toggle(allergens, a))}>{a.replace("_", " ")}</Chip>)}</div></div>
           <div className="mt-4"><Label>Diet</Label>
@@ -57,13 +57,13 @@ export default function Guardrail() {
           {err && <p className="mt-3 text-[13px] text-ember-300">{err}</p>}
         </Card>
         <div className="space-y-6">
-          {!res && !busy && <div className="rounded-3xl border border-dashed border-cream-100/15 p-10 text-center text-cream-400">Pick an example or type a dish.</div>}
+          {!res && !busy && <div className="rounded-lg border border-dashed border-cream-100/15 p-10 text-center text-cream-400">Pick an example or type a dish.</div>}
           {res && <>
             <Card className={unsafe ? "border-ember-500/40 p-5" : "p-5"}>
-              {unsafe ? <div className="flex items-center gap-2 font-serif text-2xl text-ember-200"><ShieldAlert size={22} />Not safe as made</div>
-                : !res.constraints.allergens.length && !res.constraints.diets.length ? <div className="flex items-center gap-2 font-serif text-2xl text-saffron-300"><ShieldQuestion size={22} />Nothing to check against: pick an allergy or a diet</div>
-                : res.status === "safe" ? <div className="flex items-center gap-2 font-serif text-2xl text-forest-300"><ShieldCheck size={22} />Safe: every ingredient was checked</div>
-                : <div className="flex items-center gap-2 font-serif text-2xl text-saffron-300"><ShieldQuestion size={22} />Not verified</div>}
+              {unsafe ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-ember-200"><ShieldAlert size={22} />Not safe as made</div>
+                : !res.constraints.allergens.length && !res.constraints.diets.length ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-saffron-300"><ShieldQuestion size={22} />Nothing to check against: pick an allergy or a diet</div>
+                : res.status === "safe" ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-forest-300"><ShieldCheck size={22} />Safe: every ingredient was checked</div>
+                : <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-saffron-300"><ShieldQuestion size={22} />Not verified</div>}
               {hidden.length > 0 && <p className="mt-1 text-[13px] text-cream-300">{hidden.length === 1 ? "The allergen is" : "Allergens are"} hidden inside something the dish is made from. A tag on the dish would not show you why; the path does.</p>}
               <div className="mt-4 space-y-3">
                 {res.proof.map((p) => <div key={p.text}><ProofChain p={p} />
@@ -73,7 +73,7 @@ export default function Guardrail() {
               {res.unknown.length > 0 && <p className="mt-3 text-[12.5px] text-saffron-300">Not in the graph, so not checked: {res.unknown.join(", ")}</p>}
             </Card>
             {unsafe && <Card className="p-5"><Label>Safe version</Label><div className="mt-3"><SafeSwaps res={res} /></div></Card>}
-            <details className="rounded-2xl border hairline bg-coal-900/50 p-4 text-[12px] text-cream-400">
+            <details className="rounded-lg border hairline bg-coal-900/50 p-4 text-[12px] text-cream-400">
               <summary className="cursor-pointer">The Cypher query behind the proof</summary>
               <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-cream-300">{`UNWIND $ids AS iid
 MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)

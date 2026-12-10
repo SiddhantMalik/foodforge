@@ -4,16 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        coal: { 950: "#0f0e0c", 900: "#161410", 850: "#1c1a15", 800: "#23201a", 700: "#2e2a22", 600: "#3d382e", 500: "#57503f" },
-        cream: { 50: "#fbf8f2", 100: "#f4efe6", 200: "#e9e1d2", 300: "#d6cbb5", 400: "#b8aa8f" },
-        forest: { 300: "#8fbf9f", 400: "#5f9c76", 500: "#3f7d5a", 600: "#2f6448", 700: "#234c37", 800: "#183527" },
-        saffron: { 300: "#f0cf7a", 400: "#e6b84f", 500: "#d99a2b", 600: "#b37c1d" },
-        ember: { 300: "#e8a283", 400: "#dc8160", 500: "#c8643b", 600: "#a24d2b" },
-        plum: { 400: "#a48ab8", 500: "#8a6fa0" },
-        tealish: { 400: "#5fb3ad", 500: "#3f938d" },
+        // Light theme. Token names are kept from the original dark theme so the components keep working:
+        // "coal" are surfaces (page, cards, wells), "cream" are ink (text, borders).
+        coal: { 950: "#f3f3f1", 900: "#f8f8f7", 850: "#ffffff", 800: "#f1f1ef", 700: "#e9e8e5", 600: "#d7d6d2", 500: "#a19f99" },
+        cream: { 50: "#111110", 100: "#1b1b19", 200: "#373632", 300: "#4d4c47", 400: "#64625c", 500: "#706e67" },
+        // Status colours: green = safe, red = unsafe, amber = check the label.
+        forest: { 300: "#1d6b42", 400: "#23794c", 500: "#2e8a5a", 600: "#1d6b42", 700: "#d7ebdf", 800: "#ecf6f0" },
+        saffron: { 200: "#7a4b00", 300: "#8a5600", 400: "#a86a00", 500: "#c98a1a", 600: "#8a5600" },
+        ember: { 200: "#a3260f", 300: "#b42d14", 400: "#c2381c", 500: "#cf4a2c", 600: "#9a2410" },
+        plum: { 400: "#6d4f8f", 500: "#5c3f7d" },
+        tealish: { 400: "#0f6f69", 500: "#13827a" },
+        accent: { 500: "#1f4fd1", 600: "#1a43b3" },
       },
       fontFamily: {
-        serif: ['"Fraunces"', "Georgia", "serif"],
+        serif: ['"Inter"', "system-ui", "sans-serif"],
         sans: ['"Inter"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
@@ -21,7 +25,7 @@ export default {
         rise: { "0%": { opacity: 0, transform: "translateY(10px)" }, "100%": { opacity: 1, transform: "none" } },
         dash: { to: { strokeDashoffset: "0" } },
       },
-      animation: { rise: "rise .6s cubic-bezier(.2,.7,.2,1) both", dash: "dash 2.4s ease forwards" },
+      animation: { rise: "rise .35s ease-out both", dash: "dash 2.4s ease forwards" },
     },
   },
   plugins: [],

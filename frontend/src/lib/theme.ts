@@ -2,20 +2,20 @@ import type { NodeKind } from "./api";
 
 // One color per ontology category, shared by the graph, legends and badges.
 export const KIND_STYLE: Record<string, { color: string; bg: string; label: string }> = {
-  Creation: { color: "#f4efe6", bg: "#2e2a22", label: "Dish" },
-  Dish: { color: "#f0cf7a", bg: "#3a2f17", label: "Reference dish" },
-  Ingredient: { color: "#8fbf9f", bg: "#183527", label: "Ingredient" },
-  Flavor: { color: "#e6b84f", bg: "#3a2d12", label: "Flavor" },
-  Texture: { color: "#d6cbb5", bg: "#2e2a22", label: "Texture" },
-  Technique: { color: "#e8a283", bg: "#3b2116", label: "Technique" },
-  Cuisine: { color: "#c3aed3", bg: "#2b2234", label: "Cuisine" },
-  Compound: { color: "#7cc9c2", bg: "#14302e", label: "Compound" },
-  Molecule: { color: "#5fa8a2", bg: "#10282a", label: "Flavor molecule (dataset)" },
-  Component: { color: "#b8aa8f", bg: "#23201a", label: "Dish component" },
-  Role: { color: "#9c9381", bg: "#23201a", label: "Culinary role" },
-  Diet: { color: "#9c9381", bg: "#23201a", label: "Diet" },
-  Equipment: { color: "#9c9381", bg: "#23201a", label: "Equipment" },
-  Entity: { color: "#9c9381", bg: "#23201a", label: "Entity" },
+  Creation: { color: "#111110", bg: "#ffffff", label: "Dish" },
+  Dish: { color: "#7a4b00", bg: "#fdf3e1", label: "Reference dish" },
+  Ingredient: { color: "#1d6b42", bg: "#ecf6f0", label: "Ingredient" },
+  Flavor: { color: "#8a5600", bg: "#fbf1dc", label: "Flavor" },
+  Texture: { color: "#4d4c47", bg: "#f1f1ef", label: "Texture" },
+  Technique: { color: "#a3260f", bg: "#fcece7", label: "Technique" },
+  Cuisine: { color: "#5c3f7d", bg: "#f2edf8", label: "Cuisine" },
+  Compound: { color: "#0f6f69", bg: "#e6f4f3", label: "Compound" },
+  Molecule: { color: "#13827a", bg: "#eef7f6", label: "Flavor molecule (dataset)" },
+  Component: { color: "#4d4c47", bg: "#f6f6f4", label: "Dish component" },
+  Role: { color: "#64625c", bg: "#f6f6f4", label: "Culinary role" },
+  Diet: { color: "#64625c", bg: "#f6f6f4", label: "Diet" },
+  Equipment: { color: "#64625c", bg: "#f6f6f4", label: "Equipment" },
+  Entity: { color: "#64625c", bg: "#f6f6f4", label: "Entity" },
 };
 export const kindStyle = (k?: NodeKind | string) => KIND_STYLE[k || "Entity"] ?? KIND_STYLE.Entity;
 

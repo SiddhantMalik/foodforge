@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Wand2 } from "lucide-react";
+import { Search } from "lucide-react";
 import { api, Meta, RecipeAnalysis } from "../lib/api";
 import { Button, Card, Chip, Label, Spinner } from "../components/ui";
 import SafeSwaps, { PathLine } from "../components/SafeSwaps";
@@ -26,16 +26,16 @@ export default function RecipeCheck() {
   };
 
   return (
-    <main className="mx-auto max-w-[1300px] px-5 pb-24 pt-10">
+    <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10">
       <p className="eyebrow">Recipe check</p>
-      <h1 className="font-serif text-5xl font-light text-cream-50">Make a recipe safe, and see why it works</h1>
+      <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Make a recipe safe, and see why it works</h1>
       <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Paste any recipe. FoodForge maps it onto the graph, swaps what breaks your allergies or diet for
         ingredients that do the same job (a documented substitution or a shared culinary role, with verified allergen data), and cites the graph path behind every claim.</p>
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Card className="p-5">
           <Label>Recipe</Label>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={9}
-            className="mt-2 w-full rounded-xl border hairline bg-coal-900/60 p-3 font-mono text-[12.5px] text-cream-100 outline-none" />
+          <textarea aria-label="Recipe" value={text} onChange={(e) => setText(e.target.value)} rows={9}
+            className="mt-2 w-full rounded-md border hairline bg-white p-3 font-mono text-[12.5px] text-cream-100 outline-none" />
           <div className="mt-4"><Label>Allergies</Label>
             <div className="mt-2 flex flex-wrap gap-1.5">{meta?.allergens.map((a) => <Chip key={a} active={allergens.includes(a)} onClick={() => setAllergens(toggle(allergens, a))}>{a.replace("_", " ")}</Chip>)}</div></div>
           <div className="mt-4"><Label>Diet</Label>
@@ -43,11 +43,11 @@ export default function RecipeCheck() {
           <label className="mt-4 flex items-center gap-2 text-[13px] text-cream-300">
             <input type="checkbox" checked={useProfile} onChange={(e) => setUseProfile(e.target.checked)} /> Also apply my household taste profile
           </label>
-          <Button className="mt-5" onClick={run} disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : <Wand2 size={16} />}Check recipe</Button>
+          <Button className="mt-5" onClick={run} disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : <Search size={16} />}Check recipe</Button>
           {err && <p className="mt-3 text-[13px] text-ember-300">{err}</p>}
         </Card>
         <div className="space-y-6">
-          {!res && !busy && <div className="rounded-3xl border border-dashed border-cream-100/15 p-10 text-center text-cream-400">Results appear here.</div>}
+          {!res && !busy && <div className="rounded-lg border border-dashed border-cream-100/15 p-10 text-center text-cream-400">Results appear here.</div>}
           {res && <>
             <Card className="p-5">
               <Label hint={`compatibility ${Math.round(res.compatibility.compatibility * 100)} · ${res.novelty.label}`}>Recognised</Label>
