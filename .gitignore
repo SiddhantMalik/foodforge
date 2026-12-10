@@ -6,6 +6,8 @@ frontend/dist/
 backend/data/raw/
 backend/data/cache/
 backend/data/*.rl
+backend/data/foodforge/
+backend/data/benchmark/bench*/
 backend/data/*.rl.*
 .DS_Store
 backend/data/.seed_version

@@ -184,7 +184,7 @@ claude mcp add --transport http foodforge https://<your-host>/mcp/
               [Waypoints, "Walk", "-[:MADE_WITH*0..6]-> follows every food down to what it is made of, in one Cypher query."],
               [ShieldCheck, "Prove", "A path that reaches a ruled-out Allergen is the verdict and its proof. \"Often\" edges say: check the label."],
               [Hammer, "Fix", "Composites are rebuilt from their parts, with the offending part swapped by a documented substitute."],
-              [Network, "Remember", "The household's allergies live as a Person node in the same file, applied on every call."],
+              [Network, "Remember", "Every household is a Person node in one shared Relate store (Directory mode), applied on every call."],
             ].map(([Icon, t, d]: any, i) => (
               <div key={t} className="relative rounded-2xl border hairline bg-coal-850 p-6">
                 <span className="font-mono text-[11px] text-cream-400">0{i + 1}</span>

@@ -5,11 +5,12 @@ instead of from model memory. Every answer carries the graph paths and evidence 
 
 Two transports:
 
-* stdio (local):  ``python -m app.mcp_server``  (run from ``backend/``; opens ``data/foodforge.rl``)
+* stdio (local):  ``python -m app.mcp_server``  (run from ``backend/``; opens the ``data/foodforge`` directory)
 * streamable HTTP (hosted): the FastAPI app mounts the same tools at ``/mcp``, sharing its connection.
 
-Relate allows one writer per store, so stop the web API before using stdio on the same file,
-or point ``FOODFORGE_DB`` at a copy.
+Relate's Directory mode allows one writer per store and any number of read-only openers. If the web API
+is already running on the same directory, the stdio server opens a read-only snapshot beside it, so
+check_safety, make_safe and whats_in work while writes (household updates, ratings) go through the API.
 """
 from __future__ import annotations
 
@@ -29,7 +30,9 @@ contain it: tell the user to check the label. Only verdict/status 'safe' means e
 
 Headline tools: check_safety (verdict + proof paths), make_safe (verdict + safe version with evidence for every
 swap), whats_in (what a food is made of, all the way down, and every allergen it reaches), household_profile /
-update_household_profile (remember the household's allergies so you never have to be told twice).
+update_household_profile (remember a household's allergies so you never have to be told twice). Many households
+share this store: pass household="<id>" (e.g. "garcia-family") to every call for that household; list_households
+shows them.
 Other tools: schema and a read-only cypher for anything else; similar_ingredients, path_between, pairings,
 explain_combination, analyze_recipe, invent_dishes, rate_dish and add_pairing for culinary questions.
 The graph: Ingredient -MADE_WITH-> Ingredient (composite foods, with certainty 'always' or 'often'),
@@ -180,14 +183,15 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
 
     @mcp.tool()
     def invent_dishes(request: str, creativity: int = 2, diets: list[str] | None = None,
-                      cuisines: list[str] | None = None, count: int = 2, use_profile: bool = True) -> dict:
+                      cuisines: list[str] | None = None, count: int = 2, use_profile: bool = True,
+                      household: str | None = None) -> dict:
         """Run the full FoodForge invention pipeline from a free-text request, e.g.
         'I have mango, mushrooms and paneer, Indian-inspired dinner'. creativity: 1 familiar .. 4 avant-garde.
         Returns dishes whose every 'why it works' claim cites an evidence path (P1, P2...)."""
         eng = get_engine()
         # the engine parses the free text itself and merges it with these explicit constraints
         req = {"text": request, "creativity": max(1, min(int(creativity), 4)),
-               "diets": diets or [], "cuisines": cuisines or [], "use_profile": use_profile}
+               "diets": diets or [], "cuisines": cuisines or [], "use_profile": use_profile, "household": household}
         res = eng.generate(req, count=max(1, min(int(count), 3)))
         return {"dishes": [_compact_dish(d) for d in res["dishes"]],
                 "rejected": [{"name": r.get("name"), "reasons": r.get("reasons")} for r in res.get("rejected", [])[:5]],
@@ -198,7 +202,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                 "elapsed_ms": res.get("elapsed_ms"),
                 "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
 
-    def _items(ingredients, text, diets, allergens, avoid, use_profile):
+    def _items(ingredients, text, diets, allergens, avoid, use_profile, household=None):
         g, eng = get_engine().grounding, get_engine()
         items = list(ingredients or [])
         diets, allergens, avoid = list(diets or []), list(allergens or []), list(avoid or [])
@@ -210,7 +214,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
             allergens += parsed["allergens"]
             unrecognised = [u["text"] for u in parsed["unrecognised"]]
         if use_profile:
-            p = g.profile()
+            p = g.profile(household)
             diets += p["diets"]
             allergens += p["allergens"]
             avoid += [d["id"] for d in p["dislikes"]]
@@ -221,7 +225,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
     @mcp.tool()
     def check_safety(food: str | None = None, ingredients: list[str] | None = None,
                      diets: list[str] | None = None, allergens: list[str] | None = None,
-                     use_profile: bool = True) -> dict:
+                     use_profile: bool = True, household: str | None = None) -> dict:
         """Guardrail: is this food safe for these allergies and diets? Give a dish or food name ("Caesar salad",
         "miso soup"), a menu line, or an ingredient list. Returns verdict 'safe', 'unsafe' or 'unverified'. Every
         unsafe ingredient comes with proof: the graph path from the food to the allergen, found by a
@@ -230,8 +234,10 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         -CONTAINS_ALLERGEN-> Fish". 'hidden': true means the allergen is inside something the food is made from.
         Allergen keys: dairy, egg, fish, shellfish, tree_nut, peanut, gluten, soy, sesame, mustard.
         Diets: vegan, vegetarian, pescatarian, gluten_free, dairy_free, nut_free, egg_free.
-        use_profile adds the household's stored allergies and diets."""
-        items, diets, allergens, _, unrecognised = _items(ingredients, food, diets, allergens, [], use_profile)
+        use_profile adds the stored allergies and diets of `household` (default "me"; many households share
+        one FoodForge store, each its own Person node)."""
+        items, diets, allergens, _, unrecognised = _items(ingredients, food, diets, allergens, [], use_profile,
+                                                          household)
         res = get_engine().grounding.check(items, diets, allergens, unrecognised=unrecognised)
         for f in res["unsafe"]:
             f["proof"] = [{"path": p["text"], "hidden": p["hidden"], "certainty": p["certainty"]} for p in f["proof"]]
@@ -249,7 +255,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
     @mcp.tool()
     def make_safe(ingredients: list[str] | None = None, recipe_text: str | None = None,
                   diets: list[str] | None = None, allergens: list[str] | None = None,
-                  avoid: list[str] | None = None, use_profile: bool = True) -> dict:
+                  avoid: list[str] | None = None, use_profile: bool = True, household: str | None = None) -> dict:
         """Make a recipe or dish safe for allergies and diets, with the proof for what was unsafe. Give ingredient
         names/ids, a dish name or the recipe text. 'proof' lists every graph path from an ingredient to a ruled-out
         allergen (variable-length MADE_WITH chains, so hidden allergens like the anchovy in Worcestershire sauce are
@@ -263,14 +269,14 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         only status 'safe' means every ingredient was checked. use_profile adds the household's stored allergies,
         diets and dislikes. Example: ingredients=['chicken','peanut','coconut milk'], allergens=['peanut']."""
         items, diets, allergens, avoid, unrecognised = _items(ingredients, recipe_text, diets, allergens, avoid,
-                                                              use_profile)
+                                                              use_profile, household)
         res = get_engine().grounding.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
         _compact_safe(res)
         return res
 
     @mcp.tool()
     def analyze_recipe(recipe_text: str, diets: list[str] | None = None, allergens: list[str] | None = None,
-                       use_profile: bool = True) -> dict:
+                       use_profile: bool = True, household: str | None = None) -> dict:
         """Map a pasted recipe onto the graph: which ingredients it recognises, why they work together
         (one cited path per ingredient), graph-discovered twists, and a safe version for the given (or
         household) allergies and diets."""
@@ -278,7 +284,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         avoid = []
         diets, allergens = list(diets or []), list(allergens or [])
         if use_profile:
-            p = g.profile()
+            p = g.profile(household)
             diets += p["diets"]
             allergens += p["allergens"]
             avoid = [d["id"] for d in p["dislikes"]]
@@ -295,19 +301,27 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         return res
 
     @mcp.tool()
-    def household_profile() -> dict:
-        """The household taste graph stored in the local Relate file: allergies, diets, liked and disliked
-        ingredients (stated or learned from ratings) and pantry. Read it before suggesting food."""
-        return get_engine().grounding.profile()
+    def household_profile(household: str | None = None) -> dict:
+        """A household's profile in the shared Relate store: allergies, diets, liked and disliked ingredients
+        (stated or learned from ratings) and pantry. Read it before suggesting food. `household` is an id such as
+        "smith-family" (default "me"); each household is its own Person node."""
+        return get_engine().grounding.profile(household)
+
+    @mcp.tool()
+    def list_households() -> dict:
+        """Every household in the shared store, with its allergies and diets."""
+        return {"households": get_engine().grounding.households()}
 
     @mcp.tool()
     def update_household_profile(allergens: list[str] | None = None, diets: list[str] | None = None,
                                  add_likes: list[str] | None = None, add_dislikes: list[str] | None = None,
-                                 add_pantry: list[str] | None = None, remove: list[str] | None = None) -> dict:
+                                 add_pantry: list[str] | None = None, remove: list[str] | None = None,
+                                 household: str | None = None) -> dict:
         """Write to the household taste graph (a Person node with LIKES / DISLIKES / HAS_IN_PANTRY edges).
-        allergens and diets replace the stored lists when given; ingredients are names or ids."""
+        allergens and diets replace the stored lists when given; ingredients are names or ids. `household` picks
+        the household (default "me"); a new id creates it. Several agents can write to one household at once."""
         return get_engine().grounding.update_profile(allergens, diets, add_likes or [], add_dislikes or [],
-                                                     add_pantry or [], remove or [])
+                                                     add_pantry or [], remove or [], household=household)
 
     @mcp.tool()
     def add_pairing(a: str, b: str, relation: str = "pairs", note: str = "") -> dict:
@@ -319,14 +333,14 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
             raise ToolError(str(e)) from e
 
     @mcp.tool()
-    def rate_dish(dish_id: str, liked: bool) -> dict:
+    def rate_dish(dish_id: str, liked: bool, household: str | None = None) -> dict:
         """Record that the user liked (or disliked) a dish from invent_dishes. This writes RATED_TOGETHER
         edges between its ingredients in Relate, and future inventions rank those pairings up or down."""
         eng = get_engine()
         dish = eng.cache.get(dish_id)
         if not dish:
             raise ToolError(f"Unknown dish id {dish_id}; use an id returned by invent_dishes.")
-        return eng.rate(dish, 1 if liked else -1)
+        return eng.rate(dish, 1 if liked else -1, household)
 
     @mcp.tool()
     def cypher(query: str, params: dict | None = None, limit: int = 50) -> dict:
@@ -355,8 +369,8 @@ def main():
     from app.invention_engine import InventionEngine
     from app.seed_data import build_seed_graph
 
-    gs = GraphService()
-    if gs.count_nodes() == 0:
+    gs = GraphService.open_shared()  # read-only beside a running web API, which owns writes
+    if not gs.read_only and gs.count_nodes() == 0:
         gs.seed(build_seed_graph())
     eng = InventionEngine(gs)
     try:

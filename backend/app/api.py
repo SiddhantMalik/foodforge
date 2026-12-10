@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -37,7 +37,9 @@ STATE: dict = {}
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     gs = GraphService()
-    if gs.count_nodes() == 0:
+    if gs.read_only:
+        log.info("Read-only snapshot of %s: no seeding, no writes", gs.path)
+    elif gs.count_nodes() == 0:
         log.info("Empty graph: seeding FoodForge ontology into Relate ...")
         res = gs.seed(build_seed_graph())
         log.info("Seeded %s nodes / %s relationships in %ss", res["nodes"], res["edges"], res["seconds"])
@@ -92,6 +94,7 @@ class GenerateRequest(BaseModel):
     fridge_mode: bool = Field(False, description="Cook from what I have: at most `max_extra` new ingredients")
     max_extra: int = 2
     use_profile: bool = Field(False, description="Apply the household taste graph (allergies, diets, dislikes, likes)")
+    household: Optional[str] = Field(None, description="Household id in the shared store (or send an X-Household header); default 'me'")
 
 
 class AdaptRequest(BaseModel):
@@ -101,6 +104,7 @@ class AdaptRequest(BaseModel):
     allergens: list[str] = []
     avoid: list[str] = []
     use_profile: bool = False
+    household: Optional[str] = Field(None, description="Household id in the shared store (or send an X-Household header); default 'me'")
 
 
 class RecipeRequest(BaseModel):
@@ -109,6 +113,7 @@ class RecipeRequest(BaseModel):
     allergens: list[str] = []
     avoid: list[str] = []
     use_profile: bool = False
+    household: Optional[str] = Field(None, description="Household id in the shared store (or send an X-Household header); default 'me'")
 
 
 class ProfileUpdate(BaseModel):
@@ -119,6 +124,7 @@ class ProfileUpdate(BaseModel):
     add_dislikes: list[str] = []
     add_pantry: list[str] = []
     remove: list[str] = []
+    household: Optional[str] = Field(None, description="Household id in the shared store (or send an X-Household header); default 'me'")
 
 
 class PairingRequest(BaseModel):
@@ -149,6 +155,7 @@ class SaveRequest(BaseModel):
 def health():
     g = gs()
     return {"status": "ok", "graph_backend": f"Relate (relate-db) embedded store at {Path(g.path).name}",
+            "relate_mode": g.mode, "households": len(engine().grounding.households()),
             "nodes": g.count_nodes(), "llm": rg.provider_label(), "time": time.time()}
 
 
@@ -316,9 +323,10 @@ def compatibility(body: CompatRequest):
 
 # ------------------------------------------------------------------ generation
 @app.post("/api/generate")
-def generate(body: GenerateRequest):
+def generate(body: GenerateRequest, x_household: Optional[str] = Header(None)):
     try:
         req = body.model_dump()
+        req["household"] = req.get("household") or x_household
         count = max(1, min(5, req.pop("count")))
         return engine().generate(req, count=count)
     except ValueError as e:
@@ -326,10 +334,10 @@ def generate(body: GenerateRequest):
 
 
 # ------------------------------------------------------------------ grounded reasoning
-def _with_profile(body) -> tuple[list[str], list[str], list[str]]:
+def _with_profile(body, header: Optional[str] = None) -> tuple[list[str], list[str], list[str]]:
     diets, allergens, avoid = list(body.diets), list(body.allergens), list(body.avoid)
     if body.use_profile:
-        p = engine().grounding.profile()
+        p = engine().grounding.profile(body.household or header)
         diets += p["diets"]
         allergens += p["allergens"]
         avoid += [d["id"] for d in p["dislikes"]]
@@ -337,7 +345,7 @@ def _with_profile(body) -> tuple[list[str], list[str], list[str]]:
 
 
 @app.post("/api/adapt")
-def adapt(body: AdaptRequest):
+def adapt(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     """Safe substitution: swap what breaks the diets/allergies for ingredients that do the same job,
     with the graph evidence for each swap."""
     g = engine().grounding
@@ -346,14 +354,14 @@ def adapt(body: AdaptRequest):
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
         raise HTTPException(422, "Give ingredients or recipe text.")
-    diets, allergens, avoid = _with_profile(body)
+    diets, allergens, avoid = _with_profile(body, x_household)
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
     return g.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
 
 
 @app.post("/api/check")
-def check(body: AdaptRequest):
+def check(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     """The guardrail: is this food safe for these allergies and diets? Unsafe answers come with the graph
     path that proves it (Caesar salad -> Caesar dressing -> Worcestershire sauce -> Anchovies -> Fish)."""
     g = engine().grounding
@@ -362,7 +370,7 @@ def check(body: AdaptRequest):
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
         raise HTTPException(422, "Give ingredients or text.")
-    diets, allergens, _ = _with_profile(body)
+    diets, allergens, _ = _with_profile(body, x_household)
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
     return g.check(items, diets, allergens, unrecognised=unrecognised)
@@ -375,8 +383,8 @@ def made_of(food: str):
 
 
 @app.post("/api/recipe/analyze")
-def analyze_recipe(body: RecipeRequest):
-    diets, allergens, avoid = _with_profile(body)
+def analyze_recipe(body: RecipeRequest, x_household: Optional[str] = Header(None)):
+    diets, allergens, avoid = _with_profile(body, x_household)
     try:
         return engine().grounding.analyze_recipe(body.text, diets, allergens, avoid)
     except ValueError as e:
@@ -384,13 +392,22 @@ def analyze_recipe(body: RecipeRequest):
 
 
 @app.get("/api/profile")
-def get_profile():
-    return engine().grounding.profile()
+def get_profile(household: Optional[str] = None, x_household: Optional[str] = Header(None)):
+    """One household's profile. Many households share the store; pick one with ?household= or X-Household."""
+    return engine().grounding.profile(household or x_household)
 
 
 @app.put("/api/profile")
-def put_profile(body: ProfileUpdate):
-    return engine().grounding.update_profile(**body.model_dump())
+def put_profile(body: ProfileUpdate, x_household: Optional[str] = Header(None)):
+    d = body.model_dump()
+    d["household"] = d["household"] or x_household
+    return engine().grounding.update_profile(**d)
+
+
+@app.get("/api/households")
+def households():
+    """Every household in the shared Relate store."""
+    return {"households": engine().grounding.households()}
 
 
 @app.get("/api/graph/user-pairings")
@@ -499,13 +516,14 @@ app.mount("/mcp", MCP_APP)
 
 class RateRequest(BaseModel):
     rating: int = Field(..., description="1 = thumbs up, -1 = thumbs down")
+    household: Optional[str] = Field(None, description="Household id in the shared store (or send an X-Household header); default 'me'")
 
 
 @app.post("/api/dishes/{dish_id}/rate")
-def rate(dish_id: str, body: RateRequest):
+def rate(dish_id: str, body: RateRequest, x_household: Optional[str] = Header(None)):
     """Thumbs up/down. Writes RATED_TOGETHER edges between the dish's ingredients; later inventions
     read them when ranking, so the graph learns what people like."""
-    return engine().rate(_dish(dish_id), body.rating)
+    return engine().rate(_dish(dish_id), body.rating, body.household or x_household)
 
 
 # ------------------------------------------------------------------ static frontend (production build)

@@ -44,7 +44,7 @@ That is the whole safety verdict (`backend/app/grounding.py`, `ALLERGEN_PATH_CYP
 | **Is it safe?** | `check_safety(food or ingredients, allergens, diets)` → `safe` / `unsafe` / `unverified`, with proof paths | *Safety check* |
 | **Make it safe** | `make_safe(recipe_text or ingredients, allergens, diets)` → proof, plus swaps, rebuilt composites and what to leave out | *Safety check*, "Safe version" |
 | **What's in it?** | `whats_in(food)` → every `MADE_WITH` chain and every allergen it reaches | *What's in it* |
-| **Remember the household** | `household_profile`, `update_household_profile` | *Household*: allergies and diets stored as a `Person` node in the same file, applied on every call |
+| **Remember the household** | `household_profile`, `update_household_profile` | *Household*: each household's allergies and diets are a `Person` node in the shared store, applied on every call |
 
 Also available, in the sidebar of the app and as extra MCP tools: `schema` and a read-only `cypher`, `similar_ingredients` (hybrid vector + graph substitutes), `path_between`, `pairings`, `explain_combination`, `analyze_recipe`, and the original dish inventor (`invent_dishes`, `rate_dish`, `add_pairing`).
 
@@ -115,9 +115,9 @@ FoodForge's MCP server (below) gives agents the four guardrail tools. Relate als
 
 ```bash
 # install the relate CLI: https://relatedb.ai (curl -sSfL https://relatedb.ai/install.sh | bash)
-relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp stdio
+relate serve --database backend/data/snapshot/foodforge --read-only --mcp stdio
 # or over streamable HTTP on localhost:7475
-relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp 7475
+relate serve --database backend/data/snapshot/foodforge --read-only --mcp 7475
 ```
 
 ```json
@@ -125,7 +125,7 @@ relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp 747
   "mcpServers": {
     "foodforge-cypher": {
       "command": "relate",
-      "args": ["serve", "--database", "/absolute/path/to/foodforge/backend/data/snapshot/foodforge.rl", "--read-only", "--mcp", "stdio"]
+      "args": ["serve", "--database", "/absolute/path/to/foodforge/backend/data/snapshot/foodforge", "--read-only", "--mcp", "stdio"]
     }
   }
 }
@@ -138,14 +138,14 @@ Then ask the agent: *"Using Cypher on the foodforge graph, find every path from 
 | | |
 |---|---|
 | **What it does** | A hidden-allergen guardrail for AI agents over MCP. Composite foods are `MADE_WITH` chains, allergens are nodes, and every unsafe verdict comes with the graph path that proves it, plus a safe version of the dish. |
-| **Relate mode** | Embedded, **single file** (`backend/data/foodforge.rl`) via the Python package `relate-db` 1.4.0. |
-| **Why that mode** | The household's allergies (a `Person` node) stay in a private local file next to the agent. The food graph (1,653 nodes, ~36k relationships) is read-heavy and ships with the app. One file to deploy, inspect, copy into Docker and rebuild in about 4 seconds, with no server to run. Ratings, saved dishes and your own pairings are written back into the same file. |
+| **Relate mode** | Embedded, **Directory mode** (a WAL plus Parquet shards under `backend/data/foodforge/`), via the Python package `relate-db` 1.4.0. A freshly seeded copy is committed at `backend/data/snapshot/foodforge/`. |
+| **Why that mode** | FoodForge is a hosted guardrail that many households and agents share. Every household is a `Person` node in one persistent store, next to the food graph its checks run against. The API server is the single writer, so concurrent writes from many agents (a meal planner and a grocery agent updating the same household) are serialised and none is lost. Directory mode also lets other processes open the same store read-only while the server writes: the stdio MCP server, `scripts/query.py` and analytics run beside it. A single `.rl` file can't be opened while its writer holds it. The directory is also small (1.5 MB of Parquet against 39 MB for the `.rl` bundle) and diffs cleanly in git. |
 | **What the graph models** | 59 composite foods as `MADE_WITH` chains (195 edges, each `always` or `often`), 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product. Headline tools: `check_safety`, `make_safe`, `whats_in`, `household_profile` / `update_household_profile`. Also: `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
-| **Inspect the store** | A prebuilt store is committed at `backend/data/snapshot/foodforge.rl`, including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge.rl --stats`, or any Cypher query; it opens `read_only=True`. The exact seed is also in `backend/data/seed_graph.json`. |
+| **Inspect the store** | A prebuilt Directory-mode store is committed at `backend/data/snapshot/foodforge/` (`manifest.json`, `nodes/*.parquet`, `relationships/*.parquet`, `wal/`), including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge --stats`, or any Cypher query. It opens `read_only=True`, so it also works on the live store while the server runs. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
-| **Relate's own MCP server** | Documented above: `relate serve --database backend/data/snapshot/foodforge.rl --read-only --mcp stdio` serves the same file for plain Cypher. |
+| **Relate's own MCP server** | Documented above: `relate serve --database backend/data/snapshot/foodforge --read-only --mcp stdio` serves the same store for plain Cypher. |
 | **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (126 end-to-end tests on a freshly seeded store, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
 
 ## How it uses Relate
@@ -154,7 +154,7 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
 
 - **The guardrail.** `check_safety` and `make_safe` run one variable-length path query (`-[:MADE_WITH*0..6]->(:Ingredient)-[:CONTAINS_ALLERGEN]->(:Allergen)`) over all of a dish's ingredients at once, and a sibling query for diets. The paths come back as `nodes(p)` and `relationships(p)` and are returned to the agent as proof. `whats_in` runs `-[:MADE_WITH*1..6]->` to list everything a food is made of. When a composite is unsafe, `make_safe` recurses into its `MADE_WITH` children (up to 3 levels), leaves out `often` parts and swaps `always` parts along documented `REPLACES` edges.
 
-- **Storage.** The `backend/data/foodforge.rl` file persists across restarts. Seeding uses batched `UNWIND $rows CREATE (n:Entity:Label) SET n += r` per label and per relationship type, plus indexes on `id`.
+- **Storage.** The `backend/data/foodforge/` directory (Relate Directory mode) persists across restarts and holds the food graph and every household. Seeding uses batched `UNWIND $rows CREATE (n:Entity:Label) SET n += r` per label and per relationship type, plus indexes on `id`.
 - **Retrieval.** `graph_retrieval.py` holds 12 named multi-hop Cypher path patterns. Each is anchored on the user's ingredients:
   - `direct_pairing`
   - `recipe_cooccurrence` (lift ≥ 1 over 57k recipes)
@@ -184,9 +184,14 @@ Relate (`relate-db`) is an embedded property-graph database queried with Cypher.
 
 Relate connections are thread-affine, so `GraphService` funnels every query through a single-worker executor. The connection is closed `atexit`.
 
-### Why the embedded, single-file mode
+### Why Directory mode
 
-The taste graph is personal. Allergies, dislikes and pantry live in the same `.rl` file as the food graph, on your device, next to the agent that uses them. Nothing is sent to a server, and the whole thing is one file to back up, copy or delete. The food graph itself (about 1,600 nodes and 35k relationships) is read-heavy and ships with the app, rebuilt from source data in about 4 seconds.
+FoodForge is a shared service, not a personal file. One server holds the food graph and every household that uses it, and many agents call it at once.
+
+- **Many households, one store.** Each household is a `Person` node (`person:<household>`) with its allergies, diets, likes, dislikes and pantry. Agents choose a household with the `household` argument on the MCP tools, or the `X-Household` header or `household` field on the API (`GET /api/households` lists them). The guardrail runs against the same graph for everyone, and a fix to an edge reaches every household at once.
+- **Concurrent writers.** Relate allows one writer per store, and FoodForge makes the API server that writer. Every query goes through one worker thread that owns the connection, so a meal-planning agent and a grocery agent can update the same household at the same moment without losing a write. `tests/test_households.py` runs 28 concurrent profile writes across 13 households and checks that every one landed.
+- **Readers beside the writer.** In Directory mode another process can open the store `read_only=True` while the server writes. It sees a snapshot taken at open. The stdio MCP server (`python -m app.mcp_server`) does this automatically when the API already owns the store (`GraphService.open_shared`), and so does `scripts/query.py`. With the single-file store we shipped before, the second process failed to open until the API was stopped.
+- **Inspectable and small.** The store is a `manifest.json`, Parquet shards and a WAL: 1.5 MB, against 39 MB for the same graph as a `.rl` bundle. It is committed to the repo and diffs in git. `relate clone` converts it to a `.rl` file and back if you want one file to hand around.
 
 ### Use it from an AI agent (MCP)
 
@@ -198,7 +203,8 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 | `whats_in` | Everything a food is made of, down every `MADE_WITH` chain, and every allergen those chains reach |
 | `make_safe` | Proof paths plus a safe version of a recipe or ingredient list for allergies, diets and dislikes: each swap with its evidence (documented swap, same role, shared traits and molecules) and paths; what has no safe substitute is listed as removed; anything it can't recognise is listed as `unknown` and the `status` is then `unverified` or `unsafe`, never `safe` |
 | `analyze_recipe` | Maps a pasted recipe to the graph: why it works (one cited path per ingredient), graph-discovered twists, and a safe version |
-| `household_profile` / `update_household_profile` | Reads or writes the household taste graph: allergies, diets, likes, dislikes and pantry (`Person` node, `LIKES` / `DISLIKES` / `HAS_IN_PANTRY` edges) |
+| `household_profile` / `update_household_profile` | Reads or writes one household's profile: allergies, diets, likes, dislikes and pantry (`Person` node, `LIKES` / `DISLIKES` / `HAS_IN_PANTRY` edges). Pass `household` to choose it; a new id creates it |
+| `list_households` | Every household in the shared store |
 | `add_pairing` | Adds your own `PAIRS_WITH` or `CONFLICTS_WITH` edge (evidence `user`); used by the next call |
 | `graph_overview` | Node and relationship counts |
 | `find_ingredients` | Name → ingredient ids, with category and diet tags |
@@ -244,7 +250,7 @@ Or step by step:
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/seed_graph.py --reset           # builds data/foodforge.rl (~0.5 s)
+python scripts/seed_graph.py --reset           # builds the data/foodforge/ directory store (~5 s)
 uvicorn app.api:app --port 8000 --reload
 
 # frontend (new terminal)
@@ -276,7 +282,8 @@ Copy `.env.example` to `.env` at the repo root or in `backend/`. Every variable 
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model id |
 | `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | – / OpenAI / `gpt-4o-mini` | Any OpenAI-compatible endpoint (alternative) |
 | `LLM_PROVIDER` | auto | `gemini`, `openai` or `none` |
-| `FOODFORGE_DB` | `backend/data/foodforge.rl` | Relate database file |
+| `FOODFORGE_DB` | `backend/data/foodforge` | Relate store: a directory (Directory mode); a path ending in `.rl` opens a single-file store instead |
+| `FOODFORGE_READ_ONLY` | – | `1` opens the store read-only (a snapshot beside a running writer) |
 | `FOODFORGE_WEIGHTS` | see below | Compatibility weights, e.g. `flavor_coherence=.3,graph_strength=.25` |
 | `FOODFORGE_CACHE_DIR` | `backend/data/cache` | Unsaved generated dishes (survive restarts) |
 | `GEMINI_THINKING_BUDGET` | `0` | Thinking budget for Gemini 2.5 models (0 = off, fastest) |
@@ -293,8 +300,8 @@ If no cited claims remain, FoodForge falls back to the template.
 
 | What | Where |
 |---|---|
-| Live Relate store (single file, written by the app: saved dishes, ratings) | `backend/data/foodforge.rl` (created on first run, gitignored) |
-| Committed snapshot of a freshly seeded store, for inspection | `backend/data/snapshot/foodforge.rl` |
+| Live Relate store (Directory mode, written by the API: households, ratings, saved dishes) | `backend/data/foodforge/` (created on first run, gitignored) |
+| Committed snapshot of a freshly seeded store, for inspection | `backend/data/snapshot/foodforge/` |
 | Exact node and edge list loaded into Relate | `backend/data/seed_graph.json` |
 | Curated ontology tables | `backend/app/seed_data.py`, plus hand-verified staples in `backend/app/staples.py` |
 | Derived Ahn et al. 2011 layer (co-occurrence, shared compounds) | `backend/data/datasets/ahn2011_derived.json` |
@@ -305,15 +312,15 @@ Try these on the snapshot:
 ```bash
 cd backend
 # the mango → sour ↔ umami ← mushroom chain from the landing page
-python scripts/query.py --db data/snapshot/foodforge.rl "MATCH p=(:Ingredient {id:'ing:mango'})-[:HAS_FLAVOR]->(:Flavor)-[:BALANCES]-(:Flavor)<-[:HAS_FLAVOR]-(:Ingredient {id:'ing:mushroom'}) RETURN [n IN nodes(p) | n.name] AS path LIMIT 3"
+python scripts/query.py --db data/snapshot/foodforge "MATCH p=(:Ingredient {id:'ing:mango'})-[:HAS_FLAVOR]->(:Flavor)-[:BALANCES]-(:Flavor)<-[:HAS_FLAVOR]-(:Ingredient {id:'ing:mushroom'}) RETURN [n IN nodes(p) | n.name] AS path LIMIT 3"
 # vector search: what plays the role of fish sauce?
-python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient {id:'ing:fish_sauce'}) CALL db.index.vector.queryNodes('ingredient_profile', 5, a.profile) YIELD node, score RETURN node.name AS name, score"
+python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient {id:'ing:fish_sauce'}) CALL db.index.vector.queryNodes('ingredient_profile', 5, a.profile) YIELD node, score RETURN node.name AS name, score"
 # imported ingredients: where their inferred flavors came from
-python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (i:Ingredient {curated:false})-[r:HAS_FLAVOR]->(f) RETURN i.name, f.name, r.strength, i.derived_from LIMIT 5"
+python scripts/query.py --db data/snapshot/foodforge "MATCH (i:Ingredient {curated:false})-[r:HAS_FLAVOR]->(f) RETURN i.name, f.name, r.strength, i.derived_from LIMIT 5"
 # the molecules cheddar and parmesan share
-python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (:Ingredient {id:'ing:cheddar_cheese'})-[:CONTAINS_MOLECULE]->(m:Molecule)<-[:CONTAINS_MOLECULE]-(:Ingredient {id:'ing:parmesan'}) RETURN m.name LIMIT 10"
+python scripts/query.py --db data/snapshot/foodforge "MATCH (:Ingredient {id:'ing:cheddar_cheese'})-[:CONTAINS_MOLECULE]->(m:Molecule)<-[:CONTAINS_MOLECULE]-(:Ingredient {id:'ing:parmesan'}) RETURN m.name LIMIT 10"
 # pairs no recipe combines, but chemistry does
-python scripts/query.py --db data/snapshot/foodforge.rl "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) WHERE a.id < b.id AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) RETURN a.name, b.name, s.strength ORDER BY s.strength DESC LIMIT 5"
+python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient)-[s:SHARES_COMPOUND_WITH]-(b:Ingredient) WHERE a.id < b.id AND NOT (a)-[:CO_OCCURS_WITH]-(b) AND NOT (a)-[:PAIRS_WITH]-(b) RETURN a.name, b.name, s.strength ORDER BY s.strength DESC LIMIT 5"
 ```
 
 ## Graph ontology
@@ -419,7 +426,8 @@ python scripts/seed_graph.py --reset --export  # rebuild the Relate graph and th
 | GET | `/api/made-of?food=` | every `MADE_WITH` chain of a food and the allergens it reaches |
 | POST | `/api/adapt` | `{ingredients or text, diets, allergens, avoid, use_profile}`: safe substitution with evidence |
 | POST | `/api/recipe/analyze` | `{text, diets, allergens, use_profile}`: map a recipe, explain it, twists, safe version |
-| GET/PUT | `/api/profile` | household taste graph (`allergens`, `diets`, `add_likes`, `add_dislikes`, `add_pantry`, `remove`) |
+| GET/PUT | `/api/profile` | one household's profile (`household` or `X-Household`; `allergens`, `diets`, `add_likes`, `add_dislikes`, `add_pantry`, `remove`) |
+| GET | `/api/households` | every household in the shared store |
 | GET/POST/DELETE | `/api/graph/user-pairings` | your own `PAIRS_WITH` / `CONFLICTS_WITH` edges |
 | GET | `/api/benchmark`, `/api/benchmark/legacy` | the hidden-allergen benchmark; the earlier recipe benchmark |
 
@@ -446,7 +454,8 @@ backend/
     mcp_server.py            MCP tools for agents (stdio or streamable HTTP)
   scripts/seed_graph.py, scripts/import_datasets.py, scripts/query.py
   tests/                     end-to-end pytest suite
-  data/foodforge.rl          the Relate database (generated)
+  data/foodforge/            the live Relate store, Directory mode (generated)
+  data/snapshot/foodforge/   a committed, freshly seeded copy
 frontend/                    React + TypeScript + Vite + Tailwind + React Flow
   src/pages/                 Landing, Guardrail (safety check), WhatsIn, Profile, Explorer; RecipeCheck, Studio, DishPage, Saved in "More"
   src/components/            GraphCanvas, DishGraph, PlateArt, TracePanel, IngredientPicker, DishCard, ui/
@@ -461,7 +470,8 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 - **Imported ingredients are inferred, not curated.** The 130 dataset ingredients have real recipe and molecule data, but their flavors, roles and techniques are inferred, and their allergen data is unverified. They are labelled in the explorer and excluded whenever an allergy filter is on.
 - **Heuristic scores.** Compatibility, novelty and time estimates are FoodForge heuristics, not validated food science. Time is estimated as a cook works: prep the slowest element, run the longest technique, and do the rest of the prep while it cooks. Delicate ingredients (eggs, greens, seafood) cook in a fraction of a technique's typical time.
 - **Template writer.** Without an LLM key, the method is assembled from technique templates. It is correct but plain. With Gemini, the prose is better and still validated against the graph.
-- **Single writer.** Relate allows one writer per store, so the stdio MCP server and the web API can't share one `.rl` file at the same time. The hosted `/mcp/` endpoint shares the API's connection instead.
+- **One writer, snapshot readers.** Relate allows one writer per store. The API server is that writer, and the hosted `/mcp/` endpoint shares its connection. A second process (the stdio MCP server, `query.py`) opens a read-only snapshot taken at open: it doesn't see later writes until it reopens. The Python package has no live-follow mode yet.
+- **Households are not authenticated.** Any caller can name any household. A real deployment needs an auth layer that maps a token to a household.
 
 ## Tools and AI used
 
@@ -476,11 +486,11 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 | A plain chatbot asked for "chicken satay, I'm allergic to peanuts". It answers fluently, with nothing you can check. | "Chatbots are fluent about food. When it matters, you can't check them." |
-| 0:20 | Claude with the FoodForge MCP server: the same request. It calls `make_safe` and answers with *Peanut → Pumpkin seeds*, the documented swap and the cited path. | "FoodForge gives the agent a food graph in Relate. It answers from edges, not memory." |
-| 0:50 | The web app, *Recipe check*: the same satay. Point at the evidence tier on the path, and at *Also works: Tahini*. Tick *Vegan*: chicken becomes tempeh. | "Every swap does the same job in the dish and passes verified allergen data." |
-| 1:15 | *Invent*: click *Invent from an impossible pair* (parmesan + strawberry: 80 shared molecules, expected together 58 times in 56k recipes, never seen). | "It can also reason about what no recipe has tried." |
-| 1:35 | Thumbs up on a dish, then *Taste profile*: the likes appear. Add "I hate cilantro" and a pairing; invent again and the result changes. | "Change the graph, change the answer." |
-| 1:50 | The `.rl` file in the repo, `query.py --stats`. | "One embedded file: the food graph and your household's taste graph, on your device." |
+| 0:00 | A user tells an assistant: "Fish allergy. Caesar salad, hold the anchovies?" | "Allergens hide inside the foods a dish is made from. Hold the anchovies, and the dressing still has Worcestershire, which is made with anchovies." |
+| 0:20 | Claude with the FoodForge MCP server: it calls `check_safety` and answers *unsafe*, quoting *Caesar salad → Caesar dressing → Worcestershire sauce → Anchovies → Fish*. | "FoodForge models composite foods as chains of edges in Relate. One variable-length Cypher query finds the chain. The path is the proof." |
+| 0:45 | The web app, *Safety check*: click the Caesar example, then miso soup and teriyaki. Show *Make it without it*: tamarind instead of Worcestershire. | "It doesn't only say no. It rebuilds the dish from its parts, with a documented swap for the part that hides the allergen." |
+| 1:10 | *What's in it*: ponzu, with its tree of MADE_WITH chains and the allergens they reach. | "Every food, all the way down." |
+| 1:25 | The benchmark table in the README. | "On 46 questions, the model alone hedged on 5 traps and invented one allergen. With FoodForge's check it got all 46, each with a path." |
+| 1:40 | Two households in `/api/households`: the same Caesar check is *unsafe* for one and *safe* for the other. Then `query.py` reading `backend/data/snapshot/foodforge/` while the server runs. | "One Relate store in Directory mode, shared by every household and agent. The server writes, and other processes read beside it." |
 
-**Why graph vs. prompt?** A plain LLM prompt gives fluent but unverifiable pairings. Here, candidates exist only if a path connects them, scores come from edge metadata, and every explanation cites a path id that can be checked against the graph and its evidence tier. Change the graph and the inventions change.
+**Why graph vs. prompt?** A plain model gives a fluent answer with nothing to check. Here a dish is unsafe only if a path connects it to the allergen, the agent quotes that path, and a wrong answer is a wrong edge you can fix once for every household.

@@ -240,7 +240,7 @@ def main():
         if not os.getenv(key):
             sys.exit(f"{key} is required for the model conditions (or pass --graph-only).")
     os.environ["LLM_PROVIDER"] = "none"
-    os.environ["FOODFORGE_DB"] = str(ROOT / "data" / "benchmark" / "bench_hidden.rl")
+    os.environ["FOODFORGE_DB"] = str(ROOT / "data" / "benchmark" / "bench_hidden")
     from app.graph_service import GraphService
     from app.invention_engine import InventionEngine
     from app.seed_data import build_seed_graph

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { api, Meta, Profile as P, UserEdge, IngredientLite } from "../lib/api";
+import { api, getHousehold, setHousehold, Meta, Profile as P, UserEdge, IngredientLite } from "../lib/api";
 import { Card, Chip, Label } from "../components/ui";
 import IngredientSearch from "../components/IngredientSearch";
 
@@ -20,9 +20,13 @@ export default function Profile() {
   const [a, setA] = useState<IngredientLite | null>(null);
   const [b, setB] = useState<IngredientLite | null>(null);
   const [rel, setRel] = useState("pairs");
+  const [hh, setHh] = useState(getHousehold());
+  const [all, setAll] = useState<{ household: string; allergens: string[] }[]>([]);
+  const load = () => { api.profile().then(setP).catch(() => {}); api.households().then((r) => setAll(r.households)).catch(() => {}); };
+  const switchTo = (h: string) => { setHousehold(h); setHh(getHousehold()); load(); };
   useEffect(() => {
     api.meta().then(setMeta).catch(() => {});
-    api.profile().then(setP).catch(() => {});
+    load();
     api.userPairings().then((r) => setEdges(r.edges)).catch(() => {});
   }, []);
   const upd = (body: any) => api.updateProfile(body).then(setP);
@@ -31,12 +35,18 @@ export default function Profile() {
 
   return (
     <main className="mx-auto max-w-[1100px] px-5 pb-24 pt-10">
-      <p className="eyebrow">Taste profile</p>
-      <h1 className="font-serif text-5xl font-light text-cream-50">Your household's taste graph</h1>
-      <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Stored as a <span className="font-mono text-cream-300">Person</span> node with
+      <p className="eyebrow">Household</p>
+      <h1 className="font-serif text-5xl font-light text-cream-50">Households in the shared store</h1>
+      <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Every household is a <span className="font-mono text-cream-300">Person</span> node with
         <span className="font-mono text-cream-300"> LIKES</span>, <span className="font-mono text-cream-300">DISLIKES</span> and
-        <span className="font-mono text-cream-300"> HAS_IN_PANTRY</span> edges in the same local Relate file as the food graph. Nothing leaves your machine.
-        Allergies and diets become hard constraints, dislikes are never used, and likes are preferred. Thumbs up or down on dishes add likes and dislikes over time.</p>
+        <span className="font-mono text-cream-300"> HAS_IN_PANTRY</span> edges, in the same Relate store (Directory mode) as the food graph. Agents pick one with
+        the <span className="font-mono text-cream-300">household</span> argument. Allergies and diets become hard constraints on every safety check.</p>
+      <div className="mt-6 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-[12px] text-cream-400">Active household:</span>
+        {all.map((h) => <Chip key={h.household} active={h.household === hh} onClick={() => switchTo(h.household)}>{h.household}{h.allergens.length ? ` · ${h.allergens.join(", ").replace(/_/g, " ")}` : ""}</Chip>)}
+        <input placeholder="new household id" onKeyDown={(e) => { if (e.key === "Enter") { const v = (e.target as HTMLInputElement).value; if (v) { switchTo(v); api.updateProfile({}).then(load); } } }}
+          className="ml-2 w-44 rounded-full border hairline bg-coal-900/60 px-3 py-1 text-[12px] text-cream-100 outline-none" />
+      </div>
       {p && <div className="mt-8 grid gap-5 md:grid-cols-2">
         <Card className="p-5"><Label>Allergies</Label>
           <div className="mt-2 flex flex-wrap gap-1.5">{meta?.allergens.map((x) => <Chip key={x} active={p.allergens.includes(x)} onClick={() => upd({ allergens: toggle(p.allergens, x) })}>{x.replace("_", " ")}</Chip>)}</div>

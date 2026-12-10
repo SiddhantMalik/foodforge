@@ -255,7 +255,7 @@ class InventionEngine:
         return {"score": round(sum(vals) / len(vals), 3) if vals else 0.0, "pairs": len(vals),
                 "liked": liked[:5], "disliked": disliked[:5]}
 
-    def rate(self, dish: dict, rating: int) -> dict:
+    def rate(self, dish: dict, rating: int, household: str | None = None) -> dict:
         """Write a thumbs up/down back into the graph: one RATED_TOGETHER edge per ingredient pair,
         accumulating a score that future inventions read when ranking."""
         rating = 1 if rating > 0 else -1
@@ -272,7 +272,7 @@ class InventionEngine:
         if dish.get("id"):
             self.gs.query("MATCH (c:Creation {id: $id}) SET c.rating = coalesce(c.rating, 0) + $rating",
                           {"id": f"creation:{dish['id']}", "rating": rating}, tag="feedback:creation")
-        self.grounding.learn_from_rating(ids, rating)
+        self.grounding.learn_from_rating(ids, rating, household)
         dish["rating"] = dish.get("rating", 0) + rating
         self.cache[dish["id"]] = dish
         return {"rating": rating, "pairs_updated": rows[0]["edges"] if rows else 0, "dish_rating": dish["rating"]}

@@ -22,19 +22,43 @@ from .ontology import EDGE_PROPS
 
 log = logging.getLogger("foodforge.graph")
 
-DEFAULT_DB = Path(__file__).resolve().parents[1] / "data" / "foodforge.rl"
+# Relate's Directory mode: a WAL plus Parquet shards under one directory. One process (the API server) owns
+# writes for every household; other processes (a stdio MCP server, scripts/query.py, analytics) can open
+# the same directory read-only at the same time. A path ending in .rl still opens a single-file store.
+DEFAULT_DB = Path(__file__).resolve().parents[1] / "data" / "foodforge"
 
 
 class GraphService:
-    def __init__(self, path: str | os.PathLike | None = None):
+    def __init__(self, path: str | os.PathLike | None = None, read_only: bool | None = None):
         self.path = str(path or os.getenv("FOODFORGE_DB", DEFAULT_DB))
-        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        if read_only is None:
+            read_only = os.getenv("FOODFORGE_READ_ONLY", "").lower() in ("1", "true", "yes")
+        self.read_only = read_only
+        if not read_only:
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="relate")
-        self._conn = self._pool.submit(relate.connect, self.path).result()
+        self._conn = self._pool.submit(relate.connect, self.path, read_only=read_only).result()
         self.query_log: list[dict] = []  # recent queries (shown in the UI's "graph trace")
         self._closed = False
         # Relate's native handle must be closed before interpreter shutdown
         atexit.register(self.close)
+
+    @property
+    def mode(self) -> str:
+        kind = "single file" if self.path.endswith(".rl") else "directory" if self.path != ":memory:" else "in-memory"
+        return f"{kind}{', read-only snapshot' if self.read_only else ''}"
+
+    @classmethod
+    def open_shared(cls, path=None) -> "GraphService":
+        """Open as the writer if the store is free, otherwise read-only beside the process that owns it
+        (e.g. the stdio MCP server while the web API is running)."""
+        try:
+            return cls(path)
+        except relate.OperationalError as e:
+            if "locked" not in str(e):
+                raise
+            log.info("Store is owned by another process; opening a read-only snapshot: %s", e)
+            return cls(path, read_only=True)
 
     # ------------------------------------------------------------------ core
     def _run(self, cypher: str, params: dict | None) -> list[dict]:

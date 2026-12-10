@@ -1,10 +1,14 @@
 // Thin client for the FoodForge FastAPI backend (proxied at /api in dev).
 const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? "";
 
+// Many households share one FoodForge store; every request names the active one.
+export const getHousehold = () => localStorage.getItem("ff-household") || "me";
+export const setHousehold = (h: string) => localStorage.setItem("ff-household", h.trim().toLowerCase() || "me");
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`${BASE}${path}`, {
     ...init,
-    headers: { "content-type": "application/json", ...(init?.headers || {}) },
+    headers: { "content-type": "application/json", "X-Household": getHousehold(), ...(init?.headers || {}) },
   });
   if (!r.ok) {
     let msg = `${r.status} ${r.statusText}`;
@@ -131,6 +135,7 @@ export const api = {
   madeOf: (food: string) => req<MadeOf>(`/api/made-of?food=${encodeURIComponent(food)}`),
   analyzeRecipe: (body: any) => req<RecipeAnalysis>("/api/recipe/analyze", { method: "POST", body: JSON.stringify(body) }),
   profile: () => req<Profile>("/api/profile"),
+  households: () => req<{ households: { household: string; name: string; allergens: string[]; diets: string[]; preferences: number }[] }>("/api/households"),
   updateProfile: (body: any) => req<Profile>("/api/profile", { method: "PUT", body: JSON.stringify(body) }),
   userPairings: () => req<{ edges: UserEdge[] }>("/api/graph/user-pairings"),
   addPairing: (a: string, b: string, relation: string) => req<{ edges: UserEdge[] }>("/api/graph/user-pairings", { method: "POST", body: JSON.stringify({ a, b, relation }) }),

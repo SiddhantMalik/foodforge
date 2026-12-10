@@ -6,6 +6,7 @@ and carries the edges it relied on, so an agent can cite them instead of inventi
 """
 from __future__ import annotations
 
+import re
 from itertools import combinations
 
 from .staples import ALLERGEN_HINTS
@@ -13,6 +14,12 @@ from .validation import ALLERGEN_DIETS, ingredient_allowed
 
 ME = "person:me"
 DEFAULT_PERSON = {"id": ME, "name": "My household", "allergens": [], "diets": []}
+
+
+def person_id(household: str | None = None) -> str:
+    """Each household is its own Person node in the shared store: person:<slug>. "me" is the default."""
+    slug = re.sub(r"[^a-z0-9_-]+", "-", (household or "me").strip().lower()).strip("-")[:64] or "me"
+    return f"person:{slug}"
 
 
 # the US top 9 (plus mustard): a swap must never quietly bring one of these into a recipe
@@ -475,14 +482,16 @@ class Grounding:
                 "constraints": {"diets": diets, "allergens": allergens}}
 
     # ================================================================ household taste graph
-    def profile(self) -> dict:
+    def profile(self, household: str | None = None) -> dict:
+        ME = person_id(household)
         rows = self.gs.query("MATCH (p:Person {id: $id}) RETURN properties(p) AS p", {"id": ME}, tag="person:get")
-        person = rows[0]["p"] if rows else dict(DEFAULT_PERSON)
+        person = rows[0]["p"] if rows else {**DEFAULT_PERSON, "id": ME,
+                                            "name": "My household" if ME == "person:me" else household}
         edges = self.gs.query(
             "MATCH (p:Person {id: $id})-[r:DISLIKES|LIKES|HAS_IN_PANTRY]->(i:Ingredient) "
             "RETURN type(r) AS t, i.id AS id, i.name AS name, r.score AS score, r.source AS source ORDER BY i.name",
             {"id": ME}, tag="person:edges")
-        out = {"id": ME, "name": person.get("name"), "allergens": person.get("allergens") or [],
+        out = {"id": ME, "household": ME[7:], "name": person.get("name"), "allergens": person.get("allergens") or [],
                "diets": person.get("diets") or [], "likes": [], "dislikes": [], "pantry": []}
         key = {"LIKES": "likes", "DISLIKES": "dislikes", "HAS_IN_PANTRY": "pantry"}
         for e in edges:
@@ -490,9 +499,12 @@ class Grounding:
         return out
 
     def update_profile(self, allergens=None, diets=None, add_likes=(), add_dislikes=(), add_pantry=(),
-                       remove=(), name=None) -> dict:
-        self.gs.query("MERGE (p:Entity:Person {id: $id}) ON CREATE SET p.name = $default, p.allergens = [], p.diets = []",
-                      {"id": ME, "default": DEFAULT_PERSON["name"]}, tag="person:merge")
+                       remove=(), name=None, household: str | None = None) -> dict:
+        ME = person_id(household)
+        self.gs.query("MERGE (p:Entity:Person {id: $id}) ON CREATE SET p.name = $default, p.allergens = [], p.diets = [], "
+                      "p.household = $hh",
+                      {"id": ME, "default": name or (DEFAULT_PERSON["name"] if ME == "person:me" else household),
+                       "hh": ME[7:]}, tag="person:merge")
         sets = {}
         if allergens is not None:
             sets["allergens"] = sorted(set(allergens))
@@ -517,13 +529,14 @@ class Grounding:
         if remove:
             self.gs.query("MATCH (:Person {id: $id})-[r:DISLIKES|LIKES|HAS_IN_PANTRY]->(i:Ingredient) "
                           "WHERE i.id IN $ids DELETE r", {"id": ME, "ids": [_ing(i) for i in remove]}, tag="person:remove")
-        return self.profile()
+        return self.profile(household)
 
-    def learn_from_rating(self, ingredient_ids: list[str], rating: int) -> None:
+    def learn_from_rating(self, ingredient_ids: list[str], rating: int, household: str | None = None) -> None:
         """Ratings flow into the household graph: repeated likes become LIKES edges, repeated dislikes
         DISLIKES edges (stated preferences are never overwritten by ratings)."""
+        ME = person_id(household)
         self.gs.query("MERGE (p:Entity:Person {id: $id}) ON CREATE SET p.name = $default, p.allergens = [], p.diets = []",
-                      {"id": ME, "default": DEFAULT_PERSON["name"]}, tag="person:merge")
+                      {"id": ME, "default": household or DEFAULT_PERSON["name"]}, tag="person:merge")
         self.gs.query(
             "MATCH (p:Person {id: $id}) UNWIND $ids AS iid MATCH (i:Ingredient {id: iid}) "
             "MERGE (p)-[r:RATED]->(i) ON CREATE SET r.score = 0, r.evidence = 'user', r.provenance = 'user:rating' "
@@ -542,13 +555,20 @@ class Grounding:
     def apply_profile(self, req: dict) -> tuple[dict, list[str]]:
         """Merge the household graph into a generation request: allergies and diets become hard
         constraints, dislikes go on the avoid list, likes are preferred."""
-        prof = self.profile()
+        prof = self.profile(req.get("household"))
         req = dict(req)
         req["allergens"] = sorted(set(req.get("allergens") or []) | set(prof["allergens"]))
         req["diets"] = sorted(set(req.get("diets") or []) | set(prof["diets"]))
         req["avoid"] = list(dict.fromkeys((req.get("avoid") or []) + [d["id"] for d in prof["dislikes"]]))
         prefer = [l["id"] for l in prof["likes"]]
         return req, prefer
+
+    def households(self) -> list[dict]:
+        """Every household in the shared store, with how many allergies, diets and preferences it holds."""
+        return self.gs.query(
+            "MATCH (p:Person) OPTIONAL MATCH (p)-[r:LIKES|DISLIKES|HAS_IN_PANTRY]->() "
+            "RETURN substring(p.id, 7) AS household, p.name AS name, coalesce(p.allergens, []) AS allergens, "
+            "coalesce(p.diets, []) AS diets, count(r) AS preferences ORDER BY household", tag="person:list")
 
     # ================================================================ user-authored edges
     def add_pairing(self, a: str, b: str, relation: str = "pairs", note: str = "") -> dict:

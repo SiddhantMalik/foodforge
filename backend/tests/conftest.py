@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 @pytest.fixture(scope="session")
 def client(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("ff")
-    os.environ["FOODFORGE_DB"] = str(tmp / "test.rl")
+    os.environ["FOODFORGE_DB"] = str(tmp / "store")  # Relate Directory mode, as in production
     os.environ["FOODFORGE_CACHE_DIR"] = str(tmp / "cache")
     os.environ["LLM_PROVIDER"] = "none"  # deterministic template writer, no network
     from fastapi.testclient import TestClient
