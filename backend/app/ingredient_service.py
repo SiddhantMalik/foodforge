@@ -39,6 +39,15 @@ ALIASES = {
     "skim milk": "milk", "caster sugar": "sugar", "granulated sugar": "sugar", "white sugar": "sugar",
     "parmigiano-reggiano": "parmesan", "nooch": "nutritional_yeast", "string beans": "green_beans",
     "egg yolk": "egg", "egg yolks": "egg", "yolk": "egg", "yolks": "egg", "egg white": "egg", "egg whites": "egg",
+    # composite foods (their allergens are reached through MADE_WITH chains)
+    "teriyaki": "teriyaki_sauce", "red curry paste": "thai_red_curry_paste", "green curry paste": "thai_green_curry_paste",
+    "red curry": "thai_red_curry_paste", "green curry": "thai_green_curry_paste", "curry paste": "thai_red_curry_paste",
+    "satay": "satay_sauce", "peanut sauce": "satay_sauce", "korma": "korma_sauce", "butter chicken": "makhani_sauce",
+    "makhani": "makhani_sauce", "mole": "mole_poblano", "papaya salad": "som_tam", "laksa": "laksa_paste",
+    "sambal": "sambal_belacan", "baba ghanoush": "baba_ganoush", "baba ghanouj": "baba_ganoush", "bonito": "katsuobushi",
+    "bonito flakes": "katsuobushi", "belacan": "shrimp_paste", "kapi": "shrimp_paste", "tempura": "tempura_batter",
+    "nutella": "gianduja", "hoisin sauce": "hoisin", "caesar": "caesar_dressing", "agar": "agar_agar",
+    "marshmallows": "marshmallow", "xo": "xo_sauce",
     "anchovy paste": "anchovy", "beansprouts": "bean_sprouts", "gluten-free pasta": "gluten_free_pasta", "gluten free pasta": "gluten_free_pasta",
 }
 CUISINE_WORDS = {
@@ -91,7 +100,7 @@ pinch handful large small medium chopped sliced minced diced grated crushed grou
 thighs breast breasts fillet fillets cloves clove piece pieces bunch can tin to taste juice zest of
 serve garnish optional room temperature heat oil pan bowl stir add mix cook until golden minutes
 recipe ingredients method step steps thumb knob splash dash drizzle salad soup sauce dressing paste stew
-bake casserole topping filling side""".split())
+bake casserole topping filling side hold skip""".split())
 HEAD_SUFFIXES = {"cheese", "sausage"}
 AMBIGUOUS_HEADS = {"goat", "cream", "blue", "pork", "smoked"}
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
@@ -194,7 +203,7 @@ class IngredientService:
                     found.append(iid)
                 consumed = re.sub(pat, " ", consumed)
         avoid = []
-        for m in re.finditer(r"(?<![a-z])(?:no|without|avoid|not|hate)\s+([a-z ]+?)(?:[,.;]|$| and )", t):
+        for m in re.finditer(r"(?<![a-z])(?:no|without|avoid|not|hate|hold(?: the)?|skip(?: the)?)\s+([a-z ]+?)(?:[,.;)]|$| and )", t):
             for name, iid in names:
                 if name in m.group(1) and iid not in avoid:
                     avoid.append(iid)

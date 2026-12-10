@@ -338,6 +338,28 @@ def adapt(body: AdaptRequest):
     return g.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
 
 
+@app.post("/api/check")
+def check(body: AdaptRequest):
+    """The guardrail: is this food safe for these allergies and diets? Unsafe answers come with the graph
+    path that proves it (Caesar salad -> Caesar dressing -> Worcestershire sauce -> Anchovies -> Fish)."""
+    g = engine().grounding
+    parsed = engine().ingredients.parse_text(body.text) if body.text else None
+    items = body.ingredients or (parsed["ingredients"] if parsed else [])
+    unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
+    if not items and not unrecognised:
+        raise HTTPException(422, "Give ingredients or text.")
+    diets, allergens, _ = _with_profile(body)
+    if parsed:
+        diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
+    return g.check(items, diets, allergens, unrecognised=unrecognised)
+
+
+@app.get("/api/made-of")
+def made_of(food: str):
+    """What a food is made of, all the way down the MADE_WITH chains, and every allergen they reach."""
+    return engine().grounding.made_of(food)
+
+
 @app.post("/api/recipe/analyze")
 def analyze_recipe(body: RecipeRequest):
     diets, allergens, avoid = _with_profile(body)

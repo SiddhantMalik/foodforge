@@ -27,6 +27,8 @@ from itertools import combinations
 from pathlib import Path
 
 from .ontology import COMPONENTS, DIETS
+from .composites import (ALLERGENS, BASE_INGREDIENTS, CERTAINTY_RANK, COMPOSITE_INGREDIENTS, NON_VEG_CATEGORIES,
+                         NOT_FOR_INVENTION, COMPOSITE_REPLACES, composition_notes, parse_composition)
 from .staples import STAPLE_DISHES, STAPLE_INGREDIENTS, STAPLE_NON_VEGETARIAN, STAPLE_REPLACES
 
 SOURCE = "FoodForge curated ontology v1"
@@ -894,8 +896,12 @@ def build_seed_graph() -> dict:
 
     # ingredients
     compound_members = defaultdict(list)
-    for r in _rows(INGREDIENTS + STAPLE_INGREDIENTS):
+    seen_ing = set()
+    for r in _rows(INGREDIENTS + STAPLE_INGREDIENTS + BASE_INGREDIENTS + COMPOSITE_INGREDIENTS):
         (iid, name, cat, flv, tex, cuis, techs, roles, allergens, season, cpds, aroma) = r.split("|")
+        if iid in seen_ing:
+            raise ValueError(f"duplicate ingredient row {iid}")
+        seen_ing.add(iid)
         allergen_list = [] if allergens == "-" else allergens.split()
         flavor_w = {k: float(v) for k, v in (p.split(":") for p in flv.split())}
         roles_l = roles.split()
@@ -903,14 +909,7 @@ def build_seed_graph() -> dict:
         nonveg = cat in {"meat", "poultry", "seafood"} or iid in NON_VEGETARIAN
         vegetarian = not nonveg
         vegan = vegetarian and not ({"dairy", "egg"} & set(allergen_list)) and iid not in NOT_VEGAN_EXTRA
-        diets = []
-        if vegan: diets.append("vegan")
-        if vegetarian: diets.append("vegetarian")
-        if vegetarian or cat == "seafood" or iid in NON_VEGETARIAN: diets.append("pescatarian")
-        if "gluten" not in allergen_list: diets.append("gluten_free")
-        if "dairy" not in allergen_list: diets.append("dairy_free")
-        if not ({"tree_nut", "peanut"} & set(allergen_list)): diets.append("nut_free")
-        if "egg" not in allergen_list: diets.append("egg_free")
+        diets = _diets(allergen_list, vegetarian, vegetarian or cat == "seafood" or iid in NON_VEGETARIAN, vegan)
         node(f"ing:{iid}", "Ingredient", name, category=cat,
              flavor_profile=[f"{k}:{v}" for k, v in flavor_w.items()],
              textures=tex.split(), cuisines=cuis.split(), techniques=techs.split(),
@@ -965,7 +964,7 @@ def build_seed_graph() -> dict:
             edges.append(_edge(f"ing:{key[0]}", "PAIRS_WITH", f"ing:{key[1]}", s, 0.85, "culinary",
                                "Classic pairing"))
 
-    for r in _rows(REPLACES + STAPLE_REPLACES):
+    for r in _rows(REPLACES + STAPLE_REPLACES + COMPOSITE_REPLACES):
         a, b, tag, *note = r.split(" ")
         edges.append(_edge(f"ing:{a}", "REPLACES", f"ing:{b}", 0.75, 0.8, "culinary", " ".join(note),
                            provenance=f"seed:replaces:{tag}"))
@@ -1002,12 +1001,104 @@ def build_seed_graph() -> dict:
     _add_dataset_layer(nodes, edges)
     from .extended_layer import add_extended_layer
     add_extended_layer(nodes, edges)
+    _add_composite_layer(nodes, edges)
 
     # sanity: drop edges pointing at unknown nodes, loudly
     missing = [(e["s"], e["t"]) for e in edges if e["s"] not in nodes or e["t"] not in nodes]
     if missing:
         raise ValueError(f"Seed edges reference unknown nodes: {missing[:10]}")
     return {"nodes": list(nodes.values()), "edges": edges}
+
+
+def _diets(allergen_list, vegetarian: bool, pescatarian: bool, vegan: bool) -> list[str]:
+    diets = []
+    if vegan: diets.append("vegan")
+    if vegetarian: diets.append("vegetarian")
+    if pescatarian: diets.append("pescatarian")
+    if "gluten" not in allergen_list: diets.append("gluten_free")
+    if "dairy" not in allergen_list: diets.append("dairy_free")
+    if not ({"tree_nut", "peanut"} & set(allergen_list)): diets.append("nut_free")
+    if "egg" not in allergen_list: diets.append("egg_free")
+    return diets
+
+
+def _add_composite_layer(nodes: dict, edges: list) -> None:
+    """Allergen nodes, CONTAINS_ALLERGEN edges on base foods and MADE_WITH chains for composite foods.
+
+    A composite's allergens and diets are derived from its chains (see app/composites.py), so a
+    composite is unsafe exactly when the graph holds a path from it to an Allergen node."""
+    comp = parse_composition()
+    names = {k[4:]: v["name"] for k, v in nodes.items() if v["label"] == "Ingredient"}
+    for parent, kids in comp.items():
+        missing = [x for x in [parent] + [c for c, _ in kids] if x not in names]
+        if missing:
+            raise ValueError(f"composition of {parent} references unknown ingredients: {missing}")
+    memo: dict[str, tuple[frozenset, bool, bool, bool]] = {}
+
+    def derive(iid, stack=()):
+        """(allergens, has meat, has fish/seafood, has honey) reachable from iid."""
+        if iid in memo:
+            return memo[iid]
+        if iid in stack:
+            raise ValueError(f"MADE_WITH cycle: {' -> '.join(stack + (iid,))}")
+        n = nodes[f"ing:{iid}"]
+        if iid not in comp:
+            alls = frozenset(n.get("allergens") or [])
+            cat = n.get("category")
+            meat = cat in {"meat", "poultry"} or iid == "chicken_broth"
+            sea = cat == "seafood" or bool({"fish", "shellfish"} & alls)
+            out = (alls, meat, sea, iid in NOT_VEGAN_EXTRA)
+        else:
+            parts = [derive(c, stack + (iid,)) for c, _ in comp[iid]]
+            out = (frozenset().union(*(p[0] for p in parts)), any(p[1] for p in parts),
+                   any(p[2] for p in parts), any(p[3] for p in parts))
+        memo[iid] = out
+        return out
+
+    for parent in comp:
+        alls, meat, sea, honey = derive(parent)
+        n = nodes[f"ing:{parent}"]
+        declared = set(n.get("allergens") or [])
+        if declared - alls:  # a composite must never lose an allergen it was hand-tagged with
+            raise ValueError(f"{parent}: chains reach {sorted(alls)} but it was tagged {sorted(declared)}")
+        vegetarian = not (meat or sea)
+        vegan = vegetarian and not ({"dairy", "egg"} & alls) and not honey
+        n["allergens"] = sorted(alls)
+        n["diets"] = _diets(n["allergens"], vegetarian, not meat, vegan)
+        n["composite"] = True
+        n["made_with"] = [f"ing:{c}" for c, _ in comp[parent]]
+        n.pop("allergens_verified", None)
+    for iid in NOT_FOR_INVENTION:
+        nodes[f"ing:{iid}"]["invent_ok"] = False
+    # diet edges of composites follow the derived diets
+    edges[:] = [e for e in edges if not (e["type"] == "HAS_DIETARY_PROPERTY" and e["s"][4:] in comp)]
+    for parent in comp:
+        for d in nodes[f"ing:{parent}"]["diets"]:
+            edges.append(_edge(f"ing:{parent}", "HAS_DIETARY_PROPERTY", f"die:{d}", 1.0, 0.9, "derived",
+                               "Derived from the MADE_WITH chains of this composite food",
+                               provenance="derived:made_with"))
+    for key, name in ALLERGENS.items():
+        nodes[f"alg:{key}"] = {"id": f"alg:{key}", "label": "Allergen", "name": name, "key": key}
+    for nid, n in list(nodes.items()):
+        if n["label"] != "Ingredient" or nid[4:] in comp:
+            continue
+        verified = n.get("allergens_verified") is not False
+        for a in n.get("allergens") or []:
+            if f"alg:{a}" not in nodes:
+                continue
+            edges.append(_edge(nid, "CONTAINS_ALLERGEN", f"alg:{a}", 1.0, 0.95 if verified else 0.5,
+                               "culinary" if verified else "dataset",
+                               f"{n['name']} contains {ALLERGENS[a].lower()}" if verified else
+                               f"Heuristic from the ingredient name; {n['name']} is not hand-verified",
+                               provenance="seed:allergen" if verified else "dataset:allergen_heuristic"))
+    for parent, kids in comp.items():
+        for child, certainty in kids:
+            e = _edge(f"ing:{parent}", "MADE_WITH", f"ing:{child}", 1.0 if certainty == "always" else 0.6,
+                      0.9 if certainty == "always" else 0.7, "culinary",
+                      composition_notes(parent, child, certainty, names), provenance="seed:made_with")
+            e["certainty"] = certainty
+            e["certainty_rank"] = CERTAINTY_RANK[certainty]
+            edges.append(e)
 
 
 DATASET_PATH = Path(__file__).resolve().parents[1] / "data" / "datasets" / "ahn2011_derived.json"

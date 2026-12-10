@@ -30,9 +30,9 @@ def test_unknown_ingredient_is_never_called_safe(client):
 
 
 def test_unknown_word_that_implies_an_allergen_is_unsafe(client):
-    r = adapt(client, text="romaine, dashi, lemon, olive oil", allergens=["fish"])
+    r = adapt(client, text="romaine, sardine, lemon, olive oil", allergens=["fish"])
     assert r["status"] == "unsafe" and not r["verified"]
-    assert any(f["text"] == "dashi" for f in r["flagged_unknown"])
+    assert any(f["text"] == "sardine" for f in r["flagged_unknown"])
 
 
 def test_no_inside_a_word_is_not_an_avoid(client):

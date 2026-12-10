@@ -37,6 +37,41 @@ def hint_for(text: str) -> tuple[set[str], set[str]]:
     return allergens, kinds
 
 
+# the variable-length path query behind every safety verdict: from a food, down any number of MADE_WITH
+# edges (composite foods), to a base food that CONTAINS_ALLERGEN one of the ruled-out allergens
+ALLERGEN_PATH_CYPHER = """
+UNWIND $ids AS iid
+MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)-[:CONTAINS_ALLERGEN]->(a:Allergen)
+WHERE a.key IN $allergens
+RETURN iid, a.key AS allergen, length(p) AS hops,
+       [n IN nodes(p) | {id: n.id, name: n.name}] AS nodes,
+       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes}] AS rels
+ORDER BY hops
+"""
+# the same walk for diets: a composite is not vegetarian when a chain reaches meat or seafood
+DIET_PATH_CYPHER = """
+UNWIND $ids AS iid
+MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)
+WHERE src.category IN $categories OR src.id IN $extra
+RETURN iid, src.category AS category, src.id AS src, length(p) AS hops,
+       [n IN nodes(p) | {id: n.id, name: n.name}] AS nodes,
+       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes}] AS rels
+ORDER BY hops
+"""
+DIET_FORBIDS_CATEGORY = {"vegetarian": ["meat", "poultry", "seafood"], "vegan": ["meat", "poultry", "seafood"],
+                         "pescatarian": ["meat", "poultry"]}
+DIET_FORBIDS_ID = {"vegetarian": ["ing:chicken_broth"], "vegan": ["ing:chicken_broth", "ing:honey"],
+                   "pescatarian": ["ing:chicken_broth"]}
+
+
+def _path_text(nodes: list[dict], rels: list[dict]) -> str:
+    out = nodes[0]["name"]
+    for n, r in zip(nodes[1:], rels):
+        tag = r["type"] + (" (often)" if r.get("certainty") == "often" else "")
+        out += f" -{tag}-> {n['name']}"
+    return out
+
+
 def _ing(x: str) -> str:
     return x if x.startswith("ing:") else f"ing:{x.strip().lower().replace(' ', '_')}"
 
@@ -46,6 +81,143 @@ class Grounding:
         self.e = engine
         self.gs = engine.gs
         self.r = engine.r
+
+    # ================================================================ proof paths (the guardrail)
+    def proofs(self, ids: list[str], allergens=(), diets=()) -> dict[str, list[dict]]:
+        """Every graph path that makes an ingredient unsafe, keyed by ingredient id.
+
+        One variable-length Cypher query per kind (allergen, diet) over all ingredients at once. A path
+        of more than one hop is a *hidden* allergen: the food doesn't contain it directly, something it
+        is made from does (Caesar dressing -> Worcestershire sauce -> Anchovies -> Fish)."""
+        ids = list(dict.fromkeys(ids))
+        banned = set(allergens or [])
+        for d in diets or []:
+            banned |= DIET_ALLERGENS.get(d, set())
+        out: dict[str, list[dict]] = {}
+        seen = set()
+
+        def add(iid, kind, what, row):
+            key = (iid, kind, what, tuple(n["id"] for n in row["nodes"]))
+            if key in seen:
+                return
+            seen.add(key)
+            mw = [r for r in row["rels"] if r["type"] == "MADE_WITH"]
+            out.setdefault(iid, []).append({
+                "kind": kind, kind: what, "hops": row["hops"],
+                "hidden": len(mw) > 0,
+                "certainty": "often" if any(r["certainty"] == "often" for r in mw) else "always",
+                "nodes": row["nodes"], "rels": row["rels"],
+                "text": _path_text(row["nodes"], row["rels"]) + (f" [{what}]" if kind == "diet" else ""),
+            })
+
+        if ids and banned:
+            for r in self.gs.query(ALLERGEN_PATH_CYPHER, {"ids": ids, "allergens": sorted(banned)},
+                                   tag="guardrail:allergen_paths"):
+                r["nodes"][-1]["id"] = f"alg:{r['allergen']}"
+                add(r["iid"], "allergen", r["allergen"], r)
+        cats = sorted({c for d in diets or [] for c in DIET_FORBIDS_CATEGORY.get(d, [])})
+        extra = sorted({c for d in diets or [] for c in DIET_FORBIDS_ID.get(d, [])})
+        if ids and (cats or extra):
+            for r in self.gs.query(DIET_PATH_CYPHER, {"ids": ids, "categories": cats, "extra": extra},
+                                   tag="guardrail:diet_paths"):
+                what = "honey" if r["src"] == "ing:honey" else (
+                    "seafood" if r["category"] == "seafood" else "meat")
+                add(r["iid"], "diet", what, r)
+        # keep the shortest few paths per (ingredient, reason) so a long chain list stays readable
+        for iid, ps in out.items():
+            ps.sort(key=lambda p: (p["kind"], p.get("allergen") or p.get("diet"), p["hops"]))
+            kept, count = [], {}
+            for p_ in ps:
+                k = (p_["kind"], p_.get("allergen") or p_.get("diet"))
+                count[k] = count.get(k, 0) + 1
+                if count[k] <= 3:
+                    kept.append(p_)
+            out[iid] = kept
+        return out
+
+    def _resolve(self, ingredients: list[str], props: dict, unrecognised=None) -> tuple[list[str], list[str]]:
+        ids, unknown = [], []
+        for x in ingredients:
+            iid = _ing(x)
+            if iid in props:
+                ids.append(iid)
+                continue
+            parsed = self.e.ingredients.parse_text(str(x)) if str(x).strip() else {"ingredients": []}
+            if parsed["ingredients"]:
+                ids += parsed["ingredients"]
+                unknown += [u["text"] for u in parsed.get("unrecognised", [])]
+            else:
+                unknown.append(str(x).strip())
+        ids = list(dict.fromkeys(ids))
+        unknown = [u for u in dict.fromkeys(unknown + list(unrecognised or [])) if u]
+        return ids, unknown
+
+    def check(self, ingredients: list[str], diets=None, allergens=None, unrecognised=None) -> dict:
+        """The guardrail on its own: is this food safe, and if not, which graph path proves it?
+
+        ``verdict`` is ``unsafe`` when any path reaches a ruled-out allergen (or meat, for a diet) or an
+        unrecognised word implies one, ``unverified`` when something couldn't be checked, else ``safe``."""
+        props = self._props()
+        ids, unknown = self._resolve(ingredients, props, unrecognised)
+        diets = sorted(set(diets or []))
+        if "vegan" in diets:
+            diets = sorted(set(diets) | {"vegetarian"})
+        allergens = sorted(set(allergens or []))
+        proofs = self.proofs(ids, allergens, diets)
+        cons = {"diets": diets, "allergens": allergens, "avoid": []}
+        findings = []
+        for iid in ids:
+            ok, why = ingredient_allowed(props[iid], cons)
+            if iid in proofs or not ok:
+                findings.append({"id": iid, "name": props[iid]["name"], "because": why or proofs[iid][0]["text"],
+                                 "hidden": any(p["hidden"] for p in proofs.get(iid, [])),
+                                 "proof": proofs.get(iid, [])})
+        flagged = self._flag_unknown(unknown, allergens, diets)
+        verdict = "unsafe" if (findings or flagged) else "unverified" if unknown else "safe"
+        return {"verdict": verdict, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
+                "unsafe": findings, "flagged_unknown": flagged, "unknown": unknown,
+                "checked": [{"id": i, "name": props[i]["name"],
+                             "made_with": [props[c]["name"] for c in props[i].get("made_with") or [] if c in props]}
+                            for i in ids],
+                "query": " ".join(ALLERGEN_PATH_CYPHER.split())}
+
+    def _flag_unknown(self, unknown: list[str], allergens, diets) -> list[dict]:
+        banned = set(allergens or [])
+        for d in diets or []:
+            banned |= DIET_ALLERGENS.get(d, set())
+        flagged = []
+        for u in unknown:
+            alls, kinds = hint_for(u)
+            hit = sorted(alls & banned)
+            hit_k = sorted({k for d in diets or [] for k in DIET_FORBIDS_KIND.get(d, set()) & kinds})
+            if hit or hit_k:
+                why = (f"usually contains {', '.join(a.replace('_', ' ') for a in hit)}" if hit
+                       else f"is {' / '.join(hit_k)}, which your diet rules out")
+                flagged.append({"text": u, "because": why,
+                                "note": f"FoodForge doesn't have \"{u}\" in its graph, but it {why}. Leave it out or replace it."})
+        return flagged
+
+    def made_of(self, food: str) -> dict:
+        """What a food is made of, all the way down, and every allergen those chains reach."""
+        props = self._props()
+        ids, unknown = self._resolve([food], props)
+        if not ids:
+            return {"food": food, "found": False, "unknown": unknown}
+        iid = ids[0]
+        rows = self.gs.query(
+            "MATCH p = (f:Ingredient {id: $id})-[:MADE_WITH*1..6]->(x:Ingredient) "
+            "RETURN [n IN nodes(p) | n.name] AS chain, last(relationships(p)).certainty AS certainty, "
+            "last(relationships(p)).notes AS note ORDER BY length(p)", {"id": iid}, tag="guardrail:made_of")
+        reach = self.gs.query(ALLERGEN_PATH_CYPHER, {"ids": [iid], "allergens": sorted(MAJOR_ALLERGENS)},
+                              tag="guardrail:allergen_paths")
+        allergens = {}
+        for r in reach:
+            r["nodes"][-1]["id"] = f"alg:{r['allergen']}"
+            allergens.setdefault(r["allergen"], []).append(_path_text(r["nodes"], r["rels"]))
+        return {"food": props[iid]["name"], "id": iid, "found": True, "composite": bool(props[iid].get("made_with")),
+                "made_with": [{"chain": r["chain"], "certainty": r["certainty"], "note": r["note"]} for r in rows],
+                "allergens": {k: v[:3] for k, v in sorted(allergens.items())},
+                "diets": props[iid].get("diets") or []}
 
     # ================================================================ safe substitution
     def _props(self) -> dict:
@@ -78,7 +250,7 @@ class Grounding:
         return {r["id"]: r for r in rows}
 
     def adapt(self, ingredients: list[str], diets=None, allergens=None, avoid=None, alternatives: int = 3,
-              unrecognised: list[str] | None = None) -> dict:
+              unrecognised: list[str] | None = None, _depth: int = 0) -> dict:
         """Make a set of ingredients safe for the given diets and allergies.
 
         A swap must (1) pass every constraint, with verified allergen data, (2) do the same job in the
@@ -91,20 +263,7 @@ class Grounding:
         result's ``status`` becomes ``unverified`` (or ``unsafe`` when the word itself implies an allergen
         or meat the constraints rule out, e.g. "anchovy paste" under a fish allergy)."""
         props = self._props()
-        ids, unknown = [], []
-        for x in ingredients:
-            iid = _ing(x)
-            if iid in props:
-                ids.append(iid)
-                continue
-            parsed = self.e.ingredients.parse_text(str(x)) if str(x).strip() else {"ingredients": []}
-            if parsed["ingredients"]:
-                ids += parsed["ingredients"]
-                unknown += [u["text"] for u in parsed.get("unrecognised", [])]
-            else:
-                unknown.append(str(x).strip())
-        ids = list(dict.fromkeys(ids))
-        unknown = [u for u in dict.fromkeys(unknown + list(unrecognised or [])) if u]
+        ids, unknown = self._resolve(ingredients, props, unrecognised)
         cons = {"diets": sorted(set(diets or [])), "allergens": sorted(set(allergens or [])),
                 "avoid": [_ing(a) for a in (avoid or [])]}
         if "vegan" in cons["diets"]:
@@ -116,29 +275,51 @@ class Grounding:
         banned = set(cons["allergens"])
         for d in cons["diets"]:
             banned |= DIET_ALLERGENS.get(d, set())
-        flagged = []
         for u in unknown:
-            alls, kinds = hint_for(u)
-            recipe_allergens |= alls
-            hit = sorted(alls & banned)
-            hit_k = sorted({k for d in cons["diets"] for k in DIET_FORBIDS_KIND.get(d, set()) & kinds})
-            if hit or hit_k:
-                why = (f"usually contains {', '.join(a.replace('_', ' ') for a in hit)}" if hit
-                       else f"is {' / '.join(hit_k)}, which your diet rules out")
-                flagged.append({"text": u, "because": why,
-                                "note": f"FoodForge doesn't have \"{u}\" in its graph, but it {why}. Leave it out or replace it."})
-        keep, swaps, removed = [], [], []
+            recipe_allergens |= hint_for(u)[0]
+        flagged = self._flag_unknown(unknown, cons["allergens"], cons["diets"])
+        proofs = self.proofs(ids, cons["allergens"], cons["diets"])
+        keep, swaps, removed, rebuilt = [], [], [], []
         for iid in ids:
             p = props[iid]
             ok, why = ingredient_allowed(p, cons)
-            if ok:
+            if ok and iid not in proofs:  # the graph path is the authority: a path to an allergen blocks it
                 keep.append(iid)
                 continue
+            if iid in proofs:
+                why = (why + "; " if why else "") + "proof: " + proofs[iid][0]["text"]
+            # a composite food can often be rebuilt from its own parts with the offending part swapped
+            # (Caesar dressing with capers and tamarind instead of anchovy and Worcestershire)
+            kids = [c for c in p.get("made_with") or [] if c in props]
+            documented_clean = any(
+                r["id"] in props and ingredient_allowed(props[r["id"]], cons)[0] and r["id"] not in proofs
+                for r in self.gs.query("MATCH (s:Ingredient)-[:REPLACES]->(:Ingredient {id: $id}) RETURN s.id AS id",
+                                       {"id": iid}, tag="swap:documented")) if kids else True
+            if kids and _depth < 3 and not documented_clean:
+                # an ingredient only *some* versions use ("often" edge) is left out, not swapped: look for a
+                # version made without it (gochujang without wheat), instead of inventing a substitute
+                often = {r["id"] for r in self.gs.query(
+                    "MATCH (:Ingredient {id: $id})-[m:MADE_WITH {certainty: 'often'}]->(k:Ingredient) RETURN k.id AS id",
+                    {"id": iid}, tag="guardrail:often")}
+                kid_proofs = self.proofs(kids, cons["allergens"], cons["diets"])
+                leave_out = [k for k in kids if k in often and
+                             (k in kid_proofs or not ingredient_allowed(props[k], cons)[0])]
+                rest_kids = [k for k in kids if k not in leave_out]
+                inner = (self.adapt(rest_kids, cons["diets"], cons["allergens"], avoid, alternatives, _depth=_depth + 1)
+                         if rest_kids else None)
+                if inner and inner["status"] != "unsafe" and inner["result"]:
+                    rebuilt.append({"replace": {"id": iid, "name": p["name"]}, "because": why,
+                                    "proof": proofs.get(iid, []), "made_with": [props[k]["name"] for k in kids],
+                                    "leave_out": [{"id": k, "name": props[k]["name"]} for k in leave_out],
+                                    "recipe": {k: inner[k] for k in ("status", "kept", "swaps", "removed", "rebuilt",
+                                                                     "result", "warnings")}})
+                    continue
             cand = self._candidates(iid)
             pool = []
             for cid, info in cand.items():
                 cp = props.get(cid)
-                if not cp or cid in ids or not ingredient_allowed(cp, cons)[0] or cp.get("invent_ok") is False:
+                if (not cp or cid in ids or not ingredient_allowed(cp, cons)[0] or cp.get("invent_ok") is False
+                        or (banned & set(cp.get("allergens") or []))):
                     continue
                 shared_comp = set(cp.get("components") or []) & set(p.get("components") or [])
                 if not info["documented"] and not shared_comp:
@@ -183,12 +364,15 @@ class Grounding:
                 paths = self.r.connect_pairs([(iid, best["id"])], per_pair=2).get(tuple(sorted((iid, best["id"]))), [])
                 swaps.append({"replace": {"id": iid, "name": p["name"]}, "because": why, "with": best,
                               "alternatives": options[1:], "paths": [pp.to_dict() for pp in paths],
-                              "why": self._why(p, best)})
+                              "why": self._why(p, best), "proof": proofs.get(iid, [])})
             else:
-                removed.append({"id": iid, "name": p["name"], "because": why,
+                removed.append({"id": iid, "name": p["name"], "because": why, "proof": proofs.get(iid, []),
                                 "note": "No substitute in the graph does the same job and passes your constraints; leave it out."})
         unverified = [{"id": i, "name": props[i]["name"]} for i in keep if props[i].get("allergens_verified") is False]
         final = keep + [s["with"]["id"] for s in swaps]
+        for rb in rebuilt:
+            final += [r["id"] for r in rb["recipe"]["result"]]
+        final = list(dict.fromkeys(final))
         warnings = []
         if unverified and (cons["allergens"] or set(cons["diets"]) & ALLERGEN_DIETS):
             warnings.append(f"Allergen data for {', '.join(u['name'] for u in unverified)} is not verified; check labels.")
@@ -203,12 +387,23 @@ class Grounding:
         if others:
             warnings.append(f"Couldn't verify {', '.join(others)}: not in the graph, so FoodForge can't check "
                             "allergens or diets for it. Check the label before calling this safe.")
+        for rb in rebuilt:
+            changes = ([f"choose one made without {x['name']} (many are)" for x in rb["leave_out"]] +
+                       [f"{sw['replace']['name']} -> {sw['with']['name']}" for sw in rb["recipe"]["swaps"]] +
+                       [f"leave out {r['name']}" for r in rb["recipe"]["removed"]] +
+                       [f"rebuild {r['replace']['name']}" for r in rb["recipe"]["rebuilt"]])
+            rb["summary"] = f"Make {rb['replace']['name']} yourself: " + "; ".join(changes)
+            warnings += [w for w in rb["recipe"]["warnings"] if w not in warnings]
         risky_swap = any(sw["with"]["adds_allergens"] for sw in swaps)
-        status = "unsafe" if flagged else "unverified" if (unknown or risky_swap or
+        inner_unverified = any(rb["recipe"]["status"] != "safe" for rb in rebuilt)
+        status = "unsafe" if flagged else "unverified" if (unknown or risky_swap or inner_unverified or
                                                            (unverified and warnings)) else "safe"
+        all_proofs = [dict(pp, ingredient={"id": i, "name": props[i]["name"]}) for i in ids for pp in proofs.get(i, [])]
         return {"constraints": cons, "status": status, "verified": status == "safe",
                 "kept": [{"id": i, "name": props[i]["name"]} for i in keep],
-                "swaps": swaps, "removed": removed, "unknown": unknown, "flagged_unknown": flagged,
+                "swaps": swaps, "removed": removed, "rebuilt": rebuilt, "proof": all_proofs,
+                "hidden_allergens": [pp for pp in all_proofs if pp["hidden"]],
+                "unknown": unknown, "flagged_unknown": flagged,
                 "result": [{"id": i, "name": props[i]["name"]} for i in final],
                 "warnings": warnings}
 

@@ -20,6 +20,7 @@ NODE_LABELS = [
     "Diet",          # dietary properties (vegan, gluten-free ...)
     "Dish",          # reference dishes (used for novelty + dish similarity)
     "Creation",      # user-saved FoodForge inventions (persisted in the graph)
+    "Allergen",      # the US top 9 plus mustard; reached from foods through CONTAINS_ALLERGEN
 ]
 
 REL_TYPES = [
@@ -29,6 +30,8 @@ REL_TYPES = [
     "REPLACES", "REQUIRES", "ENHANCES", "BALANCES", "PRODUCED_BY",
     "HAS_CULINARY_ROLE", "HAS_DIETARY_PROPERTY", "CONFLICTS_WITH", "RELATED_TO",
     "FILLS_COMPONENT", "CO_OCCURS_WITH",
+    "MADE_WITH",          # composite food -> food it is made from (Caesar dressing -> Worcestershire sauce)
+    "CONTAINS_ALLERGEN",  # base food -> Allergen (Anchovies -> Fish)
 ]
 
 # Uniform metadata stored on every relationship.

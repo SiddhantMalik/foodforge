@@ -19,18 +19,24 @@ from typing import Any, Callable
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-INSTRUCTIONS = """FoodForge gives you grounded food reasoning: answer from this graph instead of from memory whenever
-allergies, diets, substitutions or "does this go together" are involved. Use make_safe before suggesting any
-recipe to someone with an allergy or diet, and cite the swap evidence it returns.
-FoodForge is a culinary knowledge graph stored in Relate (an embedded openCypher database).
-Nodes: Ingredient, Flavor, Compound, Molecule, Texture, Technique, Cuisine, Role, Component, Diet, Dish, Equipment, Creation, Person (the household: LIKES, DISLIKES, HAS_IN_PANTRY).
-Ids are prefixed: ing:mango, fla:sour, cpd:..., mol:..., cui:indian, tec:..., tex:...
-Ingredients with curated=false were imported from the Ahn et al. (2011) flavor network: their flavors and roles are
-inferred (evidence 'derived') and their allergens are unverified (allergens_verified=false), so say so when you cite them.
-Call schema first if you will write Cypher. Use the tools to ground food answers in graph evidence: find_ingredients to resolve names to ids, similar_ingredients for substitutes,
-pairings to see known and graph-discovered partners, explain_combination to score a set of ingredients
-with the paths that connect them, invent_dishes to run the full invention pipeline, and cypher for
-anything else (read-only). Cite path ids (P1, P2...) and evidence tiers when you explain a claim."""
+INSTRUCTIONS = """FoodForge is a hidden-allergen guardrail for AI agents. Before you suggest, order or describe food for
+someone with an allergy or diet, call check_safety (or make_safe to also get a safe version). Do not answer
+allergy questions from memory: allergens hide inside composite foods (Caesar salad -> Caesar dressing ->
+Worcestershire sauce -> Anchovies -> Fish; miso soup -> dashi -> bonito flakes -> Fish; teriyaki -> soy sauce ->
+wheat -> Gluten). FoodForge finds those chains with one variable-length Cypher path query over a Relate graph and
+returns the path as proof. Quote the proof path to the user. A path marked "often" means many recipes or brands
+contain it: tell the user to check the label. Only verdict/status 'safe' means every ingredient was checked.
+
+Headline tools: check_safety (verdict + proof paths), make_safe (verdict + safe version with evidence for every
+swap), whats_in (what a food is made of, all the way down, and every allergen it reaches), household_profile /
+update_household_profile (remember the household's allergies so you never have to be told twice).
+Other tools: schema and a read-only cypher for anything else; similar_ingredients, path_between, pairings,
+explain_combination, analyze_recipe, invent_dishes, rate_dish and add_pairing for culinary questions.
+The graph: Ingredient -MADE_WITH-> Ingredient (composite foods, with certainty 'always' or 'often'),
+Ingredient -CONTAINS_ALLERGEN-> Allergen (US top 9 plus mustard), plus flavors, compounds, molecules, roles,
+techniques and cuisines. Ids are prefixed: ing:anchovy, alg:fish, fla:sour, cui:indian.
+Ingredients with curated=false were imported from the Ahn et al. (2011) flavor network: their allergens are
+unverified (allergens_verified=false), so FoodForge never calls them safe under an allergy filter."""
 
 
 def _compact_path(p: dict) -> dict:
@@ -60,6 +66,21 @@ def _compact_dish(d: dict) -> dict:
         "instructions": d.get("instructions"),
         "evidence_paths": [_compact_path(p) for p in d.get("paths", [])[:8]],
     }
+
+
+def _compact_safe(res: dict) -> dict:
+    """Agents need the proof paths as text, not node lists."""
+    for s_ in res["swaps"]:
+        s_["paths"] = [_compact_path(p) for p in s_["paths"]]
+    for key in ("swaps", "removed", "rebuilt"):
+        for x in res.get(key, []):
+            x["proof"] = [p["text"] for p in x.get("proof", [])]
+    for rb in res.get("rebuilt", []):
+        _compact_safe(rb["recipe"])
+    res["proof"] = [{"ingredient": p["ingredient"]["name"], "path": p["text"], "hidden": p["hidden"],
+                     "certainty": p["certainty"]} for p in res.get("proof", [])]
+    res["hidden_allergens"] = [p["text"] for p in res.get("hidden_allergens", [])]
+    return res
 
 
 def build_server(get_engine: Callable[[], Any]) -> MCPServer:
@@ -177,25 +198,13 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                 "elapsed_ms": res.get("elapsed_ms"),
                 "view_in_app": [f"/dish/{d['id']}" for d in res["dishes"]]}
 
-    @mcp.tool()
-    def make_safe(ingredients: list[str] | None = None, recipe_text: str | None = None,
-                  diets: list[str] | None = None, allergens: list[str] | None = None,
-                  avoid: list[str] | None = None, use_profile: bool = True) -> dict:
-        """Make a recipe safe for allergies and diets with graph-backed swaps. Give ingredient names/ids or
-        the recipe text. Every swap must pass the constraints with verified allergen data and do the same
-        job in the dish (documented REPLACES edge or shared culinary role); each comes with its evidence
-        (documented swap, shared roles, shared flavors, shared molecules) and graph paths. Ingredients with
-        no safe substitute are listed under 'removed'. Anything it can't identify is listed under 'unknown'
-        and the answer's 'status' is then 'unverified' (or 'unsafe' if the word implies a ruled-out allergen):
-        only status 'safe' means every ingredient was checked. use_profile adds the household's stored allergies,
-        diets and dislikes. Example: ingredients=['chicken','peanut','coconut milk'], allergens=['peanut']."""
-        g = get_engine().grounding
-        eng = get_engine()
+    def _items(ingredients, text, diets, allergens, avoid, use_profile):
+        g, eng = get_engine().grounding, get_engine()
         items = list(ingredients or [])
         diets, allergens, avoid = list(diets or []), list(allergens or []), list(avoid or [])
         unrecognised = []
-        if recipe_text:
-            parsed = eng.ingredients.parse_text(recipe_text)
+        if text:
+            parsed = eng.ingredients.parse_text(text)
             items += parsed["ingredients"]
             diets += parsed["diets"]
             allergens += parsed["allergens"]
@@ -206,10 +215,57 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
             allergens += p["allergens"]
             avoid += [d["id"] for d in p["dislikes"]]
         if not items and not unrecognised:
-            raise ToolError("Give ingredients or recipe_text.")
-        res = g.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
-        for s_ in res["swaps"]:
-            s_["paths"] = [_compact_path(p) for p in s_["paths"]]
+            raise ToolError("Give ingredients or text.")
+        return items, diets, allergens, avoid, unrecognised
+
+    @mcp.tool()
+    def check_safety(food: str | None = None, ingredients: list[str] | None = None,
+                     diets: list[str] | None = None, allergens: list[str] | None = None,
+                     use_profile: bool = True) -> dict:
+        """Guardrail: is this food safe for these allergies and diets? Give a dish or food name ("Caesar salad",
+        "miso soup"), a menu line, or an ingredient list. Returns verdict 'safe', 'unsafe' or 'unverified'. Every
+        unsafe ingredient comes with proof: the graph path from the food to the allergen, found by a
+        variable-length Cypher query over MADE_WITH and CONTAINS_ALLERGEN edges, e.g.
+        "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies
+        -CONTAINS_ALLERGEN-> Fish". 'hidden': true means the allergen is inside something the food is made from.
+        Allergen keys: dairy, egg, fish, shellfish, tree_nut, peanut, gluten, soy, sesame, mustard.
+        Diets: vegan, vegetarian, pescatarian, gluten_free, dairy_free, nut_free, egg_free.
+        use_profile adds the household's stored allergies and diets."""
+        items, diets, allergens, _, unrecognised = _items(ingredients, food, diets, allergens, [], use_profile)
+        res = get_engine().grounding.check(items, diets, allergens, unrecognised=unrecognised)
+        for f in res["unsafe"]:
+            f["proof"] = [{"path": p["text"], "hidden": p["hidden"], "certainty": p["certainty"]} for p in f["proof"]]
+        return res
+
+    @mcp.tool()
+    def whats_in(food: str) -> dict:
+        """What a food is made of, all the way down the MADE_WITH chains (with 'always' or 'often'), and every
+        allergen those chains reach, each with its proof path. Example: whats_in("ponzu")."""
+        res = get_engine().grounding.made_of(food)
+        if not res.get("found"):
+            raise ToolError(f"'{food}' isn't in the graph. Treat it as unverified.")
+        return res
+
+    @mcp.tool()
+    def make_safe(ingredients: list[str] | None = None, recipe_text: str | None = None,
+                  diets: list[str] | None = None, allergens: list[str] | None = None,
+                  avoid: list[str] | None = None, use_profile: bool = True) -> dict:
+        """Make a recipe or dish safe for allergies and diets, with the proof for what was unsafe. Give ingredient
+        names/ids, a dish name or the recipe text. 'proof' lists every graph path from an ingredient to a ruled-out
+        allergen (variable-length MADE_WITH chains, so hidden allergens like the anchovy in Worcestershire sauce are
+        found); 'hidden_allergens' are the ones inside composite foods. A composite food is 'rebuilt' from its own
+        parts with the offending part swapped or left out (Caesar dressing with tamarind instead of Worcestershire).
+        Every swap must pass the constraints with verified allergen data and do the same
+        job in the dish (documented REPLACES edge or shared culinary role); each comes with its evidence
+        (documented swap, shared roles, shared flavors, shared molecules) and graph paths. Ingredients with
+        no safe substitute are listed under 'removed'. Anything it can't identify is listed under 'unknown'
+        and the answer's 'status' is then 'unverified' (or 'unsafe' if the word implies a ruled-out allergen):
+        only status 'safe' means every ingredient was checked. use_profile adds the household's stored allergies,
+        diets and dislikes. Example: ingredients=['chicken','peanut','coconut milk'], allergens=['peanut']."""
+        items, diets, allergens, avoid, unrecognised = _items(ingredients, recipe_text, diets, allergens, avoid,
+                                                              use_profile)
+        res = get_engine().grounding.adapt(items, diets, allergens, avoid, unrecognised=unrecognised)
+        _compact_safe(res)
         return res
 
     @mcp.tool()
@@ -233,8 +289,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         res["why_it_works"] = [{"a": w["a"], "b": w["b"], "path": _compact_path(w["paths"][0])} for w in res["why_it_works"]]
         res["twists"] = [{**t, "path": _compact_path(t["path"])} for t in res["twists"]]
         if res.get("safe_version"):
-            for s_ in res["safe_version"]["swaps"]:
-                s_["paths"] = [_compact_path(p) for p in s_["paths"]]
+            _compact_safe(res["safe_version"])
         res["compatibility"] = {k: res["compatibility"].get(k) for k in ("compatibility", "subscores", "minutes")}
         res["novelty"] = {k: res["novelty"].get(k) for k in ("novelty", "label")}
         return res
