@@ -19,7 +19,7 @@ def test_households_are_separate(client):
 
 def test_check_uses_the_right_household(client):
     client.put("/api/profile", json={"household": "lee", "allergens": ["fish"]})
-    client.put("/api/profile", json={"household": "shah", "allergens": ["tree_nut"]})
+    client.put("/api/profile", json={"household": "shah", "allergens": ["peanut"]})
     lee = client.post("/api/check", json={"text": "Caesar salad", "use_profile": True, "household": "lee"}).json()
     shah = client.post("/api/check", json={"text": "Caesar salad", "use_profile": True},
                        headers={"X-Household": "shah"}).json()

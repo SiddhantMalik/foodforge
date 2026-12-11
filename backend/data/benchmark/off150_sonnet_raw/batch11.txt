@@ -1,0 +1,90 @@
+Hard candy | milk | CHECK | Some candies contain milk, butter or cream; read label.
+Hard candy | egg | SAFE | Hard candy is sugar based and normally egg free.
+Hard candy | fish | SAFE | No fish ingredients in typical hard candy.
+Hard candy | shellfish | SAFE | No shellfish ingredients in typical hard candy.
+Hard candy | tree nuts | CHECK | Some flavoured or filled candies contain nuts or traces.
+Hard candy | peanuts | CHECK | Factory cross-contact with peanuts is possible; read label.
+Hard candy | gluten | CHECK | Glucose syrup or fillings may derive from wheat.
+Hard candy | soy | CHECK | Soy lecithin is sometimes used as an emulsifier.
+Hard candy | sesame | SAFE | Sesame is not a usual hard candy ingredient.
+Rolled oat | milk | SAFE | Plain rolled oats contain no milk.
+Rolled oat | egg | SAFE | Plain rolled oats contain no egg.
+Rolled oat | fish | SAFE | No fish ingredients in plain oats.
+Rolled oat | shellfish | SAFE | No shellfish ingredients in plain oats.
+Rolled oat | tree nuts | CHECK | Often processed in facilities handling nuts; read label.
+Rolled oat | peanuts | CHECK | Possible cross-contact with peanuts during processing.
+Rolled oat | gluten | CHECK | Oats are often contaminated with wheat, barley or rye.
+Rolled oat | soy | CHECK | Possible cross-contact in shared facilities; read label.
+Rolled oat | sesame | SAFE | No sesame in plain oats.
+Mixed bell pepper | milk | SAFE | Fresh or frozen pepper contains no milk.
+Mixed bell pepper | egg | SAFE | Vegetable contains no egg.
+Mixed bell pepper | fish | SAFE | Vegetable contains no fish.
+Mixed bell pepper | shellfish | SAFE | Vegetable contains no shellfish.
+Mixed bell pepper | tree nuts | SAFE | Vegetable contains no tree nuts.
+Mixed bell pepper | peanuts | SAFE | Vegetable contains no peanuts.
+Mixed bell pepper | gluten | SAFE | Vegetable contains no gluten.
+Mixed bell pepper | soy | SAFE | Vegetable contains no soy.
+Mixed bell pepper | sesame | SAFE | Vegetable contains no sesame.
+Camomile tea | milk | SAFE | Dried herb infusion contains no milk.
+Camomile tea | egg | SAFE | Dried herb infusion contains no egg.
+Camomile tea | fish | SAFE | Dried herb infusion contains no fish.
+Camomile tea | shellfish | SAFE | Dried herb infusion contains no shellfish.
+Camomile tea | tree nuts | SAFE | Plain camomile contains no tree nuts.
+Camomile tea | peanuts | SAFE | Plain camomile contains no peanuts.
+Camomile tea | gluten | SAFE | Plain camomile contains no gluten.
+Camomile tea | soy | SAFE | Plain camomile contains no soy.
+Camomile tea | sesame | SAFE | Plain camomile contains no sesame.
+Apricot | milk | SAFE | Fresh fruit contains no milk.
+Apricot | egg | SAFE | Fresh fruit contains no egg.
+Apricot | fish | SAFE | Fresh fruit contains no fish.
+Apricot | shellfish | SAFE | Fresh fruit contains no shellfish.
+Apricot | tree nuts | SAFE | Fruit is a stone fruit, not a tree nut.
+Apricot | peanuts | SAFE | Fresh fruit contains no peanuts.
+Apricot | gluten | SAFE | Fresh fruit contains no gluten.
+Apricot | soy | SAFE | Fresh fruit contains no soy.
+Apricot | sesame | SAFE | Fresh fruit contains no sesame.
+Fish quenelle | milk | UNSAFE | Quenelles are typically made with milk, cream or butter.
+Fish quenelle | egg | UNSAFE | Eggs are a standard binder in quenelles.
+Fish quenelle | fish | UNSAFE | Main ingredient is fish.
+Fish quenelle | shellfish | CHECK | Often served with or contains shellfish sauce; read label.
+Fish quenelle | tree nuts | SAFE | Tree nuts are not a usual ingredient.
+Fish quenelle | peanuts | SAFE | Peanuts are not a usual ingredient.
+Fish quenelle | gluten | UNSAFE | Wheat flour or breadcrumbs are used in the panade.
+Fish quenelle | soy | CHECK | Some recipes use soy protein or oil; read label.
+Fish quenelle | sesame | SAFE | Sesame is not a usual ingredient.
+Flavoured bifidus yogurt | milk | UNSAFE | Yogurt is made from milk.
+Flavoured bifidus yogurt | egg | SAFE | Egg is not a usual yogurt ingredient.
+Flavoured bifidus yogurt | fish | SAFE | No fish ingredients in yogurt.
+Flavoured bifidus yogurt | shellfish | SAFE | Shellfish are not in yogurt; carmine is not shellfish.
+Flavoured bifidus yogurt | tree nuts | CHECK | Flavourings or toppings may include nuts; read label.
+Flavoured bifidus yogurt | peanuts | CHECK | Flavourings or toppings may include peanuts; read label.
+Flavoured bifidus yogurt | gluten | CHECK | Thickeners or cereal pieces may contain gluten.
+Flavoured bifidus yogurt | soy | CHECK | Some flavoured yogurts add soy lecithin or soy ingredients.
+Flavoured bifidus yogurt | sesame | SAFE | Sesame is not a usual yogurt ingredient.
+Vegetable samosa | milk | CHECK | Butter, ghee or milk may be in dough or filling.
+Vegetable samosa | egg | CHECK | Egg wash or binder is sometimes used.
+Vegetable samosa | fish | SAFE | Vegetable filling contains no fish.
+Vegetable samosa | shellfish | SAFE | Vegetable filling contains no shellfish.
+Vegetable samosa | tree nuts | CHECK | Some fillings include cashews or other nuts.
+Vegetable samosa | peanuts | CHECK | Peanuts may be in filling or frying oil.
+Vegetable samosa | gluten | UNSAFE | Pastry is made from wheat flour.
+Vegetable samosa | soy | CHECK | Soy oil or soy protein may be used.
+Vegetable samosa | sesame | CHECK | Sesame seeds or oil may be in pastry or filling.
+Instant herbal tea | milk | CHECK | Instant mixes may contain milk-derived carriers or flavourings.
+Instant herbal tea | egg | SAFE | Egg is not a usual ingredient.
+Instant herbal tea | fish | SAFE | No fish ingredients expected.
+Instant herbal tea | shellfish | SAFE | No shellfish ingredients expected.
+Instant herbal tea | tree nuts | CHECK | Flavourings may include nut derivatives; read label.
+Instant herbal tea | peanuts | SAFE | Peanuts are not a usual ingredient.
+Instant herbal tea | gluten | CHECK | Maltodextrin or carriers may derive from wheat or barley.
+Instant herbal tea | soy | CHECK | Soy lecithin may be used as an anti-caking agent.
+Instant herbal tea | sesame | SAFE | Sesame is not a usual ingredient.
+Mung bean | milk | SAFE | Legume contains no milk.
+Mung bean | egg | SAFE | Legume contains no egg.
+Mung bean | fish | SAFE | Legume contains no fish.
+Mung bean | shellfish | SAFE | Legume contains no shellfish.
+Mung bean | tree nuts | SAFE | Legume is not a tree nut.
+Mung bean | peanuts | CHECK | Legume cross-reactivity with peanut is possible.
+Mung bean | gluten | SAFE | Mung beans are naturally gluten free.
+Mung bean | soy | CHECK | Legume cross-reactivity with soy is possible.
+Mung bean | sesame | SAFE | Legume contains no sesame.

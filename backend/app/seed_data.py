@@ -1004,6 +1004,8 @@ def build_seed_graph() -> dict:
     _add_composite_layer(nodes, edges)
     from .wikidata_layer import add_wikidata_layer
     add_wikidata_layer(nodes, edges, _edge)
+    from .off_layer import add_off_layer
+    add_off_layer(nodes, edges, _edge)
 
     # sanity: drop edges pointing at unknown nodes, loudly
     missing = [(e["s"], e["t"]) for e in edges if e["s"] not in nodes or e["t"] not in nodes]

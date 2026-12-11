@@ -1,0 +1,90 @@
+Orange nectar | milk | SAFE | Fruit juice drink; almost no labels declare dairy.
+Orange nectar | egg | SAFE | Fruit juice drink; egg essentially never declared.
+Orange nectar | fish | SAFE | No labels declare fish; not a fish-related product.
+Orange nectar | shellfish | SAFE | No labels declare shellfish; fruit drink.
+Orange nectar | tree nuts | SAFE | Only 1 of 261 labels declare tree nuts.
+Orange nectar | peanuts | SAFE | Only 2 of 261 labels declare peanut; unlikely ingredient.
+Orange nectar | gluten | SAFE | Fruit and sugar based; gluten very rarely declared.
+Orange nectar | soy | SAFE | Only 4 of 261 labels declare soy; unlikely.
+Orange nectar | sesame | SAFE | No labels declare sesame.
+Fresh mandarin orange | milk | SAFE | Fresh fruit; no dairy.
+Fresh mandarin orange | egg | SAFE | Fresh fruit; no egg.
+Fresh mandarin orange | fish | SAFE | Fresh fruit; no fish.
+Fresh mandarin orange | shellfish | SAFE | Fresh fruit; no shellfish.
+Fresh mandarin orange | tree nuts | SAFE | Fresh fruit; no tree nuts.
+Fresh mandarin orange | peanuts | SAFE | Fresh fruit; no peanut.
+Fresh mandarin orange | gluten | SAFE | Fresh fruit; naturally gluten free.
+Fresh mandarin orange | soy | SAFE | Fresh fruit; no soy.
+Fresh mandarin orange | sesame | SAFE | Fresh fruit; no sesame.
+Lychees in syrup | milk | SAFE | Fruit in sugar syrup; no labels declare dairy.
+Lychees in syrup | egg | SAFE | Fruit in sugar syrup; no egg declared.
+Lychees in syrup | fish | SAFE | Fruit in sugar syrup; no fish declared.
+Lychees in syrup | shellfish | SAFE | Fruit in sugar syrup; no shellfish declared.
+Lychees in syrup | tree nuts | SAFE | Fruit in sugar syrup; no tree nuts declared.
+Lychees in syrup | peanuts | SAFE | Fruit in sugar syrup; no peanut declared.
+Lychees in syrup | gluten | SAFE | Fruit in sugar syrup; no gluten declared.
+Lychees in syrup | soy | SAFE | Fruit in sugar syrup; no soy declared.
+Lychees in syrup | sesame | SAFE | Fruit in sugar syrup; no sesame declared.
+Coconut cream | milk | SAFE | Plant-based coconut product; no dairy.
+Coconut cream | egg | SAFE | Coconut product; no egg.
+Coconut cream | fish | SAFE | Coconut product; no fish.
+Coconut cream | shellfish | SAFE | Coconut product; no shellfish.
+Coconut cream | tree nuts | SAFE | Coconut is generally not treated as a tree nut allergen.
+Coconut cream | peanuts | SAFE | Coconut product; no peanut.
+Coconut cream | gluten | SAFE | Coconut is naturally gluten free.
+Coconut cream | soy | SAFE | Coconut product; no soy.
+Coconut cream | sesame | SAFE | Coconut product; no sesame.
+Fruit mouss | milk | UNSAFE | Mousse made with milk on 48 of 82 labels.
+Fruit mouss | egg | CHECK | 5 of 82 labels declare egg; mousse often uses egg.
+Fruit mouss | fish | SAFE | No labels declare fish.
+Fruit mouss | shellfish | SAFE | No labels declare shellfish.
+Fruit mouss | tree nuts | SAFE | Only 1 of 82 labels declare tree nuts.
+Fruit mouss | peanuts | SAFE | No labels declare peanut.
+Fruit mouss | gluten | CHECK | 4 of 82 labels declare gluten; read the label.
+Fruit mouss | soy | CHECK | 2 of 82 labels declare soy; read the label.
+Fruit mouss | sesame | SAFE | Only 1 of 82 labels declare sesame.
+Peach sorbet | milk | CHECK | 4 of 30 labels declare milk; some sorbets contain dairy.
+Peach sorbet | egg | CHECK | 1 of 30 labels declare egg; read the label.
+Peach sorbet | fish | SAFE | No labels declare fish.
+Peach sorbet | shellfish | SAFE | No labels declare shellfish.
+Peach sorbet | tree nuts | SAFE | No labels declare tree nuts.
+Peach sorbet | peanuts | CHECK | 1 of 30 labels declare peanut; cross-contact possible.
+Peach sorbet | gluten | CHECK | 4 of 30 labels declare gluten cereals; read the label.
+Peach sorbet | soy | SAFE | No labels declare soy.
+Peach sorbet | sesame | SAFE | No labels declare sesame.
+Apple soft drink | milk | SAFE | No labels declare dairy; fruit soda.
+Apple soft drink | egg | SAFE | No labels declare egg.
+Apple soft drink | fish | SAFE | No labels declare fish.
+Apple soft drink | shellfish | SAFE | No labels declare shellfish.
+Apple soft drink | tree nuts | SAFE | No labels declare tree nuts.
+Apple soft drink | peanuts | SAFE | No labels declare peanut.
+Apple soft drink | gluten | SAFE | No labels declare gluten; fruit soda.
+Apple soft drink | soy | SAFE | No labels declare soy.
+Apple soft drink | sesame | SAFE | No labels declare sesame.
+Gravy | milk | CHECK | 28 of 112 labels declare milk; read the label.
+Gravy | egg | CHECK | 3 of 112 labels declare egg; read the label.
+Gravy | fish | CHECK | 3 of 112 labels declare fish; read the label.
+Gravy | shellfish | SAFE | Only 2 of 112 labels declare shellfish.
+Gravy | tree nuts | SAFE | No labels declare tree nuts.
+Gravy | peanuts | SAFE | Only 1 of 112 labels declare peanut.
+Gravy | gluten | UNSAFE | Wheat flour thickener declared on 66 of 112 labels.
+Gravy | soy | CHECK | 52 of 112 labels declare soy; read the label.
+Gravy | sesame | SAFE | Only 1 of 112 labels declare sesame.
+Grapefruit syrup | milk | SAFE | Fruit syrup; no labels declare dairy.
+Grapefruit syrup | egg | SAFE | Fruit syrup; no egg declared.
+Grapefruit syrup | fish | SAFE | Fruit syrup; no fish declared.
+Grapefruit syrup | shellfish | SAFE | Fruit syrup; no shellfish declared.
+Grapefruit syrup | tree nuts | SAFE | Fruit syrup; no tree nuts declared.
+Grapefruit syrup | peanuts | SAFE | Fruit syrup; no peanut declared.
+Grapefruit syrup | gluten | SAFE | Fruit syrup; no gluten declared.
+Grapefruit syrup | soy | SAFE | Fruit syrup; no soy declared.
+Grapefruit syrup | sesame | SAFE | Fruit syrup; no sesame declared.
+Cane sugar | milk | SAFE | Pure sugar; only 4 of 349 labels mention dairy.
+Cane sugar | egg | SAFE | Pure sugar; no egg declared.
+Cane sugar | fish | SAFE | Pure sugar; no fish declared.
+Cane sugar | shellfish | SAFE | Pure sugar; no shellfish declared.
+Cane sugar | tree nuts | SAFE | Pure sugar; tree nuts rarely a trace warning.
+Cane sugar | peanuts | SAFE | Pure sugar; peanut rarely a trace warning.
+Cane sugar | gluten | SAFE | Sugar is naturally gluten free.
+Cane sugar | soy | SAFE | Pure sugar; soy very rarely declared.
+Cane sugar | sesame | SAFE | Pure sugar; sesame very rarely declared.

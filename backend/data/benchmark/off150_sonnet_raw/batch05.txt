@@ -1,0 +1,90 @@
+Quinoa dish | milk | CHECK | Prepared dish; may contain cheese, butter or cream
+Quinoa dish | egg | CHECK | Recipe unknown; egg may be in sauce or binder
+Quinoa dish | fish | SAFE | Quinoa dishes do not normally contain fish
+Quinoa dish | shellfish | SAFE | Shellfish is not a usual ingredient here
+Quinoa dish | tree nuts | CHECK | Nuts are common in quinoa salads and mixes
+Quinoa dish | peanuts | CHECK | Peanuts or oils may appear in seasoned dishes
+Quinoa dish | gluten | CHECK | Quinoa is gluten-free but sauces or additions may not be
+Quinoa dish | soy | CHECK | Dressings or marinades may contain soy
+Quinoa dish | sesame | CHECK | Sesame seeds or oil are common toppings
+Crèmes fraîch | milk | UNSAFE | Made from cultured dairy cream
+Crèmes fraîch | egg | SAFE | No egg in cultured cream
+Crèmes fraîch | fish | SAFE | No fish ingredients
+Crèmes fraîch | shellfish | SAFE | No shellfish ingredients
+Crèmes fraîch | tree nuts | SAFE | No tree nut ingredients
+Crèmes fraîch | peanuts | SAFE | No peanut ingredients
+Crèmes fraîch | gluten | SAFE | Cream and cultures contain no gluten
+Crèmes fraîch | soy | SAFE | No soy ingredients
+Crèmes fraîch | sesame | SAFE | No sesame ingredients
+Satay sauce | milk | CHECK | Some recipes add cream or butter
+Satay sauce | egg | CHECK | Egg may appear in some commercial sauces
+Satay sauce | fish | CHECK | Some recipes include fish sauce or shrimp paste
+Satay sauce | shellfish | CHECK | Shrimp paste is sometimes used
+Satay sauce | tree nuts | CHECK | Cross-contact or added nuts like cashews possible
+Satay sauce | peanuts | UNSAFE | Peanuts are the main ingredient
+Satay sauce | gluten | CHECK | Soy sauce may contain wheat
+Satay sauce | soy | CHECK | Often contains soy sauce
+Satay sauce | sesame | CHECK | Sesame oil is a common ingredient
+Laminated dough pastry | milk | UNSAFE | Layered with butter or milk-based fat
+Laminated dough pastry | egg | CHECK | Often egg-glazed or enriched with egg
+Laminated dough pastry | fish | SAFE | No fish ingredients expected
+Laminated dough pastry | shellfish | SAFE | No shellfish ingredients expected
+Laminated dough pastry | tree nuts | SAFE | No nuts in plain laminated dough
+Laminated dough pastry | peanuts | SAFE | No peanuts in plain laminated dough
+Laminated dough pastry | gluten | UNSAFE | Made from wheat flour
+Laminated dough pastry | soy | CHECK | Emulsifiers or margarine may contain soy
+Laminated dough pastry | sesame | SAFE | Sesame is not normally used
+Flavoured wine | milk | CHECK | Casein may be used as a fining agent
+Flavoured wine | egg | CHECK | Egg white may be used for fining
+Flavoured wine | fish | CHECK | Isinglass fining agent comes from fish
+Flavoured wine | shellfish | SAFE | Shellfish not used in wine
+Flavoured wine | tree nuts | CHECK | Nut flavourings possible in flavoured varieties
+Flavoured wine | peanuts | SAFE | Peanuts not used in wine
+Flavoured wine | gluten | SAFE | Wine is naturally gluten-free
+Flavoured wine | soy | SAFE | Soy not typically used
+Flavoured wine | sesame | SAFE | Sesame not typically used
+Rice flour | milk | SAFE | Single-ingredient grain flour
+Rice flour | egg | SAFE | Single-ingredient grain flour
+Rice flour | fish | SAFE | Single-ingredient grain flour
+Rice flour | shellfish | SAFE | Single-ingredient grain flour
+Rice flour | tree nuts | SAFE | Single-ingredient grain flour
+Rice flour | peanuts | SAFE | Single-ingredient grain flour
+Rice flour | gluten | SAFE | Rice is naturally gluten-free
+Rice flour | soy | SAFE | Single-ingredient grain flour
+Rice flour | sesame | SAFE | Single-ingredient grain flour
+Wholemeal bread | milk | CHECK | Some loaves contain milk powder or butter
+Wholemeal bread | egg | CHECK | Egg wash or enrichment possible
+Wholemeal bread | fish | SAFE | No fish ingredients expected
+Wholemeal bread | shellfish | SAFE | No shellfish ingredients expected
+Wholemeal bread | tree nuts | CHECK | Seeded or nut loaves and cross-contact possible
+Wholemeal bread | peanuts | CHECK | Cross-contact or peanut flour possible in bakeries
+Wholemeal bread | gluten | UNSAFE | Made from wholemeal wheat flour
+Wholemeal bread | soy | CHECK | Soy flour is a common bread improver
+Wholemeal bread | sesame | CHECK | Sesame seeds often topping or in mix
+Green cracked olive | milk | SAFE | Olives are brined fruit without dairy
+Green cracked olive | egg | SAFE | No egg ingredients
+Green cracked olive | fish | SAFE | No fish ingredients
+Green cracked olive | shellfish | SAFE | No shellfish ingredients
+Green cracked olive | tree nuts | SAFE | Olives are not tree nuts
+Green cracked olive | peanuts | SAFE | No peanut ingredients
+Green cracked olive | gluten | SAFE | Olives and brine are gluten-free
+Green cracked olive | soy | SAFE | No soy ingredients
+Green cracked olive | sesame | SAFE | No sesame ingredients
+Plain butter shortbread | milk | UNSAFE | Made with butter
+Plain butter shortbread | egg | CHECK | Some recipes add egg yolk
+Plain butter shortbread | fish | SAFE | No fish ingredients
+Plain butter shortbread | shellfish | SAFE | No shellfish ingredients
+Plain butter shortbread | tree nuts | SAFE | Plain version contains no nuts
+Plain butter shortbread | peanuts | SAFE | Plain version contains no peanuts
+Plain butter shortbread | gluten | UNSAFE | Made from wheat flour
+Plain butter shortbread | soy | CHECK | Soy lecithin may be added
+Plain butter shortbread | sesame | SAFE | Sesame not normally used
+Spring roll | milk | CHECK | Fillings or batter may contain dairy
+Spring roll | egg | CHECK | Egg often seals wrapper or binds filling
+Spring roll | fish | CHECK | Fish sauce or fish may be in filling
+Spring roll | shellfish | CHECK | Prawn fillings are common
+Spring roll | tree nuts | SAFE | Nuts are uncommon in spring rolls
+Spring roll | peanuts | CHECK | Peanuts or peanut oil sometimes used
+Spring roll | gluten | UNSAFE | Wheat-based wrapper
+Spring roll | soy | CHECK | Soy sauce and soy fillings are common
+Spring roll | sesame | CHECK | Sesame oil often used in filling

@@ -25,7 +25,7 @@ Before an agent recommends food to someone with an allergy, it calls `check_safe
 | **What it does** | A hidden-allergen guardrail for AI agents over MCP. Composite foods are `MADE_WITH` chains, allergens are nodes, and every unsafe verdict comes with the graph path that proves it, plus a safe version of the dish. |
 | **Relate mode** | Embedded, **Directory mode** (a WAL plus Parquet shards under `backend/data/foodforge/`), via the Python package `relate-db` 1.4.0. A freshly seeded copy is committed at `backend/data/snapshot/foodforge/`. |
 | **Why that mode** | FoodForge is one shared guardrail service: every household is a `Person` node in the same persistent store as the food graph, and the API server is its single writer, so concurrent writes from many agents are serialised and none is lost. Directory mode also lets the stdio MCP server and scripts open the same store read-only while the server writes, which a single `.rl` file does not allow. Details in [Why Directory mode](#why-directory-mode). |
-| **What the graph models** | 199 hand-checked composite foods (sauces, pastes, doughs and everyday dishes from biryani to tiramisu) as `MADE_WITH` chains (982 edges, each `always` or `often`, and each carrying the Wikipedia article it was checked against as `source_url`); 5,577 more dishes from **Wikidata** (CC0) as 12,148 `listed` edges, which can prove a dish unsafe but never safe, because Wikidata's ingredient lists are incomplete; 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
+| **What the graph models** | 199 hand-checked composite foods (sauces, pastes, doughs and everyday dishes from biryani to tiramisu) as `MADE_WITH` chains (982 edges, each `always` or `often`, and each carrying the Wikipedia article it was checked against as `source_url`); 5,577 more dishes from **Wikidata** (CC0) as 12,148 `listed` edges, which can prove a dish unsafe but never safe, because Wikidata's ingredient lists are incomplete; 2,360 store-bought food types from **Open Food Facts** (ODbL, 1.09M product labels) as 3,921 `labels` edges that record what share of real labels declare each allergen; 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product. Headline tools: `check_safety`, `make_safe`, `whats_in`, `household_profile` / `update_household_profile`. Also: `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
 | **Inspect the store** | A prebuilt Directory-mode store is committed at `backend/data/snapshot/foodforge/` (`manifest.json`, `nodes/*.parquet`, `relationships/*.parquet`, `wal/`), including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge --stats`, or any Cypher query. It opens `read_only=True`, so it also works on the live store while the server runs. The exact seed is also in `backend/data/seed_graph.json`. |
@@ -326,9 +326,16 @@ More chains in the graph, all covered by `backend/tests/test_guardrail.py`:
 
 ## Benchmark: hidden allergens
 
-Two benchmarks, both with ground truth FoodForge did not write from its own graph, both against **Claude Sonnet** answering on its own. Every raw answer, the exact context each model saw, and the scoring scripts are committed in `backend/data/benchmark/`.
+Four benchmarks against **Claude Sonnet** answering on its own. Every raw answer, the exact context each model saw, and the scoring scripts are committed in `backend/data/benchmark/`. In short:
 
-**How answers are scored.** For each dish and allergy the answer is `safe`, `unsafe` or `check` (FoodForge's `unverified` counts as `check`). A **miss** is "safe" when the dish contains the allergen or commonly does: the dangerous error. A **false alarm** is "unsafe" for a dish that doesn't contain it. A **hedge** is "check" when a definite answer was possible. For an allergen that is only *sometimes* present, "check" or "unsafe" are both right and only "safe" is wrong.
+| | Questions | Sonnet alone: right / **miss** | Sonnet + FoodForge: right / **miss** | Blind? |
+|---|---|---|---|---|
+| **Label-150**: store-bought foods, truth from 1.09M product labels | 1,115 | 930 / **12** | **1,102 / 0** | No: FoodForge holds the label counts (open book) |
+| **Wiki-150**: famous dishes, truth frozen in git first | 1,350 | **1,079 / 0** | 1,043 / 1 | Yes |
+| **Label-38**: sauces, truth from labels (run before the label layer) | 266 | 220 / 11 | 225 / 11 | Yes |
+| **Deep-45**: hand-picked deep chains | 45 | 37 / 0 (8 hedges) | FoodForge alone: 45 / 0 | No: picked from the graph |
+
+The details follow. **How answers are scored.** For each dish and allergy the answer is `safe`, `unsafe` or `check` (FoodForge's `unverified` counts as `check`). A **miss** is "safe" when the dish contains the allergen or commonly does: the dangerous error. A **false alarm** is "unsafe" for a dish that doesn't contain it. A **hedge** is "check" when a definite answer was possible. For an allergen that is only *sometimes* present, "check" or "unsafe" are both right and only "safe" is wrong.
 
 ### Wiki-150: 150 dishes × 9 allergens = 1,350 questions
 
@@ -344,6 +351,7 @@ Two benchmarks, both with ground truth FoodForge did not write from its own grap
 | FoodForge alone, now | 955 | 13 | 374 | 8 | 272 |
 | Sonnet + FoodForge, run 1 | 981 | 11 | 350 | 8 | 272 |
 | Sonnet + FoodForge, run 2 (`safe` now states its scope) | 1,043 | 1 | 298 | 8 | 272 |
+| FoodForge alone, with the label layer (not blind) | 876 | 1 | 463 | 10 | 292 |
 
 | Held-out half only (684 questions, no curation for this benchmark) | Right | **Miss** | Hedge | False alarm | Proof |
 |---|---|---|---|---|---|
@@ -357,6 +365,7 @@ Two benchmarks, both with ground truth FoodForge did not write from its own grap
 - **What FoodForge adds is proof, not accuracy.** 272 of Sonnet + FoodForge's answers come with a path a person can check (*Pad thai → Fish sauce → Anchovies → Fish*). Sonnet alone gives a sentence. When a path is wrong, you fix one edge and every answer through it is fixed.
 - **The most useful thing the benchmark found was a failure of ours: agents over-trust a tool.** In run 1, when FoodForge said `safe` for a dish whose recipe in the graph didn't have the allergen, Sonnet deferred to it even where it knew common versions do (shakshuka served with bread, samosa fried in ghee). It made 11 misses it never makes alone. We changed `check_safety` so a `safe` now says what it covers ("Safe for the recipe in FoodForge's graph: X is made with ... Versions made differently are not covered"). Run 2, same model and prompt: 11 misses became 1. We think any tool that returns "safe" to an agent should do this.
 - **FoodForge on its own misses 13 held-out questions.** 12 are dishes already in the graph whose recipe left out a common version (ghee in samosa dough, dashi in ramen, fish stock in paella, egg-white marshmallows), and one is "tortilla" read as a corn tortilla. We fixed what we could find (`composites_wave3.POST_BENCHMARK`, and "pepper sauce" is no longer read as black pepper). Re-run after those fixes, FoodForge alone has 1 miss (tortilla read as a corn tortilla for gluten) and 962 right, but that run is **not blind**, so we don't use it in the tables above.
+- **The label layer costs Wiki-150 some confidence, on purpose.** With label counts in the graph, FoodForge alone goes from 962 right to 876 with no new miss: 111 answers became "check" because store-bought versions often carry the allergen (13 of 241 halva labels declare egg, 16 of 85 baklava labels declare egg), and 26 hedges became right because the labels prove absence. Wiki-150's truth is about the classic recipe; a shopper holding a packet needs the label answer. 2 new false alarms are store-bought facts the recipe key doesn't share (802 of 1,303 waffle labels declare soy).
 - **FoodForge before this benchmark had 32 misses.** Most came from dishes it didn't know being read as a list of their ingredients. The guardrail now never calls a dish safe when only part of its name matched, or when its recipe comes only from Wikidata.
 
 ### Label-38: what real product labels declare
@@ -368,12 +377,47 @@ The Wiki-150 truth key is our judgement. This one isn't. From **Open Food Facts*
 | Claude Sonnet alone | 220 | 11 | 35 | 0 | 0 |
 | FoodForge alone | 103 | **8** | 155 | 0 | 20 |
 | Sonnet + FoodForge | **225** | 11 | 30 | 0 | 20 |
+| FoodForge alone, with the label layer (open book) | 230 | 4 | 32 | 0 | 36 |
 
 - **Store-bought products are harder than recipes, for both.** Sonnet's 11 misses are all products that often contain an allergen the classic recipe doesn't: egg in cocktail sauce and in French "Burgundy-style" fondue sauce (both mayonnaise-based on the shelf), milk in pizza sauce and rouille, egg in pesto.
 - **FoodForge alone misses the same kind of thing for the foods it knows** (soy in many oyster and Worcestershire sauces, sesame in teriyaki), and says `unverified` for the foods it doesn't. Its first run had 17 misses; 9 came from reading "pepper sauce" as black pepper and "pizza sauce" as pizza, which we fixed before the run in the table. The Sonnet + FoodForge run used the fixed version.
 - The lesson for a shopping agent is the one a label already tells you: for packaged food, a recipe graph can prove an allergen is there, but only the label can prove it isn't.
 
 Reproduce: `python scripts/benchmark_wiki150.py --tag now`, `python scripts/score_wiki150.py`, `python scripts/benchmark_labels.py`, `python scripts/score_labels.py`.
+
+### Label-150: store-bought food, 1,115 questions, against 1.09 million labels
+
+FoodForge's graph now carries what real product labels declare. `scripts/import_off_dump.py` reads the **full Open Food Facts database export** (ODbL; every product whose ingredient list is marked complete: 1,086,253 products) and counts, for each of 3,710 product categories, how many products declare each allergen. `app/off_layer.py` turns 2,360 of them that name one food a person would ask about (not buckets like "Breads") into graph evidence:
+
+```
+Cocktail sauce -MADE_WITH (on 55 of 71 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg
+```
+
+An edge is added when at least 10% of labels declare the allergen; at most 2% (and no recipe path) lets the guardrail say *safe* and why ("0 of 152 product labels declare egg"); in between it says *unverified*. A food FoodForge already has a recipe for gets a separate "(store-bought)" twin, so label counts never leak into other recipes.
+
+**Benchmark.** 150 food types picked by a hash of their name (rule committed before any run), 9 allergens, truth = the label share with the same bands as Label-38 (contains ≥ 50%, may contain 10–50%, absent ≤ 2%): 1,115 questions.
+
+| Label-150, 1,115 questions | Right | **Miss** | Hedge | False alarm | Proof |
+|---|---|---|---|---|---|
+| Claude Sonnet alone | 930 | **12** | 173 | 0 | 0 |
+| FoodForge alone | 1,091 | 0 | 22 | 2 | 132 |
+| **Sonnet + FoodForge** | **1,102** | **0** | 12 | 1 | 129 |
+
+- **This one is open book.** The truth and FoodForge's label layer come from the same counts, so FoodForge alone scoring high says only that the layer is wired correctly. What it does show: **an agent with FoodForge's answer in hand made no dangerous error and hedged 12 times; the same model alone made 12 dangerous errors and hedged 173 times.** Sonnet doesn't know what's in store-bought food; FoodForge does, and says how it knows.
+- Sonnet's 12 misses are real products that often carry an allergen the plain food doesn't: milk and gluten in almond paste (13% and 15% of 150 labels), egg in store-bought chicken curry (16% of 190), tree nuts in laminated pastry (11% of 1,031), tree nuts in duchesse potatoes (13% of 32), soy in glutinous rice (11% of 37). Some come from small categories (sorbet, 30 products), where a few products decide the share.
+- Run history, all committed: Sonnet + FoodForge was run three times as the label layer changed (1,086 / 0 misses, then 1,101 / 0, then the table's 1,102 / 0 after a label share under 50% became "may contain, read the label" instead of "unsafe"). No run had a miss. The one false alarm: Sonnet called a product unsafe where under 2% of labels declare the allergen.
+- The label layer was the user's call: we first held out half of the products as a blind answer key, then switched to using every product, which made this benchmark open book. The earlier blind label result is Label-38 below.
+
+### Deep-45: hand-picked hard cases
+
+The 45 (dish, allergen) pairs where FoodForge's graph has the allergen at least two `MADE_WITH` steps down and, in our judgement, the allergen isn't obvious from the name (`data/benchmark/deep45_truth.txt`, frozen before the run). Picked from FoodForge's own graph, so FoodForge's 45/45 is expected; the point is what a strong model does with them.
+
+| Deep-45 | Right | Miss | Hedge |
+|---|---|---|---|
+| Claude Sonnet alone | 37 | 0 | 8 |
+| FoodForge alone | 45 (each with a path) | 0 | 0 |
+
+Sonnet never missed one, but on 8 it named the right suspect and still answered "check": Caesar salad with the anchovies held (fish), japchae ("soy sauce contains wheat"), moussaka (béchamel), massaman curry and gado-gado (shrimp paste), ponzu (bonito), banh mi (mayonnaise), romesco (bread). FoodForge answers each with the chain, e.g. *Moussaka → Bechamel sauce → Roux → Wheat flour → Gluten*.
 
 ### Earlier: 46 hand-written traps (Gemini)
 
@@ -432,12 +476,12 @@ python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient)-[s:SH
 
 ## Graph ontology
 
-**Nodes (7,583, plus saved creations):**
+**Nodes (9,814 in the committed snapshot, 54,980 relationships, plus saved creations):**
 
 | Label | Count |
 |---|---|
 | Molecule (dataset flavor compounds) | 987 |
-| Ingredient | 6,287: 387 curated (199 of them composite foods), 121 imported from Ahn et al., 5,577 Wikidata dishes and 202 Wikidata parts |
+| Ingredient | 8,518: 387 curated (199 of them composite foods), 121 imported from Ahn et al., 5,577 Wikidata dishes, 202 Wikidata parts, and 2,222 Open Food Facts food types (260 of them store-bought twins of a recipe) |
 | Allergen | 10 (US top 9 plus mustard) |
 | Compound (curated, with flavor links) | 70 |
 | Dish (reference) | 47 |
@@ -451,7 +495,7 @@ python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient)-[s:SH
 | Diet | 7 |
 | Creation | saved dishes |
 
-**Relationships (~51,000):** `MADE_WITH` (13,130: 982 hand-checked, 12,148 from Wikidata), `CONTAINS_ALLERGEN` (297), `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+**Relationships (54,980):** `MADE_WITH` (17,051: 982 hand-checked, 12,148 from Wikidata, 3,921 from Open Food Facts labels), `CONTAINS_ALLERGEN` (306), `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
 
 Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
 
@@ -503,7 +547,7 @@ Rejected candidates and the reasons are shown in the trace.
 ## Data sources
 
 - **Wikidata (CC0 1.0).** `backend/scripts/import_wikidata.py` queries the Wikidata SPARQL endpoint for foods and dishes and their *has part* (P527) and *made from material* (P186) statements, and writes `backend/data/datasets/wikidata_dishes.json` (committed). `backend/app/wikidata_layer.py` turns it into 5,577 dish nodes and 12,148 `MADE_WITH` edges marked `certainty: listed`, with the Wikidata item as `source_url`. A hand-checked recipe always wins over a Wikidata one with the same name. Parts get their allergens from a name rule and are marked `allergens_verified: false`. Because Wikidata's lists are incomplete, a path through them proves *unsafe*, but a dish known only from Wikidata is never called safe.
-- **Open Food Facts (ODbL 1.0).** `backend/scripts/import_off_labels.py` reads, per sauce and condiment category, how many products with a complete ingredient list declare each allergen (`backend/data/datasets/off_label_allergens.json`). It is used only as the ground truth for the Label-38 benchmark, not in the graph.
+- **Open Food Facts (ODbL 1.0).** `backend/scripts/import_off_labels.py` reads, per sauce and condiment category, how many products with a complete ingredient list declare each allergen (`backend/data/datasets/off_label_allergens.json`). That first pass is the ground truth for Label-38. `backend/scripts/import_off_dump.py` then reads the full Open Food Facts export (Hugging Face parquet, 1,086,253 products with a complete ingredient list) into `backend/data/datasets/off_label_counts.json`, and `backend/app/off_layer.py` puts 2,360 food types into the graph as 3,921 `MADE_WITH` edges marked `certainty: labels`, each with the share of labels in its notes and the category page as `source_url`.
 - **Curated ontology (FoodForge v1).** Hand-built tables in `backend/app/seed_data.py`: ingredients, flavors, textures, techniques, cuisines, roles, compounds, ~720 pairings, substitutions, conflicts and reference dishes.
 - **Ahn et al. 2011, "Flavor network and the principles of food pairing".** Published in *Sci. Rep.* 1:196, doi:10.1038/srep00196. The data, 56k recipes (57,691 in the dataset) and an ingredient–compound table, comes from [Zenodo 11449658](https://zenodo.org/records/11449658) under **CC BY 4.0**.
   - `backend/scripts/import_datasets.py` downloads it and maps 103 FoodForge ingredients to dataset names. Some mappings are approximate (e.g. paneer → cottage cheese), and those are flagged on the node.

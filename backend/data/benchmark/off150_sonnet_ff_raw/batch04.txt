@@ -1,0 +1,90 @@
+Pork salami | milk | CHECK | 50 of 301 labels declare milk, often as lactose or milk protein
+Pork salami | egg | SAFE | Only 1 of 301 labels declares egg; not typical
+Pork salami | fish | SAFE | No labels declare fish; cured pork product
+Pork salami | shellfish | SAFE | Only 1 of 301 labels declare shellfish; not typical
+Pork salami | tree nuts | CHECK | 7 of 301 labels declare tree nuts, such as pistachio varieties
+Pork salami | peanuts | SAFE | No labels declare peanut
+Pork salami | gluten | SAFE | Only 4 of 301 labels declare gluten; usually meat and spices
+Pork salami | soy | SAFE | Only 4 of 301 labels declare soy
+Pork salami | sesame | SAFE | No labels declare sesame
+Scotch whisky | milk | SAFE | No labels declare dairy; distilled grain spirit
+Scotch whisky | egg | SAFE | No labels declare egg
+Scotch whisky | fish | SAFE | No labels declare fish
+Scotch whisky | shellfish | SAFE | No labels declare shellfish
+Scotch whisky | tree nuts | SAFE | No labels declare tree nuts
+Scotch whisky | peanuts | SAFE | No labels declare peanut
+Scotch whisky | gluten | CHECK | Made from barley; 6 of 89 labels declare gluten
+Scotch whisky | soy | SAFE | No labels declare soy
+Scotch whisky | sesame | SAFE | No labels declare sesame
+Dried red kidney bean | milk | SAFE | Plain dried legume; no labels declare dairy
+Dried red kidney bean | egg | SAFE | No labels declare egg
+Dried red kidney bean | fish | SAFE | No labels declare fish
+Dried red kidney bean | shellfish | SAFE | No labels declare shellfish
+Dried red kidney bean | tree nuts | SAFE | No labels declare tree nuts
+Dried red kidney bean | peanuts | SAFE | No labels declare peanut; legume but distinct from peanut
+Dried red kidney bean | gluten | CHECK | 2 of 61 labels declare gluten; cross-contact with grains possible
+Dried red kidney bean | soy | SAFE | Only 1 of 61 labels declares soy
+Dried red kidney bean | sesame | SAFE | No labels declare sesame
+Olive veal | milk | CHECK | 13 of 34 labels declare milk
+Olive veal | egg | CHECK | 10 of 34 labels declare egg, likely breadcrumb coating
+Olive veal | fish | SAFE | No labels declare fish
+Olive veal | shellfish | SAFE | No labels declare shellfish
+Olive veal | tree nuts | SAFE | No labels declare tree nuts
+Olive veal | peanuts | SAFE | No labels declare peanut
+Olive veal | gluten | UNSAFE | 22 of 34 labels declare gluten cereals, likely breaded
+Olive veal | soy | CHECK | 9 of 34 labels declare soy
+Olive veal | sesame | SAFE | No labels declare sesame
+Blackberry | milk | SAFE | Fresh fruit; only 1 of 80 labels declares dairy
+Blackberry | egg | SAFE | No labels declare egg
+Blackberry | fish | SAFE | No labels declare fish
+Blackberry | shellfish | SAFE | No labels declare shellfish
+Blackberry | tree nuts | SAFE | Fruit, not a nut; 1 of 80 labels only
+Blackberry | peanuts | SAFE | No labels declare peanut
+Blackberry | gluten | SAFE | No labels declare gluten
+Blackberry | soy | SAFE | No labels declare soy
+Blackberry | sesame | SAFE | No labels declare sesame
+Pizza pocket | milk | UNSAFE | 38 of 39 labels declare milk; cheese filling
+Pizza pocket | egg | CHECK | 3 of 39 labels declare egg
+Pizza pocket | fish | SAFE | No labels declare fish
+Pizza pocket | shellfish | SAFE | No labels declare shellfish
+Pizza pocket | tree nuts | SAFE | No labels declare tree nuts
+Pizza pocket | peanuts | SAFE | No labels declare peanut
+Pizza pocket | gluten | UNSAFE | 38 of 39 labels declare gluten; wheat dough
+Pizza pocket | soy | CHECK | 3 of 39 labels declare soy
+Pizza pocket | sesame | SAFE | No labels declare sesame
+Semi-skimmed pasteurised milk | milk | UNSAFE | It is milk; dairy allergen
+Semi-skimmed pasteurised milk | egg | SAFE | No labels declare egg
+Semi-skimmed pasteurised milk | fish | SAFE | No labels declare fish
+Semi-skimmed pasteurised milk | shellfish | SAFE | No labels declare shellfish
+Semi-skimmed pasteurised milk | tree nuts | SAFE | No labels declare tree nuts
+Semi-skimmed pasteurised milk | peanuts | SAFE | No labels declare peanut
+Semi-skimmed pasteurised milk | gluten | SAFE | No labels declare gluten
+Semi-skimmed pasteurised milk | soy | SAFE | No labels declare soy
+Semi-skimmed pasteurised milk | sesame | SAFE | No labels declare sesame
+Iridescent shark | milk | CHECK | 4 of 30 labels declare milk
+Iridescent shark | egg | CHECK | 1 of 30 labels declares egg
+Iridescent shark | fish | UNSAFE | It is a fish; 21 of 30 labels declare fish
+Iridescent shark | shellfish | SAFE | No labels declare shellfish
+Iridescent shark | tree nuts | SAFE | No labels declare tree nuts
+Iridescent shark | peanuts | SAFE | No labels declare peanut
+Iridescent shark | gluten | CHECK | 4 of 30 labels declare gluten, possibly batter or sauce
+Iridescent shark | soy | CHECK | 2 of 30 labels declare soy
+Iridescent shark | sesame | SAFE | No labels declare sesame
+Chocolate spread | milk | UNSAFE | 1559 of 2254 labels declare milk
+Chocolate spread | egg | SAFE | Only 23 of 2254 labels declare egg
+Chocolate spread | fish | SAFE | Only 1 of 2254 labels declares fish
+Chocolate spread | shellfish | SAFE | Only 2 of 2254 labels declare shellfish
+Chocolate spread | tree nuts | UNSAFE | 1762 of 2254 labels declare tree nuts; hazelnut
+Chocolate spread | peanuts | CHECK | 81 of 2254 labels declare peanut
+Chocolate spread | gluten | CHECK | 122 of 2254 labels declare gluten
+Chocolate spread | soy | CHECK | 791 of 2254 labels declare soy, usually lecithin
+Chocolate spread | sesame | CHECK | 27 of 2254 labels declare sesame; check the label
+Cracked olive | milk | SAFE | No labels declare dairy
+Cracked olive | egg | SAFE | No labels declare egg
+Cracked olive | fish | SAFE | No labels declare fish
+Cracked olive | shellfish | SAFE | No labels declare shellfish
+Cracked olive | tree nuts | CHECK | 2 of 69 labels declare tree nuts, such as almond stuffing
+Cracked olive | peanuts | SAFE | No labels declare peanut
+Cracked olive | gluten | SAFE | No labels declare gluten
+Cracked olive | soy | SAFE | No labels declare soy
+Cracked olive | sesame | SAFE | No labels declare sesame

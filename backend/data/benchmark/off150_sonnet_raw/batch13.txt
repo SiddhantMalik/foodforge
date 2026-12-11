@@ -1,0 +1,90 @@
+Herbal teas from leave | milk | SAFE | Dried plant leaves; no dairy ingredients expected.
+Herbal teas from leave | egg | SAFE | Dried plant leaves; no egg ingredients expected.
+Herbal teas from leave | fish | SAFE | Plain herbal leaves contain no fish.
+Herbal teas from leave | shellfish | SAFE | Plain herbal leaves contain no shellfish.
+Herbal teas from leave | tree nuts | CHECK | Flavored blends may include nut pieces or nut flavoring.
+Herbal teas from leave | peanuts | SAFE | No peanut ingredients expected in herbal leaves.
+Herbal teas from leave | gluten | CHECK | Some blends contain barley malt or cereal pieces.
+Herbal teas from leave | soy | SAFE | No soy ingredients expected in herbal leaves.
+Herbal teas from leave | sesame | SAFE | No sesame expected in herbal leaves.
+Rosemary honey | milk | SAFE | Honey with herb; no dairy.
+Rosemary honey | egg | SAFE | Honey with herb; no egg.
+Rosemary honey | fish | SAFE | No fish in honey.
+Rosemary honey | shellfish | SAFE | No shellfish in honey.
+Rosemary honey | tree nuts | SAFE | Honey contains no tree nuts.
+Rosemary honey | peanuts | SAFE | Honey contains no peanuts.
+Rosemary honey | gluten | SAFE | Honey is naturally gluten free.
+Rosemary honey | soy | SAFE | Honey contains no soy.
+Rosemary honey | sesame | SAFE | Honey contains no sesame.
+Vegetarian sauce | milk | CHECK | Sauces often contain cream, butter or milk powder.
+Vegetarian sauce | egg | CHECK | Vegetarian sauces may contain egg, such as mayonnaise-style.
+Vegetarian sauce | fish | SAFE | Vegetarian excludes fish, though cross-contact is possible.
+Vegetarian sauce | shellfish | SAFE | Vegetarian excludes shellfish ingredients.
+Vegetarian sauce | tree nuts | CHECK | Some sauces use nut pastes, such as pesto.
+Vegetarian sauce | peanuts | CHECK | Peanut or satay-type bases possible; read label.
+Vegetarian sauce | gluten | CHECK | Thickeners or soy sauce may contain wheat.
+Vegetarian sauce | soy | CHECK | Soy sauce or soy protein is common in vegetarian sauces.
+Vegetarian sauce | sesame | CHECK | Sesame oil or paste is a common sauce ingredient.
+String cheese | milk | UNSAFE | Cheese is made from milk.
+String cheese | egg | SAFE | No egg expected in mozzarella-style cheese.
+String cheese | fish | SAFE | No fish ingredients in cheese.
+String cheese | shellfish | SAFE | No shellfish ingredients in cheese.
+String cheese | tree nuts | SAFE | No tree nuts in cheese.
+String cheese | peanuts | SAFE | No peanuts in cheese.
+String cheese | gluten | SAFE | Cheese is normally gluten free.
+String cheese | soy | SAFE | No soy expected in cheese.
+String cheese | sesame | SAFE | No sesame in cheese.
+Bircher-style mueslis | milk | UNSAFE | Bircher muesli is typically soaked in milk or yogurt.
+Bircher-style mueslis | egg | SAFE | No egg expected in muesli.
+Bircher-style mueslis | fish | SAFE | No fish in muesli.
+Bircher-style mueslis | shellfish | SAFE | No shellfish in muesli.
+Bircher-style mueslis | tree nuts | CHECK | Often includes almonds or hazelnuts; read label.
+Bircher-style mueslis | peanuts | CHECK | Possible cross-contact with peanuts in nut mixes.
+Bircher-style mueslis | gluten | UNSAFE | Made with oats and often wheat or barley flakes.
+Bircher-style mueslis | soy | CHECK | Soy flakes or lecithin may appear in mixes.
+Bircher-style mueslis | sesame | CHECK | Some mueslis include sesame seeds.
+Tonic water | milk | SAFE | Carbonated water, quinine and sweetener; no dairy.
+Tonic water | egg | SAFE | No egg in tonic water.
+Tonic water | fish | SAFE | No fish in tonic water.
+Tonic water | shellfish | SAFE | No shellfish in tonic water.
+Tonic water | tree nuts | SAFE | No tree nuts in tonic water.
+Tonic water | peanuts | SAFE | No peanuts in tonic water.
+Tonic water | gluten | SAFE | Tonic water is gluten free.
+Tonic water | soy | SAFE | No soy in tonic water.
+Tonic water | sesame | SAFE | No sesame in tonic water.
+Cinnamon stick | milk | SAFE | Single dried bark spice; no dairy.
+Cinnamon stick | egg | SAFE | Single dried bark spice; no egg.
+Cinnamon stick | fish | SAFE | Single spice; no fish.
+Cinnamon stick | shellfish | SAFE | Single spice; no shellfish.
+Cinnamon stick | tree nuts | SAFE | Bark spice is not a tree nut.
+Cinnamon stick | peanuts | SAFE | Single spice; no peanuts.
+Cinnamon stick | gluten | SAFE | Single spice; gluten free.
+Cinnamon stick | soy | SAFE | Single spice; no soy.
+Cinnamon stick | sesame | SAFE | Single spice; no sesame.
+Tartufo | milk | UNSAFE | Tartufo is an ice cream dessert made with cream.
+Tartufo | egg | UNSAFE | Ice cream base usually contains egg yolks.
+Tartufo | fish | SAFE | No fish in ice cream dessert.
+Tartufo | shellfish | SAFE | No shellfish in ice cream dessert.
+Tartufo | tree nuts | CHECK | Often contains hazelnuts or almonds in center or coating.
+Tartufo | peanuts | CHECK | Possible peanut traces in chocolate or nut components.
+Tartufo | gluten | CHECK | Cocoa coating or wafer pieces may contain gluten.
+Tartufo | soy | CHECK | Soy lecithin is common in chocolate coatings.
+Tartufo | sesame | SAFE | Sesame not typical in tartufo.
+Cured pork loin | milk | CHECK | Some cured meats use milk proteins or lactose.
+Cured pork loin | egg | SAFE | No egg expected in cured pork.
+Cured pork loin | fish | SAFE | No fish in cured pork.
+Cured pork loin | shellfish | SAFE | No shellfish in cured pork.
+Cured pork loin | tree nuts | SAFE | No tree nuts expected in cured pork.
+Cured pork loin | peanuts | SAFE | No peanuts expected in cured pork.
+Cured pork loin | gluten | CHECK | Seasoning or coating may include wheat-based ingredients.
+Cured pork loin | soy | CHECK | Soy protein is sometimes used in cured meat products.
+Cured pork loin | sesame | SAFE | No sesame expected in cured pork.
+Filled buckwheat crepe | milk | CHECK | Batter or filling often includes milk, butter or cheese.
+Filled buckwheat crepe | egg | UNSAFE | Crepe batter normally contains eggs.
+Filled buckwheat crepe | fish | CHECK | Filling could include fish; filling unspecified.
+Filled buckwheat crepe | shellfish | CHECK | Filling could include shellfish; filling unspecified.
+Filled buckwheat crepe | tree nuts | CHECK | Sweet fillings may include hazelnut spread or nuts.
+Filled buckwheat crepe | peanuts | CHECK | Filling unspecified; possible peanut ingredients or traces.
+Filled buckwheat crepe | gluten | CHECK | Buckwheat is gluten free but crepes often include wheat flour.
+Filled buckwheat crepe | soy | CHECK | Soy lecithin or soy in fillings possible.
+Filled buckwheat crepe | sesame | CHECK | Filling unspecified; sesame possible in savory fillings.

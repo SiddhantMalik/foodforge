@@ -412,7 +412,7 @@ def check(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
     from .grounding import one_phrase
-    return g.check(items, diets, allergens, unrecognised=unrecognised,
+    return g.check(items, diets, allergens, unrecognised=unrecognised, phrase=None if body.ingredients else body.text,
                    ambiguous=bool(parsed) and not body.ingredients and one_phrase(body.text))
 
 

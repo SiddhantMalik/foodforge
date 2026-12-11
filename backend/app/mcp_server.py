@@ -247,6 +247,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                                                           household)
         from .grounding import one_phrase
         res = get_engine().grounding.check(items, diets, allergens, unrecognised=unrecognised,
+                                           phrase=None if ingredients else food,
                                            ambiguous=not ingredients and one_phrase(food))
         for f in res["unsafe"]:
             f["proof"] = [{"path": p["text"], "hidden": p["hidden"], "certainty": p["certainty"]} for p in f["proof"]]

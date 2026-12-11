@@ -1,0 +1,90 @@
+Quinoa dish | milk | CHECK | 17 of 112 labels declare milk; recipes vary
+Quinoa dish | egg | CHECK | 7 of 112 labels declare egg; read label
+Quinoa dish | fish | CHECK | 7 of 112 labels declare fish; read label
+Quinoa dish | shellfish | CHECK | 4 of 112 labels declare shellfish; read label
+Quinoa dish | tree nuts | CHECK | 13 of 112 labels declare tree nuts; read label
+Quinoa dish | peanuts | SAFE | Only 1 of 112 labels declare peanut; confirm on label
+Quinoa dish | gluten | CHECK | 24 of 112 labels declare gluten cereals; read label
+Quinoa dish | soy | CHECK | 20 of 112 labels declare soy; read label
+Quinoa dish | sesame | CHECK | 9 of 112 labels declare sesame; read label
+Crèmes fraîch | milk | UNSAFE | Cream product; milk declared on 417 of 437 labels
+Crèmes fraîch | egg | SAFE | Egg declared on only 2 of 437 labels
+Crèmes fraîch | fish | SAFE | Dairy product; fish on 1 of 437 labels
+Crèmes fraîch | shellfish | SAFE | Dairy product; shellfish on 1 of 437 labels
+Crèmes fraîch | tree nuts | SAFE | No labels declare tree nuts
+Crèmes fraîch | peanuts | SAFE | No labels declare peanut
+Crèmes fraîch | gluten | SAFE | Gluten on only 1 of 437 labels
+Crèmes fraîch | soy | SAFE | No labels declare soy
+Crèmes fraîch | sesame | SAFE | Sesame on only 1 of 437 labels
+Satay sauce | milk | CHECK | Coconut milk is not dairy, but 11 of 33 labels declare milk
+Satay sauce | egg | SAFE | Recipe has no egg; 0 of 33 labels declare it
+Satay sauce | fish | SAFE | Recipe has no fish; 0 of 33 labels declare it
+Satay sauce | shellfish | SAFE | No shellfish in recipe; 0 of 33 labels declare it
+Satay sauce | tree nuts | SAFE | Peanut-based; 0 of 33 labels declare tree nuts
+Satay sauce | peanuts | UNSAFE | Satay sauce is made from peanuts
+Satay sauce | gluten | UNSAFE | Soy sauce usually contains wheat
+Satay sauce | soy | UNSAFE | Typically made with soy sauce
+Satay sauce | sesame | CHECK | 2 of 33 labels declare sesame; read label
+Laminated dough pastry | milk | UNSAFE | Butter-laminated; milk on 846 of 1031 labels
+Laminated dough pastry | egg | UNSAFE | Egg declared on 659 of 1031 labels
+Laminated dough pastry | fish | SAFE | Fish on only 4 of 1031 labels
+Laminated dough pastry | shellfish | SAFE | Shellfish on only 2 of 1031 labels
+Laminated dough pastry | tree nuts | CHECK | 111 of 1031 labels declare tree nuts; fillings common
+Laminated dough pastry | peanuts | CHECK | 34 of 1031 labels declare peanut; read label
+Laminated dough pastry | gluten | UNSAFE | Wheat dough; gluten on 926 of 1031 labels
+Laminated dough pastry | soy | CHECK | 350 of 1031 labels declare soy; read label
+Laminated dough pastry | sesame | CHECK | 60 of 1031 labels declare sesame; read label
+Flavoured wine | milk | SAFE | 0 of 41 labels declare dairy
+Flavoured wine | egg | SAFE | 0 of 41 labels declare egg
+Flavoured wine | fish | CHECK | 1 of 41 labels declare fish; isinglass fining possible
+Flavoured wine | shellfish | SAFE | 0 of 41 labels declare shellfish
+Flavoured wine | tree nuts | SAFE | 0 of 41 labels declare tree nuts
+Flavoured wine | peanuts | SAFE | 0 of 41 labels declare peanut
+Flavoured wine | gluten | CHECK | 1 of 41 labels declare gluten; flavourings vary
+Flavoured wine | soy | SAFE | 0 of 41 labels declare soy
+Flavoured wine | sesame | SAFE | 0 of 41 labels declare sesame
+Rice flour | milk | SAFE | 0 of 166 labels declare dairy
+Rice flour | egg | SAFE | 0 of 166 labels declare egg
+Rice flour | fish | SAFE | Only 1 of 166 labels declare fish
+Rice flour | shellfish | SAFE | 0 of 166 labels declare shellfish
+Rice flour | tree nuts | SAFE | 0 of 166 labels declare tree nuts
+Rice flour | peanuts | SAFE | 0 of 166 labels declare peanut
+Rice flour | gluten | CHECK | Naturally gluten-free, but cross-contact possible; check label
+Rice flour | soy | SAFE | Only 2 of 166 labels declare soy
+Rice flour | sesame | SAFE | Only 1 of 166 labels declare sesame
+Wholemeal bread | milk | CHECK | 143 of 1274 labels declare milk; read label
+Wholemeal bread | egg | CHECK | 55 of 1274 labels declare egg; read label
+Wholemeal bread | fish | SAFE | 0 of 1274 labels declare fish
+Wholemeal bread | shellfish | SAFE | 0 of 1274 labels declare shellfish
+Wholemeal bread | tree nuts | CHECK | 55 of 1274 labels declare tree nuts; read label
+Wholemeal bread | peanuts | SAFE | Only 11 of 1274 labels declare peanut; confirm label
+Wholemeal bread | gluten | UNSAFE | Wheat bread; gluten on 1189 of 1274 labels
+Wholemeal bread | soy | CHECK | 245 of 1274 labels declare soy; read label
+Wholemeal bread | sesame | CHECK | 178 of 1274 labels declare sesame; read label
+Green cracked olive | milk | SAFE | 0 of 60 labels declare dairy
+Green cracked olive | egg | SAFE | 0 of 60 labels declare egg
+Green cracked olive | fish | SAFE | 0 of 60 labels declare fish
+Green cracked olive | shellfish | SAFE | 0 of 60 labels declare shellfish
+Green cracked olive | tree nuts | SAFE | 0 of 60 labels declare tree nuts
+Green cracked olive | peanuts | SAFE | 0 of 60 labels declare peanut
+Green cracked olive | gluten | SAFE | 0 of 60 labels declare gluten
+Green cracked olive | soy | SAFE | 0 of 60 labels declare soy
+Green cracked olive | sesame | SAFE | 0 of 60 labels declare sesame
+Plain butter shortbread | milk | UNSAFE | Butter-based; milk on all 53 labels
+Plain butter shortbread | egg | UNSAFE | Egg declared on 35 of 53 labels
+Plain butter shortbread | fish | SAFE | 0 of 53 labels declare fish
+Plain butter shortbread | shellfish | SAFE | 0 of 53 labels declare shellfish
+Plain butter shortbread | tree nuts | SAFE | Only 1 of 53 labels declare tree nuts
+Plain butter shortbread | peanuts | CHECK | 3 of 53 labels declare peanut; read label
+Plain butter shortbread | gluten | UNSAFE | Wheat flour; gluten on all 53 labels
+Plain butter shortbread | soy | CHECK | 2 of 53 labels declare soy; read label
+Plain butter shortbread | sesame | SAFE | Only 1 of 53 labels declare sesame
+Spring roll | milk | CHECK | 15 of 207 labels declare dairy; read label
+Spring roll | egg | CHECK | 37 of 207 labels declare egg; wrapper or filling
+Spring roll | fish | CHECK | 15 of 207 labels declare fish; read label
+Spring roll | shellfish | CHECK | 20 of 207 labels declare shellfish; prawn fillings common
+Spring roll | tree nuts | CHECK | 6 of 207 labels declare tree nuts; read label
+Spring roll | peanuts | SAFE | Only 3 of 207 labels declare peanut; confirm label
+Spring roll | gluten | UNSAFE | Wheat wrapper; gluten on 188 of 207 labels
+Spring roll | soy | UNSAFE | Soy declared on 132 of 207 labels
+Spring roll | sesame | CHECK | 68 of 207 labels declare sesame; read label

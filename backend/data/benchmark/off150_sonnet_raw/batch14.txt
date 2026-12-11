@@ -1,0 +1,90 @@
+Rice in pot | milk | CHECK | Could be rice pudding or buttered; read the label.
+Rice in pot | egg | CHECK | Ready meals may include egg; verify ingredients.
+Rice in pot | fish | SAFE | Rice normally contains no fish ingredients.
+Rice in pot | shellfish | SAFE | Rice normally contains no shellfish ingredients.
+Rice in pot | tree nuts | CHECK | Cross-contact or nut additions possible in prepared rice.
+Rice in pot | peanuts | CHECK | Cross-contact possible in prepared rice products.
+Rice in pot | gluten | CHECK | Sauces or seasoning may contain wheat; rice itself is gluten-free.
+Rice in pot | soy | CHECK | Seasonings or sauces may contain soy.
+Rice in pot | sesame | CHECK | Asian-style rice may contain sesame oil or seeds.
+Dragée | milk | CHECK | Chocolate or sugar coating may contain milk.
+Dragée | egg | CHECK | Glazing agents or coatings may contain egg.
+Dragée | fish | SAFE | Confectionery normally contains no fish.
+Dragée | shellfish | SAFE | Confectionery normally contains no shellfish.
+Dragée | tree nuts | UNSAFE | Dragées usually have almond or hazelnut centers.
+Dragée | peanuts | CHECK | Peanut centers or cross-contact are possible.
+Dragée | gluten | CHECK | Coatings may contain wheat starch or flour.
+Dragée | soy | CHECK | Chocolate coating often contains soy lecithin.
+Dragée | sesame | SAFE | Sesame is not typical in dragées.
+St. Jacques shell | milk | CHECK | Often served gratinated with cream sauce and cheese.
+St. Jacques shell | egg | CHECK | Sauce or breadcrumb topping may contain egg.
+St. Jacques shell | fish | CHECK | Sauce may include fish stock; cross-contact possible.
+St. Jacques shell | shellfish | UNSAFE | Scallops are mollusc shellfish.
+St. Jacques shell | tree nuts | SAFE | Nuts are not typical ingredients.
+St. Jacques shell | peanuts | SAFE | Peanuts are not typical ingredients.
+St. Jacques shell | gluten | CHECK | Breadcrumbs or roux in sauce often contain wheat.
+St. Jacques shell | soy | CHECK | Sauces or fillers may contain soy.
+St. Jacques shell | sesame | SAFE | Sesame is not typical in this dish.
+Coffee tiramisu | milk | UNSAFE | Made with mascarpone and cream.
+Coffee tiramisu | egg | UNSAFE | Traditional mascarpone cream contains eggs.
+Coffee tiramisu | fish | SAFE | Dessert contains no fish ingredients.
+Coffee tiramisu | shellfish | SAFE | Dessert contains no shellfish ingredients.
+Coffee tiramisu | tree nuts | CHECK | Possible nut liqueur or cross-contact; read label.
+Coffee tiramisu | peanuts | CHECK | Cross-contact possible in dessert production.
+Coffee tiramisu | gluten | UNSAFE | Ladyfinger sponge biscuits contain wheat.
+Coffee tiramisu | soy | CHECK | Emulsifiers in biscuits or cocoa may include soy.
+Coffee tiramisu | sesame | SAFE | Sesame is not typical in tiramisu.
+Plain waffle | milk | CHECK | Batter often contains milk or butter.
+Plain waffle | egg | UNSAFE | Waffle batter typically contains eggs.
+Plain waffle | fish | SAFE | No fish ingredients in waffles.
+Plain waffle | shellfish | SAFE | No shellfish ingredients in waffles.
+Plain waffle | tree nuts | CHECK | Possible cross-contact in bakery production.
+Plain waffle | peanuts | CHECK | Possible cross-contact in bakery production.
+Plain waffle | gluten | UNSAFE | Made with wheat flour.
+Plain waffle | soy | CHECK | Soy flour or lecithin often added.
+Plain waffle | sesame | CHECK | Possible cross-contact in bakery production.
+Tunas in oil | milk | SAFE | Canned tuna in oil contains no milk.
+Tunas in oil | egg | SAFE | Canned tuna in oil contains no egg.
+Tunas in oil | fish | UNSAFE | Tuna is fish.
+Tunas in oil | shellfish | SAFE | No shellfish ingredients expected.
+Tunas in oil | tree nuts | SAFE | No nut ingredients expected.
+Tunas in oil | peanuts | SAFE | Oil is usually sunflower or olive, not peanut.
+Tunas in oil | gluten | SAFE | Plain tuna has no gluten ingredients.
+Tunas in oil | soy | CHECK | Oil may be soybean oil; read label.
+Tunas in oil | sesame | SAFE | Sesame is not typical in canned tuna.
+Gouda Holland | milk | UNSAFE | Gouda is a cow's milk cheese.
+Gouda Holland | egg | SAFE | Cheese normally contains no egg.
+Gouda Holland | fish | SAFE | Cheese contains no fish.
+Gouda Holland | shellfish | SAFE | Cheese contains no shellfish.
+Gouda Holland | tree nuts | SAFE | Plain Gouda contains no nuts.
+Gouda Holland | peanuts | SAFE | Plain Gouda contains no peanuts.
+Gouda Holland | gluten | SAFE | Plain cheese has no gluten ingredients.
+Gouda Holland | soy | SAFE | Plain Gouda contains no soy.
+Gouda Holland | sesame | SAFE | Plain Gouda contains no sesame.
+Raw Puff pastry | milk | CHECK | Butter-based pastry contains milk; margarine versions may not.
+Raw Puff pastry | egg | CHECK | Some contain egg; often brushed with egg when baked.
+Raw Puff pastry | fish | SAFE | No fish ingredients in pastry.
+Raw Puff pastry | shellfish | SAFE | No shellfish ingredients in pastry.
+Raw Puff pastry | tree nuts | CHECK | Possible cross-contact in bakery production.
+Raw Puff pastry | peanuts | CHECK | Possible cross-contact in bakery production.
+Raw Puff pastry | gluten | UNSAFE | Made with wheat flour.
+Raw Puff pastry | soy | CHECK | Margarine or flour improvers may contain soy.
+Raw Puff pastry | sesame | CHECK | Possible cross-contact in bakery production.
+Sweet potato fry | milk | SAFE | Plain fries contain no milk.
+Sweet potato fry | egg | CHECK | Batter coating may contain egg.
+Sweet potato fry | fish | SAFE | No fish ingredients expected.
+Sweet potato fry | shellfish | SAFE | No shellfish ingredients expected.
+Sweet potato fry | tree nuts | SAFE | No nut ingredients expected.
+Sweet potato fry | peanuts | CHECK | Frying oil could be peanut oil; read label.
+Sweet potato fry | gluten | CHECK | Coating batter may contain wheat flour.
+Sweet potato fry | soy | CHECK | Frying oil may be soybean oil.
+Sweet potato fry | sesame | SAFE | Sesame is not typical in these fries.
+Extruded flake | milk | CHECK | Flavored cereals may contain milk powder.
+Extruded flake | egg | SAFE | Extruded cereal rarely contains egg.
+Extruded flake | fish | SAFE | No fish ingredients expected.
+Extruded flake | shellfish | SAFE | No shellfish ingredients expected.
+Extruded flake | tree nuts | CHECK | Cross-contact common in cereal factories.
+Extruded flake | peanuts | CHECK | Cross-contact common in cereal factories.
+Extruded flake | gluten | CHECK | Wheat, barley malt, or oats often used; read label.
+Extruded flake | soy | CHECK | Soy lecithin or soy protein sometimes added.
+Extruded flake | sesame | SAFE | Sesame is not typical in plain flakes.

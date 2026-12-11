@@ -58,7 +58,7 @@
    "foodforge": {
     "verdict": "unsafe",
     "proof": [
-     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
     ],
     "score": "right"
    }

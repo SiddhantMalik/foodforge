@@ -1,0 +1,90 @@
+Hard candy | milk | CHECK | Caramel or cream-based types contain dairy; plain hard candy usually does not.
+Hard candy | egg | SAFE | Only 3 of 316 labels declare egg; sugar candy normally egg-free.
+Hard candy | fish | SAFE | No labels declare fish; not an ingredient in candy.
+Hard candy | shellfish | SAFE | No labels declare shellfish; not an ingredient in candy.
+Hard candy | tree nuts | SAFE | Only 4 of 316 labels declare tree nuts; rare in plain candy.
+Hard candy | peanuts | SAFE | Only 2 of 316 labels declare peanut.
+Hard candy | gluten | CHECK | 8 of 316 labels declare gluten; glucose syrup or fillings can matter.
+Hard candy | soy | CHECK | 45 of 316 labels declare soy, often lecithin.
+Hard candy | sesame | SAFE | Only 2 of 316 labels declare sesame.
+Rolled oat | milk | CHECK | Plain oats are dairy-free, but 55 of 565 oat labels declare milk.
+Rolled oat | egg | SAFE | Plain rolled oats contain no egg.
+Rolled oat | fish | SAFE | Plain rolled oats contain no fish.
+Rolled oat | shellfish | SAFE | Plain rolled oats contain no shellfish.
+Rolled oat | tree nuts | CHECK | 64 of 565 oat labels declare tree nuts; cross-contact common.
+Rolled oat | peanuts | CHECK | 27 of 565 oat labels declare peanut; cross-contact possible.
+Rolled oat | gluten | UNSAFE | Oats are typically contaminated with wheat, barley, rye; avenin also an issue.
+Rolled oat | soy | CHECK | 48 of 565 oat labels declare soy; cross-contact possible.
+Rolled oat | sesame | SAFE | Plain rolled oats contain no sesame.
+Mixed bell pepper | milk | CHECK | 2 of 58 labels declare dairy; sauced or seasoned mixes possible.
+Mixed bell pepper | egg | SAFE | No labels declare egg; vegetable.
+Mixed bell pepper | fish | CHECK | 2 of 58 labels declare fish; prepared mixes may differ.
+Mixed bell pepper | shellfish | SAFE | No labels declare shellfish; vegetable.
+Mixed bell pepper | tree nuts | SAFE | No labels declare tree nuts; vegetable.
+Mixed bell pepper | peanuts | SAFE | No labels declare peanut; vegetable.
+Mixed bell pepper | gluten | SAFE | Vegetable; only 1 of 58 labels declares gluten.
+Mixed bell pepper | soy | SAFE | Vegetable; only 1 of 58 labels declares soy.
+Mixed bell pepper | sesame | SAFE | Vegetable; only 1 of 58 labels declares sesame.
+Camomile tea | milk | SAFE | Herbal infusion; no labels declare dairy.
+Camomile tea | egg | SAFE | Herbal infusion; no labels declare egg.
+Camomile tea | fish | SAFE | Herbal infusion; no labels declare fish.
+Camomile tea | shellfish | SAFE | Herbal infusion; no labels declare shellfish.
+Camomile tea | tree nuts | SAFE | Herbal infusion; no labels declare tree nuts.
+Camomile tea | peanuts | SAFE | Herbal infusion; no labels declare peanut.
+Camomile tea | gluten | SAFE | Herbal infusion; no labels declare gluten.
+Camomile tea | soy | SAFE | Herbal infusion; no labels declare soy.
+Camomile tea | sesame | SAFE | Herbal infusion; no labels declare sesame.
+Apricot | milk | CHECK | Fresh fruit is dairy-free, but 5 of 190 labels declare dairy.
+Apricot | egg | SAFE | Fruit; no labels declare egg.
+Apricot | fish | SAFE | Fruit; no labels declare fish.
+Apricot | shellfish | SAFE | Fruit; no labels declare shellfish.
+Apricot | tree nuts | CHECK | 5 of 190 labels declare tree nuts; kernels or mixes possible.
+Apricot | peanuts | SAFE | Fruit; only 1 of 190 labels declares peanut.
+Apricot | gluten | CHECK | 7 of 190 labels declare gluten; processed forms may differ.
+Apricot | soy | CHECK | 4 of 190 labels declare soy; processed forms may differ.
+Apricot | sesame | CHECK | 4 of 190 labels declare sesame; processed forms may differ.
+Fish quenelle | milk | UNSAFE | Made with milk on 69 of 95 labels.
+Fish quenelle | egg | UNSAFE | Made with egg on 89 of 95 labels.
+Fish quenelle | fish | UNSAFE | Fish is the main ingredient.
+Fish quenelle | shellfish | CHECK | 25 of 95 labels declare crustaceans or molluscs.
+Fish quenelle | tree nuts | SAFE | No labels declare tree nuts.
+Fish quenelle | peanuts | SAFE | No labels declare peanut.
+Fish quenelle | gluten | UNSAFE | Wheat flour or breadcrumbs declared on 90 of 95 labels.
+Fish quenelle | soy | SAFE | No labels declare soy.
+Fish quenelle | sesame | SAFE | No labels declare sesame.
+Flavoured bifidus yogurt | milk | UNSAFE | Yogurt is made from milk.
+Flavoured bifidus yogurt | egg | SAFE | No labels declare egg.
+Flavoured bifidus yogurt | fish | SAFE | No labels declare fish.
+Flavoured bifidus yogurt | shellfish | SAFE | No labels declare shellfish.
+Flavoured bifidus yogurt | tree nuts | SAFE | Only 1 of 120 labels declares tree nuts.
+Flavoured bifidus yogurt | peanuts | SAFE | No labels declare peanut.
+Flavoured bifidus yogurt | gluten | SAFE | Only 2 of 120 labels declare gluten.
+Flavoured bifidus yogurt | soy | SAFE | No labels declare soy.
+Flavoured bifidus yogurt | sesame | SAFE | No labels declare sesame.
+Vegetable samosa | milk | UNSAFE | Typically made with ghee or butter.
+Vegetable samosa | egg | CHECK | 8 of 59 labels declare egg.
+Vegetable samosa | fish | CHECK | 2 of 59 labels declare fish.
+Vegetable samosa | shellfish | CHECK | 4 of 59 labels declare shellfish.
+Vegetable samosa | tree nuts | UNSAFE | Cashew commonly used in the filling.
+Vegetable samosa | peanuts | SAFE | No labels declare peanut; check frying oil.
+Vegetable samosa | gluten | UNSAFE | Wheat pastry; declared on 51 of 59 labels.
+Vegetable samosa | soy | CHECK | 18 of 59 labels declare soy.
+Vegetable samosa | sesame | CHECK | 5 of 59 labels declare sesame.
+Instant herbal tea | milk | SAFE | No labels declare dairy.
+Instant herbal tea | egg | SAFE | No labels declare egg.
+Instant herbal tea | fish | SAFE | No labels declare fish.
+Instant herbal tea | shellfish | SAFE | No labels declare shellfish.
+Instant herbal tea | tree nuts | SAFE | No labels declare tree nuts.
+Instant herbal tea | peanuts | SAFE | No labels declare peanut.
+Instant herbal tea | gluten | SAFE | No labels declare gluten.
+Instant herbal tea | soy | SAFE | No labels declare soy.
+Instant herbal tea | sesame | SAFE | No labels declare sesame.
+Mung bean | milk | SAFE | Legume; only 1 of 74 labels declares dairy.
+Mung bean | egg | SAFE | Legume; only 1 of 74 labels declares egg.
+Mung bean | fish | SAFE | Legume; only 1 of 74 labels declares fish.
+Mung bean | shellfish | SAFE | Legume; only 1 of 74 labels declares shellfish.
+Mung bean | tree nuts | CHECK | 2 of 74 labels declare tree nuts; cross-contact possible.
+Mung bean | peanuts | CHECK | 2 of 74 labels declare peanut; legume cross-reactivity possible.
+Mung bean | gluten | SAFE | Naturally gluten-free; only 1 of 74 labels declares it.
+Mung bean | soy | CHECK | 3 of 74 labels declare soy; related legume.
+Mung bean | sesame | SAFE | Only 1 of 74 labels declares sesame.

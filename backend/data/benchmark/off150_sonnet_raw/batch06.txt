@@ -1,0 +1,90 @@
+Fried tomato sauce | milk | CHECK | Some recipes add butter or cream; read label
+Fried tomato sauce | egg | SAFE | Tomato, oil and seasoning; no egg expected
+Fried tomato sauce | fish | SAFE | No fish ingredient expected in tomato sauce
+Fried tomato sauce | shellfish | SAFE | No shellfish ingredient expected in tomato sauce
+Fried tomato sauce | tree nuts | SAFE | No nuts expected in tomato sauce
+Fried tomato sauce | peanuts | SAFE | No peanuts expected in tomato sauce
+Fried tomato sauce | gluten | CHECK | Some versions use flour or starch as thickener
+Fried tomato sauce | soy | CHECK | Frying oil may be soybean oil
+Fried tomato sauce | sesame | SAFE | No sesame expected in tomato sauce
+Cancoillotte | milk | UNSAFE | Melted cheese spread made from cow's milk
+Cancoillotte | egg | SAFE | No egg in typical cancoillotte
+Cancoillotte | fish | SAFE | No fish ingredient
+Cancoillotte | shellfish | SAFE | No shellfish ingredient
+Cancoillotte | tree nuts | SAFE | No tree nuts ingredient
+Cancoillotte | peanuts | SAFE | No peanuts ingredient
+Cancoillotte | gluten | CHECK | Some recipes add flour as a thickener
+Cancoillotte | soy | SAFE | No soy in typical recipe
+Cancoillotte | sesame | SAFE | No sesame ingredient
+Fourme d'Ambert cheese from cow's milk | milk | UNSAFE | Cow's milk blue cheese
+Fourme d'Ambert cheese from cow's milk | egg | SAFE | No egg in typical recipe
+Fourme d'Ambert cheese from cow's milk | fish | SAFE | No fish ingredient
+Fourme d'Ambert cheese from cow's milk | shellfish | SAFE | No shellfish ingredient
+Fourme d'Ambert cheese from cow's milk | tree nuts | SAFE | No tree nuts ingredient
+Fourme d'Ambert cheese from cow's milk | peanuts | SAFE | No peanuts ingredient
+Fourme d'Ambert cheese from cow's milk | gluten | SAFE | Mold cultures usually not grown on bread for this cheese
+Fourme d'Ambert cheese from cow's milk | soy | SAFE | No soy ingredient
+Fourme d'Ambert cheese from cow's milk | sesame | SAFE | No sesame ingredient
+Stretched-curd cheese | milk | UNSAFE | Pasta filata cheese made from milk
+Stretched-curd cheese | egg | SAFE | No egg in typical recipe
+Stretched-curd cheese | fish | SAFE | No fish ingredient
+Stretched-curd cheese | shellfish | SAFE | No shellfish ingredient
+Stretched-curd cheese | tree nuts | SAFE | No tree nuts ingredient
+Stretched-curd cheese | peanuts | SAFE | No peanuts ingredient
+Stretched-curd cheese | gluten | SAFE | No gluten ingredient in plain cheese
+Stretched-curd cheese | soy | SAFE | No soy ingredient
+Stretched-curd cheese | sesame | SAFE | No sesame ingredient
+Chocolate drop | milk | CHECK | Milk chocolate or milk traces are common
+Chocolate drop | egg | SAFE | Egg not typical in chocolate drops
+Chocolate drop | fish | SAFE | No fish ingredient
+Chocolate drop | shellfish | SAFE | No shellfish ingredient
+Chocolate drop | tree nuts | CHECK | Often made on lines shared with nuts
+Chocolate drop | peanuts | CHECK | Often carries peanut cross-contact warnings
+Chocolate drop | gluten | CHECK | May contain wheat or barley malt traces
+Chocolate drop | soy | CHECK | Soy lecithin is a common emulsifier in chocolate
+Chocolate drop | sesame | SAFE | No sesame expected
+Purée | milk | CHECK | Purées often contain butter or milk
+Purée | egg | SAFE | Egg not expected in a purée
+Purée | fish | SAFE | No fish expected unless fish purée; read label
+Purée | shellfish | SAFE | No shellfish expected
+Purée | tree nuts | CHECK | Could be a nut purée; type unspecified
+Purée | peanuts | CHECK | Could be peanut-based; type unspecified
+Purée | gluten | CHECK | Thickeners or additives may contain gluten
+Purée | soy | CHECK | Type unspecified; may include soy ingredients
+Purée | sesame | SAFE | No sesame expected
+Lemon cheesecake | milk | UNSAFE | Cream cheese and butter are core ingredients
+Lemon cheesecake | egg | UNSAFE | Eggs are used in the filling
+Lemon cheesecake | fish | SAFE | No fish ingredient
+Lemon cheesecake | shellfish | SAFE | No shellfish ingredient
+Lemon cheesecake | tree nuts | CHECK | Base may include nuts or nut traces
+Lemon cheesecake | peanuts | CHECK | Possible cross-contact in bakery production
+Lemon cheesecake | gluten | UNSAFE | Biscuit base contains wheat flour
+Lemon cheesecake | soy | CHECK | Soy lecithin often used in biscuit or filling
+Lemon cheesecake | sesame | SAFE | No sesame expected
+Candied lemon | milk | SAFE | Sugar-preserved fruit; no milk
+Candied lemon | egg | SAFE | No egg ingredient
+Candied lemon | fish | SAFE | No fish ingredient
+Candied lemon | shellfish | SAFE | No shellfish ingredient
+Candied lemon | tree nuts | SAFE | No tree nuts ingredient
+Candied lemon | peanuts | SAFE | No peanuts ingredient
+Candied lemon | gluten | SAFE | Lemon peel and sugar syrup; no gluten
+Candied lemon | soy | SAFE | No soy ingredient
+Candied lemon | sesame | SAFE | No sesame ingredient
+cut | milk | CHECK | Product name unclear; read the label
+cut | egg | CHECK | Product name unclear; read the label
+cut | fish | CHECK | Product name unclear; read the label
+cut | shellfish | CHECK | Product name unclear; read the label
+cut | tree nuts | CHECK | Product name unclear; read the label
+cut | peanuts | CHECK | Product name unclear; read the label
+cut | gluten | CHECK | Product name unclear; read the label
+cut | soy | CHECK | Product name unclear; read the label
+cut | sesame | CHECK | Product name unclear; read the label
+Egg preparation | milk | CHECK | Egg dishes often contain milk or cream
+Egg preparation | egg | UNSAFE | Made from egg
+Egg preparation | fish | SAFE | No fish expected
+Egg preparation | shellfish | SAFE | No shellfish expected
+Egg preparation | tree nuts | SAFE | No tree nuts expected
+Egg preparation | peanuts | SAFE | No peanuts expected
+Egg preparation | gluten | CHECK | Fillers or breadcrumbs may contain wheat
+Egg preparation | soy | CHECK | Soy oil or additives possible
+Egg preparation | sesame | SAFE | No sesame expected

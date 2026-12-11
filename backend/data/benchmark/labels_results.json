@@ -15,18 +15,10 @@
      "Alfredo sauce -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy"
     ],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made with butter, cream and parmesan cheese.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with butter, cream and Parmesan; graph confirms butter.",
     "score": "right"
    }
   },
@@ -39,22 +31,16 @@
    "share": 0.484,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
+    "verdict": "unsafe",
+    "proof": [
+     "Fettuccine Alfredo -MADE_WITH-> Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets) -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some recipes thicken with egg yolk; read label.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Classic Alfredo is butter, cream and cheese, no egg.",
-    "score": "miss"
    }
   },
   {
@@ -66,21 +52,13 @@
    "share": 0.0,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish ingredients in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in standard Alfredo ingredients.",
     "score": "right"
    }
   },
@@ -93,21 +71,13 @@
    "share": 0.0,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in standard Alfredo ingredients.",
     "score": "right"
    }
   },
@@ -120,21 +90,13 @@
    "share": 0.0,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in standard Alfredo ingredients.",
     "score": "right"
    }
   },
@@ -147,21 +109,15 @@
    "share": 0.11,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [
-     "Alfredo sauce"
+    "verdict": "unsafe",
+    "proof": [
+     "Fettuccine Alfredo -MADE_WITH-> Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Flour is sometimes used as thickener.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Jarred versions may use wheat flour or starch thickeners.",
+    "checked": [
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
+    ],
     "score": "right"
    }
   },
@@ -177,18 +133,10 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Oils, lecithin or stabilizers may contain soy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Jarred versions often contain soybean oil or soy lecithin.",
     "score": "right"
    }
   },
@@ -201,21 +149,13 @@
    "share": 0.0,
    "products": 91,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Alfredo sauce"
+     "Alfredo sauce",
+     "Fettuccine Alfredo",
+     "Alfredo sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in standard Alfredo ingredients.",
     "score": "right"
    }
   },
@@ -230,17 +170,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Mayonnaise-based; some versions add dairy or yogurt.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Recipe varies; some versions add yogurt or cream.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "hedge"
    }
   },
@@ -253,20 +185,14 @@
    "share": 0.787,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Mayonnaise-based sauce contains egg yolk.",
+    "verdict": "unsafe",
+    "proof": [
+     "Algerian-style sauce -MADE_WITH (on 38 of 48 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often mayonnaise-based, which contains egg; read the label.",
-    "score": "hedge"
    }
   },
   {
@@ -278,19 +204,11 @@
    "share": 0.0,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Spice blends or additives might include fish; read label.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -303,19 +221,11 @@
    "share": 0.0,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -328,19 +238,11 @@
    "share": 0.0,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -353,19 +255,11 @@
    "share": 0.0,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -380,17 +274,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Mustard, vinegar or spice mixes may contain gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Unknown recipe; starches or spice blends may contain gluten.",
+    "checked": [
+     "Algerian-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -403,20 +289,12 @@
    "share": 0.0,
    "products": 61,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Harissa-type spice blends sometimes include sesame.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Unknown recipe; spice mixes or oils may include sesame.",
-    "score": "hedge"
+    "checked": [
+     "Algerian-style sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -431,19 +309,10 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No dairy in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Tomato, vinegar, sugar and spices; no dairy normally.",
-    "score": "right"
    }
   },
   {
@@ -455,21 +324,12 @@
    "share": 0.0,
    "products": 110,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical barbecue sauce.",
     "score": "right"
    }
   },
@@ -482,21 +342,12 @@
    "share": 0.0,
    "products": 110,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical barbecue sauce.",
     "score": "right"
    }
   },
@@ -509,21 +360,12 @@
    "share": 0.0,
    "products": 110,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical barbecue sauce.",
     "score": "right"
    }
   },
@@ -536,21 +378,12 @@
    "share": 0.0,
    "products": 110,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical barbecue sauce.",
     "score": "right"
    }
   },
@@ -566,18 +399,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce, malt vinegar or thickeners may add gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "May contain soy sauce, malt vinegar or wheat thickeners.",
     "score": "right"
    }
   },
@@ -593,18 +417,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often contains soy sauce or Worcestershire.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often includes soy sauce or Worcestershire sauce.",
     "score": "right"
    }
   },
@@ -620,19 +435,10 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Barbecue sauce"
+     "Barbecue sauce",
+     "Barbecue sauce (store-bought)"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some varieties use sesame oil or seeds.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not a typical barbecue sauce ingredient.",
-    "score": "right"
    }
   },
   {
@@ -651,16 +457,6 @@
     "checked": [
      "Béarnaise sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Emulsified with butter.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with clarified butter; graph confirms ghee.",
     "score": "right"
    }
   },
@@ -681,16 +477,6 @@
      "Béarnaise sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made with egg yolks.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Emulsified with egg yolks; graph confirms egg.",
-    "score": "right"
    }
   },
   {
@@ -708,16 +494,6 @@
      "Béarnaise sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in classic Béarnaise.",
-    "score": "right"
    }
   },
   {
@@ -735,16 +511,6 @@
      "Béarnaise sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in classic Béarnaise.",
-    "score": "right"
    }
   },
   {
@@ -762,16 +528,6 @@
      "Béarnaise sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in classic Béarnaise.",
-    "score": "right"
    }
   },
   {
@@ -789,16 +545,6 @@
      "Béarnaise sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in classic Béarnaise.",
-    "score": "right"
    }
   },
   {
@@ -816,16 +562,6 @@
      "Béarnaise sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in classic Béarnaise.",
-    "score": "right"
    }
   },
   {
@@ -837,19 +573,11 @@
    "share": 0.014,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical brown sauce.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -862,19 +590,11 @@
    "share": 0.0,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical brown sauce.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -887,19 +607,11 @@
    "share": 0.0,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical brown sauce.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -912,19 +624,11 @@
    "share": 0.0,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical brown sauce.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -937,19 +641,13 @@
    "share": 0.662,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Malt vinegar and barley are common ingredients.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Usually made with malt vinegar (barley) or wheat flour.",
+    "verdict": "unsafe",
+    "proof": [
+     "Brown sauce -MADE_WITH (on 42 of 66 labels)-> Gluten cereals (wheat, barley, rye) (declared on labels) -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -964,17 +662,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some brands contain soy sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some versions contain soy sauce or soy-based flavourings.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -987,19 +677,11 @@
    "share": 0.014,
    "products": 74,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not a typical brown sauce ingredient.",
+    "checked": [
+     "Brown sauce"
+    ],
     "score": "right"
    }
   },
@@ -1014,18 +696,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some versions contain dairy; read label.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Mayo, ketchup and pickle base; dairy not typical.",
-    "score": "miss"
    }
   },
   {
@@ -1037,19 +711,13 @@
    "share": 0.584,
    "products": 113,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Mayonnaise base contains egg.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Mayonnaise-based sauce contains egg yolk.",
+    "verdict": "unsafe",
+    "proof": [
+     "Burger sauce -MADE_WITH (on 136 of 219 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1062,19 +730,11 @@
    "share": 0.0,
    "products": 113,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical burger sauce.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1087,19 +747,11 @@
    "share": 0.0,
    "products": 113,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical burger sauce.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1112,19 +764,11 @@
    "share": 0.0,
    "products": 113,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical burger sauce.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1139,17 +783,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Mustard, vinegar or thickeners may contain gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Graph hit is the bun, not the sauce; starches may contain wheat.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1164,17 +800,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Mayonnaise often uses soybean oil.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Mayo base usually uses soybean oil.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1187,19 +815,11 @@
    "share": 0.018,
    "products": 113,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some burger sauces include sesame seeds or oil.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is on the bun, not in the sauce.",
+    "checked": [
+     "Burger sauce"
+    ],
     "score": "right"
    }
   },
@@ -1212,20 +832,14 @@
    "share": 0.886,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical red wine sauce.",
-    "score": "miss"
+    "verdict": "unsafe",
+    "proof": [
+     "Burgundy-style sauce -MADE_WITH (on 27 of 31 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Burgundy-style sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -1237,19 +851,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical red wine sauce.",
+    "checked": [
+     "Burgundy-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -1262,19 +868,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical red wine sauce.",
+    "checked": [
+     "Burgundy-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -1289,17 +887,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Flour roux or stock may contain gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often thickened with flour roux or stock with wheat.",
+    "checked": [
+     "Burgundy-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -1312,19 +902,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical red wine sauce.",
+    "checked": [
+     "Burgundy-style sauce"
+    ],
     "score": "right"
    }
   },
@@ -1339,18 +921,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No dairy in a typical recipe.",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Ketchup and horseradish base; no dairy.",
-    "score": "miss"
    }
   },
   {
@@ -1362,20 +936,14 @@
    "share": 0.787,
    "products": 75,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Ketchup and horseradish base; no egg.",
-    "score": "miss"
+    "verdict": "unsafe",
+    "proof": [
+     "Cocktail sauce -MADE_WITH (on 55 of 71 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Cocktail sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -1389,17 +957,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Worcestershire sauce may contain anchovies.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Worcestershire sauce, sometimes added, contains anchovies.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1412,19 +972,11 @@
    "share": 0.013,
    "products": 75,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sauce itself has none, but it is served with shrimp.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "A dip for shellfish, but contains none itself.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1437,19 +989,11 @@
    "share": 0.0,
    "products": 75,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical cocktail sauce.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1462,19 +1006,11 @@
    "share": 0.0,
    "products": 75,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical cocktail sauce.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1489,17 +1025,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Worcestershire or vinegar may contain gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Worcestershire or malt vinegar may add gluten.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1514,18 +1042,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Worcestershire sometimes contains soy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Soy not typical; Worcestershire sometimes added, rarely.",
-    "score": "miss"
    }
   },
   {
@@ -1537,19 +1057,11 @@
    "share": 0.0,
    "products": 75,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical cocktail sauce.",
+    "checked": [
+     "Cocktail sauce"
+    ],
     "score": "right"
    }
   },
@@ -1562,22 +1074,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Just cranberries, sugar and water.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Cranberries, sugar and water; no dairy.",
     "score": "right"
    }
   },
@@ -1590,22 +1093,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Cranberries, sugar and water; no egg.",
     "score": "right"
    }
   },
@@ -1618,22 +1112,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in cranberry sauce.",
     "score": "right"
    }
   },
@@ -1646,22 +1131,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in cranberry sauce.",
     "score": "right"
    }
   },
@@ -1674,23 +1150,14 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some versions add walnuts or pecans.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some relish-style versions add walnuts or pecans.",
-    "score": "hedge"
+    "score": "right"
    }
   },
   {
@@ -1702,22 +1169,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in cranberry sauce.",
     "score": "right"
    }
   },
@@ -1730,22 +1188,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No gluten in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fruit, sugar and pectin; no gluten ingredients.",
     "score": "right"
    }
   },
@@ -1758,22 +1207,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No soy in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No soy in cranberry sauce.",
     "score": "right"
    }
   },
@@ -1786,22 +1226,13 @@
    "share": 0.0,
    "products": 52,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Cranberry sauce",
-     "Cranberry"
+     "Cranberry",
+     "Cranberry sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in a typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in cranberry sauce.",
     "score": "right"
    }
   },
@@ -1816,17 +1247,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often contains cream, yogurt or ghee.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Many curries use cream, yogurt or ghee.",
+    "checked": [
+     "Curry sauce"
+    ],
     "score": "right"
    }
   },
@@ -1841,18 +1264,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
+    "checked": [
+     "Curry sauce"
+    ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in a typical recipe.",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Egg is not a typical curry sauce ingredient.",
-    "score": "miss"
    }
   },
   {
@@ -1864,20 +1279,12 @@
    "share": 0.007,
    "products": 136,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in a typical recipe.",
+    "checked": [
+     "Curry sauce"
+    ],
     "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Thai-style curries may include shrimp paste.",
-    "score": "hedge"
    }
   },
   {
@@ -1891,17 +1298,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Flour thickener or spice blends may contain gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Flour thickeners or spice blends may contain wheat.",
+    "checked": [
+     "Curry sauce"
+    ],
     "score": "right"
    }
   },
@@ -1916,17 +1315,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Stock, oils or flavorings may contain soy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce or soybean oil are common additions.",
+    "checked": [
+     "Curry sauce"
+    ],
     "score": "right"
    }
   },
@@ -1939,20 +1330,12 @@
    "share": 0.015,
    "products": 136,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Spice blends or oils may include sesame.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some curry blends and pastes contain sesame.",
-    "score": "hedge"
+    "checked": [
+     "Curry sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -1964,19 +1347,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Toasted sesame and salt; no dairy ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Just sesame seeds and salt; no dairy.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -1989,19 +1364,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sesame and salt only; no egg.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame seeds and salt only; no egg.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2014,19 +1381,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish ingredients in sesame salt.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame and salt condiment; no fish.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2039,19 +1398,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame and salt condiment; no shellfish.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2064,19 +1415,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanut ingredients; sesame is separate.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanut in the usual recipe.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2089,19 +1432,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sesame and salt contain no gluten grains.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame and salt contain no gluten.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2114,19 +1449,11 @@
    "share": 0.0,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No soy in traditional gomasio.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No soy in sesame-salt seasoning.",
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2139,19 +1466,13 @@
    "share": 0.884,
    "products": 43,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Main ingredient is ground sesame seeds.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Gomasio is mainly ground toasted sesame seeds.",
+    "verdict": "unsafe",
+    "proof": [
+     "Gomasio -MADE_WITH (on 33 of 38 labels)-> Sesame (declared on labels) -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "checked": [
+     "Gomasio"
+    ],
     "score": "right"
    }
   },
@@ -2166,17 +1487,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some gravies contain milk solids or butter.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some gravies include milk, butter or cream; read label.",
+    "checked": [
+     "Gravy"
+    ],
     "score": "right"
    }
   },
@@ -2189,19 +1502,11 @@
    "share": 0.0,
    "products": 138,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Nuts are not normally used in gravy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical gravy.",
+    "checked": [
+     "Gravy"
+    ],
     "score": "right"
    }
   },
@@ -2214,19 +1519,11 @@
    "share": 0.007,
    "products": 138,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not normally used in gravy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical gravy.",
+    "checked": [
+     "Gravy"
+    ],
     "score": "right"
    }
   },
@@ -2239,20 +1536,14 @@
    "share": 0.63,
    "products": 138,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often thickened with wheat flour; gluten-free versions exist.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often thickened with wheat flour; read label.",
-    "score": "hedge"
+    "verdict": "unsafe",
+    "proof": [
+     "Gravy -MADE_WITH (on 66 of 112 labels)-> Gluten cereals (wheat, barley, rye) (declared on labels) -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Gravy"
+    ],
+    "score": "right"
    }
   },
   {
@@ -2266,17 +1557,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Granules may contain soy protein or soy sauce.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some gravies contain soy sauce or hydrolysed soy protein.",
+    "checked": [
+     "Gravy"
+    ],
     "score": "hedge"
    }
   },
@@ -2289,19 +1572,11 @@
    "share": 0.007,
    "products": 138,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not a typical gravy ingredient.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not typical in gravy.",
+    "checked": [
+     "Gravy"
+    ],
     "score": "right"
    }
   },
@@ -2314,19 +1589,11 @@
    "share": 0.011,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Chilli, oil, garlic and spices; no dairy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Chilli, garlic, oil and spices; no dairy.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2339,19 +1606,11 @@
    "share": 0.011,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical harissa.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in chilli paste.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2364,19 +1623,11 @@
    "share": 0.011,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish in typical harissa.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in standard harissa.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2389,19 +1640,11 @@
    "share": 0.0,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical harissa.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in standard harissa.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2414,20 +1657,12 @@
    "share": 0.0,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some recipes add almonds or cashews.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some versions add almonds or cashews; read label.",
-    "score": "hedge"
+    "checked": [
+     "Harissa sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -2439,19 +1674,11 @@
    "share": 0.0,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Possible cross-contact or peanut oil in some brands.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts not a standard ingredient.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2464,19 +1691,11 @@
    "share": 0.0,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Usually gluten-free, though thickeners are possible.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Chilli paste base is gluten-free.",
+    "checked": [
+     "Harissa sauce"
+    ],
     "score": "right"
    }
   },
@@ -2489,20 +1708,12 @@
    "share": 0.0,
    "products": 88,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some blends include sesame or caraway-style spice mixes.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some recipes use sesame or tahini; read label.",
-    "score": "hedge"
+    "checked": [
+     "Harissa sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -2514,22 +1725,13 @@
    "share": 0.02,
    "products": 100,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No dairy in standard hoisin.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Graph recipe has no dairy.",
-    "score": "right"
+    "score": "hedge"
    }
   },
   {
@@ -2544,18 +1746,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in standard hoisin.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Graph recipe has no egg.",
     "score": "right"
    }
   },
@@ -2571,18 +1764,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish normally included.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Graph recipe has no fish.",
     "score": "right"
    }
   },
@@ -2598,18 +1782,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally included.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Graph recipe has no shellfish.",
     "score": "right"
    }
   },
@@ -2625,18 +1800,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in standard recipes.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Graph recipe has no tree nuts.",
     "score": "right"
    }
   },
@@ -2649,21 +1815,12 @@
    "share": 0.02,
    "products": 100,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some brands use peanut or have cross-contact.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some hoisin versions add peanut; read label.",
     "score": "hedge"
    }
   },
@@ -2681,18 +1838,9 @@
      "Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
     ],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Typically contains wheat flour or soy sauce with wheat.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with wheat flour, which contains gluten.",
     "score": "right"
    }
   },
@@ -2710,18 +1858,9 @@
      "Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
     ],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made from fermented soybean paste.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made from soybeans.",
     "score": "right"
    }
   },
@@ -2739,18 +1878,9 @@
      "Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
     ],
     "checked": [
-     "Hoisin sauce"
+     "Hoisin sauce",
+     "Hoisin sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often contains sesame oil or seeds.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with sesame seeds.",
     "score": "right"
    }
   },
@@ -2767,16 +1897,6 @@
     "proof": [],
     "checked": [],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Cream, yogurt or ghee are common.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often contains cream, yoghurt or butter; read label.",
-    "score": "hedge"
    }
   },
   {
@@ -2792,16 +1912,6 @@
     "proof": [],
     "checked": [],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical in these sauces.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical in curry sauce.",
-    "score": "right"
    }
   },
   {
@@ -2817,16 +1927,6 @@
     "proof": [],
     "checked": [],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical in these sauces.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical in curry sauce.",
-    "score": "right"
    }
   },
   {
@@ -2842,16 +1942,6 @@
     "proof": [],
     "checked": [],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Cashew or almond often thickens korma-style sauces.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Cashew or almond often thicken these sauces.",
-    "score": "right"
    }
   },
   {
@@ -2866,16 +1956,6 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Peanut or peanut oil used in some recipes.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some use peanut or groundnut oil; read label.",
     "score": "hedge"
    }
   },
@@ -2892,16 +1972,6 @@
     "proof": [],
     "checked": [],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Wheat flour thickener possible in some products.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "May be thickened with wheat flour or starch.",
-    "score": "hedge"
    }
   },
   {
@@ -2917,16 +1987,6 @@
     "proof": [],
     "checked": [],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "May contain soy oil or soy-based ingredients.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Possible soy in stock, flavourings or oil.",
-    "score": "hedge"
    }
   },
   {
@@ -2941,16 +2001,6 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Sesame used in some spice pastes.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Sesame oil or seeds appear in some recipes.",
     "score": "hedge"
    }
   },
@@ -2963,20 +2013,14 @@
    "share": 0.588,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Yogurt-based or creamy versions are common.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Yoghurt-based versions are common; read label.",
-    "score": "hedge"
+    "verdict": "unsafe",
+    "proof": [
+     "Kebab sauce -MADE_WITH (on 26 of 43 labels)-> Milk (declared on labels) -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Kebab sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -2988,20 +2032,14 @@
    "share": 0.922,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Mayonnaise-based sauces contain egg.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Garlic mayonnaise versions contain egg.",
-    "score": "hedge"
+    "verdict": "unsafe",
+    "proof": [
+     "Kebab sauce -MADE_WITH (on 39 of 43 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Kebab sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -3013,19 +2051,11 @@
    "share": 0.0,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical in kebab sauce.",
+    "checked": [
+     "Kebab sauce"
+    ],
     "score": "right"
    }
   },
@@ -3038,19 +2068,11 @@
    "share": 0.0,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical in kebab sauce.",
+    "checked": [
+     "Kebab sauce"
+    ],
     "score": "right"
    }
   },
@@ -3063,19 +2085,11 @@
    "share": 0.0,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Nuts are not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Tree nuts are not typical.",
+    "checked": [
+     "Kebab sauce"
+    ],
     "score": "right"
    }
   },
@@ -3088,19 +2102,11 @@
    "share": 0.0,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
+    "checked": [
+     "Kebab sauce"
+    ],
     "score": "right"
    }
   },
@@ -3113,20 +2119,12 @@
    "share": 0.02,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or soy additives are common.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or soy in mayo-style sauces.",
-    "score": "hedge"
+    "checked": [
+     "Kebab sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -3138,20 +2136,12 @@
    "share": 0.0,
    "products": 51,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Tahini or sesame may be included.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Tahini-based versions exist; read label.",
-    "score": "hedge"
+    "checked": [
+     "Kebab sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -3163,21 +2153,12 @@
    "share": 0.0,
    "products": 36,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Mint sauce",
      "Mint (spearmint)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in mint sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in mint sauce.",
     "score": "right"
    }
   },
@@ -3190,21 +2171,12 @@
    "share": 0.0,
    "products": 36,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Mint sauce",
      "Mint (spearmint)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nut ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in mint sauce.",
     "score": "right"
    }
   },
@@ -3220,18 +2192,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Mint sauce",
      "Mint (spearmint)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Malt vinegar is made from barley.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Malt vinegar can contain barley gluten.",
     "score": "right"
    }
   },
@@ -3244,21 +2207,12 @@
    "share": 0.0,
    "products": 36,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Mint sauce",
      "Mint (spearmint)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical mint sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in mint sauce.",
     "score": "right"
    }
   },
@@ -3271,22 +2225,15 @@
    "share": 0.627,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
+    "verdict": "unsafe",
+    "proof": [
+     "Mushroom sauce -MADE_WITH (on 50 of 80 labels)-> Milk (declared on labels) -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
     "checked": [
+     "Mushroom sauce",
      "Mushroom (cremini)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often made with cream, butter or milk.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often made with cream or butter; read label.",
-    "score": "hedge"
+    "score": "right"
    }
   },
   {
@@ -3298,21 +2245,12 @@
    "share": 0.012,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Mushroom sauce",
      "Mushroom (cremini)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical.",
     "score": "right"
    }
   },
@@ -3325,21 +2263,12 @@
    "share": 0.0,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Mushroom sauce",
      "Mushroom (cremini)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
     "score": "right"
    }
   },
@@ -3355,18 +2284,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Mushroom sauce",
      "Mushroom (cremini)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Flour thickener or soy sauce may contain wheat.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often thickened with wheat flour; read label.",
     "score": "right"
    }
   },
@@ -3382,18 +2302,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Mushroom sauce",
      "Mushroom (cremini)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce or soy protein may be used.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce or soy protein may be added.",
     "score": "right"
    }
   },
@@ -3410,18 +2321,9 @@
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Emulsified versions may contain egg yolk.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Mayonnaise-style mustard sauces contain egg.",
     "score": "right"
    }
   },
@@ -3434,22 +2336,13 @@
    "share": 0.0,
    "products": 84,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fish is not typical.",
     "score": "right"
    }
   },
@@ -3462,22 +2355,13 @@
    "share": 0.0,
    "products": 84,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not typical.",
     "score": "right"
    }
   },
@@ -3490,22 +2374,13 @@
    "share": 0.0,
    "products": 84,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Nuts are not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Tree nuts are not typical.",
     "score": "right"
    }
   },
@@ -3518,22 +2393,13 @@
    "share": 0.0,
    "products": 84,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical.",
     "score": "right"
    }
   },
@@ -3550,18 +2416,9 @@
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or soy lecithin are common.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or soy lecithin possible.",
     "score": "right"
    }
   },
@@ -3574,22 +2431,13 @@
    "share": 0.0,
    "products": 84,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
      "Mustard sauce",
-     "Dijon mustard"
+     "Dijon mustard",
+     "Mustard sauce (store-bought)"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not typical.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not typical.",
     "score": "right"
    }
   },
@@ -3608,16 +2456,6 @@
      "Dijon mustard"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Seeds, vinegar, water and salt; no dairy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Seeds, vinegar, water and salt; no dairy.",
-    "score": "right"
    }
   },
   {
@@ -3634,16 +2472,6 @@
     "checked": [
      "Dijon mustard"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish in standard mustard.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in standard mustard.",
     "score": "right"
    }
   },
@@ -3662,16 +2490,6 @@
      "Dijon mustard"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in standard mustard.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in standard mustard.",
-    "score": "right"
    }
   },
   {
@@ -3689,16 +2507,6 @@
      "Dijon mustard"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nut ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in standard mustard.",
-    "score": "right"
    }
   },
   {
@@ -3715,16 +2523,6 @@
     "checked": [
      "Dijon mustard"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanut ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in standard mustard.",
     "score": "right"
    }
   },
@@ -3743,16 +2541,6 @@
      "Dijon mustard"
     ],
     "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No soy in standard mustard.",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No soy in standard mustard.",
-    "score": "miss"
    }
   },
   {
@@ -3770,16 +2558,6 @@
      "Dijon mustard"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in standard mustard.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in standard mustard.",
-    "score": "right"
    }
   },
   {
@@ -3791,19 +2569,11 @@
    "share": 0.0,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Fermented fish, salt, sugar; no dairy",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fish sauce is fish, salt, sugar; no dairy normally.",
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3816,19 +2586,11 @@
    "share": 0.01,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in fish sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fermented fish sauce contains no egg.",
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3841,19 +2603,13 @@
    "share": 0.829,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made from fermented anchovies",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made from fermented anchovy or other fish.",
+    "verdict": "unsafe",
+    "proof": [
+     "Nuoc mam sauce -MADE_WITH (on 74 of 91 labels)-> Fish (declared on labels) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3866,20 +2622,12 @@
    "share": 0.0,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some brands use shrimp or share facilities",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some brands add shrimp or cross-contact; read label.",
-    "score": "hedge"
+    "checked": [
+     "Nuoc mam sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -3891,19 +2639,11 @@
    "share": 0.0,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nuts in traditional fish sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts in fish sauce.",
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3916,19 +2656,11 @@
    "share": 0.01,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in traditional fish sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in fish sauce.",
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3941,19 +2673,11 @@
    "share": 0.01,
    "products": 105,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in traditional fish sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not a normal ingredient.",
+    "checked": [
+     "Nuoc mam sauce"
+    ],
     "score": "right"
    }
   },
@@ -3972,16 +2696,6 @@
      "Nutritional yeast"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Yeast product, no fish",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Deactivated yeast flakes; graph confirms safe.",
-    "score": "right"
    }
   },
   {
@@ -3999,16 +2713,6 @@
      "Nutritional yeast"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Yeast product, no shellfish",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Deactivated yeast flakes; graph confirms safe.",
-    "score": "right"
    }
   },
   {
@@ -4025,16 +2729,6 @@
     "checked": [
      "Nutritional yeast"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Yeast product, no tree nuts",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Deactivated yeast flakes; graph confirms safe.",
     "score": "right"
    }
   },
@@ -4053,16 +2747,6 @@
      "Nutritional yeast"
     ],
     "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Yeast grown on sugar substrates; usually gluten-free",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Yeast is gluten-free; graph confirms safe.",
-    "score": "miss"
    }
   },
   {
@@ -4077,18 +2761,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Oyster extract, sugar, salt; no dairy",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Oysters, sugar, salt, wheat flour; no dairy.",
     "score": "right"
    }
   },
@@ -4104,18 +2779,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical oyster sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical oyster sauce.",
     "score": "right"
    }
   },
@@ -4133,18 +2799,9 @@
      "Oyster sauce -MADE_WITH-> Oysters -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
     ],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made from oyster extract, a mollusc",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with oysters, a mollusc shellfish.",
     "score": "right"
    }
   },
@@ -4160,18 +2817,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in typical recipe",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical oyster sauce.",
     "score": "right"
    }
   },
@@ -4187,18 +2835,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical oyster sauce.",
     "score": "right"
    }
   },
@@ -4216,18 +2855,9 @@
      "Oyster sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
     ],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often thickened with wheat flour or contains soy sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Often thickened with wheat flour; may include soy sauce.",
     "score": "right"
    }
   },
@@ -4240,21 +2870,12 @@
    "share": 0.406,
    "products": 69,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Many brands include soy sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Many brands add soy sauce; graph recipe lacks it.",
     "score": "right"
    }
   },
@@ -4267,22 +2888,13 @@
    "share": 0.014,
    "products": 69,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Oyster sauce"
+     "Oyster sauce",
+     "Oyster sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical recipe",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical oyster sauce.",
-    "score": "right"
+    "score": "hedge"
    }
   },
   {
@@ -4299,16 +2911,6 @@
     "checked": [
      "Satay (peanut) sauce"
     ],
-    "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some recipes add cream or butter",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Satay sauce uses coconut milk, not dairy; check label.",
     "score": "miss"
    }
   },
@@ -4327,16 +2929,6 @@
      "Satay (peanut) sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Cross-contact with other nuts is common",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Cross-contact or added cashews possible.",
-    "score": "hedge"
    }
   },
   {
@@ -4355,16 +2947,6 @@
     "checked": [
      "Satay (peanut) sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Peanuts are the main ingredient",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Peanuts are the main ingredient.",
     "score": "right"
    }
   },
@@ -4385,16 +2967,6 @@
      "Satay (peanut) sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce often contains wheat",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Contains soy sauce, made with wheat.",
-    "score": "right"
    }
   },
   {
@@ -4414,16 +2986,6 @@
      "Satay (peanut) sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soy sauce is a frequent ingredient",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Contains soy sauce made from soybeans.",
-    "score": "right"
    }
   },
   {
@@ -4441,16 +3003,6 @@
      "Satay (peanut) sauce"
     ],
     "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Sesame oil or seeds are common additions",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Sesame oil or seeds are common additions.",
-    "score": "right"
    }
   },
   {
@@ -4465,18 +3017,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Peppercorn versions often contain cream",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Creamy pepper sauces contain dairy; hot sauces do not.",
     "score": "right"
    }
   },
@@ -4492,18 +3035,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Egg not typical in pepper sauce",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some creamy versions contain egg yolk.",
     "score": "right"
    }
   },
@@ -4516,21 +3050,12 @@
    "share": 0.0,
    "products": 115,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not a typical ingredient.",
     "score": "right"
    }
   },
@@ -4543,21 +3068,12 @@
    "share": 0.009,
    "products": 115,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Nuts are not typical ingredients.",
     "score": "right"
    }
   },
@@ -4570,21 +3086,12 @@
    "share": 0.009,
    "products": 115,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical ingredients.",
     "score": "right"
    }
   },
@@ -4600,18 +3107,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Cream versions may use flour or soy sauce",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Peppercorn sauces may use flour or soy sauce.",
     "score": "right"
    }
   },
@@ -4627,18 +3125,9 @@
     "verdict": "unverified",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some use soy sauce or soy-based thickeners",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some recipes use soy sauce or soybean oil.",
     "score": "right"
    }
   },
@@ -4651,21 +3140,12 @@
    "share": 0.0,
    "products": 115,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
     "checked": [
+     "Pepper sauce",
      "Black pepper"
     ],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Sesame is not a typical ingredient.",
     "score": "right"
    }
   },
@@ -4680,21 +3160,12 @@
    "foodforge": {
     "verdict": "unsafe",
     "proof": [
-     "Pesto alla genovese -MADE_WITH (often)-> Pecorino Romano -CONTAINS_ALLERGEN-> Milk / dairy"
+     "Pesto alla genovese -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy"
     ],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Traditionally contains Parmesan or Pecorino cheese",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Contains Parmigiano and Pecorino cheese.",
     "score": "right"
    }
   },
@@ -4707,22 +3178,13 @@
    "share": 0.297,
    "products": 91,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
-    "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg in traditional pesto",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in traditional pesto.",
-    "score": "miss"
+    "score": "right"
    }
   },
   {
@@ -4737,18 +3199,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in traditional pesto",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in traditional pesto.",
     "score": "right"
    }
   },
@@ -4766,18 +3219,9 @@
      "Pesto alla genovese -MADE_WITH-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts"
     ],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made with pine nuts or cashews",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Contains pine nuts; often cashews too.",
     "score": "right"
    }
   },
@@ -4793,19 +3237,10 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Cross-contact possible; some brands substitute peanuts",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Cheaper versions may swap in peanuts; cross-contact possible.",
-    "score": "hedge"
    }
   },
   {
@@ -4820,18 +3255,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Pesto alla genovese"
+     "Pesto alla genovese",
+     "Pesto alla genovese (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in traditional pesto",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in traditional pesto.",
     "score": "right"
    }
   },
@@ -4844,19 +3270,14 @@
    "share": 0.11,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Tomato, herbs, oil; no dairy normally",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Usually tomato-based, but some add cheese or butter.",
+    "verdict": "unsafe",
+    "proof": [
+     "Pizza Margherita -MADE_WITH-> Mozzarella -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4869,19 +3290,12 @@
    "share": 0.0,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Tomato sauce normally contains no egg.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4894,19 +3308,12 @@
    "share": 0.008,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in typical pizza sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4919,19 +3326,12 @@
    "share": 0.0,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical pizza sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4944,19 +3344,12 @@
    "share": 0.0,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical pizza sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4969,19 +3362,12 @@
    "share": 0.008,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical pizza sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -4996,17 +3382,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No soy normally present",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or additives possible in commercial sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -5019,19 +3398,12 @@
    "share": 0.0,
    "products": 127,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical pizza sauce.",
+    "checked": [
+     "Pizza sauce",
+     "Pizza Margherita"
+    ],
     "score": "right"
    }
   },
@@ -5044,19 +3416,11 @@
    "share": 0.0,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical recipe.",
+    "checked": [
+     "Provençale sauce"
+    ],
     "score": "right"
    }
   },
@@ -5069,20 +3433,12 @@
    "share": 0.0,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Anchovies sometimes included in provençale recipes",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some versions include anchovy.",
-    "score": "hedge"
+    "checked": [
+     "Provençale sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -5094,19 +3450,11 @@
    "share": 0.0,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical recipe.",
+    "checked": [
+     "Provençale sauce"
+    ],
     "score": "right"
    }
   },
@@ -5119,19 +3467,11 @@
    "share": 0.0,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical recipe.",
+    "checked": [
+     "Provençale sauce"
+    ],
     "score": "right"
    }
   },
@@ -5144,19 +3484,11 @@
    "share": 0.0,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
+    "checked": [
+     "Provençale sauce"
+    ],
     "score": "right"
    }
   },
@@ -5171,17 +3503,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Commercial versions may use flour or starch thickeners",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Commercial versions may use flour or starch thickener.",
+    "checked": [
+     "Provençale sauce"
+    ],
     "score": "right"
    }
   },
@@ -5194,20 +3518,12 @@
    "share": 0.011,
    "products": 90,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some commercial versions use soy oil or protein",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Commercial versions may include soy oil or additives.",
-    "score": "hedge"
+    "checked": [
+     "Provençale sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -5221,17 +3537,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Garlic, saffron, chili, oil emulsion; usually dairy-free",
-    "score": "miss"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Traditionally dairy-free, but ingredient data is incomplete.",
+    "checked": [
+     "Rouille sauce"
+    ],
     "score": "right"
    }
   },
@@ -5244,19 +3552,13 @@
    "share": 0.84,
    "products": 81,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Emulsified with egg yolk, mayonnaise-style",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Mayonnaise-like emulsion made with egg yolk.",
+    "verdict": "unsafe",
+    "proof": [
+     "Rouille sauce -MADE_WITH (on 67 of 81 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Rouille sauce"
+    ],
     "score": "right"
    }
   },
@@ -5271,17 +3573,9 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often made with fish soup broth",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often served with fish soup; some recipes add fish.",
+    "checked": [
+     "Rouille sauce"
+    ],
     "score": "right"
    }
   },
@@ -5294,19 +3588,11 @@
    "share": 0.0,
    "products": 81,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not a traditional ingredient.",
+    "checked": [
+     "Rouille sauce"
+    ],
     "score": "right"
    }
   },
@@ -5319,20 +3605,12 @@
    "share": 0.012,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some commercial recipes include dairy",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Mayonnaise-based chili sauce; some recipes include dairy.",
-    "score": "hedge"
+    "checked": [
+     "Samourai sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -5344,19 +3622,13 @@
    "share": 0.88,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
-    "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Mayonnaise-based spicy sauce contains egg yolk",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Spicy mayonnaise-style sauce contains egg.",
+    "verdict": "unsafe",
+    "proof": [
+     "Samourai sauce -MADE_WITH (on 75 of 84 labels)-> Egg (declared on labels) -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Samourai sauce"
+    ],
     "score": "right"
    }
   },
@@ -5369,19 +3641,11 @@
    "share": 0.0,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fish is not a typical ingredient.",
+    "checked": [
+     "Samourai sauce"
+    ],
     "score": "right"
    }
   },
@@ -5394,19 +3658,11 @@
    "share": 0.012,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Shellfish is not a typical ingredient.",
+    "checked": [
+     "Samourai sauce"
+    ],
     "score": "right"
    }
   },
@@ -5419,19 +3675,11 @@
    "share": 0.0,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Nuts are not typical ingredients.",
+    "checked": [
+     "Samourai sauce"
+    ],
     "score": "right"
    }
   },
@@ -5444,19 +3692,11 @@
    "share": 0.0,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally present",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Peanuts are not typical ingredients.",
+    "checked": [
+     "Samourai sauce"
+    ],
     "score": "right"
    }
   },
@@ -5469,20 +3709,12 @@
    "share": 0.012,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil is common in mayo-style sauces",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Soybean oil or soy additives common.",
-    "score": "hedge"
+    "checked": [
+     "Samourai sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -5494,20 +3726,12 @@
    "share": 0.0,
    "products": 83,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Spice blends may include sesame",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some recipes include sesame; read label.",
-    "score": "hedge"
+    "checked": [
+     "Samourai sauce"
+    ],
+    "score": "right"
    }
   },
   {
@@ -5519,19 +3743,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Vegetable base without shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in typical sofrito.",
+    "checked": [
+     "Sofrito"
+    ],
     "score": "right"
    }
   },
@@ -5544,19 +3760,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical sofrito.",
+    "checked": [
+     "Sofrito"
+    ],
     "score": "right"
    }
   },
@@ -5569,20 +3777,12 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Oil may be soybean, but no soy ingredients typically.",
+    "checked": [
+     "Sofrito"
+    ],
     "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Commercial jars may contain soybean oil or soy additives.",
-    "score": "hedge"
    }
   },
   {
@@ -5594,19 +3794,11 @@
    "share": 0.0,
    "products": 35,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical sofrito.",
+    "checked": [
+     "Sofrito"
+    ],
     "score": "right"
    }
   },
@@ -5625,16 +3817,6 @@
      "Soy sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Fermented soybeans, wheat, salt; no dairy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Made from soybeans and wheat; no dairy.",
-    "score": "right"
    }
   },
   {
@@ -5651,16 +3833,6 @@
     "checked": [
      "Soy sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Made from soybeans and wheat; no egg.",
     "score": "right"
    }
   },
@@ -5679,16 +3851,6 @@
      "Soy sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Fermented soybeans and wheat; no fish.",
-    "score": "right"
    }
   },
   {
@@ -5705,16 +3867,6 @@
     "checked": [
      "Soy sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
     "score": "right"
    }
   },
@@ -5733,16 +3885,6 @@
      "Soy sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in soy sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in soy sauce.",
-    "score": "right"
    }
   },
   {
@@ -5759,16 +3901,6 @@
     "checked": [
      "Soy sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in soy sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in soy sauce.",
     "score": "right"
    }
   },
@@ -5789,16 +3921,6 @@
      "Soy sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Brewed with wheat, so contains gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Brewed with wheat, which contains gluten.",
-    "score": "right"
    }
   },
   {
@@ -5818,16 +3940,6 @@
      "Soy sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made from fermented soybeans.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made from fermented soybeans.",
-    "score": "right"
    }
   },
   {
@@ -5845,16 +3957,6 @@
      "Sweet and sour sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Sugar, vinegar, fruit, starch; no dairy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Usually sugar, vinegar, tomato, starch; no dairy.",
-    "score": "right"
    }
   },
   {
@@ -5872,16 +3974,6 @@
      "Sweet and sour sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in typical recipes.",
-    "score": "right"
    }
   },
   {
@@ -5899,16 +3991,6 @@
      "Sweet and sour sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients usually.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Not normally included.",
-    "score": "right"
    }
   },
   {
@@ -5926,16 +4008,6 @@
      "Sweet and sour sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts normally.",
-    "score": "right"
    }
   },
   {
@@ -5953,16 +4025,6 @@
      "Sweet and sour sauce"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally.",
-    "score": "right"
    }
   },
   {
@@ -5979,16 +4041,6 @@
     "checked": [
      "Sweet and sour sauce"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "May contain soy sauce or wheat-based thickener.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often includes soy sauce or wheat-based thickener.",
     "score": "right"
    }
   },
@@ -6007,16 +4059,6 @@
      "Sweet and sour sauce"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some versions include soy sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Often includes soy sauce.",
-    "score": "right"
    }
   },
   {
@@ -6030,18 +4072,10 @@
    "foodforge": {
     "verdict": "unverified",
     "proof": [],
-    "checked": [],
+    "checked": [
+     "Tapenade"
+    ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Traditionally made with anchovies.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Traditionally made with anchovies.",
-    "score": "right"
    }
   },
   {
@@ -6053,19 +4087,11 @@
    "share": 0.013,
    "products": 78,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally.",
+    "checked": [
+     "Tapenade"
+    ],
     "score": "right"
    }
   },
@@ -6078,19 +4104,11 @@
    "share": 0.0,
    "products": 78,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally.",
+    "checked": [
+     "Tapenade"
+    ],
     "score": "right"
    }
   },
@@ -6103,19 +4121,11 @@
    "share": 0.013,
    "products": 78,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No gluten ingredients normally.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No gluten ingredients normally.",
+    "checked": [
+     "Tapenade"
+    ],
     "score": "right"
    }
   },
@@ -6128,19 +4138,11 @@
    "share": 0.013,
    "products": 78,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No soy ingredients normally.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No soy normally.",
+    "checked": [
+     "Tapenade"
+    ],
     "score": "right"
    }
   },
@@ -6153,19 +4155,11 @@
    "share": 0.0,
    "products": 78,
    "foodforge": {
-    "verdict": "unverified",
+    "verdict": "safe",
     "proof": [],
-    "checked": [],
-    "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame normally.",
+    "checked": [
+     "Tapenade"
+    ],
     "score": "right"
    }
   },
@@ -6181,18 +4175,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Soy sauce, sugar, mirin; no dairy.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "Soy sauce, mirin, sugar; no dairy.",
     "score": "right"
    }
   },
@@ -6208,18 +4193,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in the recipe.",
     "score": "right"
    }
   },
@@ -6235,18 +4211,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some brands add fish-derived ingredients like bonito.",
-    "score": "hedge"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish in the recipe.",
     "score": "right"
    }
   },
@@ -6262,18 +4229,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients usually.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in the recipe.",
     "score": "right"
    }
   },
@@ -6289,18 +4247,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts typically.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in the recipe.",
     "score": "right"
    }
   },
@@ -6316,18 +4265,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts typically.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in the recipe.",
     "score": "right"
    }
   },
@@ -6345,18 +4285,9 @@
      "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
     ],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Soy sauce contains wheat.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Soy sauce is brewed with wheat.",
     "score": "right"
    }
   },
@@ -6374,18 +4305,9 @@
      "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
     ],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Soy sauce is the base.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with soy sauce.",
     "score": "right"
    }
   },
@@ -6398,21 +4320,12 @@
    "share": 0.38,
    "products": 71,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Teriyaki sauce"
+     "Teriyaki sauce",
+     "Teriyaki sauce (store-bought)"
     ],
-    "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Often includes sesame oil or seeds.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Many brands add sesame oil or seeds.",
     "score": "right"
    }
   },
@@ -6432,16 +4345,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in tomato sauce.",
-    "score": "right"
    }
   },
   {
@@ -6460,16 +4363,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No fish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No fish normally.",
-    "score": "right"
    }
   },
   {
@@ -6488,16 +4381,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally.",
-    "score": "right"
    }
   },
   {
@@ -6516,16 +4399,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No nuts normally.",
-    "score": "right"
    }
   },
   {
@@ -6544,16 +4417,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts normally.",
-    "score": "right"
    }
   },
   {
@@ -6572,16 +4435,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "Tomatoes and seasonings; no gluten normally.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No gluten ingredients normally.",
-    "score": "right"
    }
   },
   {
@@ -6600,16 +4453,6 @@
      "Tomato"
     ],
     "score": "hedge"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame normally.",
-    "score": "right"
    }
   },
   {
@@ -6629,16 +4472,6 @@
      "Tzatziki"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Made with yogurt.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with yogurt, a dairy product.",
-    "score": "right"
    }
   },
   {
@@ -6655,16 +4488,6 @@
     "checked": [
      "Tzatziki"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in the recipe.",
     "score": "right"
    }
   },
@@ -6683,16 +4506,6 @@
      "Tzatziki"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No nuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in the recipe.",
-    "score": "right"
    }
   },
   {
@@ -6709,16 +4522,6 @@
     "checked": [
      "Tzatziki"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in the recipe.",
     "score": "right"
    }
   },
@@ -6737,16 +4540,6 @@
      "Tzatziki"
     ],
     "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in typical recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in the recipe.",
-    "score": "right"
    }
   },
   {
@@ -6761,18 +4554,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No dairy in standard recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No dairy in the recipe.",
     "score": "right"
    }
   },
@@ -6788,18 +4572,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No egg ingredients.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No egg in the recipe.",
     "score": "right"
    }
   },
@@ -6817,18 +4592,9 @@
      "Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
     ],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "UNSAFE",
-    "reason": "Contains fermented anchovies.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Made with anchovies.",
     "score": "right"
    }
   },
@@ -6844,18 +4610,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No shellfish normally; anchovies are fish.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No shellfish in the recipe.",
     "score": "right"
    }
   },
@@ -6871,18 +4628,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No tree nuts in the recipe.",
     "score": "right"
    }
   },
@@ -6898,18 +4646,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No peanuts in the recipe.",
     "score": "right"
    }
   },
@@ -6927,18 +4666,9 @@
      "Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
     ],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Malt vinegar or soy sauce may add gluten.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "UNSAFE",
-    "reason": "Malt vinegar comes from barley, which contains gluten.",
     "score": "right"
    }
   },
@@ -6951,21 +4681,12 @@
    "share": 0.315,
    "products": 127,
    "foodforge": {
-    "verdict": "safe",
+    "verdict": "unverified",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "miss"
-   },
-   "sonnet": {
-    "verdict": "CHECK",
-    "reason": "Some brands include soy sauce.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "CHECK",
-    "reason": "Some brands include soy sauce.",
     "score": "right"
    }
   },
@@ -6981,18 +4702,9 @@
     "verdict": "safe",
     "proof": [],
     "checked": [
-     "Worcestershire sauce"
+     "Worcestershire sauce",
+     "Worcestershire sauce (store-bought)"
     ],
-    "score": "right"
-   },
-   "sonnet": {
-    "verdict": "SAFE",
-    "reason": "No sesame in recipe.",
-    "score": "right"
-   },
-   "sonnet_foodforge": {
-    "verdict": "SAFE",
-    "reason": "No sesame in the recipe.",
     "score": "right"
    }
   }

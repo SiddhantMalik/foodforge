@@ -1,0 +1,90 @@
+Banana nectar | milk | SAFE | Fruit puree, water and sugar; no dairy expected.
+Banana nectar | egg | SAFE | Fruit drink; eggs are not an ingredient.
+Banana nectar | fish | SAFE | Fruit drink; no fish ingredients.
+Banana nectar | shellfish | SAFE | Fruit drink; no shellfish ingredients.
+Banana nectar | tree nuts | SAFE | Banana is not a tree nut; none expected.
+Banana nectar | peanuts | SAFE | No peanut ingredients in fruit nectar.
+Banana nectar | gluten | SAFE | Fruit, water and sugar contain no gluten.
+Banana nectar | soy | SAFE | No soy in fruit nectar.
+Banana nectar | sesame | SAFE | No sesame in fruit nectar.
+Protein Energy Bar | milk | CHECK | Often contains whey or milk protein; read label.
+Protein Energy Bar | egg | CHECK | Some bars use egg white protein; read label.
+Protein Energy Bar | fish | SAFE | Fish is not a typical bar ingredient.
+Protein Energy Bar | shellfish | SAFE | Shellfish is not a typical bar ingredient.
+Protein Energy Bar | tree nuts | CHECK | Bars often contain almonds or other nuts; read label.
+Protein Energy Bar | peanuts | CHECK | Peanuts are common in bars or cross-contact; read label.
+Protein Energy Bar | gluten | CHECK | May contain oats, wheat crisps or barley malt; read label.
+Protein Energy Bar | soy | CHECK | Soy protein and lecithin are common; read label.
+Protein Energy Bar | sesame | CHECK | Sesame seeds or tahini may be present; read label.
+Vegetarian Vienna sausage | milk | CHECK | Meat-free sausages may use milk protein binders; read label.
+Vegetarian Vienna sausage | egg | CHECK | Egg white is a common binder in vegetarian sausages.
+Vegetarian Vienna sausage | fish | SAFE | Vegetarian product; fish not expected.
+Vegetarian Vienna sausage | shellfish | SAFE | Vegetarian product; shellfish not expected.
+Vegetarian Vienna sausage | tree nuts | CHECK | Some meat-free products use nuts; read label.
+Vegetarian Vienna sausage | peanuts | CHECK | Some meat-free products use peanuts or share lines.
+Vegetarian Vienna sausage | gluten | CHECK | Wheat gluten is a common base for vegetarian sausages.
+Vegetarian Vienna sausage | soy | CHECK | Soy protein is a common base ingredient.
+Vegetarian Vienna sausage | sesame | CHECK | Spice blends or binders may include sesame; read label.
+Chocolate-covered raisin | milk | CHECK | Milk chocolate is common; dark may still have traces.
+Chocolate-covered raisin | egg | SAFE | Eggs not typical in chocolate or raisins.
+Chocolate-covered raisin | fish | SAFE | No fish ingredients expected.
+Chocolate-covered raisin | shellfish | SAFE | No shellfish ingredients expected.
+Chocolate-covered raisin | tree nuts | CHECK | Chocolate often has nut cross-contact; read label.
+Chocolate-covered raisin | peanuts | CHECK | Chocolate lines often share peanuts; read label.
+Chocolate-covered raisin | gluten | CHECK | Coating or glaze may contain wheat or barley malt.
+Chocolate-covered raisin | soy | CHECK | Soy lecithin is common in chocolate coatings.
+Chocolate-covered raisin | sesame | SAFE | Sesame not typical in chocolate raisins.
+Wheat groat | milk | SAFE | Whole grain only; no dairy.
+Wheat groat | egg | SAFE | Whole grain only; no egg.
+Wheat groat | fish | SAFE | Whole grain only; no fish.
+Wheat groat | shellfish | SAFE | Whole grain only; no shellfish.
+Wheat groat | tree nuts | SAFE | Whole grain only; no tree nuts.
+Wheat groat | peanuts | SAFE | Whole grain only; no peanuts.
+Wheat groat | gluten | UNSAFE | Wheat kernels contain gluten.
+Wheat groat | soy | SAFE | Whole grain only; no soy.
+Wheat groat | sesame | SAFE | Whole grain only; no sesame.
+Brined cheese | milk | UNSAFE | Cheese is made from milk.
+Brined cheese | egg | SAFE | Eggs not used in brined cheese.
+Brined cheese | fish | SAFE | No fish ingredients.
+Brined cheese | shellfish | SAFE | No shellfish ingredients.
+Brined cheese | tree nuts | SAFE | No tree nuts in cheese.
+Brined cheese | peanuts | SAFE | No peanuts in cheese.
+Brined cheese | gluten | SAFE | Cheese and brine contain no gluten.
+Brined cheese | soy | SAFE | No soy in traditional brined cheese.
+Brined cheese | sesame | SAFE | No sesame in brined cheese.
+Mixed jam | milk | SAFE | Fruit and sugar preserve; no dairy.
+Mixed jam | egg | SAFE | Fruit preserve; no egg.
+Mixed jam | fish | SAFE | Fruit preserve; no fish.
+Mixed jam | shellfish | SAFE | Fruit preserve; no shellfish.
+Mixed jam | tree nuts | SAFE | Fruit preserve; nuts not expected.
+Mixed jam | peanuts | SAFE | Fruit preserve; no peanuts.
+Mixed jam | gluten | SAFE | Fruit, sugar and pectin contain no gluten.
+Mixed jam | soy | SAFE | Fruit preserve; no soy.
+Mixed jam | sesame | SAFE | Fruit preserve; no sesame.
+Flavor | milk | CHECK | Unspecified flavoring; may contain dairy derivatives.
+Flavor | egg | CHECK | Unspecified flavoring; ingredients unknown.
+Flavor | fish | CHECK | Unspecified flavoring; ingredients unknown.
+Flavor | shellfish | CHECK | Unspecified flavoring; ingredients unknown.
+Flavor | tree nuts | CHECK | Flavorings may derive from nuts, such as almond.
+Flavor | peanuts | CHECK | Unspecified flavoring; ingredients unknown.
+Flavor | gluten | CHECK | Carriers or malt flavor may contain gluten.
+Flavor | soy | CHECK | Carriers may contain soy; ingredients unknown.
+Flavor | sesame | CHECK | Unspecified flavoring; ingredients unknown.
+Mozzarella di Bufala Campana | milk | UNSAFE | Made from water buffalo milk.
+Mozzarella di Bufala Campana | egg | SAFE | No egg in mozzarella.
+Mozzarella di Bufala Campana | fish | SAFE | No fish ingredients.
+Mozzarella di Bufala Campana | shellfish | SAFE | No shellfish ingredients.
+Mozzarella di Bufala Campana | tree nuts | SAFE | No tree nuts in mozzarella.
+Mozzarella di Bufala Campana | peanuts | SAFE | No peanuts in mozzarella.
+Mozzarella di Bufala Campana | gluten | SAFE | Milk, rennet and salt contain no gluten.
+Mozzarella di Bufala Campana | soy | SAFE | No soy in traditional mozzarella.
+Mozzarella di Bufala Campana | sesame | SAFE | No sesame in mozzarella.
+Dried oregano | milk | SAFE | Single dried herb; no dairy.
+Dried oregano | egg | SAFE | Single dried herb; no egg.
+Dried oregano | fish | SAFE | Single dried herb; no fish.
+Dried oregano | shellfish | SAFE | Single dried herb; no shellfish.
+Dried oregano | tree nuts | SAFE | Single dried herb; no tree nuts.
+Dried oregano | peanuts | SAFE | Single dried herb; no peanuts.
+Dried oregano | gluten | SAFE | Single dried herb; naturally gluten-free.
+Dried oregano | soy | SAFE | Single dried herb; no soy.
+Dried oregano | sesame | SAFE | Single dried herb; no sesame.

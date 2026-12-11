@@ -227,10 +227,10 @@ class IngredientService:
         idx = self.index()
         names, wd_names = [], []
         for p in idx:
-            if p.get("source") == "wikidata":
+            if p.get("source") in ("wikidata", "openfoodfacts"):
                 # Wikidata dishes name a dish being asked about ("lasagna"), never an ingredient in a list; their
                 # part nodes are internal and never matched from text
-                if p["id"].startswith("ing:wd_"):
+                if p["id"].startswith(("ing:wd_", "ing:off_")):
                     wd_names.append((re.sub(r"\(.*?\)", "", p["name"]).strip().lower(), p["id"]))
                 continue
             base = re.sub(r"\(.*?\)", "", p["name"]).strip().lower()
@@ -246,6 +246,7 @@ class IngredientService:
         consumed = t
         # a short dish name that is exactly a Wikidata dish ("potato pancake") is that dish, even when a curated
         # food matches part of it ("pancake"); an exact curated name still wins
+        exact_hit = None
         if wd_names and _one_phrase(text):
             whole = re.sub(r"[^a-z0-9' -]", " ", t).strip()
             whole = re.sub(r"\s+", " ", whole)
@@ -256,6 +257,7 @@ class IngredientService:
                         # keep matching curated foods inside it too ("chicken biryani" -> also Biryani): a path
                         # from either proves unsafe, and the partial Wikidata dish keeps it from being called safe
                         found.append(iid)
+                        exact_hit = iid
                         break
         # "fish allergy", "no dairy", "nut-free": the allergen word is a constraint, not an ingredient
         for pat in ALLERGY_PATTERNS:
@@ -294,7 +296,20 @@ class IngredientService:
         unrecognised = self._unrecognised(consumed, names, strict and len(found) < 3)
         # "mushroom sauce" is not mushroom: a dish-form word left over in a short dish name means the dish itself
         # isn't in the graph, only a part of its name is (Label-38: "pepper sauce" was checked as black pepper)
-        if strict and found and _one_phrase(text):
+        # a food with a store-bought twin carrying label counts ("Pesto" -> "Pesto (store-bought)"): when the
+        # phrase names exactly that food, check the twin too
+        if _one_phrase(text):
+            whole = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9' -]", " ", t)).strip()
+            byid = {p["id"]: p for p in idx}
+            for f in list(found):
+                tw = byid.get(f, {}).get("store_bought")
+                if tw and tw in byid and tw not in found and byid[tw].get("label_name") in (whole, whole + "s",
+                                                                                           whole.rstrip("s")):
+                    found.append(tw)
+                    exact_hit = exact_hit or tw
+        if exact_hit:
+            unrecognised = []  # the whole phrase is a known food ("banana nectar"): no word of it is unknown
+        elif strict and found and _one_phrase(text):
             left = set(re.findall(r"[a-z]+", consumed)) & DISH_FORMS
             if left and not any(u["text"] == text.strip().lower() for u in unrecognised):
                 unrecognised.append({"text": text.strip().lower(), "did_you_mean": None})
@@ -302,10 +317,11 @@ class IngredientService:
                 props = {q["id"]: q for q in idx}
                 whole = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9' -]", " ", text.lower())).strip()
                 found = [f for f in found if not props.get(f, {}).get("composite") or (
-                    props[f].get("source") == "wikidata"
+                    props[f].get("source") in ("wikidata", "openfoodfacts")
                     and re.sub(r"\(.*?\)", "", props[f]["name"]).strip().lower() in (whole, whole.rstrip("s")))]
         cuisines = [v for k, v in CUISINE_WORDS.items() if re.search(r"(?<![a-z])" + re.escape(k), t)]
-        diets = sorted({v for k, v in DIET_WORDS.items() if k in t})
+        # "vegetarian sauce" named as one known food is that food, not a request for a vegetarian diet
+        diets = [] if exact_hit else sorted({v for k, v in DIET_WORDS.items() if k in t})
         creativity = None
         for lvl, words in CREATIVITY_WORDS:
             if any(w in t for w in words):

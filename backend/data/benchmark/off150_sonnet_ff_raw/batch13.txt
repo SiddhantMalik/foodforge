@@ -1,0 +1,90 @@
+Herbal teas from leave | milk | SAFE | Plain herbs; only 1 of 174 labels declare dairy
+Herbal teas from leave | egg | SAFE | No labels declare egg; herbs only
+Herbal teas from leave | fish | SAFE | No labels declare fish
+Herbal teas from leave | shellfish | SAFE | No labels declare shellfish
+Herbal teas from leave | tree nuts | CHECK | 4 of 174 labels declare tree nuts; flavored blends vary
+Herbal teas from leave | peanuts | SAFE | No labels declare peanut
+Herbal teas from leave | gluten | SAFE | No labels declare gluten
+Herbal teas from leave | soy | SAFE | No labels declare soy
+Herbal teas from leave | sesame | SAFE | No labels declare sesame
+Rosemary honey | milk | SAFE | Honey is single-ingredient; no labels declare dairy
+Rosemary honey | egg | SAFE | No labels declare egg
+Rosemary honey | fish | SAFE | No labels declare fish
+Rosemary honey | shellfish | SAFE | No labels declare shellfish
+Rosemary honey | tree nuts | SAFE | No labels declare tree nuts
+Rosemary honey | peanuts | SAFE | No labels declare peanut
+Rosemary honey | gluten | SAFE | No labels declare gluten
+Rosemary honey | soy | SAFE | No labels declare soy
+Rosemary honey | sesame | SAFE | No labels declare sesame
+Vegetarian sauce | milk | CHECK | 10 of 379 labels declare dairy
+Vegetarian sauce | egg | CHECK | 5 of 379 labels declare egg; mayonnaise-style sauces exist
+Vegetarian sauce | fish | SAFE | No labels declare fish
+Vegetarian sauce | shellfish | SAFE | No labels declare shellfish
+Vegetarian sauce | tree nuts | CHECK | 17 of 379 labels declare tree nuts, such as pesto
+Vegetarian sauce | peanuts | SAFE | No labels declare peanut
+Vegetarian sauce | gluten | CHECK | 35 of 379 labels declare gluten
+Vegetarian sauce | soy | CHECK | 88 of 379 labels declare soy, such as soy sauce
+Vegetarian sauce | sesame | CHECK | 2 of 379 labels declare sesame
+String cheese | milk | UNSAFE | Cheese is dairy; declared on 55 of 71 labels
+String cheese | egg | SAFE | No labels declare egg
+String cheese | fish | SAFE | No labels declare fish
+String cheese | shellfish | SAFE | No labels declare shellfish
+String cheese | tree nuts | SAFE | No labels declare tree nuts
+String cheese | peanuts | SAFE | No labels declare peanut
+String cheese | gluten | SAFE | No labels declare gluten
+String cheese | soy | SAFE | No labels declare soy
+String cheese | sesame | SAFE | No labels declare sesame
+Bircher-style mueslis | milk | CHECK | 27 of 120 labels declare milk, such as milk powder
+Bircher-style mueslis | egg | SAFE | No labels declare egg
+Bircher-style mueslis | fish | SAFE | No labels declare fish
+Bircher-style mueslis | shellfish | SAFE | No labels declare shellfish
+Bircher-style mueslis | tree nuts | UNSAFE | Declared on 66 of 120 labels; usually hazelnuts or almonds
+Bircher-style mueslis | peanuts | CHECK | 8 of 120 labels declare peanut
+Bircher-style mueslis | gluten | UNSAFE | Oat, wheat or barley flakes; declared on 98 of 120 labels
+Bircher-style mueslis | soy | CHECK | 9 of 120 labels declare soy
+Bircher-style mueslis | sesame | CHECK | 21 of 120 labels declare sesame
+Tonic water | milk | SAFE | No labels declare dairy
+Tonic water | egg | SAFE | Only 2 of 411 labels declare egg; not typical
+Tonic water | fish | SAFE | No labels declare fish
+Tonic water | shellfish | SAFE | No labels declare shellfish
+Tonic water | tree nuts | SAFE | No labels declare tree nuts
+Tonic water | peanuts | SAFE | No labels declare peanut
+Tonic water | gluten | SAFE | Only 1 of 411 labels declare gluten; carbonated drink
+Tonic water | soy | SAFE | No labels declare soy
+Tonic water | sesame | SAFE | No labels declare sesame
+Cinnamon stick | milk | CHECK | 5 of 57 labels declare dairy; may be flavored or mixed
+Cinnamon stick | egg | CHECK | 2 of 57 labels declare egg
+Cinnamon stick | fish | SAFE | No labels declare fish
+Cinnamon stick | shellfish | SAFE | No labels declare shellfish
+Cinnamon stick | tree nuts | SAFE | No labels declare tree nuts
+Cinnamon stick | peanuts | SAFE | No labels declare peanut
+Cinnamon stick | gluten | CHECK | 5 of 57 labels declare gluten
+Cinnamon stick | soy | CHECK | 6 of 57 labels declare soy
+Cinnamon stick | sesame | SAFE | No labels declare sesame
+Tartufo | milk | UNSAFE | Ice cream dessert; milk declared on 27 of 30 labels
+Tartufo | egg | UNSAFE | Egg declared on 23 of 30 labels
+Tartufo | fish | SAFE | No labels declare fish
+Tartufo | shellfish | SAFE | No labels declare shellfish
+Tartufo | tree nuts | CHECK | 8 of 30 labels declare tree nuts, such as hazelnut
+Tartufo | peanuts | SAFE | No labels declare peanut
+Tartufo | gluten | CHECK | 11 of 30 labels declare gluten
+Tartufo | soy | CHECK | 8 of 30 labels declare soy, such as lecithin
+Tartufo | sesame | SAFE | No labels declare sesame
+Cured pork loin | milk | CHECK | 7 of 57 labels declare milk; some cures use lactose
+Cured pork loin | egg | SAFE | No labels declare egg
+Cured pork loin | fish | SAFE | No labels declare fish
+Cured pork loin | shellfish | SAFE | No labels declare shellfish
+Cured pork loin | tree nuts | SAFE | No labels declare tree nuts
+Cured pork loin | peanuts | SAFE | No labels declare peanut
+Cured pork loin | gluten | SAFE | Only 1 of 57 labels declare gluten
+Cured pork loin | soy | CHECK | 6 of 57 labels declare soy
+Cured pork loin | sesame | SAFE | No labels declare sesame
+Filled buckwheat crepe | milk | UNSAFE | Milk and butter in recipe; declared on 66 of 67 labels
+Filled buckwheat crepe | egg | UNSAFE | Egg in crepe batter; declared on 38 of 67 labels
+Filled buckwheat crepe | fish | CHECK | 4 of 67 labels declare fish; savory fillings vary
+Filled buckwheat crepe | shellfish | CHECK | 4 of 67 labels declare shellfish; fillings vary
+Filled buckwheat crepe | tree nuts | CHECK | None declared, but sweet fillings may contain hazelnut
+Filled buckwheat crepe | peanuts | SAFE | No labels declare peanut
+Filled buckwheat crepe | gluten | UNSAFE | Wheat flour in recipe; declared on 48 of 67 labels
+Filled buckwheat crepe | soy | CHECK | 1 of 67 labels declare soy; fillings may differ
+Filled buckwheat crepe | sesame | CHECK | 2 of 67 labels declare sesame

@@ -1,0 +1,90 @@
+Pickled onion | milk | SAFE | Onions in vinegar brine contain no dairy.
+Pickled onion | egg | SAFE | Vegetable pickle with no egg ingredients.
+Pickled onion | fish | SAFE | No fish in onion and vinegar pickle.
+Pickled onion | shellfish | SAFE | No shellfish in onion and vinegar pickle.
+Pickled onion | tree nuts | SAFE | No nut ingredients in a simple pickle.
+Pickled onion | peanuts | SAFE | No peanut ingredients in a simple pickle.
+Pickled onion | gluten | CHECK | Malt vinegar may contain gluten; read the label.
+Pickled onion | soy | SAFE | Soy is not normally used in pickled onions.
+Pickled onion | sesame | SAFE | No sesame in a simple pickle.
+Still soft drink | milk | SAFE | Fruit-flavoured still drinks contain no dairy.
+Still soft drink | egg | SAFE | No egg in soft drinks.
+Still soft drink | fish | SAFE | No fish in soft drinks.
+Still soft drink | shellfish | SAFE | No shellfish in soft drinks.
+Still soft drink | tree nuts | SAFE | No nuts in a typical still soft drink.
+Still soft drink | peanuts | SAFE | No peanuts in a typical still soft drink.
+Still soft drink | gluten | SAFE | Water, sugar, flavouring; no gluten grains typically.
+Still soft drink | soy | SAFE | Soy is not a usual soft drink ingredient.
+Still soft drink | sesame | SAFE | No sesame in soft drinks.
+Common wheat rusk | milk | CHECK | Rusks often contain milk or butter; read the label.
+Common wheat rusk | egg | CHECK | Some rusk recipes include egg; read the label.
+Common wheat rusk | fish | SAFE | No fish in baked wheat rusk.
+Common wheat rusk | shellfish | SAFE | No shellfish in baked wheat rusk.
+Common wheat rusk | tree nuts | CHECK | Bakery cross-contact with nuts is possible; read the label.
+Common wheat rusk | peanuts | CHECK | Bakery cross-contact with peanuts is possible; read the label.
+Common wheat rusk | gluten | UNSAFE | Made from common wheat, which contains gluten.
+Common wheat rusk | soy | CHECK | Soy flour or lecithin is common in baked goods.
+Common wheat rusk | sesame | CHECK | Sesame may be used or cross-contact; read the label.
+Tortelloni | milk | UNSAFE | Filled with cheese or ricotta, typically containing milk.
+Tortelloni | egg | UNSAFE | Fresh egg pasta dough is standard.
+Tortelloni | fish | SAFE | Usual fillings are cheese or meat, not fish.
+Tortelloni | shellfish | SAFE | Usual fillings are cheese or meat, not shellfish.
+Tortelloni | tree nuts | CHECK | Some fillings or pesto include nuts; read the label.
+Tortelloni | peanuts | CHECK | Cross-contact is possible; read the label.
+Tortelloni | gluten | UNSAFE | Wheat pasta dough contains gluten.
+Tortelloni | soy | CHECK | Soy may appear in fillings or additives.
+Tortelloni | sesame | CHECK | Cross-contact is possible; read the label.
+Cooked pork roast | milk | CHECK | Gravy, glaze or seasoning may contain milk derivatives.
+Cooked pork roast | egg | SAFE | Plain roast pork contains no egg.
+Cooked pork roast | fish | SAFE | No fish in roast pork.
+Cooked pork roast | shellfish | SAFE | No shellfish in roast pork.
+Cooked pork roast | tree nuts | SAFE | No nuts in plain roast pork.
+Cooked pork roast | peanuts | SAFE | No peanuts in plain roast pork.
+Cooked pork roast | gluten | CHECK | Seasoning, gravy or binders may contain gluten.
+Cooked pork roast | soy | CHECK | Marinades and seasoning may contain soy.
+Cooked pork roast | sesame | SAFE | Sesame is not typical in roast pork.
+Glutinous rice | milk | SAFE | Plain rice contains no dairy.
+Glutinous rice | egg | SAFE | Plain rice contains no egg.
+Glutinous rice | fish | SAFE | Plain rice contains no fish.
+Glutinous rice | shellfish | SAFE | Plain rice contains no shellfish.
+Glutinous rice | tree nuts | SAFE | Plain rice contains no nuts.
+Glutinous rice | peanuts | SAFE | Plain rice contains no peanuts.
+Glutinous rice | gluten | SAFE | Sticky rice is gluten-free despite its name.
+Glutinous rice | soy | SAFE | Plain rice contains no soy.
+Glutinous rice | sesame | SAFE | Plain rice contains no sesame.
+Chicken curry | milk | CHECK | Curries often use cream, yoghurt or ghee.
+Chicken curry | egg | SAFE | Egg is not a usual curry ingredient.
+Chicken curry | fish | CHECK | Some curry pastes or sauces contain fish.
+Chicken curry | shellfish | CHECK | Some pastes contain shrimp; read the label.
+Chicken curry | tree nuts | CHECK | Cashew or almond often thickens curry sauce.
+Chicken curry | peanuts | CHECK | Some curries use peanuts or peanut oil.
+Chicken curry | gluten | CHECK | Sauce thickeners or spice blends may contain gluten.
+Chicken curry | soy | CHECK | Soy sauce or soy-based ingredients are possible.
+Chicken curry | sesame | CHECK | Sesame oil or seeds may be used.
+Chicken couscous | milk | CHECK | Sauces or dressings may contain dairy; read the label.
+Chicken couscous | egg | CHECK | Dressing or mayonnaise-based sauce may contain egg.
+Chicken couscous | fish | SAFE | No fish expected in chicken couscous.
+Chicken couscous | shellfish | SAFE | No shellfish expected in chicken couscous.
+Chicken couscous | tree nuts | CHECK | Almonds or pistachios are common additions.
+Chicken couscous | peanuts | CHECK | Cross-contact or nut mix possible; read the label.
+Chicken couscous | gluten | UNSAFE | Couscous is made from wheat semolina.
+Chicken couscous | soy | CHECK | Sauces or seasoning may contain soy.
+Chicken couscous | sesame | CHECK | Sesame seeds or oil may be included.
+Smoked farmed trout | milk | SAFE | Smoked trout is typically just fish, salt, smoke.
+Smoked farmed trout | egg | SAFE | No egg in smoked trout.
+Smoked farmed trout | fish | UNSAFE | Trout is a fish.
+Smoked farmed trout | shellfish | SAFE | Trout is not shellfish.
+Smoked farmed trout | tree nuts | SAFE | No nuts in smoked trout.
+Smoked farmed trout | peanuts | SAFE | No peanuts in smoked trout.
+Smoked farmed trout | gluten | SAFE | Plain smoked fish has no gluten.
+Smoked farmed trout | soy | SAFE | Soy is not used in plain smoked trout.
+Smoked farmed trout | sesame | SAFE | No sesame in smoked trout.
+Marshmallow | milk | CHECK | Some marshmallows contain milk ingredients; read the label.
+Marshmallow | egg | CHECK | Some recipes use egg white; read the label.
+Marshmallow | fish | SAFE | Gelatin is usually pork or beef, not fish.
+Marshmallow | shellfish | SAFE | No shellfish in marshmallow.
+Marshmallow | tree nuts | SAFE | No nuts in marshmallow itself.
+Marshmallow | peanuts | SAFE | No peanuts in marshmallow itself.
+Marshmallow | gluten | CHECK | Wheat-based glucose syrup or starch is possible.
+Marshmallow | soy | CHECK | Soy lecithin may be present in some brands.
+Marshmallow | sesame | SAFE | No sesame in marshmallow.

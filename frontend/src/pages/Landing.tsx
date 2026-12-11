@@ -25,8 +25,10 @@ const COMPARISON: [string, string, string][] = [
     "A wrong answer is a wrong edge, with its source on it. Fix it once and every later answer changes."],
 ];
 
-// Wiki-150 and Label-38 (backend/data/benchmark/wiki150_summary.json, labels_summary.json): setup, right, missed, check, proof
+// Label-150, Wiki-150 and Label-38 (backend/data/benchmark/off150_summary.json, wiki150_summary.json, labels_summary.json): setup, right, missed, check, proof
 const BENCH: [string, string, string, string, string][] = [
+  ["Label-150 · Claude Sonnet alone", "930 / 1,115", "12", "173", "0"],
+  ["Label-150 · Sonnet + FoodForge", "1,102 / 1,115", "0", "12", "129"],
   ["Wiki-150 · Claude Sonnet alone", "1,079 / 1,350", "0", "271", "0"],
   ["Wiki-150 · Sonnet + FoodForge", "1,043 / 1,350", "1", "298", "272"],
   ["Wiki-150 · FoodForge alone", "955 / 1,350", "13", "374", "272"],
@@ -211,7 +213,7 @@ export default function Landing() {
           <Link to="/connect" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-accent-500 hover:underline">Get an API key and setup steps for your client <ArrowRight size={14} /></Link>
           <div className="mt-10">
             <h3 className="text-[15px] font-semibold text-cream-50">Benchmarks against Claude Sonnet</h3>
-            <p className="mt-1 text-[13px] text-cream-400">Wiki-150: the 150 most-linked dishes on Wikipedia × 9 allergens, truth frozen in git before any run. Label-38: 38 sauces, truth from what Open Food Facts product labels declare.</p>
+            <p className="mt-1 text-[13px] text-cream-400">Label-150: 150 store-bought food types × 9 allergens, truth from 1.09M Open Food Facts labels (open book: the graph holds the same counts). Wiki-150: the 150 most-linked dishes on Wikipedia × 9 allergens, truth frozen in git before any run. Label-38: 38 sauces, truth from what Open Food Facts product labels declare.</p>
             <div className="mt-4 overflow-x-auto rounded-lg border hairline bg-white">
               <table className="w-full min-w-[460px] text-left text-[13.5px] tabular-nums">
                 <thead className="border-b hairline bg-coal-900 text-[12px] text-cream-400"><tr>
@@ -220,7 +222,7 @@ export default function Landing() {
                   <th scope="col" className="px-4 py-2.5 font-medium">With proof</th></tr></thead>
                 <tbody>
                   {BENCH.map(([l, right, miss, check, proof], i) => (
-                    <tr key={l} className={`border-b hairline last:border-0 ${i === 3 ? "border-t-2" : ""}`}>
+                    <tr key={l} className={`border-b hairline last:border-0 ${i === 2 || i === 5 ? "border-t-2" : ""}`}>
                       <th scope="row" className="px-4 py-2.5 font-medium text-cream-50">{l}</th>
                       <td className="px-4 py-2.5 text-cream-50">{right}</td>
                       <td className="px-4 py-2.5 text-cream-300">{miss}</td>
@@ -230,7 +232,7 @@ export default function Landing() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-cream-400">A miss is “safe” for a food that isn't. Sonnet alone is strong, and FoodForge doesn't make it more accurate; it makes answers checkable.
+            <p className="mt-3 text-[12.5px] leading-relaxed text-cream-400">A miss is “safe” for a food that isn't. On store-bought food Sonnet alone missed 12 (egg in chicken curry, milk in almond paste); with FoodForge, none. On famous dishes Sonnet alone is strong, and FoodForge doesn't make it more accurate; it makes answers checkable.
               The benchmark also caught agents over-trusting our “safe”: once <code className="font-mono">check_safety</code> said what a “safe” covers, Sonnet's misses with it went from 11 to 1.
               Every answer is in <code className="font-mono">backend/data/benchmark/</code>; method and caveats are in the README.</p>
           </div>
