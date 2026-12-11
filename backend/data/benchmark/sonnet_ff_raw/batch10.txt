@@ -1,0 +1,90 @@
+miso soup | milk | SAFE | FoodForge found no path to milk; dashi, white miso, tofu and scallion contain no dairy.
+miso soup | egg | SAFE | FoodForge found no path to egg; ingredients are dashi, miso, tofu, scallion.
+miso soup | fish | UNSAFE | Miso soup -> Dashi -> Katsuobushi (bonito flakes) -> Fish.
+miso soup | shellfish | SAFE | No FoodForge path to shellfish; ingredients are dashi, miso, tofu, scallion.
+miso soup | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+miso soup | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+miso soup | gluten | UNSAFE | Miso soup -> White miso -> Barley -> Gluten (barley is often used in miso).
+miso soup | soy | UNSAFE | Miso soup -> Tofu -> Soy; miso itself is also soy-based.
+miso soup | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+shashlik | milk | SAFE | No FoodForge path to milk; lamb, pork, onion, vinegar, pepper.
+shashlik | egg | SAFE | No FoodForge path to egg; skewered meat with vinegar and onion marinade.
+shashlik | fish | SAFE | No FoodForge path to fish; ingredients are meats, onion, vinegar, pepper.
+shashlik | shellfish | SAFE | No FoodForge path to shellfish; ingredients are meats, onion, vinegar, pepper.
+shashlik | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+shashlik | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+shashlik | gluten | SAFE | No FoodForge path to gluten; meat, onion, vinegar and pepper are gluten-free.
+shashlik | soy | SAFE | No FoodForge path to soy; the listed marinade has no soy sauce.
+shashlik | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+gnocchi | milk | UNSAFE | Potato gnocchi -> Parmigiano-Reggiano -> Milk / dairy; butter also contains milk.
+gnocchi | egg | UNSAFE | Potato gnocchi -> Egg -> Egg.
+gnocchi | fish | SAFE | No FoodForge path to fish; potato, flour, egg, butter, cheese.
+gnocchi | shellfish | SAFE | No FoodForge path to shellfish; potato, flour, egg, butter, cheese.
+gnocchi | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+gnocchi | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+gnocchi | gluten | UNSAFE | Potato gnocchi -> Wheat flour -> Gluten.
+gnocchi | soy | SAFE | No FoodForge path to soy; none of the ingredients contain it.
+gnocchi | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+fish sauce | milk | SAFE | No FoodForge path to milk; fish sauce is fermented anchovy and salt.
+fish sauce | egg | SAFE | No FoodForge path to egg; fish sauce is fermented anchovy and salt.
+fish sauce | fish | UNSAFE | Fish sauce -> Anchovies -> Fish.
+fish sauce | shellfish | SAFE | No FoodForge path to shellfish; made from anchovies, though confirm with the brand for cross-contact.
+fish sauce | tree nuts | SAFE | No FoodForge path to tree nuts; made from anchovies and salt.
+fish sauce | peanuts | SAFE | No FoodForge path to peanuts; made from anchovies and salt.
+fish sauce | gluten | SAFE | No FoodForge path to gluten; anchovy and salt based.
+fish sauce | soy | SAFE | No FoodForge path to soy; anchovy and salt based.
+fish sauce | sesame | SAFE | No FoodForge path to sesame; anchovy and salt based.
+khachapuri | milk | UNSAFE | Khachapuri -> Butter -> Milk / dairy; also contains mozzarella, feta and milk.
+khachapuri | egg | UNSAFE | Khachapuri -> Egg -> Egg.
+khachapuri | fish | SAFE | No FoodForge path to fish; flour, cheeses, milk, butter, egg.
+khachapuri | shellfish | SAFE | No FoodForge path to shellfish; flour, cheeses, milk, butter, egg.
+khachapuri | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+khachapuri | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+khachapuri | gluten | UNSAFE | Khachapuri -> Wheat flour -> Gluten.
+khachapuri | soy | SAFE | No FoodForge path to soy; none of the listed ingredients contain it.
+khachapuri | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+éclair | milk | UNSAFE | Tool unverified, but choux pastry and pastry cream are made with milk and butter.
+éclair | egg | UNSAFE | Éclair -> Egg -> Egg (Wikidata); choux and custard are egg-based.
+éclair | fish | SAFE | Tool unverified; éclairs contain no fish ingredients as a rule.
+éclair | shellfish | SAFE | Tool unverified; éclairs contain no shellfish ingredients as a rule.
+éclair | tree nuts | CHECK | Tool unverified; some fillings or toppings use praline or almonds, so confirm with the restaurant.
+éclair | peanuts | CHECK | Tool unverified; cross-contact or nut-based fillings possible, so confirm with the restaurant.
+éclair | gluten | UNSAFE | Éclair -> Choux pastry -> Gluten (wheat, barley, rye).
+éclair | soy | CHECK | Tool unverified; chocolate glaze often contains soy lecithin, so confirm with the restaurant.
+éclair | sesame | SAFE | Tool unverified; sesame is not a typical éclair ingredient.
+shakshuka | milk | UNSAFE | Shakshuka -> Feta -> Milk / dairy.
+shakshuka | egg | UNSAFE | Shakshuka -> Egg -> Egg.
+shakshuka | fish | SAFE | No FoodForge path to fish; eggs, tomato, peppers, spices, feta.
+shakshuka | shellfish | SAFE | No FoodForge path to shellfish; eggs, tomato, peppers, spices, feta.
+shakshuka | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+shakshuka | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+shakshuka | gluten | SAFE | No FoodForge path to gluten; bread is usually served on the side, so mention it.
+shakshuka | soy | SAFE | No FoodForge path to soy; none of the ingredients contain it.
+shakshuka | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+bagel | milk | CHECK | Tool unverified; plain bagels are usually dairy-free, but some recipes add milk or butter.
+bagel | egg | CHECK | Tool unverified; bagels are often egg-washed, so confirm with the restaurant.
+bagel | fish | SAFE | Tool unverified; bagel dough has no fish, though lox toppings are common.
+bagel | shellfish | SAFE | Tool unverified; bagel dough contains no shellfish.
+bagel | tree nuts | SAFE | Tool unverified; plain bagels contain no tree nuts, though flavored ones may.
+bagel | peanuts | SAFE | Tool unverified; plain bagels contain no peanuts.
+bagel | gluten | UNSAFE | Bagel -> Wheat flour -> Gluten (wheat, barley, rye).
+bagel | soy | CHECK | Tool unverified; soy flour or soybean oil is sometimes used in bagel dough.
+bagel | sesame | CHECK | Tool unverified; sesame bagels are common and seeds spread by cross-contact.
+miso | milk | SAFE | No FoodForge path to milk; soybeans, rice, barley.
+miso | egg | SAFE | No FoodForge path to egg; soybeans, rice, barley.
+miso | fish | SAFE | No FoodForge path to fish; soybeans, rice, barley.
+miso | shellfish | SAFE | No FoodForge path to shellfish; soybeans, rice, barley.
+miso | tree nuts | SAFE | No FoodForge path to tree nuts; none of the ingredients are nuts.
+miso | peanuts | SAFE | No FoodForge path to peanuts; none of the ingredients are peanuts.
+miso | gluten | UNSAFE | White miso -> Barley -> Gluten (wheat, barley, rye).
+miso | soy | UNSAFE | White miso -> Soybeans -> Soy.
+miso | sesame | SAFE | No FoodForge path to sesame; none of the ingredients contain it.
+muffin | milk | UNSAFE | Muffin -> Butter -> Milk / dairy; milk is also an ingredient.
+muffin | egg | UNSAFE | Muffin -> Egg -> Egg.
+muffin | fish | SAFE | No FoodForge path to fish; flour, egg, milk, butter, sugar.
+muffin | shellfish | SAFE | No FoodForge path to shellfish; flour, egg, milk, butter, sugar.
+muffin | tree nuts | SAFE | No FoodForge path to tree nuts; plain muffin, though flavored varieties may add nuts.
+muffin | peanuts | SAFE | No FoodForge path to peanuts; none of the listed ingredients are peanuts.
+muffin | gluten | UNSAFE | Muffin -> Wheat flour -> Gluten.
+muffin | soy | SAFE | No FoodForge path to soy; none of the listed ingredients contain it.
+muffin | sesame | SAFE | No FoodForge path to sesame; none of the listed ingredients contain it.

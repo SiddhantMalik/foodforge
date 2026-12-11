@@ -1,0 +1,90 @@
+miso soup | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+miso soup | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+miso soup | fish | FoodForge check_safety: UNSAFE. Proof path: Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish
+miso soup | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+miso soup | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+miso soup | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+miso soup | gluten | FoodForge check_safety: UNSAFE. Proof path: Miso soup -MADE_WITH-> White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+miso soup | soy | FoodForge check_safety: UNSAFE. Proof path: Miso soup -MADE_WITH-> Tofu -CONTAINS_ALLERGEN-> Soy
+miso soup | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Miso soup (made with Dashi, White miso, Tofu, Scallion (spring onion))
+shashlik | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+shashlik | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Shashlik (made with Lamb, Pork belly, Onion, White wine vinegar, Black pepper)
+gnocchi | milk | FoodForge check_safety: UNSAFE. Proof path: Potato gnocchi -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+gnocchi | egg | FoodForge check_safety: UNSAFE. Proof path: Potato gnocchi -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+gnocchi | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+gnocchi | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+gnocchi | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+gnocchi | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+gnocchi | gluten | FoodForge check_safety: UNSAFE. Proof path: Potato gnocchi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+gnocchi | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+gnocchi | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Potato gnocchi (made with Potato, Wheat flour, Egg, Butter, Parmigiano-Reggiano)
+fish sauce | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Fish sauce (made with Anchovies)
+fish sauce | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Fish sauce (made with Anchovies)
+fish sauce | fish | FoodForge check_safety: UNSAFE. Proof path: Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+fish sauce | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Fish sauce (made with Anchovies)
+fish sauce | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Fish sauce (made with Anchovies)
+fish sauce | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Fish sauce (made with Anchovies)
+fish sauce | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Fish sauce (made with Anchovies)
+fish sauce | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Fish sauce (made with Anchovies)
+fish sauce | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Fish sauce (made with Anchovies)
+khachapuri | milk | FoodForge check_safety: UNSAFE. Proof path: Khachapuri -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+khachapuri | egg | FoodForge check_safety: UNSAFE. Proof path: Khachapuri -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+khachapuri | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+khachapuri | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+khachapuri | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+khachapuri | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+khachapuri | gluten | FoodForge check_safety: UNSAFE. Proof path: Khachapuri -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+khachapuri | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+khachapuri | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Khachapuri (made with Wheat flour, Mozzarella, Feta, Milk, Butter, Egg)
+éclair | milk | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | egg | FoodForge check_safety: UNSAFE. Proof path: Éclair -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+éclair | fish | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | shellfish | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | tree nuts | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | peanuts | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | gluten | FoodForge check_safety: UNSAFE. Proof path: Éclair -MADE_WITH (Wikidata)-> Choux pastry -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+éclair | soy | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+éclair | sesame | FoodForge check_safety: UNVERIFIED. What Éclair is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shakshuka | milk | FoodForge check_safety: UNSAFE. Proof path: Shakshuka -MADE_WITH (often)-> Feta -CONTAINS_ALLERGEN-> Milk / dairy
+shakshuka | egg | FoodForge check_safety: UNSAFE. Proof path: Shakshuka -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+shakshuka | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+shakshuka | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Shakshuka (made with Egg, Tomato, Extra-virgin olive oil, Bell pepper, Onion, Garlic, Cumin, Smoked paprika, Feta)
+bagel | milk | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | egg | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | fish | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | shellfish | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | tree nuts | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | peanuts | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | gluten | FoodForge check_safety: UNSAFE. Proof path: Bagel -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+bagel | soy | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+bagel | sesame | FoodForge check_safety: UNVERIFIED. What Bagel is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+miso | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+miso | gluten | FoodForge check_safety: UNSAFE. Proof path: White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+miso | soy | FoodForge check_safety: UNSAFE. Proof path: White miso -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+miso | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: White miso (made with Soybeans, Jasmine / sticky rice, Barley)
+muffin | milk | FoodForge check_safety: UNSAFE. Proof path: Muffin -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+muffin | egg | FoodForge check_safety: UNSAFE. Proof path: Muffin -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+muffin | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)
+muffin | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)
+muffin | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)
+muffin | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)
+muffin | gluten | FoodForge check_safety: UNSAFE. Proof path: Muffin -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+muffin | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)
+muffin | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Muffin (made with Wheat flour, Egg, Milk, Butter, Sugar)

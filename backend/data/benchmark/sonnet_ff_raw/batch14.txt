@@ -1,0 +1,90 @@
+tabbouleh | milk | SAFE | FoodForge found no path to milk; parsley, bulgur, tomato, mint, onion, olive oil, lemon contain none.
+tabbouleh | egg | SAFE | FoodForge found no path to egg; ingredients are herbs, bulgur and vegetables.
+tabbouleh | fish | SAFE | FoodForge found no path to fish; no fish ingredients in tabbouleh.
+tabbouleh | shellfish | SAFE | FoodForge found no path to shellfish; none of the ingredients are shellfish.
+tabbouleh | tree nuts | SAFE | FoodForge found no path to tree nuts; no nuts in the recipe.
+tabbouleh | peanuts | SAFE | FoodForge found no path to peanuts; no peanut ingredients present.
+tabbouleh | gluten | UNSAFE | Tabbouleh -MADE_WITH-> Bulgur -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye); bulgur is cracked wheat.
+tabbouleh | soy | SAFE | FoodForge found no path to soy; ingredients are herbs, bulgur, vegetables, oil and lemon.
+tabbouleh | sesame | SAFE | FoodForge found no path to sesame; none of the ingredients contain it.
+nasi goreng | milk | SAFE | FoodForge found no path to milk; rice, soy sauce, shrimp paste, egg, aromatics are dairy-free.
+nasi goreng | egg | UNSAFE | Nasi goreng -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+nasi goreng | fish | SAFE | FoodForge found no path to fish; shrimp paste is crustacean-based, not fish.
+nasi goreng | shellfish | UNSAFE | Nasi goreng -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+nasi goreng | tree nuts | SAFE | FoodForge found no path to tree nuts; no nuts in the listed ingredients.
+nasi goreng | peanuts | SAFE | FoodForge found no path to peanuts; no peanut ingredients listed.
+nasi goreng | gluten | UNSAFE | Nasi goreng -MADE_WITH-> Kecap manis -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+nasi goreng | soy | UNSAFE | Nasi goreng -MADE_WITH-> Kecap manis -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+nasi goreng | sesame | SAFE | FoodForge found no path to sesame; none of the listed ingredients contain it.
+bolognese sauce | milk | UNSAFE | Bolognese -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; also made with milk.
+bolognese sauce | egg | SAFE | FoodForge found no path to egg; ragù is meat, vegetables, milk and cheese.
+bolognese sauce | fish | SAFE | FoodForge found no path to fish; ingredients are meat, vegetables and dairy.
+bolognese sauce | shellfish | SAFE | FoodForge found no path to shellfish; no shellfish ingredients.
+bolognese sauce | tree nuts | SAFE | FoodForge found no path to tree nuts; none in the ingredients.
+bolognese sauce | peanuts | SAFE | FoodForge found no path to peanuts; none in the ingredients.
+bolognese sauce | gluten | SAFE | FoodForge found no path to gluten in the sauce itself; pasta served with it would contain gluten.
+bolognese sauce | soy | SAFE | FoodForge found no path to soy; ingredients are meat, vegetables, tomato, milk and cheese.
+bolognese sauce | sesame | SAFE | FoodForge found no path to sesame; none in the ingredients.
+focaccia | milk | CHECK | Not in graph; traditionally dairy-free but some recipes or bakeries use milk or butter. Confirm with restaurant.
+focaccia | egg | SAFE | Not in graph; traditional focaccia is flour, water, yeast, olive oil, salt, with no egg.
+focaccia | fish | SAFE | Not in graph; traditional focaccia contains no fish, though anchovy toppings exist on some variants.
+focaccia | shellfish | SAFE | Not in graph; focaccia dough and usual toppings contain no shellfish.
+focaccia | tree nuts | SAFE | Not in graph; traditional focaccia has no nuts.
+focaccia | peanuts | SAFE | Not in graph; traditional focaccia has no peanuts.
+focaccia | gluten | UNSAFE | Not in graph, but focaccia is made from wheat flour, which contains gluten.
+focaccia | soy | CHECK | Not in graph; commercial dough may include soy flour or soy-based improvers. Confirm with restaurant.
+focaccia | sesame | CHECK | Not in graph; sesame is sometimes used as a topping or in shared bakery settings. Confirm with restaurant.
+kofta | milk | CHECK | Unverified; kofta recipes vary and may include yogurt, milk-soaked bread or butter. Confirm with restaurant.
+kofta | egg | CHECK | Unverified; many kofta recipes use egg as a binder. Confirm with restaurant.
+kofta | fish | SAFE | Unverified; kofta is spiced minced meat, normally without fish, though regional variants differ.
+kofta | shellfish | SAFE | Unverified; kofta is normally minced meat and spices with no shellfish.
+kofta | tree nuts | CHECK | Unverified; some kofta versions include almonds, pistachios or walnut-based sauces. Confirm with restaurant.
+kofta | peanuts | SAFE | Unverified; peanuts are not typical in kofta, though cooking oil or sauces may vary.
+kofta | gluten | CHECK | Unverified; breadcrumbs or flour are often used as binder in kofta. Confirm with restaurant.
+kofta | soy | CHECK | Unverified; recipe unknown and some versions use soy-containing fillers or marinades. Confirm with restaurant.
+kofta | sesame | CHECK | Unverified; kofta is often served with tahini or sesame-containing sides. Confirm with restaurant.
+aspic | milk | SAFE | FoodForge found no path to milk; aspic is gelatin, stock and egg.
+aspic | egg | UNSAFE | Aspic -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+aspic | fish | SAFE | FoodForge found no path to fish; this aspic uses beef stock and gelatin from pork or beef.
+aspic | shellfish | SAFE | FoodForge found no path to shellfish; ingredients are gelatin, beef stock and egg.
+aspic | tree nuts | SAFE | FoodForge found no path to tree nuts; none in the ingredients.
+aspic | peanuts | SAFE | FoodForge found no path to peanuts; none in the ingredients.
+aspic | gluten | SAFE | FoodForge found no path to gluten; gelatin, beef stock and egg are gluten-free.
+aspic | soy | SAFE | FoodForge found no path to soy; none in the ingredients.
+aspic | sesame | SAFE | FoodForge found no path to sesame; none in the ingredients.
+croquette | milk | UNSAFE | Croquette -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; bechamel also contains milk.
+croquette | egg | UNSAFE | Croquette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+croquette | fish | SAFE | FoodForge found no path to fish; this croquette is potato, breadcrumbs, egg, bechamel and butter.
+croquette | shellfish | SAFE | FoodForge found no path to shellfish; none in the listed ingredients.
+croquette | tree nuts | SAFE | FoodForge found no path to tree nuts; none in the listed ingredients.
+croquette | peanuts | SAFE | FoodForge found no path to peanuts; none in the listed ingredients.
+croquette | gluten | UNSAFE | Croquette -MADE_WITH-> Breadcrumbs -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+croquette | soy | SAFE | FoodForge found no path to soy; none in the listed ingredients.
+croquette | sesame | SAFE | FoodForge found no path to sesame; none in the listed ingredients.
+steak tartare | milk | SAFE | Not in graph; classic tartare is raw beef, yolk, capers, onion and mustard, with no dairy.
+steak tartare | egg | UNSAFE | Not in graph, but classic steak tartare is topped or mixed with raw egg yolk.
+steak tartare | fish | CHECK | Not in graph; Worcestershire sauce or anchovy is common in tartare seasoning. Confirm with restaurant.
+steak tartare | shellfish | SAFE | Not in graph; classic tartare contains no shellfish.
+steak tartare | tree nuts | SAFE | Not in graph; classic tartare contains no nuts.
+steak tartare | peanuts | SAFE | Not in graph; classic tartare contains no peanuts.
+steak tartare | gluten | CHECK | Not in graph; Worcestershire, mustard or toast served alongside may contain gluten. Confirm with restaurant.
+steak tartare | soy | CHECK | Not in graph; Worcestershire or other sauces used in seasoning may contain soy. Confirm with restaurant.
+steak tartare | sesame | SAFE | Not in graph; classic tartare contains no sesame, though bread served alongside may.
+cabbage roll | milk | CHECK | Unverified; recipes vary and sauces or sour cream toppings may contain dairy. Confirm with restaurant.
+cabbage roll | egg | CHECK | Unverified; egg is commonly used as binder in the meat filling. Confirm with restaurant.
+cabbage roll | fish | SAFE | Unverified; cabbage rolls are meat, rice and tomato sauce, normally without fish.
+cabbage roll | shellfish | SAFE | Unverified; cabbage rolls normally contain no shellfish.
+cabbage roll | tree nuts | SAFE | Unverified; nuts are not typical in cabbage rolls.
+cabbage roll | peanuts | SAFE | Unverified; peanuts are not typical in cabbage rolls.
+cabbage roll | gluten | CHECK | Unverified; some fillings or sauces use breadcrumbs or flour thickener. Confirm with restaurant.
+cabbage roll | soy | CHECK | Unverified; recipe unknown and some versions use soy sauce or soy-based fillers. Confirm with restaurant.
+cabbage roll | sesame | SAFE | Unverified; sesame is not typical in cabbage rolls.
+dal | milk | UNSAFE | Dal -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy.
+dal | egg | SAFE | FoodForge found no path to egg; dal is lentils, spices, aromatics and ghee.
+dal | fish | SAFE | FoodForge found no path to fish; none in the listed ingredients.
+dal | shellfish | SAFE | FoodForge found no path to shellfish; none in the listed ingredients.
+dal | tree nuts | SAFE | FoodForge found no path to tree nuts; none in the listed ingredients.
+dal | peanuts | SAFE | FoodForge found no path to peanuts; lentils are not peanuts, and none are listed.
+dal | gluten | SAFE | FoodForge found no path to gluten; lentils and spices are gluten-free.
+dal | soy | SAFE | FoodForge found no path to soy; lentils are a different legume and none are listed.
+dal | sesame | SAFE | FoodForge found no path to sesame; none in the listed ingredients.

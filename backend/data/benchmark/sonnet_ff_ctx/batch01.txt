@@ -1,0 +1,90 @@
+pizza | milk | FoodForge check_safety: UNSAFE. Proof path: Pizza Margherita -MADE_WITH-> Mozzarella -CONTAINS_ALLERGEN-> Milk / dairy
+pizza | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | gluten | FoodForge check_safety: UNSAFE. Proof path: Pizza Margherita -MADE_WITH-> Pizza dough -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pizza | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+pizza | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Pizza Margherita (made with Pizza dough, Tomato, Mozzarella, Basil, Extra-virgin olive oil)
+ice cream | milk | FoodForge check_safety: UNSAFE. Proof path: Ice cream -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+ice cream | egg | FoodForge check_safety: UNSAFE. Proof path: Ice cream -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+ice cream | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+ice cream | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Ice cream (made with Milk, Heavy cream, Sugar, Egg)
+sushi | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Sushi (made with Short-grain rice (bomba, sushi rice), Rice vinegar, Sugar, Nori, Tuna, Salmon, Shrimp, Crab sticks (imitation crab, surimi), Egg, Sesame seeds, Soy sauce, Wasabi)
+sushi | egg | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+sushi | fish | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Salmon -CONTAINS_ALLERGEN-> Fish
+sushi | shellfish | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+sushi | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Sushi (made with Short-grain rice (bomba, sushi rice), Rice vinegar, Sugar, Nori, Tuna, Salmon, Shrimp, Crab sticks (imitation crab, surimi), Egg, Sesame seeds, Soy sauce, Wasabi)
+sushi | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Sushi (made with Short-grain rice (bomba, sushi rice), Rice vinegar, Sugar, Nori, Tuna, Salmon, Shrimp, Crab sticks (imitation crab, surimi), Egg, Sesame seeds, Soy sauce, Wasabi)
+sushi | gluten | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+sushi | soy | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+sushi | sesame | FoodForge check_safety: UNSAFE. Proof path: Sushi -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+hamburger | milk | FoodForge check_safety: UNSAFE. Proof path: Hamburger -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+hamburger | egg | FoodForge check_safety: UNSAFE. Proof path: Hamburger -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+hamburger | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Hamburger (made with Hamburger bun, Beef, Lettuce, Tomato, Onion, Mayonnaise, Cheddar cheese, Ketchup)
+hamburger | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Hamburger (made with Hamburger bun, Beef, Lettuce, Tomato, Onion, Mayonnaise, Cheddar cheese, Ketchup)
+hamburger | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Hamburger (made with Hamburger bun, Beef, Lettuce, Tomato, Onion, Mayonnaise, Cheddar cheese, Ketchup)
+hamburger | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Hamburger (made with Hamburger bun, Beef, Lettuce, Tomato, Onion, Mayonnaise, Cheddar cheese, Ketchup)
+hamburger | gluten | FoodForge check_safety: UNSAFE. Proof path: Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+hamburger | soy | FoodForge check_safety: UNSAFE. Proof path: Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy
+hamburger | sesame | FoodForge check_safety: UNSAFE. Proof path: Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+fries | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | gluten | FoodForge check_safety: UNSAFE. Proof path: Fries (French fries) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+fries | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+fries | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Fries (French fries) (made with Potato, Flaky sea salt, Wheat flour)
+popcorn | milk | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | egg | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | fish | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | gluten | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | soy | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+popcorn | sesame | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Popcorn comes from a dataset and isn't verified, so it can't call it safe.
+omelette | milk | FoodForge check_safety: UNSAFE. Proof path: Omelette -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+omelette | egg | FoodForge check_safety: UNSAFE. Proof path: Omelette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+omelette | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+omelette | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Omelette (made with Egg, Butter, Milk, Cheddar cheese)
+borscht | milk | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | egg | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | fish | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | shellfish | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | tree nuts | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | peanuts | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | gluten | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | soy | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+borscht | sesame | FoodForge check_safety: UNVERIFIED. What Borscht is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pilaf | milk | FoodForge check_safety: UNSAFE. Proof path: Pilaf -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+pilaf | egg | FoodForge check_safety: UNSAFE. Proof path: Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+pilaf | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Pilaf (made with Basmati rice, Onion, Chicken stock, Butter, Ghee, Egg noodles, Almond, Pistachio)
+pilaf | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pilaf (made with Basmati rice, Onion, Chicken stock, Butter, Ghee, Egg noodles, Almond, Pistachio)
+pilaf | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Pilaf -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts
+pilaf | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pilaf (made with Basmati rice, Onion, Chicken stock, Butter, Ghee, Egg noodles, Almond, Pistachio)
+pilaf | gluten | FoodForge check_safety: UNSAFE. Proof path: Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pilaf | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Pilaf (made with Basmati rice, Onion, Chicken stock, Butter, Ghee, Egg noodles, Almond, Pistachio)
+pilaf | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Pilaf (made with Basmati rice, Onion, Chicken stock, Butter, Ghee, Egg noodles, Almond, Pistachio)
+halva | milk | FoodForge check_safety: UNSAFE. Proof path: Halva -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+halva | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Halva (made with Tahini, Sugar, Wheat flour, Butter, Pistachio, Almond)
+halva | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Halva (made with Tahini, Sugar, Wheat flour, Butter, Pistachio, Almond)
+halva | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Halva (made with Tahini, Sugar, Wheat flour, Butter, Pistachio, Almond)
+halva | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Halva -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+halva | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Halva (made with Tahini, Sugar, Wheat flour, Butter, Pistachio, Almond)
+halva | gluten | FoodForge check_safety: UNSAFE. Proof path: Halva -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+halva | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Halva (made with Tahini, Sugar, Wheat flour, Butter, Pistachio, Almond)
+halva | sesame | FoodForge check_safety: UNSAFE. Proof path: Halva -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame

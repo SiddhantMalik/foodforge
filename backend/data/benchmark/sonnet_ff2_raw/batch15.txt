@@ -1,0 +1,90 @@
+beef stroganoff | milk | UNSAFE | Beef Stroganoff -MADE_WITH-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy
+beef stroganoff | egg | UNSAFE | Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+beef stroganoff | fish | CHECK | Graph shows no fish, but many versions add Worcestershire sauce, which contains anchovy; confirm with restaurant.
+beef stroganoff | shellfish | SAFE | No shellfish in the recipe (beef, sour cream, mustard, roux, onion, mushroom, egg noodles).
+beef stroganoff | tree nuts | SAFE | No tree nuts in the recipe ingredients; none typical in stroganoff.
+beef stroganoff | peanuts | SAFE | No peanuts in the recipe ingredients; none typical in stroganoff.
+beef stroganoff | gluten | UNSAFE | Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+beef stroganoff | soy | CHECK | Graph shows no soy, but some versions use Worcestershire or soy sauce for seasoning; confirm.
+beef stroganoff | sesame | SAFE | No sesame in the recipe ingredients; none typical in stroganoff.
+idli | milk | CHECK | Plain idli is rice and lentil, but ghee or butter is often added or served on top.
+idli | egg | SAFE | Idli is steamed fermented rice and urad dal batter; no egg traditionally.
+idli | fish | SAFE | Idli is made from rice and lentils; no fish. Sambar and chutneys are usually vegetarian.
+idli | shellfish | SAFE | Idli is made from rice and lentils; no shellfish involved.
+idli | tree nuts | CHECK | Plain idli has none, but rava idli often includes cashews and chutneys may contain coconut or nuts.
+idli | peanuts | CHECK | Idli itself has none, but it is commonly served with peanut chutney or podi.
+idli | gluten | CHECK | Traditional idli is rice and urad dal, but rava idli uses semolina, which contains wheat gluten.
+idli | soy | SAFE | Traditional idli uses rice and urad dal; no soy ingredients.
+idli | sesame | CHECK | Idli itself has none, but accompanying podi and sesame oil are common; confirm.
+custard | milk | UNSAFE | Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+custard | egg | UNSAFE | Custard -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+custard | fish | SAFE | Custard is milk, egg, sugar, vanilla; no fish.
+custard | shellfish | SAFE | Custard is milk, egg, sugar, vanilla; no shellfish.
+custard | tree nuts | SAFE | Custard is milk, egg, sugar, vanilla; no tree nuts.
+custard | peanuts | SAFE | Custard is milk, egg, sugar, vanilla; no peanuts.
+custard | gluten | SAFE | Custard is milk, egg, sugar, vanilla; no gluten-containing ingredients.
+custard | soy | SAFE | Custard is milk, egg, sugar, vanilla; no soy.
+custard | sesame | SAFE | Custard is milk, egg, sugar, vanilla; no sesame.
+brioche | milk | UNSAFE | Brioche -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+brioche | egg | UNSAFE | Brioche -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+brioche | fish | SAFE | Brioche is enriched bread of flour, eggs, butter, yeast; no fish.
+brioche | shellfish | SAFE | Brioche is enriched bread of flour, eggs, butter, yeast; no shellfish.
+brioche | tree nuts | SAFE | Classic brioche has no nuts, though bakery cross-contact is possible.
+brioche | peanuts | SAFE | Classic brioche has no peanuts, though bakery cross-contact is possible.
+brioche | gluten | UNSAFE | Brioche -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+brioche | soy | CHECK | Classic recipe has no soy, but commercial brioche often includes soy lecithin or soy flour.
+brioche | sesame | SAFE | Classic brioche has no sesame, though some buns are topped with seeds.
+chocolate cake | milk | UNSAFE | Typical chocolate cake contains butter, milk, and often milk chocolate; dairy is standard.
+chocolate cake | egg | UNSAFE | Chocolate cake is conventionally made with eggs as a core ingredient.
+chocolate cake | fish | SAFE | No fish in chocolate cake.
+chocolate cake | shellfish | SAFE | No shellfish in chocolate cake.
+chocolate cake | tree nuts | CHECK | Not standard, but nuts are common in cakes and chocolate; cross-contact likely. Confirm with restaurant.
+chocolate cake | peanuts | CHECK | Not standard, but chocolate and bakeries often have peanut traces; confirm with restaurant.
+chocolate cake | gluten | UNSAFE | Chocolate cake -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+chocolate cake | soy | CHECK | Chocolate usually contains soy lecithin; confirm with restaurant.
+chocolate cake | sesame | SAFE | Sesame is not a typical ingredient in chocolate cake.
+empanada | milk | UNSAFE | Empanada -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+empanada | egg | UNSAFE | Empanada -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+empanada | fish | CHECK | Beef version shows none, but tuna and seafood empanadas are common; confirm filling.
+empanada | shellfish | CHECK | Beef version shows none, but shrimp and seafood fillings exist; confirm filling.
+empanada | tree nuts | SAFE | No tree nuts in the recipe (flour, beef, onion, butter, lard, egg, cheese).
+empanada | peanuts | SAFE | No peanuts in the recipe (flour, beef, onion, butter, lard, egg, cheese).
+empanada | gluten | UNSAFE | Empanada -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+empanada | soy | SAFE | No soy in the recipe ingredients.
+empanada | sesame | SAFE | No sesame in the recipe ingredients.
+ceviche | milk | SAFE | Ceviche is fish, shrimp, lime, onion, chili, cilantro; no dairy.
+ceviche | egg | SAFE | Ceviche is fish, shrimp, lime, onion, chili, cilantro; no egg.
+ceviche | fish | UNSAFE | Ceviche -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish
+ceviche | shellfish | UNSAFE | Ceviche -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+ceviche | tree nuts | SAFE | No tree nuts in the recipe ingredients.
+ceviche | peanuts | SAFE | No peanuts in the recipe ingredients.
+ceviche | gluten | SAFE | No gluten ingredients in the recipe (fish, lime, onion, chili, cilantro).
+ceviche | soy | SAFE | No soy in the classic recipe, though Nikkei-style versions may add soy sauce.
+ceviche | sesame | SAFE | No sesame in the recipe ingredients.
+rösti | milk | CHECK | Rösti is grated potato, but it is often fried in butter; confirm cooking fat.
+rösti | egg | CHECK | Traditionally just potato, but some recipes add egg as a binder; confirm.
+rösti | fish | SAFE | Rösti is fried grated potato; no fish, unless served with smoked fish topping.
+rösti | shellfish | SAFE | Rösti is fried grated potato; no shellfish.
+rösti | tree nuts | SAFE | Rösti is fried grated potato; no tree nuts.
+rösti | peanuts | SAFE | Rösti is fried grated potato; peanuts not used, though frying oil could vary.
+rösti | gluten | CHECK | Traditionally potato only, but some versions add flour as a binder; confirm.
+rösti | soy | SAFE | Rösti is potato fried in fat; no soy ingredients typically.
+rösti | sesame | SAFE | Rösti is fried grated potato; no sesame.
+kheer | milk | UNSAFE | Kheer -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+kheer | egg | SAFE | Kheer is rice, milk, sugar, cardamom, nuts; no egg.
+kheer | fish | SAFE | Kheer is a sweet rice pudding; no fish.
+kheer | shellfish | SAFE | Kheer is a sweet rice pudding; no shellfish.
+kheer | tree nuts | UNSAFE | Kheer -MADE_WITH (often)-> Cashew -CONTAINS_ALLERGEN-> Tree nuts
+kheer | peanuts | SAFE | No peanuts in the recipe (rice, milk, sugar, cardamom, almond, pistachio, cashew).
+kheer | gluten | SAFE | Rice-based; no gluten ingredients, though vermicelli versions (seviyan) would contain wheat.
+kheer | soy | SAFE | No soy in the recipe ingredients.
+kheer | sesame | SAFE | No sesame in the recipe ingredients.
+matzah | milk | SAFE | Matzah is traditionally just flour and water; no dairy.
+matzah | egg | CHECK | Traditional matzah has no egg, but egg matzah varieties exist; confirm type.
+matzah | fish | SAFE | Matzah is flour and water; no fish.
+matzah | shellfish | SAFE | Matzah is flour and water; no shellfish.
+matzah | tree nuts | SAFE | Matzah is flour and water; no tree nuts.
+matzah | peanuts | SAFE | Matzah is flour and water; no peanuts.
+matzah | gluten | UNSAFE | Matzah -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+matzah | soy | SAFE | Matzah is flour and water; no soy.
+matzah | sesame | SAFE | Matzah is flour and water; no sesame, though some flavored varieties add seeds.

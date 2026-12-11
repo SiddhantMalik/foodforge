@@ -1,0 +1,90 @@
+cupcake | milk | UNSAFE | Cupcake -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+cupcake | egg | UNSAFE | Cupcake -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+cupcake | fish | SAFE | Not in the graph, but cupcakes are not made with fish.
+cupcake | shellfish | SAFE | Not in the graph, but cupcakes are not made with shellfish.
+cupcake | tree nuts | CHECK | Graph unverified; toppings, frostings or batters may contain nuts, and cross-contact is common in bakeries.
+cupcake | peanuts | CHECK | Graph unverified; some cupcakes have peanut butter frosting or toppings, and bakeries often cross-contact.
+cupcake | gluten | UNSAFE | Cupcake -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+cupcake | soy | CHECK | Graph unverified; soy lecithin or soybean oil is common in cake mixes and frostings.
+cupcake | sesame | CHECK | Graph unverified; sesame is uncommon in cupcakes but bakery cross-contact or toppings are possible.
+mooncake | milk | CHECK | Not in graph; traditional versions are usually dairy-free, but snow-skin and modern types may contain milk.
+mooncake | egg | UNSAFE | Not in graph; egg wash and salted egg yolk are standard in traditional mooncakes.
+mooncake | fish | CHECK | Not in graph; fish is unusual, but savory fillings vary, so confirm with the restaurant.
+mooncake | shellfish | CHECK | Not in graph; some savory mooncakes use dried shrimp, so confirm with the restaurant.
+mooncake | tree nuts | CHECK | Not in graph; assorted-nut and almond fillings are common, so confirm with the restaurant.
+mooncake | peanuts | CHECK | Not in graph; peanut and mixed-nut fillings and peanut oil are common, so confirm.
+mooncake | gluten | UNSAFE | Not in graph; the pastry crust is made from wheat flour.
+mooncake | soy | CHECK | Not in graph; soy oil or soy-based fillings and glazes are possible, so confirm.
+mooncake | sesame | CHECK | Not in graph; sesame paste and seeds are common fillings and toppings, so confirm.
+ajvar | milk | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no dairy.
+ajvar | egg | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no egg.
+ajvar | fish | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no fish.
+ajvar | shellfish | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no shellfish.
+ajvar | tree nuts | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no nuts.
+ajvar | peanuts | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no peanuts.
+ajvar | gluten | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no gluten source.
+ajvar | soy | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no soy.
+ajvar | sesame | SAFE | Graph recipe: bell pepper, eggplant, garlic, olive oil, vinegar; no sesame.
+injera | milk | SAFE | Not in graph; injera is a fermented teff flatbread made without dairy.
+injera | egg | SAFE | Not in graph; injera is teff flour and water, no egg.
+injera | fish | SAFE | Not in graph; injera is a teff flatbread with no fish.
+injera | shellfish | SAFE | Not in graph; injera is a teff flatbread with no shellfish.
+injera | tree nuts | SAFE | Not in graph; injera is a teff flatbread with no nuts.
+injera | peanuts | SAFE | Not in graph; injera is a teff flatbread with no peanuts.
+injera | gluten | CHECK | Not in graph; teff is gluten-free, but restaurant injera is often blended with wheat or barley flour.
+injera | soy | SAFE | Not in graph; injera is a teff flatbread with no soy.
+injera | sesame | SAFE | Not in graph; injera is a teff flatbread with no sesame.
+cheeseburger | milk | UNSAFE | Cheeseburger -MADE_WITH-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+cheeseburger | egg | UNSAFE | Cheeseburger -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+cheeseburger | fish | SAFE | Graph recipe (bun, beef, cheddar, onion, mayo, ketchup) has no fish.
+cheeseburger | shellfish | SAFE | Graph recipe (bun, beef, cheddar, onion, mayo, ketchup) has no shellfish.
+cheeseburger | tree nuts | SAFE | Graph recipe (bun, beef, cheddar, onion, mayo, ketchup) has no nuts.
+cheeseburger | peanuts | SAFE | Graph recipe (bun, beef, cheddar, onion, mayo, ketchup) has no peanuts.
+cheeseburger | gluten | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+cheeseburger | soy | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+cheeseburger | sesame | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+potato salad | milk | CHECK | Graph unverified; creamy versions may use sour cream or buttermilk dressing, so confirm.
+potato salad | egg | CHECK | Graph unverified; mayonnaise dressing and boiled egg are very common, so likely contains egg; confirm.
+potato salad | fish | SAFE | Graph unverified, but potato salad is not normally made with fish.
+potato salad | shellfish | SAFE | Graph unverified, but potato salad is not normally made with shellfish.
+potato salad | tree nuts | SAFE | Graph unverified, but potato salad does not normally contain nuts.
+potato salad | peanuts | SAFE | Graph unverified, but potato salad does not normally contain peanuts.
+potato salad | gluten | CHECK | Graph unverified; potatoes are gluten-free, but mustard, vinegar or add-ins may contain gluten.
+potato salad | soy | CHECK | Graph unverified; mayonnaise commonly contains soybean oil, so confirm.
+potato salad | sesame | SAFE | Graph unverified, but sesame is not a normal ingredient in potato salad.
+chili con carne | milk | UNSAFE | Chili con carne -MADE_WITH (often)-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy.
+chili con carne | egg | SAFE | Graph recipe (beef, chili, tomato, onion, cumin, garlic, cheddar, sour cream) has no egg.
+chili con carne | fish | SAFE | Graph recipe has no fish.
+chili con carne | shellfish | SAFE | Graph recipe has no shellfish.
+chili con carne | tree nuts | SAFE | Graph recipe has no nuts.
+chili con carne | peanuts | SAFE | Graph recipe has no peanuts.
+chili con carne | gluten | CHECK | Graph recipe has none, but some versions use flour, beer or Worcestershire; confirm.
+chili con carne | soy | SAFE | Graph recipe has no soy.
+chili con carne | sesame | SAFE | Graph recipe has no sesame.
+fufu | milk | SAFE | Graph: Fufu is made with cassava only.
+fufu | egg | SAFE | Graph: Fufu is made with cassava only.
+fufu | fish | SAFE | Graph: Fufu is made with cassava only; served separately from soups.
+fufu | shellfish | SAFE | Graph: Fufu is made with cassava only.
+fufu | tree nuts | SAFE | Graph: Fufu is made with cassava only.
+fufu | peanuts | SAFE | Graph: Fufu is made with cassava only.
+fufu | gluten | SAFE | Graph: Fufu is made with cassava only, which is gluten-free.
+fufu | soy | SAFE | Graph: Fufu is made with cassava only.
+fufu | sesame | SAFE | Graph: Fufu is made with cassava only.
+potato pancake | milk | SAFE | Graph recipe: potato, egg, onion, wheat flour; no dairy.
+potato pancake | egg | UNSAFE | Potato pancake (latke) -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+potato pancake | fish | SAFE | Graph recipe: potato, egg, onion, wheat flour; no fish.
+potato pancake | shellfish | SAFE | Graph recipe: potato, egg, onion, wheat flour; no shellfish.
+potato pancake | tree nuts | SAFE | Graph recipe: potato, egg, onion, wheat flour; no nuts.
+potato pancake | peanuts | SAFE | Graph recipe: potato, egg, onion, wheat flour; no peanuts.
+potato pancake | gluten | UNSAFE | Potato pancake (latke) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+potato pancake | soy | SAFE | Graph recipe: potato, egg, onion, wheat flour; no soy.
+potato pancake | sesame | SAFE | Graph recipe: potato, egg, onion, wheat flour; no sesame.
+fried rice | milk | SAFE | Graph recipe (rice, scallion, egg, soy sauce, sesame oil, fish sauce, shrimp) has no dairy.
+fried rice | egg | UNSAFE | Fried rice -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+fried rice | fish | UNSAFE | Fried rice -MADE_WITH (often)-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish.
+fried rice | shellfish | UNSAFE | Fried rice -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+fried rice | tree nuts | SAFE | Graph recipe has no tree nuts.
+fried rice | peanuts | CHECK | Graph recipe has no peanuts, but peanut oil is commonly used for stir-frying; confirm.
+fried rice | gluten | UNSAFE | Fried rice -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+fried rice | soy | UNSAFE | Fried rice -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+fried rice | sesame | UNSAFE | Fried rice -MADE_WITH (often)-> Toasted sesame oil -CONTAINS_ALLERGEN-> Sesame.

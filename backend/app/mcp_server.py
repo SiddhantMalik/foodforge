@@ -229,7 +229,10 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
                      diets: list[str] | None = None, allergens: list[str] | None = None,
                      use_profile: bool = True, household: str | None = None) -> dict:
         """Guardrail: is this food safe for these allergies and diets? Give a dish or food name ("Caesar salad",
-        "miso soup"), a menu line, or an ingredient list. Returns verdict 'safe', 'unsafe' or 'unverified'. Every
+        "miso soup"), a menu line, or an ingredient list. Returns verdict 'safe', 'unsafe' or 'unverified'.
+        'safe' means no path to the allergen in the recipe FoodForge has (listed in 'scope'); it does not cover
+        versions made differently, so if you know a common version that adds the allergen, tell the user to check.
+        Every
         unsafe ingredient comes with proof: the graph path from the food to the allergen, found by a
         variable-length Cypher query over MADE_WITH and CONTAINS_ALLERGEN edges, e.g.
         "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies

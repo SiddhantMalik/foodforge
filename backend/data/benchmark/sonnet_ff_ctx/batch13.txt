@@ -1,0 +1,90 @@
+gimbap | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Gimbap (made with Short-grain rice (bomba, sushi rice), Nori, Toasted sesame oil, Carrot, Spinach, Egg, Eomuk (Korean fish cake), Crab sticks (imitation crab, surimi), Soy sauce)
+gimbap | egg | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+gimbap | fish | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH (often)-> Crab sticks (imitation crab, surimi) -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish
+gimbap | shellfish | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH (often)-> Crab sticks (imitation crab, surimi) -MADE_WITH (often)-> Crab -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+gimbap | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Gimbap (made with Short-grain rice (bomba, sushi rice), Nori, Toasted sesame oil, Carrot, Spinach, Egg, Eomuk (Korean fish cake), Crab sticks (imitation crab, surimi), Soy sauce)
+gimbap | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Gimbap (made with Short-grain rice (bomba, sushi rice), Nori, Toasted sesame oil, Carrot, Spinach, Egg, Eomuk (Korean fish cake), Crab sticks (imitation crab, surimi), Soy sauce)
+gimbap | gluten | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+gimbap | soy | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+gimbap | sesame | FoodForge check_safety: UNSAFE. Proof path: Gimbap -MADE_WITH-> Toasted sesame oil -CONTAINS_ALLERGEN-> Sesame
+cinnamon roll | milk | FoodForge check_safety: UNSAFE. Proof path: Cinnamon roll -MADE_WITH (often)-> Cream cheese -CONTAINS_ALLERGEN-> Milk / dairy
+cinnamon roll | egg | FoodForge check_safety: UNSAFE. Proof path: Cinnamon roll -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+cinnamon roll | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Cinnamon roll (made with Wheat flour, Butter, Milk, Sugar, Cinnamon, Egg, Cream cheese, Pecans)
+cinnamon roll | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Cinnamon roll (made with Wheat flour, Butter, Milk, Sugar, Cinnamon, Egg, Cream cheese, Pecans)
+cinnamon roll | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Cinnamon roll -MADE_WITH (often)-> Pecans -CONTAINS_ALLERGEN-> Tree nuts
+cinnamon roll | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Cinnamon roll (made with Wheat flour, Butter, Milk, Sugar, Cinnamon, Egg, Cream cheese, Pecans)
+cinnamon roll | gluten | FoodForge check_safety: UNSAFE. Proof path: Cinnamon roll -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+cinnamon roll | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Cinnamon roll (made with Wheat flour, Butter, Milk, Sugar, Cinnamon, Egg, Cream cheese, Pecans)
+cinnamon roll | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Cinnamon roll (made with Wheat flour, Butter, Milk, Sugar, Cinnamon, Egg, Cream cheese, Pecans)
+dosa | milk | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | egg | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | fish | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | shellfish | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | tree nuts | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | peanuts | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | gluten | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | soy | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dosa | sesame | FoodForge check_safety: UNVERIFIED. What Dosa is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | milk | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | egg | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | fish | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | shellfish | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | tree nuts | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | peanuts | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | gluten | FoodForge check_safety: UNSAFE. Proof path: Banana bread -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+banana bread | soy | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+banana bread | sesame | FoodForge check_safety: UNVERIFIED. What Banana bread is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+okonomiyaki | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Okonomiyaki (made with Wheat flour, Egg, Cabbage, Katsuobushi (bonito flakes), Dashi, Squid, Shrimp, Pork belly, Mayonnaise, Worcestershire sauce, Soy sauce)
+okonomiyaki | egg | FoodForge check_safety: UNSAFE. Proof path: Okonomiyaki -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+okonomiyaki | fish | FoodForge check_safety: UNSAFE. Proof path: Okonomiyaki -MADE_WITH (often)-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish
+okonomiyaki | shellfish | FoodForge check_safety: UNSAFE. Proof path: Okonomiyaki -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+okonomiyaki | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Okonomiyaki (made with Wheat flour, Egg, Cabbage, Katsuobushi (bonito flakes), Dashi, Squid, Shrimp, Pork belly, Mayonnaise, Worcestershire sauce, Soy sauce)
+okonomiyaki | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Okonomiyaki (made with Wheat flour, Egg, Cabbage, Katsuobushi (bonito flakes), Dashi, Squid, Shrimp, Pork belly, Mayonnaise, Worcestershire sauce, Soy sauce)
+okonomiyaki | gluten | FoodForge check_safety: UNSAFE. Proof path: Okonomiyaki -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+okonomiyaki | soy | FoodForge check_safety: UNSAFE. Proof path: Okonomiyaki -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+okonomiyaki | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Okonomiyaki (made with Wheat flour, Egg, Cabbage, Katsuobushi (bonito flakes), Dashi, Squid, Shrimp, Pork belly, Mayonnaise, Worcestershire sauce, Soy sauce)
+tajine | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tajine | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.
+chicken tikka masala | milk | FoodForge check_safety: UNSAFE. Proof path: Chicken tikka masala -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+chicken tikka masala | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Chicken tikka masala -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+chicken tikka masala | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+chicken tikka masala | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Chicken tikka masala (made with Chicken, Yogurt, Tomato, Heavy cream, Almond, Garlic, Ginger, Cilantro (coriander leaf))
+pierogi | milk | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | egg | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | fish | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | shellfish | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | tree nuts | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | peanuts | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | gluten | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | soy | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pierogi | sesame | FoodForge check_safety: UNVERIFIED. What Pierogi is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | milk | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | egg | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | fish | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | shellfish | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | tree nuts | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | peanuts | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | gluten | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | soy | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+congee | sesame | FoodForge check_safety: UNVERIFIED. What Congee is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+haggis | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+haggis | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.

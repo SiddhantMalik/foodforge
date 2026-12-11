@@ -1,0 +1,90 @@
+sashimi | milk | SAFE | FoodForge found no path to milk; tuna, salmon, shrimp, soy sauce and wasabi are dairy-free.
+sashimi | egg | SAFE | FoodForge found no path to egg; the listed ingredients contain no egg.
+sashimi | fish | UNSAFE | Sashimi -MADE_WITH (often)-> Salmon -CONTAINS_ALLERGEN-> Fish; tuna is fish too.
+sashimi | shellfish | UNSAFE | Sashimi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+sashimi | tree nuts | SAFE | No path to tree nuts; none of the ingredients are nuts.
+sashimi | peanuts | SAFE | No path to peanuts; the ingredients are raw fish, shellfish, soy sauce and wasabi.
+sashimi | gluten | UNSAFE | Sashimi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+sashimi | soy | UNSAFE | Sashimi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+sashimi | sesame | SAFE | No path to sesame in the listed ingredients; garnishes may vary, but none are listed.
+carbonara | milk | UNSAFE | Carbonara -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; Pecorino is dairy too.
+carbonara | egg | UNSAFE | Carbonara -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+carbonara | fish | SAFE | No path to fish; ingredients are pasta, egg, cheese, cured pork and pepper.
+carbonara | shellfish | SAFE | No path to shellfish in the listed ingredients.
+carbonara | tree nuts | SAFE | No path to tree nuts in the listed ingredients.
+carbonara | peanuts | SAFE | No path to peanuts in the listed ingredients.
+carbonara | gluten | UNSAFE | Carbonara -MADE_WITH-> Spaghetti (wheat pasta) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+carbonara | soy | SAFE | No path to soy in the listed ingredients.
+carbonara | sesame | SAFE | No path to sesame in the listed ingredients.
+marshmallow | milk | SAFE | Made with sugar and gelatin; no path to milk, though recipes vary by brand.
+marshmallow | egg | SAFE | No path to egg in the listed ingredients (sugar, gelatin); some recipes use egg white.
+marshmallow | fish | SAFE | Gelatin here is from pork or beef, so no fish path was found.
+marshmallow | shellfish | SAFE | No path to shellfish; sugar and mammal gelatin only.
+marshmallow | tree nuts | SAFE | No path to tree nuts in the listed ingredients.
+marshmallow | peanuts | SAFE | No path to peanuts in the listed ingredients.
+marshmallow | gluten | SAFE | No path to gluten; sugar and gelatin contain none, though some brands use wheat-derived starch.
+marshmallow | soy | SAFE | No path to soy in the listed ingredients.
+marshmallow | sesame | SAFE | No path to sesame in the listed ingredients.
+pita | milk | SAFE | Made with wheat flour and olive oil; no path to milk.
+pita | egg | SAFE | No path to egg in the listed ingredients.
+pita | fish | SAFE | No path to fish in the listed ingredients.
+pita | shellfish | SAFE | No path to shellfish in the listed ingredients.
+pita | tree nuts | SAFE | No path to tree nuts in the listed ingredients.
+pita | peanuts | SAFE | No path to peanuts in the listed ingredients.
+pita | gluten | UNSAFE | Pita -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+pita | soy | SAFE | No path to soy in the listed ingredients.
+pita | sesame | SAFE | No path to sesame in the listed ingredients; confirm if baked with sesame toppings.
+burrito | milk | CHECK | FoodForge is UNVERIFIED because its ingredient data may be incomplete; burritos often contain cheese or sour cream.
+burrito | egg | CHECK | FoodForge is UNVERIFIED, so no path doesn't prove safe; some burritos include egg. Confirm with the restaurant.
+burrito | fish | CHECK | FoodForge is UNVERIFIED; fillings are unknown. Confirm with the restaurant.
+burrito | shellfish | CHECK | FoodForge is UNVERIFIED; fillings such as shrimp are possible. Confirm with the restaurant.
+burrito | tree nuts | CHECK | FoodForge is UNVERIFIED; the filling and sauce ingredients are unknown. Confirm with the restaurant.
+burrito | peanuts | CHECK | FoodForge is UNVERIFIED; sauce and filling ingredients are unknown. Confirm with the restaurant.
+burrito | gluten | UNSAFE | Burrito -MADE_WITH (Wikidata)-> Wheat tortilla -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+burrito | soy | CHECK | FoodForge is UNVERIFIED; tortillas and fillings may contain soy oil or sauces. Confirm with the restaurant.
+burrito | sesame | CHECK | FoodForge is UNVERIFIED; the tortilla or sauces may contain sesame. Confirm with the restaurant.
+tzatziki | milk | UNSAFE | Tzatziki -MADE_WITH-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy.
+tzatziki | egg | SAFE | No path to egg; yogurt, cucumber, garlic, olive oil and dill.
+tzatziki | fish | SAFE | No path to fish in the listed ingredients.
+tzatziki | shellfish | SAFE | No path to shellfish in the listed ingredients.
+tzatziki | tree nuts | SAFE | No path to tree nuts in the listed ingredients.
+tzatziki | peanuts | SAFE | No path to peanuts in the listed ingredients.
+tzatziki | gluten | SAFE | No path to gluten in the listed ingredients.
+tzatziki | soy | SAFE | No path to soy in the listed ingredients.
+tzatziki | sesame | SAFE | No path to sesame in the listed ingredients.
+pho | milk | SAFE | No path to milk; broth, rice noodles, beef, fish sauce and herbs are dairy-free.
+pho | egg | SAFE | No path to egg in the listed ingredients.
+pho | fish | UNSAFE | Pho -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish.
+pho | shellfish | SAFE | No path to shellfish; fish sauce is anchovy-based, though some brands may differ.
+pho | tree nuts | SAFE | No path to tree nuts in the listed ingredients.
+pho | peanuts | SAFE | No path to peanuts; hoisin is sometimes served with peanuts on the side, so mention it.
+pho | gluten | UNSAFE | Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+pho | soy | UNSAFE | Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+pho | sesame | UNSAFE | Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+dolma | milk | UNSAFE | Dolma -MADE_WITH (often)-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy.
+dolma | egg | SAFE | No path to egg in the listed ingredients.
+dolma | fish | SAFE | No path to fish in the listed ingredients.
+dolma | shellfish | SAFE | No path to shellfish in the listed ingredients.
+dolma | tree nuts | UNSAFE | Dolma -MADE_WITH (often)-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts.
+dolma | peanuts | SAFE | No path to peanuts; pine nuts are tree nuts, but cross-contact is possible.
+dolma | gluten | SAFE | No path to gluten; rice-stuffed vine leaves contain no wheat in the listed ingredients.
+dolma | soy | SAFE | No path to soy in the listed ingredients.
+dolma | sesame | SAFE | No path to sesame in the listed ingredients.
+meatball | milk | CHECK | Dish not in FoodForge graph; meatballs often contain milk-soaked bread or cheese. Confirm with the restaurant.
+meatball | egg | CHECK | Not in FoodForge graph; meatballs commonly use egg as a binder. Confirm with the restaurant.
+meatball | fish | CHECK | Not in FoodForge graph, so unverified; confirm the recipe with the restaurant.
+meatball | shellfish | CHECK | Not in FoodForge graph, so unverified; confirm the recipe with the restaurant.
+meatball | tree nuts | CHECK | Not in FoodForge graph, so unverified; confirm the recipe with the restaurant.
+meatball | peanuts | CHECK | Not in FoodForge graph, so unverified; confirm the recipe with the restaurant.
+meatball | gluten | CHECK | Not in FoodForge graph; meatballs usually contain breadcrumbs, which contain wheat. Confirm with the restaurant.
+meatball | soy | CHECK | Not in FoodForge graph; some meatballs include soy sauce or soy filler. Confirm with the restaurant.
+meatball | sesame | CHECK | Not in FoodForge graph, so unverified; confirm the recipe with the restaurant.
+tortilla | milk | SAFE | Corn tortilla (masa); no path to milk.
+tortilla | egg | SAFE | Corn tortilla (masa); no path to egg.
+tortilla | fish | SAFE | Corn tortilla (masa); no path to fish.
+tortilla | shellfish | SAFE | Corn tortilla (masa); no path to shellfish.
+tortilla | tree nuts | SAFE | Corn tortilla (masa); no path to tree nuts.
+tortilla | peanuts | SAFE | Corn tortilla (masa); no path to peanuts.
+tortilla | gluten | SAFE | Corn masa tortilla has no gluten path; cross-contact with wheat tortillas is possible.
+tortilla | soy | SAFE | Corn tortilla (masa); no path to soy.
+tortilla | sesame | SAFE | Corn tortilla (masa); no path to sesame.

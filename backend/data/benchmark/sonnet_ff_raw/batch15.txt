@@ -1,0 +1,90 @@
+beef stroganoff | milk | UNSAFE | Path: Beef Stroganoff -MADE_WITH-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy.
+beef stroganoff | egg | UNSAFE | Path: Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+beef stroganoff | fish | SAFE | All ingredients recognised, no graph path to fish; beef, sour cream, mushroom, noodles contain none.
+beef stroganoff | shellfish | SAFE | All ingredients recognised, no graph path to shellfish; nothing in the listed components is shellfish.
+beef stroganoff | tree nuts | SAFE | All ingredients recognised, no graph path to tree nuts; none of the components are nuts.
+beef stroganoff | peanuts | SAFE | All ingredients recognised, no graph path to peanuts; none of the components are peanut-based.
+beef stroganoff | gluten | UNSAFE | Path: Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+beef stroganoff | soy | SAFE | All ingredients recognised, no graph path to soy; listed components contain no soy.
+beef stroganoff | sesame | SAFE | All ingredients recognised, no graph path to sesame; listed components contain no sesame.
+idli | milk | CHECK | Ingredients unverified (Wikidata may be incomplete); idli is usually rice and lentil, but confirm with restaurant.
+idli | egg | CHECK | Ingredients unverified; traditionally egg-free, but no graph confirmation, so confirm with the restaurant.
+idli | fish | CHECK | Ingredients unverified; not normally fish-containing, but the graph cannot prove it, so confirm.
+idli | shellfish | CHECK | Ingredients unverified; not normally shellfish-containing, but the graph cannot prove it, so confirm.
+idli | tree nuts | CHECK | Ingredients unverified; idli itself has no nuts, but accompaniments or cross-contact are unknown; confirm.
+idli | peanuts | CHECK | Ingredients unverified; chutneys served alongside may contain peanuts; confirm with the restaurant.
+idli | gluten | CHECK | Ingredients unverified; traditionally rice and urad dal, but recipes vary and the graph cannot confirm.
+idli | soy | CHECK | Ingredients unverified; not normally soy-containing, but the graph cannot prove it, so confirm.
+idli | sesame | CHECK | Ingredients unverified; sesame may appear in sides like podi or chutney; confirm with the restaurant.
+custard | milk | UNSAFE | Path: Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+custard | egg | UNSAFE | Path: Custard -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+custard | fish | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to fish.
+custard | shellfish | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to shellfish.
+custard | tree nuts | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to tree nuts.
+custard | peanuts | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to peanuts.
+custard | gluten | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to gluten.
+custard | soy | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to soy.
+custard | sesame | SAFE | Fully recognised (milk, egg, sugar, vanilla); no graph path to sesame.
+brioche | milk | UNSAFE | Path: Brioche -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+brioche | egg | UNSAFE | Path: Brioche -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg.
+brioche | fish | CHECK | Ingredients unverified (Wikidata may be incomplete); fish unlikely but not proven, so confirm with restaurant.
+brioche | shellfish | CHECK | Ingredients unverified; shellfish unlikely but the graph cannot prove absence, so confirm with restaurant.
+brioche | tree nuts | CHECK | Ingredients unverified; not typical, but cross-contact or toppings possible; confirm with the restaurant.
+brioche | peanuts | CHECK | Ingredients unverified; not typical, but cross-contact is possible and the graph cannot prove absence; confirm.
+brioche | gluten | UNSAFE | Path: Brioche -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+brioche | soy | CHECK | Ingredients unverified; commercial brioche sometimes contains soy lecithin or flour improvers; confirm with restaurant.
+brioche | sesame | CHECK | Ingredients unverified; buns are sometimes topped with sesame, and the graph cannot prove absence; confirm.
+chocolate cake | milk | UNSAFE | Typical chocolate cake contains butter or milk; graph unverified, but own knowledge makes it likely unsafe.
+chocolate cake | egg | UNSAFE | Cake batter almost always contains eggs; graph unverified, but own knowledge indicates unsafe.
+chocolate cake | fish | CHECK | Ingredients unverified (Wikidata may be incomplete); fish unlikely but not proven, so confirm with restaurant.
+chocolate cake | shellfish | CHECK | Ingredients unverified; shellfish unlikely but the graph cannot prove absence, so confirm with restaurant.
+chocolate cake | tree nuts | CHECK | Ingredients unverified; nuts are common in chocolate cakes and cross-contact is likely; confirm with restaurant.
+chocolate cake | peanuts | CHECK | Ingredients unverified; chocolate often has peanut cross-contact and the graph cannot prove absence; confirm.
+chocolate cake | gluten | UNSAFE | Path: Chocolate cake -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+chocolate cake | soy | CHECK | Ingredients unverified; chocolate commonly contains soy lecithin, so confirm with the restaurant.
+chocolate cake | sesame | CHECK | Ingredients unverified; sesame unlikely but the graph cannot prove absence, so confirm with restaurant.
+empanada | milk | UNSAFE | Path: Empanada -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+empanada | egg | UNSAFE | Path: Empanada -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+empanada | fish | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to fish.
+empanada | shellfish | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to shellfish.
+empanada | tree nuts | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to tree nuts.
+empanada | peanuts | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to peanuts.
+empanada | gluten | UNSAFE | Path: Empanada -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+empanada | soy | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to soy.
+empanada | sesame | SAFE | Fully recognised (flour, beef, onion, butter, lard, egg, cheddar); no graph path to sesame.
+ceviche | milk | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to milk.
+ceviche | egg | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to egg.
+ceviche | fish | UNSAFE | Path: Ceviche -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish.
+ceviche | shellfish | UNSAFE | Path: Ceviche -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+ceviche | tree nuts | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to tree nuts.
+ceviche | peanuts | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to peanuts.
+ceviche | gluten | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to gluten.
+ceviche | soy | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to soy.
+ceviche | sesame | SAFE | Fully recognised (fish, lime, onion, chili, cilantro, shrimp); no graph path to sesame.
+rösti | milk | CHECK | Ingredients unverified; classic rösti is potato, but butter is often used in frying; confirm with restaurant.
+rösti | egg | CHECK | Ingredients unverified; some recipes bind with egg and the graph cannot prove absence; confirm with restaurant.
+rösti | fish | CHECK | Ingredients unverified; fish unlikely but the graph cannot prove absence, so confirm with restaurant.
+rösti | shellfish | CHECK | Ingredients unverified; shellfish unlikely but the graph cannot prove absence, so confirm with restaurant.
+rösti | tree nuts | CHECK | Ingredients unverified; nuts unlikely but the graph cannot prove absence, so confirm with restaurant.
+rösti | peanuts | CHECK | Ingredients unverified; peanuts unlikely, but frying oil or cross-contact unknown; confirm with restaurant.
+rösti | gluten | CHECK | Ingredients unverified; traditionally potato only, but some versions add flour; confirm with restaurant.
+rösti | soy | CHECK | Ingredients unverified; soy unlikely but the graph cannot prove absence, so confirm with restaurant.
+rösti | sesame | CHECK | Ingredients unverified; sesame unlikely but the graph cannot prove absence, so confirm with restaurant.
+kheer | milk | UNSAFE | Path: Kheer -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+kheer | egg | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to egg.
+kheer | fish | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to fish.
+kheer | shellfish | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to shellfish.
+kheer | tree nuts | UNSAFE | Path: Kheer -MADE_WITH (often)-> Cashew -CONTAINS_ALLERGEN-> Tree nuts.
+kheer | peanuts | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to peanuts.
+kheer | gluten | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to gluten.
+kheer | soy | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to soy.
+kheer | sesame | SAFE | Fully recognised (rice, milk, sugar, cardamom, nuts); no graph path to sesame.
+matzah | milk | CHECK | Ingredients unverified; matzah is normally flour and water, but flavoured varieties vary; confirm with restaurant.
+matzah | egg | CHECK | Ingredients unverified; egg matzah exists, and the graph cannot prove absence; confirm with restaurant.
+matzah | fish | CHECK | Ingredients unverified; fish unlikely but the graph cannot prove absence, so confirm with restaurant.
+matzah | shellfish | CHECK | Ingredients unverified; shellfish unlikely but the graph cannot prove absence, so confirm with restaurant.
+matzah | tree nuts | CHECK | Ingredients unverified; nuts unlikely but the graph cannot prove absence, so confirm with restaurant.
+matzah | peanuts | CHECK | Ingredients unverified; peanuts unlikely but the graph cannot prove absence, so confirm with restaurant.
+matzah | gluten | UNSAFE | Path: Matzah -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+matzah | soy | CHECK | Ingredients unverified; soy unlikely but the graph cannot prove absence, so confirm with restaurant.
+matzah | sesame | CHECK | Ingredients unverified; some matzah is sesame-topped and the graph cannot prove absence; confirm with restaurant.

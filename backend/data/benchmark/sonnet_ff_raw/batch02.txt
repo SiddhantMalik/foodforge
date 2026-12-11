@@ -1,0 +1,90 @@
+ketchup | milk | SAFE | FoodForge found no path to milk; tomato, sugar, vinegar, onion, clove contain no dairy.
+ketchup | egg | SAFE | FoodForge found no path to egg; ingredients are tomato, sugar, vinegar, onion, clove.
+ketchup | fish | SAFE | FoodForge found no path to fish; ingredients are all plant-based.
+ketchup | shellfish | SAFE | FoodForge found no path to shellfish; ingredients are tomato, sugar, vinegar, onion, clove.
+ketchup | tree nuts | SAFE | FoodForge found no path to tree nuts; no nut ingredients in ketchup.
+ketchup | peanuts | SAFE | FoodForge found no path to peanuts; no peanut ingredients in ketchup.
+ketchup | gluten | SAFE | FoodForge found no path to gluten; white wine vinegar is not gluten-containing.
+ketchup | soy | SAFE | FoodForge found no path to soy; ingredients are tomato, sugar, vinegar, onion, clove.
+ketchup | sesame | SAFE | FoodForge found no path to sesame; no sesame ingredients in ketchup.
+samosa | milk | SAFE | FoodForge found no path to milk; made with flour, potato, peas, onion, vegetable oil.
+samosa | egg | SAFE | FoodForge found no path to egg; ingredients listed contain no egg.
+samosa | fish | SAFE | FoodForge found no path to fish; filling and pastry are plant-based.
+samosa | shellfish | SAFE | FoodForge found no path to shellfish; ingredients are potato, peas, onion, flour, oil.
+samosa | tree nuts | SAFE | FoodForge found no path to tree nuts; none among listed ingredients.
+samosa | peanuts | SAFE | FoodForge found no path to peanuts; none among listed ingredients.
+samosa | gluten | UNSAFE | Samosa -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+samosa | soy | SAFE | FoodForge found no path to soy; ingredients are flour, potato, peas, onion, vegetable oil.
+samosa | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients.
+baklava | milk | UNSAFE | Baklava -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+baklava | egg | SAFE | FoodForge found no path to egg; filo, nuts, butter, honey, sugar contain no egg.
+baklava | fish | SAFE | FoodForge found no path to fish; ingredients contain none.
+baklava | shellfish | SAFE | FoodForge found no path to shellfish; ingredients contain none.
+baklava | tree nuts | UNSAFE | Baklava -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts; walnut also present.
+baklava | peanuts | SAFE | FoodForge found no path to peanuts; walnut and pistachio are tree nuts, though cross-contact is possible.
+baklava | gluten | UNSAFE | Baklava -MADE_WITH-> Filo (phyllo) pastry -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+baklava | soy | SAFE | FoodForge found no path to soy; ingredients are filo, nuts, butter, honey, sugar.
+baklava | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients.
+hot dog | milk | CHECK | FoodForge UNVERIFIED; Wikidata may be incomplete, and buns and sausages often contain milk. Confirm with restaurant.
+hot dog | egg | CHECK | FoodForge UNVERIFIED; buns and sausage binders can contain egg. Confirm with restaurant.
+hot dog | fish | CHECK | FoodForge UNVERIFIED; no path found but data may be incomplete. Confirm with restaurant.
+hot dog | shellfish | CHECK | FoodForge UNVERIFIED; no path found but data may be incomplete. Confirm with restaurant.
+hot dog | tree nuts | CHECK | FoodForge UNVERIFIED; no path found but data may be incomplete. Confirm with restaurant.
+hot dog | peanuts | CHECK | FoodForge UNVERIFIED; no path found but data may be incomplete. Confirm with restaurant.
+hot dog | gluten | UNSAFE | Hot dog -MADE_WITH (Wikidata)-> Baked good -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+hot dog | soy | CHECK | FoodForge UNVERIFIED; buns and sausages commonly contain soy. Confirm with restaurant.
+hot dog | sesame | CHECK | FoodForge UNVERIFIED; hot dog buns are often sesame-topped. Confirm with restaurant.
+falafel | milk | SAFE | FoodForge found no path to milk; chickpeas, herbs, spices, flour, tahini contain no dairy.
+falafel | egg | SAFE | FoodForge found no path to egg; no egg among listed ingredients.
+falafel | fish | SAFE | FoodForge found no path to fish; ingredients are plant-based.
+falafel | shellfish | SAFE | FoodForge found no path to shellfish; ingredients are plant-based.
+falafel | tree nuts | SAFE | FoodForge found no path to tree nuts; no nuts among listed ingredients.
+falafel | peanuts | SAFE | FoodForge found no path to peanuts; no peanuts among listed ingredients.
+falafel | gluten | UNSAFE | Falafel -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+falafel | soy | SAFE | FoodForge found no path to soy; fried oil could vary, but listed ingredients contain none.
+falafel | sesame | UNSAFE | Falafel -MADE_WITH (often)-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+kimchi | milk | SAFE | FoodForge found no path to milk; cabbage, chili, garlic, ginger, fish sauce, shrimp contain no dairy.
+kimchi | egg | SAFE | FoodForge found no path to egg; no egg among listed ingredients.
+kimchi | fish | UNSAFE | Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+kimchi | shellfish | UNSAFE | Kimchi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+kimchi | tree nuts | SAFE | FoodForge found no path to tree nuts; none among listed ingredients.
+kimchi | peanuts | SAFE | FoodForge found no path to peanuts; none among listed ingredients.
+kimchi | gluten | CHECK | FoodForge found no path, but many kimchi recipes use wheat-flour paste or soy sauce; confirm with restaurant.
+kimchi | soy | CHECK | FoodForge found no path, but some kimchi recipes include soy sauce; confirm with restaurant.
+kimchi | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients, though sesame seeds are sometimes added.
+biryani | milk | UNSAFE | Biryani -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy; yogurt also present.
+biryani | egg | UNSAFE | Biryani -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+biryani | fish | SAFE | FoodForge found no path to fish; rice, chicken, yogurt, ghee, egg, nuts contain none.
+biryani | shellfish | SAFE | FoodForge found no path to shellfish; none among listed ingredients.
+biryani | tree nuts | UNSAFE | Biryani -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts; cashew also present.
+biryani | peanuts | SAFE | FoodForge found no path to peanuts; cashew and almond are tree nuts, though cross-contact is possible.
+biryani | gluten | SAFE | FoodForge found no path to gluten; rice-based dish with no wheat ingredients listed.
+biryani | soy | SAFE | FoodForge found no path to soy; none among listed ingredients.
+biryani | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients.
+doughnut | milk | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+doughnut | egg | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+doughnut | fish | CHECK | FoodForge UNVERIFIED; Wikidata may be incomplete. Fish is unlikely but confirm with restaurant.
+doughnut | shellfish | CHECK | FoodForge UNVERIFIED; Wikidata may be incomplete. Shellfish is unlikely but confirm with restaurant.
+doughnut | tree nuts | CHECK | FoodForge UNVERIFIED; toppings or fillings may contain nuts. Confirm with restaurant.
+doughnut | peanuts | CHECK | FoodForge UNVERIFIED; toppings or shared fryers may involve peanuts. Confirm with restaurant.
+doughnut | gluten | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+doughnut | soy | CHECK | FoodForge UNVERIFIED; soy lecithin and soybean oil are common in doughnuts. Confirm with restaurant.
+doughnut | sesame | CHECK | FoodForge UNVERIFIED; no path found but data may be incomplete. Confirm with restaurant.
+tiramisu | milk | UNSAFE | Tiramisu -MADE_WITH-> Mascarpone -CONTAINS_ALLERGEN-> Milk / dairy
+tiramisu | egg | UNSAFE | Tiramisu -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+tiramisu | fish | SAFE | FoodForge found no path to fish; ladyfingers, egg, sugar, coffee, mascarpone, cacao contain none.
+tiramisu | shellfish | SAFE | FoodForge found no path to shellfish; none among listed ingredients.
+tiramisu | tree nuts | SAFE | FoodForge found no path to tree nuts; some recipes add amaretto liqueur, but none listed.
+tiramisu | peanuts | SAFE | FoodForge found no path to peanuts; none among listed ingredients.
+tiramisu | gluten | UNSAFE | Tiramisu -MADE_WITH-> Ladyfingers (savoiardi) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+tiramisu | soy | SAFE | FoodForge found no path to soy; cacao may carry soy lecithin, but none listed.
+tiramisu | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients.
+lasagna | milk | UNSAFE | Lasagne -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; bechamel also contains milk.
+lasagna | egg | UNSAFE | Lasagne -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+lasagna | fish | SAFE | FoodForge found no path to fish; pasta, beef, vegetables, bechamel, parmesan contain none.
+lasagna | shellfish | SAFE | FoodForge found no path to shellfish; none among listed ingredients.
+lasagna | tree nuts | SAFE | FoodForge found no path to tree nuts; none among listed ingredients.
+lasagna | peanuts | SAFE | FoodForge found no path to peanuts; none among listed ingredients.
+lasagna | gluten | UNSAFE | Lasagne -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+lasagna | soy | SAFE | FoodForge found no path to soy; none among listed ingredients.
+lasagna | sesame | SAFE | FoodForge found no path to sesame; none among listed ingredients.

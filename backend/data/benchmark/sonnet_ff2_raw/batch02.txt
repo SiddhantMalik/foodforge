@@ -1,0 +1,90 @@
+ketchup | milk | SAFE | Graph recipe (tomato, sugar, vinegar, onion, clove) has no dairy; ketchup is not normally made with milk.
+ketchup | egg | SAFE | Graph recipe has no egg; ketchup does not normally contain egg.
+ketchup | fish | SAFE | Graph recipe has no fish; standard ketchup contains none.
+ketchup | shellfish | SAFE | Graph recipe has no shellfish; standard ketchup contains none.
+ketchup | tree nuts | SAFE | Graph recipe has no tree nuts; standard ketchup contains none.
+ketchup | peanuts | SAFE | Graph recipe has no peanuts; standard ketchup contains none.
+ketchup | gluten | CHECK | Graph uses wine vinegar, but some ketchups use malt vinegar (barley); confirm with the restaurant.
+ketchup | soy | SAFE | Graph recipe has no soy; standard ketchup contains none.
+ketchup | sesame | SAFE | Graph recipe has no sesame; standard ketchup contains none.
+samosa | milk | CHECK | Graph shows no dairy, but some pastry doughs use ghee, butter or yogurt; confirm.
+samosa | egg | SAFE | Graph recipe has no egg; samosa dough is usually egg-free.
+samosa | fish | SAFE | Graph recipe (wheat flour, potato, peas, onion, oil) has no fish.
+samosa | shellfish | SAFE | Graph recipe has no shellfish.
+samosa | tree nuts | CHECK | Graph shows none, but some fillings add cashews or almonds; confirm.
+samosa | peanuts | CHECK | Graph shows none, but some fillings include peanuts and frying oil may vary; confirm.
+samosa | gluten | UNSAFE | Samosa -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+samosa | soy | CHECK | Graph shows none, but generic vegetable oil is often soybean oil; confirm.
+samosa | sesame | SAFE | Graph recipe has no sesame; not a typical samosa ingredient.
+baklava | milk | UNSAFE | Baklava -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+baklava | egg | SAFE | Graph recipe (phyllo, nuts, butter, honey, sugar) has no egg; phyllo is typically egg-free.
+baklava | fish | SAFE | Graph recipe has no fish.
+baklava | shellfish | SAFE | Graph recipe has no shellfish.
+baklava | tree nuts | UNSAFE | Baklava -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts; also walnut.
+baklava | peanuts | CHECK | Graph shows none, but baklava is nut-heavy and cross-contact with peanuts is likely; confirm.
+baklava | gluten | UNSAFE | Baklava -MADE_WITH-> Filo (phyllo) pastry -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+baklava | soy | CHECK | Graph shows none, but phyllo and margarine versions may contain soy; confirm.
+baklava | sesame | SAFE | Graph recipe has no sesame; some versions may add it but it is uncommon.
+hot dog | milk | CHECK | Graph unverified; sausages and buns often contain milk powder or casein; confirm.
+hot dog | egg | CHECK | Graph unverified; some buns are made with egg or egg wash; confirm.
+hot dog | fish | SAFE | Graph unverified, but hot dogs and buns do not normally contain fish.
+hot dog | shellfish | SAFE | Graph unverified, but hot dogs and buns do not normally contain shellfish.
+hot dog | tree nuts | SAFE | Graph unverified, but hot dogs and buns do not normally contain tree nuts.
+hot dog | peanuts | SAFE | Graph unverified, but hot dogs and buns do not normally contain peanuts.
+hot dog | gluten | UNSAFE | Hot dog -MADE_WITH (Wikidata)-> Baked good -MADE_WITH (Wikidata)-> Wheat flour -> Gluten
+hot dog | soy | CHECK | Graph unverified; buns and sausages commonly contain soy flour, lecithin or protein; confirm.
+hot dog | sesame | CHECK | Graph unverified; hot dog buns are often topped with sesame seeds; confirm.
+falafel | milk | SAFE | Graph recipe (chickpeas, herbs, spices, wheat flour, tahini) has no dairy.
+falafel | egg | SAFE | Graph recipe has no egg; falafel is normally egg-free.
+falafel | fish | SAFE | Graph recipe has no fish.
+falafel | shellfish | SAFE | Graph recipe has no shellfish.
+falafel | tree nuts | SAFE | Graph recipe has no tree nuts.
+falafel | peanuts | SAFE | Graph recipe has no peanuts.
+falafel | gluten | UNSAFE | Falafel -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+falafel | soy | CHECK | Graph shows none, but falafel is deep-fried and the frying oil may be soybean oil; confirm.
+falafel | sesame | UNSAFE | Falafel -MADE_WITH (often)-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+kimchi | milk | SAFE | Graph recipe (cabbage, chili, garlic, ginger, fish sauce, shrimp) has no dairy.
+kimchi | egg | SAFE | Graph recipe has no egg.
+kimchi | fish | UNSAFE | Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+kimchi | shellfish | UNSAFE | Kimchi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+kimchi | tree nuts | SAFE | Graph recipe has no tree nuts.
+kimchi | peanuts | SAFE | Graph recipe has no peanuts.
+kimchi | gluten | CHECK | Graph shows none, but some kimchi uses wheat-flour paste or soy sauce; confirm.
+kimchi | soy | CHECK | Graph shows none, but some kimchi recipes use soy sauce; confirm.
+kimchi | sesame | CHECK | Graph shows none, but kimchi is often seasoned or garnished with sesame seeds or oil; confirm.
+biryani | milk | UNSAFE | Biryani -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy; also yogurt.
+biryani | egg | UNSAFE | Biryani -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+biryani | fish | SAFE | Graph recipe (rice, chicken, yogurt, ghee, egg, nuts) has no fish.
+biryani | shellfish | SAFE | Graph recipe has no shellfish for the standard chicken version.
+biryani | tree nuts | UNSAFE | Biryani -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts; also cashew.
+biryani | peanuts | CHECK | Graph shows none, but biryani is nut-garnished and cross-contact or peanut oil is possible; confirm.
+biryani | gluten | SAFE | Graph recipe is rice and chicken based with no gluten ingredients.
+biryani | soy | SAFE | Graph recipe has no soy.
+biryani | sesame | SAFE | Graph recipe has no sesame.
+doughnut | milk | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+doughnut | egg | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+doughnut | fish | SAFE | Graph unverified, but doughnuts do not contain fish.
+doughnut | shellfish | SAFE | Graph unverified, but doughnuts do not contain shellfish.
+doughnut | tree nuts | CHECK | Graph unverified; toppings and fillings often include nuts, and cross-contact is common; confirm.
+doughnut | peanuts | CHECK | Graph unverified; toppings may include peanuts and bakeries often have cross-contact; confirm.
+doughnut | gluten | UNSAFE | Doughnut -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+doughnut | soy | CHECK | Graph unverified; doughnuts often contain soy lecithin or are fried in soybean oil; confirm.
+doughnut | sesame | SAFE | Graph unverified, but sesame is not a typical doughnut ingredient.
+tiramisu | milk | UNSAFE | Tiramisu -MADE_WITH-> Mascarpone -CONTAINS_ALLERGEN-> Milk / dairy
+tiramisu | egg | UNSAFE | Tiramisu -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+tiramisu | fish | SAFE | Graph recipe (ladyfingers, egg, sugar, coffee, mascarpone, cacao) has no fish.
+tiramisu | shellfish | SAFE | Graph recipe has no shellfish.
+tiramisu | tree nuts | CHECK | Graph shows none, but some versions use amaretto or almond liqueur or nut-based ladyfingers; confirm.
+tiramisu | peanuts | SAFE | Graph recipe has no peanuts.
+tiramisu | gluten | UNSAFE | Tiramisu -MADE_WITH-> Ladyfingers (savoiardi) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+tiramisu | soy | CHECK | Graph shows none, but chocolate or cacao and ladyfingers may contain soy lecithin; confirm.
+tiramisu | sesame | SAFE | Graph recipe has no sesame.
+lasagna | milk | UNSAFE | Lasagne -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; also bechamel.
+lasagna | egg | UNSAFE | Lasagne -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+lasagna | fish | SAFE | Graph recipe (pasta, beef, tomato, vegetables, bechamel, parmesan) has no fish.
+lasagna | shellfish | SAFE | Graph recipe has no shellfish.
+lasagna | tree nuts | SAFE | Graph recipe has no tree nuts.
+lasagna | peanuts | SAFE | Graph recipe has no peanuts.
+lasagna | gluten | UNSAFE | Lasagne -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+lasagna | soy | SAFE | Graph recipe has no soy.
+lasagna | sesame | SAFE | Graph recipe has no sesame.

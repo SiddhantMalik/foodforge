@@ -1,0 +1,90 @@
+gimbap | milk | SAFE | FoodForge recognised every ingredient and found no path to milk; no dairy in the usual recipe.
+gimbap | egg | UNSAFE | FoodForge path: Gimbap -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+gimbap | fish | UNSAFE | FoodForge path: Gimbap -> Crab sticks (surimi) -> White fish -> Fish; eomuk fish cake is also included.
+gimbap | shellfish | UNSAFE | FoodForge path: Gimbap -> Crab sticks (imitation crab) -MADE_WITH (often)-> Crab -> Crustacean shellfish.
+gimbap | tree nuts | SAFE | FoodForge recognised all ingredients and found no path to tree nuts.
+gimbap | peanuts | SAFE | FoodForge recognised all ingredients and found no path to peanuts.
+gimbap | gluten | UNSAFE | FoodForge path: Gimbap -> Soy sauce -MADE_WITH-> Wheat flour -> Gluten.
+gimbap | soy | UNSAFE | FoodForge path: Gimbap -> Soy sauce -MADE_WITH-> Soybeans -> Soy.
+gimbap | sesame | UNSAFE | FoodForge path: Gimbap -MADE_WITH-> Toasted sesame oil -CONTAINS_ALLERGEN-> Sesame.
+cinnamon roll | milk | UNSAFE | FoodForge path: Cinnamon roll -> Cream cheese -CONTAINS_ALLERGEN-> Milk / dairy; also butter and milk.
+cinnamon roll | egg | UNSAFE | FoodForge path: Cinnamon roll -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+cinnamon roll | fish | SAFE | FoodForge found no path to fish; no fish ingredients in a cinnamon roll.
+cinnamon roll | shellfish | SAFE | FoodForge found no path to shellfish; no shellfish ingredients in a cinnamon roll.
+cinnamon roll | tree nuts | UNSAFE | FoodForge path: Cinnamon roll -MADE_WITH (often)-> Pecans -CONTAINS_ALLERGEN-> Tree nuts.
+cinnamon roll | peanuts | SAFE | FoodForge found no path to peanuts; cross-contact with nuts is possible in bakeries.
+cinnamon roll | gluten | UNSAFE | FoodForge path: Cinnamon roll -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+cinnamon roll | soy | CHECK | Graph found no soy, but bakery margarine, oils and soy lecithin are common; confirm with the restaurant.
+cinnamon roll | sesame | SAFE | FoodForge found no path to sesame; no sesame in a typical cinnamon roll.
+dosa | milk | CHECK | Ingredient data unverified; dosa batter is dairy-free but ghee or butter is often used for cooking.
+dosa | egg | CHECK | Ingredient data unverified; plain dosa has no egg, but egg dosa variants exist.
+dosa | fish | CHECK | Ingredient data unverified; plain dosa has no fish, but accompaniments or shared griddle may matter.
+dosa | shellfish | CHECK | Ingredient data unverified; not typical, but confirm accompaniments and griddle use with the restaurant.
+dosa | tree nuts | CHECK | Ingredient data unverified; some chutneys contain cashew or coconut-based nuts, so confirm.
+dosa | peanuts | CHECK | Ingredient data unverified; peanut chutney and podi are common accompaniments or fillings.
+dosa | gluten | CHECK | Ingredient data unverified; traditional rice and lentil batter is gluten-free, but some recipes add wheat or semolina.
+dosa | soy | CHECK | Ingredient data unverified; not traditional, but cooking oils or fillings may vary.
+dosa | sesame | CHECK | Ingredient data unverified; sesame oil or sesame podi may be used in South Indian cooking.
+banana bread | milk | CHECK | Ingredient data unverified; recipes commonly use butter, milk or yogurt.
+banana bread | egg | CHECK | Ingredient data unverified; eggs are a standard ingredient in most banana bread.
+banana bread | fish | CHECK | Ingredient data unverified; fish is not expected, but confirm with the restaurant.
+banana bread | shellfish | CHECK | Ingredient data unverified; shellfish is not expected, but confirm with the restaurant.
+banana bread | tree nuts | CHECK | Ingredient data unverified; walnuts or pecans are very commonly added.
+banana bread | peanuts | CHECK | Ingredient data unverified; nuts are often added and cross-contact is possible.
+banana bread | gluten | UNSAFE | FoodForge path: Banana bread -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+banana bread | soy | CHECK | Ingredient data unverified; margarine, oil or soy lecithin may be present.
+banana bread | sesame | CHECK | Ingredient data unverified; sesame is not typical but cross-contact in bakeries is possible.
+okonomiyaki | milk | SAFE | FoodForge recognised all ingredients and found no path to milk; mayonnaise is egg and oil based.
+okonomiyaki | egg | UNSAFE | FoodForge path: Okonomiyaki -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+okonomiyaki | fish | UNSAFE | FoodForge path: Okonomiyaki -> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish.
+okonomiyaki | shellfish | UNSAFE | FoodForge path: Okonomiyaki -MADE_WITH (often)-> Shrimp -> Crustacean shellfish and molluscs.
+okonomiyaki | tree nuts | SAFE | FoodForge recognised all ingredients and found no path to tree nuts.
+okonomiyaki | peanuts | SAFE | FoodForge recognised all ingredients and found no path to peanuts.
+okonomiyaki | gluten | UNSAFE | FoodForge path: Okonomiyaki -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+okonomiyaki | soy | UNSAFE | FoodForge path: Okonomiyaki -> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+okonomiyaki | sesame | SAFE | FoodForge recognised all ingredients and found no path to sesame.
+tajine | milk | CHECK | Dish not in FoodForge graph; recipes vary, some use butter or smen, so confirm.
+tajine | egg | CHECK | Dish not in FoodForge graph; some tajines include baked eggs, so confirm.
+tajine | fish | CHECK | Dish not in FoodForge graph; fish tajines exist, so confirm the specific recipe.
+tajine | shellfish | CHECK | Dish not in FoodForge graph; seafood tajines exist, so confirm the specific recipe.
+tajine | tree nuts | CHECK | Dish not in FoodForge graph; almonds are common in sweet tajines, so confirm.
+tajine | peanuts | CHECK | Dish not in FoodForge graph; not typical, but confirm with the restaurant.
+tajine | gluten | CHECK | Dish not in FoodForge graph; usually served with bread or couscous, so confirm.
+tajine | soy | CHECK | Dish not in FoodForge graph; not typical, but oils and sauces vary, so confirm.
+tajine | sesame | CHECK | Dish not in FoodForge graph; sesame seeds are sometimes used as garnish, so confirm.
+chicken tikka masala | milk | UNSAFE | FoodForge path: Chicken tikka masala -MADE_WITH (often)-> Heavy cream -> Milk / dairy; also yogurt.
+chicken tikka masala | egg | SAFE | FoodForge recognised all ingredients and found no path to egg.
+chicken tikka masala | fish | SAFE | FoodForge recognised all ingredients and found no path to fish.
+chicken tikka masala | shellfish | SAFE | FoodForge recognised all ingredients and found no path to shellfish.
+chicken tikka masala | tree nuts | UNSAFE | FoodForge path: Chicken tikka masala -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts.
+chicken tikka masala | peanuts | SAFE | FoodForge found no path to peanuts; some kitchens use peanut oil, so mention it.
+chicken tikka masala | gluten | SAFE | FoodForge recognised all ingredients and found no path to gluten.
+chicken tikka masala | soy | SAFE | FoodForge recognised all ingredients and found no path to soy.
+chicken tikka masala | sesame | SAFE | FoodForge recognised all ingredients and found no path to sesame.
+pierogi | milk | CHECK | Ingredient data unverified; cheese fillings, butter and sour cream are very common.
+pierogi | egg | CHECK | Ingredient data unverified; many dough recipes contain egg.
+pierogi | fish | CHECK | Ingredient data unverified; fish is not typical, but confirm the filling.
+pierogi | shellfish | CHECK | Ingredient data unverified; shellfish is not typical, but confirm the filling.
+pierogi | tree nuts | CHECK | Ingredient data unverified; not typical, but confirm the filling and cross-contact.
+pierogi | peanuts | CHECK | Ingredient data unverified; not typical, but confirm the filling and cross-contact.
+pierogi | gluten | UNSAFE | Ingredient data unverified in graph, but pierogi dough is made from wheat flour, which contains gluten.
+pierogi | soy | CHECK | Ingredient data unverified; not typical, but oils, margarine or fillings may contain soy.
+pierogi | sesame | CHECK | Ingredient data unverified; not typical, but confirm with the restaurant.
+congee | milk | CHECK | Ingredient data unverified; plain rice porridge is dairy-free, but toppings vary.
+congee | egg | CHECK | Ingredient data unverified; century egg or soft egg is a common topping.
+congee | fish | CHECK | Ingredient data unverified; fish, dried fish or fish sauce are common additions.
+congee | shellfish | CHECK | Ingredient data unverified; dried shrimp or scallop are common additions.
+congee | tree nuts | CHECK | Ingredient data unverified; not typical, but toppings vary.
+congee | peanuts | CHECK | Ingredient data unverified; peanuts are a common congee topping.
+congee | gluten | CHECK | Ingredient data unverified; rice base is gluten-free, but soy sauce and fried dough toppings contain wheat.
+congee | soy | CHECK | Ingredient data unverified; soy sauce is a common seasoning.
+congee | sesame | CHECK | Ingredient data unverified; sesame oil is a common finishing drizzle.
+haggis | milk | CHECK | Dish not in FoodForge graph; traditional haggis has no dairy, but recipes vary.
+haggis | egg | CHECK | Dish not in FoodForge graph; not traditional, but binders may vary, so confirm.
+haggis | fish | CHECK | Dish not in FoodForge graph; not expected, but confirm with the restaurant.
+haggis | shellfish | CHECK | Dish not in FoodForge graph; not expected, but confirm with the restaurant.
+haggis | tree nuts | CHECK | Dish not in FoodForge graph; not expected, but confirm with the restaurant.
+haggis | peanuts | CHECK | Dish not in FoodForge graph; not expected, but confirm with the restaurant.
+haggis | gluten | CHECK | Dish not in FoodForge graph; oatmeal is a main ingredient, with cross-contact risk, and some recipes add barley or flour.
+haggis | soy | CHECK | Dish not in FoodForge graph; some commercial recipes include soy-based fillers or seasonings.
+haggis | sesame | CHECK | Dish not in FoodForge graph; not expected, but confirm with the restaurant.

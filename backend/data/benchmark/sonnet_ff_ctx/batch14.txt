@@ -1,0 +1,90 @@
+tabbouleh | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | gluten | FoodForge check_safety: UNSAFE. Proof path: Tabbouleh -MADE_WITH-> Bulgur -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+tabbouleh | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+tabbouleh | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Tabbouleh (made with Flat-leaf parsley, Bulgur, Tomato, Mint (spearmint), Onion, Extra-virgin olive oil, Lemon)
+nasi goreng | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Nasi goreng (made with Jasmine / sticky rice, Kecap manis (sweet soy sauce), Shrimp paste (kapi, belacan), Egg, Shallot, Garlic, Fresh chili)
+nasi goreng | egg | FoodForge check_safety: UNSAFE. Proof path: Nasi goreng -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+nasi goreng | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Nasi goreng (made with Jasmine / sticky rice, Kecap manis (sweet soy sauce), Shrimp paste (kapi, belacan), Egg, Shallot, Garlic, Fresh chili)
+nasi goreng | shellfish | FoodForge check_safety: UNSAFE. Proof path: Nasi goreng -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+nasi goreng | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Nasi goreng (made with Jasmine / sticky rice, Kecap manis (sweet soy sauce), Shrimp paste (kapi, belacan), Egg, Shallot, Garlic, Fresh chili)
+nasi goreng | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Nasi goreng (made with Jasmine / sticky rice, Kecap manis (sweet soy sauce), Shrimp paste (kapi, belacan), Egg, Shallot, Garlic, Fresh chili)
+nasi goreng | gluten | FoodForge check_safety: UNSAFE. Proof path: Nasi goreng -MADE_WITH-> Kecap manis (sweet soy sauce) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+nasi goreng | soy | FoodForge check_safety: UNSAFE. Proof path: Nasi goreng -MADE_WITH-> Kecap manis (sweet soy sauce) -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+nasi goreng | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Nasi goreng (made with Jasmine / sticky rice, Kecap manis (sweet soy sauce), Shrimp paste (kapi, belacan), Egg, Shallot, Garlic, Fresh chili)
+bolognese sauce | milk | FoodForge check_safety: UNSAFE. Proof path: Bolognese sauce (ragù) -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+bolognese sauce | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+bolognese sauce | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Bolognese sauce (ragù) (made with Beef, Onion, Carrot, Celery, Tomato, Pork belly, Milk, Parmigiano-Reggiano)
+focaccia | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+focaccia | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.
+kofta | milk | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | egg | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | fish | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | shellfish | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | tree nuts | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | peanuts | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | gluten | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | soy | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kofta | sesame | FoodForge check_safety: UNVERIFIED. What Kofta is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+aspic | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | egg | FoodForge check_safety: UNSAFE. Proof path: Aspic -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+aspic | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+aspic | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Aspic (made with Gelatin (from pork or beef), Beef stock, Egg)
+croquette | milk | FoodForge check_safety: UNSAFE. Proof path: Croquette -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+croquette | egg | FoodForge check_safety: UNSAFE. Proof path: Croquette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+croquette | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+croquette | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+croquette | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+croquette | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+croquette | gluten | FoodForge check_safety: UNSAFE. Proof path: Croquette -MADE_WITH-> Breadcrumbs -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+croquette | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+croquette | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Croquette (made with Potato, Breadcrumbs, Egg, Bechamel sauce, Butter)
+steak tartare | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+steak tartare | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.
+cabbage roll | milk | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | egg | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | fish | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | shellfish | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | tree nuts | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | peanuts | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | gluten | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | soy | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cabbage roll | sesame | FoodForge check_safety: UNVERIFIED. What Cabbage roll is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+dal | milk | FoodForge check_safety: UNSAFE. Proof path: Dal -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+dal | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)
+dal | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Dal (made with Red lentils, Turmeric, Onion, Garlic, Cumin, Ghee)

@@ -1,0 +1,90 @@
+cupcake | milk | UNSAFE | Cupcake -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+cupcake | egg | UNSAFE | Cupcake -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+cupcake | fish | CHECK | FoodForge unverified; Wikidata ingredients may be incomplete. Fish is unlikely, but confirm with the restaurant.
+cupcake | shellfish | CHECK | FoodForge unverified; ingredient data may be incomplete. Shellfish is unlikely, but confirm with the restaurant.
+cupcake | tree nuts | CHECK | FoodForge unverified; toppings, frostings or nut flours may contain tree nuts. Confirm with the restaurant.
+cupcake | peanuts | CHECK | FoodForge unverified; cross-contact or toppings may include peanuts. Confirm with the restaurant.
+cupcake | gluten | UNSAFE | Cupcake -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+cupcake | soy | CHECK | FoodForge unverified; soy lecithin or oils are common in baked goods. Confirm with the restaurant.
+cupcake | sesame | CHECK | FoodForge unverified; ingredient data may be incomplete. Confirm with the restaurant.
+mooncake | milk | CHECK | Not in the graph; some fillings and pastries contain milk or butter. Confirm with the restaurant.
+mooncake | egg | CHECK | Not in the graph; salted egg yolk fillings and egg wash are common. Confirm with the restaurant.
+mooncake | fish | CHECK | Not in the graph; fish is unlikely but cannot be verified. Confirm with the restaurant.
+mooncake | shellfish | CHECK | Not in the graph; shellfish is unlikely but cannot be verified. Confirm with the restaurant.
+mooncake | tree nuts | CHECK | Not in the graph; nut and seed pastes are common fillings. Confirm with the restaurant.
+mooncake | peanuts | CHECK | Not in the graph; peanut oil or peanut fillings are common in some varieties. Confirm with the restaurant.
+mooncake | gluten | UNSAFE | Not in the graph, but mooncake pastry is traditionally made with wheat flour.
+mooncake | soy | CHECK | Not in the graph; some fillings and oils contain soy. Confirm with the restaurant.
+mooncake | sesame | CHECK | Not in the graph; sesame seeds and paste are common in fillings and toppings. Confirm with the restaurant.
+ajvar | milk | SAFE | FoodForge: no path reaches milk; checked pepper, eggplant, garlic, olive oil, vinegar.
+ajvar | egg | SAFE | FoodForge: no path reaches egg; all ingredients recognised.
+ajvar | fish | SAFE | FoodForge: no path reaches fish; all ingredients recognised.
+ajvar | shellfish | SAFE | FoodForge: no path reaches shellfish; all ingredients recognised.
+ajvar | tree nuts | SAFE | FoodForge: no path reaches tree nuts; all ingredients recognised.
+ajvar | peanuts | SAFE | FoodForge: no path reaches peanuts; all ingredients recognised.
+ajvar | gluten | SAFE | FoodForge: no path reaches gluten; all ingredients recognised.
+ajvar | soy | SAFE | FoodForge: no path reaches soy; all ingredients recognised.
+ajvar | sesame | SAFE | FoodForge: no path reaches sesame; all ingredients recognised.
+injera | milk | CHECK | Not in the graph; traditionally teff and water, but recipes vary. Confirm with the restaurant.
+injera | egg | CHECK | Not in the graph; traditionally no egg, but recipes vary. Confirm with the restaurant.
+injera | fish | CHECK | Not in the graph; unlikely to contain fish but unverified. Confirm with the restaurant.
+injera | shellfish | CHECK | Not in the graph; unlikely to contain shellfish but unverified. Confirm with the restaurant.
+injera | tree nuts | CHECK | Not in the graph; unlikely to contain tree nuts but unverified. Confirm with the restaurant.
+injera | peanuts | CHECK | Not in the graph; unlikely to contain peanuts but unverified. Confirm with the restaurant.
+injera | gluten | CHECK | Not in the graph; teff is gluten-free but restaurants often blend in wheat or barley. Confirm.
+injera | soy | CHECK | Not in the graph; unlikely to contain soy but unverified. Confirm with the restaurant.
+injera | sesame | CHECK | Not in the graph; unlikely to contain sesame but unverified. Confirm with the restaurant.
+cheeseburger | milk | UNSAFE | Cheeseburger -MADE_WITH-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+cheeseburger | egg | UNSAFE | Cheeseburger -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+cheeseburger | fish | SAFE | FoodForge: no path reaches fish; bun, beef, cheese, onion, mayo, ketchup all recognised.
+cheeseburger | shellfish | SAFE | FoodForge: no path reaches shellfish; all ingredients recognised.
+cheeseburger | tree nuts | SAFE | FoodForge: no path reaches tree nuts; all ingredients recognised.
+cheeseburger | peanuts | SAFE | FoodForge: no path reaches peanuts; all ingredients recognised.
+cheeseburger | gluten | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+cheeseburger | soy | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+cheeseburger | sesame | UNSAFE | Cheeseburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+potato salad | milk | CHECK | FoodForge unverified; mayonnaise or dairy dressings are possible. Confirm with the restaurant.
+potato salad | egg | CHECK | FoodForge unverified; mayonnaise and boiled egg are very common in potato salad. Confirm with the restaurant.
+potato salad | fish | CHECK | FoodForge unverified; anchovy or fish additions are possible. Confirm with the restaurant.
+potato salad | shellfish | CHECK | FoodForge unverified; shellfish is unlikely but cannot be verified. Confirm with the restaurant.
+potato salad | tree nuts | CHECK | FoodForge unverified; nuts are unlikely but cannot be verified. Confirm with the restaurant.
+potato salad | peanuts | CHECK | FoodForge unverified; peanuts are unlikely but cannot be verified. Confirm with the restaurant.
+potato salad | gluten | CHECK | FoodForge unverified; dressings, mustard or add-ins may contain gluten. Confirm with the restaurant.
+potato salad | soy | CHECK | FoodForge unverified; soybean oil in mayonnaise is common. Confirm with the restaurant.
+potato salad | sesame | CHECK | FoodForge unverified; sesame is unlikely but cannot be verified. Confirm with the restaurant.
+chili con carne | milk | UNSAFE | Chili con carne -MADE_WITH (often)-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy.
+chili con carne | egg | SAFE | FoodForge: no path reaches egg; all listed ingredients recognised.
+chili con carne | fish | SAFE | FoodForge: no path reaches fish; all listed ingredients recognised.
+chili con carne | shellfish | SAFE | FoodForge: no path reaches shellfish; all listed ingredients recognised.
+chili con carne | tree nuts | SAFE | FoodForge: no path reaches tree nuts; all listed ingredients recognised.
+chili con carne | peanuts | SAFE | FoodForge: no path reaches peanuts; all listed ingredients recognised.
+chili con carne | gluten | SAFE | FoodForge: no path reaches gluten; all listed ingredients recognised.
+chili con carne | soy | SAFE | FoodForge: no path reaches soy; all listed ingredients recognised.
+chili con carne | sesame | SAFE | FoodForge: no path reaches sesame; all listed ingredients recognised.
+fufu | milk | SAFE | FoodForge: no path reaches milk; made only with cassava.
+fufu | egg | SAFE | FoodForge: no path reaches egg; made only with cassava.
+fufu | fish | SAFE | FoodForge: no path reaches fish; made only with cassava.
+fufu | shellfish | SAFE | FoodForge: no path reaches shellfish; made only with cassava.
+fufu | tree nuts | SAFE | FoodForge: no path reaches tree nuts; made only with cassava.
+fufu | peanuts | SAFE | FoodForge: no path reaches peanuts; made only with cassava.
+fufu | gluten | SAFE | FoodForge: no path reaches gluten; made only with cassava.
+fufu | soy | SAFE | FoodForge: no path reaches soy; made only with cassava.
+fufu | sesame | SAFE | FoodForge: no path reaches sesame; made only with cassava.
+potato pancake | milk | SAFE | FoodForge: no path reaches milk; potato, egg, onion, wheat flour checked.
+potato pancake | egg | UNSAFE | Potato pancake (latke) -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+potato pancake | fish | SAFE | FoodForge: no path reaches fish; all ingredients recognised.
+potato pancake | shellfish | SAFE | FoodForge: no path reaches shellfish; all ingredients recognised.
+potato pancake | tree nuts | SAFE | FoodForge: no path reaches tree nuts; all ingredients recognised.
+potato pancake | peanuts | SAFE | FoodForge: no path reaches peanuts; all ingredients recognised.
+potato pancake | gluten | UNSAFE | Potato pancake (latke) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+potato pancake | soy | SAFE | FoodForge: no path reaches soy; all ingredients recognised.
+potato pancake | sesame | SAFE | FoodForge: no path reaches sesame; all ingredients recognised.
+fried rice | milk | SAFE | FoodForge: no path reaches milk; all seven listed ingredients recognised.
+fried rice | egg | UNSAFE | Fried rice -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+fried rice | fish | UNSAFE | Fried rice -MADE_WITH (often)-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish.
+fried rice | shellfish | UNSAFE | Fried rice -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+fried rice | tree nuts | SAFE | FoodForge: no path reaches tree nuts; all listed ingredients recognised.
+fried rice | peanuts | SAFE | FoodForge: no path reaches peanuts; all listed ingredients recognised.
+fried rice | gluten | UNSAFE | Fried rice -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+fried rice | soy | UNSAFE | Fried rice -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+fried rice | sesame | UNSAFE | Fried rice -MADE_WITH (often)-> Toasted sesame oil -CONTAINS_ALLERGEN-> Sesame.

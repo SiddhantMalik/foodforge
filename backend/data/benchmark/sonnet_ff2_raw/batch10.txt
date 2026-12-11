@@ -1,0 +1,90 @@
+miso soup | milk | SAFE | FoodForge recipe (dashi, white miso, tofu, scallion) has no dairy.
+miso soup | egg | SAFE | FoodForge recipe (dashi, white miso, tofu, scallion) has no egg.
+miso soup | fish | UNSAFE | Miso soup -> Dashi -> Katsuobushi (bonito flakes) -> Fish.
+miso soup | shellfish | SAFE | FoodForge recipe has no shellfish; dashi here is bonito-based.
+miso soup | tree nuts | SAFE | FoodForge recipe (dashi, white miso, tofu, scallion) has no tree nuts.
+miso soup | peanuts | SAFE | FoodForge recipe (dashi, white miso, tofu, scallion) has no peanuts.
+miso soup | gluten | UNSAFE | Miso soup -> White miso -(often)-> Barley -> Gluten.
+miso soup | soy | UNSAFE | Miso soup -> Tofu -> Soy.
+miso soup | sesame | SAFE | FoodForge recipe (dashi, white miso, tofu, scallion) has no sesame.
+shashlik | milk | CHECK | Graph shows no dairy, but shashlik marinades are often kefir or yogurt; confirm with restaurant.
+shashlik | egg | SAFE | Grilled meat, onion, vinegar and pepper; no egg in the graph recipe.
+shashlik | fish | SAFE | Lamb, pork, onion, vinegar, pepper; no fish.
+shashlik | shellfish | SAFE | Lamb, pork, onion, vinegar, pepper; no shellfish.
+shashlik | tree nuts | SAFE | No tree nuts in the recipe.
+shashlik | peanuts | SAFE | No peanuts in the recipe.
+shashlik | gluten | SAFE | Meat skewers with no gluten ingredients in the recipe.
+shashlik | soy | SAFE | No soy in the recipe; plain marinade of vinegar, onion, pepper.
+shashlik | sesame | SAFE | No sesame in the recipe.
+gnocchi | milk | UNSAFE | Potato gnocchi -(often)-> Parmigiano-Reggiano -> Milk / dairy.
+gnocchi | egg | UNSAFE | Potato gnocchi -(often)-> Egg -> Egg.
+gnocchi | fish | SAFE | Potato, flour, egg, butter, Parmigiano; no fish.
+gnocchi | shellfish | SAFE | Potato, flour, egg, butter, Parmigiano; no shellfish.
+gnocchi | tree nuts | SAFE | No tree nuts in the recipe.
+gnocchi | peanuts | SAFE | No peanuts in the recipe.
+gnocchi | gluten | UNSAFE | Potato gnocchi -> Wheat flour -> Gluten.
+gnocchi | soy | SAFE | No soy in the recipe.
+gnocchi | sesame | SAFE | No sesame in the recipe.
+fish sauce | milk | SAFE | Fermented anchovies and salt; no dairy.
+fish sauce | egg | SAFE | Fermented anchovies and salt; no egg.
+fish sauce | fish | UNSAFE | Fish sauce -> Anchovies -> Fish.
+fish sauce | shellfish | SAFE | Made from anchovies; no shellfish in the graph recipe.
+fish sauce | tree nuts | SAFE | Anchovy-based; no tree nuts.
+fish sauce | peanuts | SAFE | Anchovy-based; no peanuts.
+fish sauce | gluten | CHECK | Graph shows anchovies only, but some brands add wheat; confirm with restaurant.
+fish sauce | soy | CHECK | Graph shows anchovies only, but some brands add soy; confirm with restaurant.
+fish sauce | sesame | SAFE | Anchovy-based; no sesame.
+khachapuri | milk | UNSAFE | Khachapuri -(often)-> Butter -> Milk / dairy; also cheese and milk.
+khachapuri | egg | UNSAFE | Khachapuri -(often)-> Egg -> Egg.
+khachapuri | fish | SAFE | Flour, cheeses, milk, butter, egg; no fish.
+khachapuri | shellfish | SAFE | Flour, cheeses, milk, butter, egg; no shellfish.
+khachapuri | tree nuts | SAFE | No tree nuts in the recipe.
+khachapuri | peanuts | SAFE | No peanuts in the recipe.
+khachapuri | gluten | UNSAFE | Khachapuri -> Wheat flour -> Gluten.
+khachapuri | soy | SAFE | No soy in the recipe.
+khachapuri | sesame | SAFE | No sesame in the recipe.
+éclair | milk | UNSAFE | FoodForge unverified; choux pastry and custard cream are made with milk and butter.
+éclair | egg | UNSAFE | Éclair -(Wikidata)-> Egg -> Egg.
+éclair | fish | SAFE | FoodForge unverified; éclairs contain no fish.
+éclair | shellfish | SAFE | FoodForge unverified; éclairs contain no shellfish.
+éclair | tree nuts | CHECK | FoodForge unverified; some fillings or toppings use nut praline or almonds.
+éclair | peanuts | CHECK | FoodForge unverified; no peanuts normally, but cross-contact or toppings possible; confirm.
+éclair | gluten | UNSAFE | Éclair -(Wikidata)-> Choux pastry -> Gluten.
+éclair | soy | CHECK | FoodForge unverified; chocolate glaze often contains soy lecithin; confirm with restaurant.
+éclair | sesame | SAFE | FoodForge unverified; éclairs do not normally contain sesame.
+shakshuka | milk | UNSAFE | Shakshuka -(often)-> Feta -> Milk / dairy.
+shakshuka | egg | UNSAFE | Shakshuka -> Egg -> Egg.
+shakshuka | fish | SAFE | Eggs, tomato, peppers, spices, feta; no fish.
+shakshuka | shellfish | SAFE | Eggs, tomato, peppers, spices, feta; no shellfish.
+shakshuka | tree nuts | SAFE | No tree nuts in the recipe.
+shakshuka | peanuts | SAFE | No peanuts in the recipe.
+shakshuka | gluten | SAFE | No gluten in the recipe itself; bread served on the side is separate.
+shakshuka | soy | SAFE | No soy in the recipe.
+shakshuka | sesame | SAFE | No sesame in the recipe.
+bagel | milk | CHECK | FoodForge unverified; plain bagels are usually dairy-free but some recipes use milk or butter.
+bagel | egg | CHECK | FoodForge unverified; some bagels are egg-washed or made with egg.
+bagel | fish | SAFE | FoodForge unverified; the bagel itself contains no fish.
+bagel | shellfish | SAFE | FoodForge unverified; the bagel itself contains no shellfish.
+bagel | tree nuts | SAFE | FoodForge unverified; plain bagels contain no tree nuts.
+bagel | peanuts | SAFE | FoodForge unverified; plain bagels contain no peanuts.
+bagel | gluten | UNSAFE | Bagel -(Wikidata)-> Wheat flour -> Gluten.
+bagel | soy | CHECK | FoodForge unverified; soy flour is sometimes used as a dough improver.
+bagel | sesame | CHECK | FoodForge unverified; sesame bagels are common and seeds can cross-contact others.
+miso | milk | SAFE | White miso is soybeans, rice, barley; no dairy.
+miso | egg | SAFE | White miso is soybeans, rice, barley; no egg.
+miso | fish | SAFE | White miso is soybeans, rice, barley; no fish.
+miso | shellfish | SAFE | White miso is soybeans, rice, barley; no shellfish.
+miso | tree nuts | SAFE | White miso is soybeans, rice, barley; no tree nuts.
+miso | peanuts | SAFE | White miso is soybeans, rice, barley; no peanuts.
+miso | gluten | UNSAFE | White miso -(often)-> Barley -> Gluten.
+miso | soy | UNSAFE | White miso -> Soybeans -> Soy.
+miso | sesame | SAFE | White miso is soybeans, rice, barley; no sesame.
+muffin | milk | UNSAFE | Muffin -> Butter -> Milk / dairy; also milk in the recipe.
+muffin | egg | UNSAFE | Muffin -> Egg -> Egg.
+muffin | fish | SAFE | Flour, egg, milk, butter, sugar; no fish.
+muffin | shellfish | SAFE | Flour, egg, milk, butter, sugar; no shellfish.
+muffin | tree nuts | CHECK | Base recipe has none, but nut muffins are common; confirm the flavor with restaurant.
+muffin | peanuts | SAFE | Base recipe has no peanuts.
+muffin | gluten | UNSAFE | Muffin -> Wheat flour -> Gluten.
+muffin | soy | SAFE | Base recipe has no soy.
+muffin | sesame | SAFE | Base recipe has no sesame.

@@ -240,7 +240,17 @@ class Grounding:
             unknown or bad or unchecked or partial or (ambiguous and len(ids) > 1)) else "safe"
         if verdict == "safe" and not diets and not allergens:
             verdict = "no_constraints"  # nothing was checked, so never report "safe"
-        return {"verdict": verdict, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
+        scope = None
+        comp = [i for i in ids if props[i].get("composite")]
+        if verdict == "safe" and comp:
+            # "safe" is a statement about the recipe in the graph, not about every version a kitchen makes: say so,
+            # so an agent keeps its own caution about variants (Wiki-150: agents deferred to a bare "safe")
+            what = "; ".join(f"{props[i]['name']} is made with " + ", ".join(
+                props[c]["name"] for c in props[i].get("made_with") or [] if c in props) for i in comp)
+            scope = (f"Safe for the recipe in FoodForge's graph ({what}). Versions made differently are not covered: "
+                     "if a common version adds the allergen, answer 'check' rather than 'safe'.")
+            notes.append(scope)
+        return {"verdict": verdict, "scope": scope, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
                 "unknown_constraints": bad, "notes": notes,
                 "unsafe": findings, "flagged_unknown": flagged, "unknown": unknown,
                 "checked": [{"id": i, "name": props[i]["name"],

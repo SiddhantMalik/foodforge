@@ -1,0 +1,90 @@
+chocolate brownie | milk | FoodForge check_safety: UNSAFE. Proof path: Chocolate brownie -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+chocolate brownie | egg | FoodForge check_safety: UNSAFE. Proof path: Chocolate brownie -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+chocolate brownie | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Chocolate brownie (made with Wheat flour, Butter, Egg, Sugar, Dark chocolate (70%), Walnut, Soybeans)
+chocolate brownie | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Chocolate brownie (made with Wheat flour, Butter, Egg, Sugar, Dark chocolate (70%), Walnut, Soybeans)
+chocolate brownie | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Chocolate brownie -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts
+chocolate brownie | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Chocolate brownie (made with Wheat flour, Butter, Egg, Sugar, Dark chocolate (70%), Walnut, Soybeans)
+chocolate brownie | gluten | FoodForge check_safety: UNSAFE. Proof path: Chocolate brownie -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+chocolate brownie | soy | FoodForge check_safety: UNSAFE. Proof path: Chocolate brownie -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy
+chocolate brownie | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Chocolate brownie (made with Wheat flour, Butter, Egg, Sugar, Dark chocolate (70%), Walnut, Soybeans)
+cheesecake | milk | FoodForge check_safety: UNSAFE. Proof path: Cheesecake -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+cheesecake | egg | FoodForge check_safety: UNSAFE. Proof path: Cheesecake -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+cheesecake | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+cheesecake | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+cheesecake | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+cheesecake | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+cheesecake | gluten | FoodForge check_safety: UNSAFE. Proof path: Cheesecake -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+cheesecake | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+cheesecake | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Cheesecake (made with Cream cheese, Sugar, Egg, Heavy cream, Wheat flour)
+ravioli | milk | FoodForge check_safety: UNSAFE. Proof path: Ravioli -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+ravioli | egg | FoodForge check_safety: UNSAFE. Proof path: Ravioli -MADE_WITH-> Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets) -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+ravioli | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+ravioli | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+ravioli | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+ravioli | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+ravioli | gluten | FoodForge check_safety: UNSAFE. Proof path: Ravioli -MADE_WITH-> Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+ravioli | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+ravioli | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Ravioli (made with Fresh egg pasta (fettuccine, tagliatelle, lasagne sheets), Ricotta, Parmigiano-Reggiano, Spinach, Beef)
+Greek salad | milk | FoodForge check_safety: UNSAFE. Proof path: Greek salad -MADE_WITH-> Feta -CONTAINS_ALLERGEN-> Milk / dairy
+Greek salad | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+Greek salad | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Greek salad (made with Tomato, Cucumber, Onion, Feta, Olives, Oregano, Extra-virgin olive oil)
+gulab jamun | milk | FoodForge check_safety: UNSAFE. Proof path: Gulab jamun -MADE_WITH-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+gulab jamun | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+gulab jamun | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+gulab jamun | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+gulab jamun | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Gulab jamun -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts
+gulab jamun | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+gulab jamun | gluten | FoodForge check_safety: UNSAFE. Proof path: Gulab jamun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+gulab jamun | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+gulab jamun | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Gulab jamun (made with Milk, Wheat flour, Ghee, Sugar, Green cardamom, Pistachio)
+Caesar salad | milk | FoodForge check_safety: UNSAFE. Proof path: Caesar salad -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+Caesar salad | egg | FoodForge check_safety: UNSAFE. Proof path: Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+Caesar salad | fish | FoodForge check_safety: UNSAFE. Proof path: Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish
+Caesar salad | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Caesar salad (made with Romaine lettuce, Caesar dressing, Croutons, Parmigiano-Reggiano)
+Caesar salad | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Caesar salad (made with Romaine lettuce, Caesar dressing, Croutons, Parmigiano-Reggiano)
+Caesar salad | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Caesar salad (made with Romaine lettuce, Caesar dressing, Croutons, Parmigiano-Reggiano)
+Caesar salad | gluten | FoodForge check_safety: UNSAFE. Proof path: Caesar salad -MADE_WITH-> Croutons -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Caesar salad | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Caesar salad (made with Romaine lettuce, Caesar dressing, Croutons, Parmigiano-Reggiano)
+Caesar salad | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Caesar salad (made with Romaine lettuce, Caesar dressing, Croutons, Parmigiano-Reggiano)
+pakora | milk | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | egg | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | fish | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | shellfish | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | tree nuts | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | peanuts | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | gluten | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | soy | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pakora | sesame | FoodForge check_safety: UNVERIFIED. What Pakora is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+meringue | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Meringue (made with Egg, Sugar)
+meringue | egg | FoodForge check_safety: UNSAFE. Proof path: Meringue -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+meringue | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Meringue (made with Egg, Sugar)
+meringue | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Meringue (made with Egg, Sugar)
+meringue | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Meringue (made with Egg, Sugar)
+meringue | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Meringue (made with Egg, Sugar)
+meringue | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Meringue (made with Egg, Sugar)
+meringue | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Meringue (made with Egg, Sugar)
+meringue | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Meringue (made with Egg, Sugar)
+panna cotta | milk | FoodForge check_safety: UNSAFE. Proof path: Panna cotta -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+panna cotta | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+panna cotta | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Panna cotta (made with Heavy cream, Sugar, Gelatin (from pork or beef))
+nachos | milk | FoodForge check_safety: UNSAFE. Proof path: Nachos -MADE_WITH (Wikidata)-> Cheese sauce -MADE_WITH (Wikidata)-> Cheese -CONTAINS_ALLERGEN-> Milk / dairy
+nachos | egg | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | fish | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | shellfish | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | tree nuts | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | peanuts | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | gluten | FoodForge check_safety: UNSAFE. Proof path: Nachos -MADE_WITH (Wikidata)-> Cheese sauce -MADE_WITH (Wikidata)-> Velouté sauce -MADE_WITH (Wikidata)-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+nachos | soy | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nachos | sesame | FoodForge check_safety: UNVERIFIED. What Nachos, Cheese sauce, Velouté sauce is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.

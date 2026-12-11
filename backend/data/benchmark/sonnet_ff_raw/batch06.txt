@@ -1,0 +1,90 @@
+crêpe | milk | UNSAFE | Crepe -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; also made with milk.
+crêpe | egg | UNSAFE | Crepe -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+crêpe | fish | SAFE | No graph path to fish; ingredients are flour, egg, milk, butter, buckwheat.
+crêpe | shellfish | SAFE | No graph path to shellfish; ingredients fully recognised and none are shellfish.
+crêpe | tree nuts | SAFE | No graph path to tree nuts; plain crepe batter contains none.
+crêpe | peanuts | SAFE | No graph path to peanuts; plain crepe batter contains none.
+crêpe | gluten | UNSAFE | Crepe -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+crêpe | soy | SAFE | No graph path to soy; ingredients are flour, egg, milk, butter, buckwheat.
+crêpe | sesame | SAFE | No graph path to sesame; plain crepe batter contains none.
+pelmeni | milk | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+pelmeni | egg | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg.
+pelmeni | fish | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+pelmeni | shellfish | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+pelmeni | tree nuts | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+pelmeni | peanuts | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+pelmeni | gluten | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+pelmeni | soy | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+pelmeni | sesame | CHECK | Ingredient data from Wikidata may be incomplete; no path found does not prove safe. Confirm with restaurant.
+sorbet | milk | CHECK | Ingredients unverified (Wikidata, possibly incomplete). Sorbet is usually dairy-free, but confirm with restaurant.
+sorbet | egg | CHECK | Ingredients unverified (Wikidata, possibly incomplete). Some sorbets use egg white; confirm with restaurant.
+sorbet | fish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); fish unlikely but confirm with restaurant.
+sorbet | shellfish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); shellfish unlikely but confirm with restaurant.
+sorbet | tree nuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); cross-contact or nut flavours possible, confirm with restaurant.
+sorbet | peanuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); cross-contact possible, confirm with restaurant.
+sorbet | gluten | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+sorbet | soy | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+sorbet | sesame | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+rice pudding | milk | UNSAFE | Rice pudding -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+rice pudding | egg | UNSAFE | Rice pudding -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+rice pudding | fish | SAFE | No graph path to fish; made with rice, milk, sugar, cinnamon, egg.
+rice pudding | shellfish | SAFE | No graph path to shellfish; made with rice, milk, sugar, cinnamon, egg.
+rice pudding | tree nuts | SAFE | No graph path to tree nuts; recognised ingredients contain none.
+rice pudding | peanuts | SAFE | No graph path to peanuts; recognised ingredients contain none.
+rice pudding | gluten | SAFE | No graph path to gluten; rice-based with milk, sugar, cinnamon, egg.
+rice pudding | soy | SAFE | No graph path to soy; recognised ingredients contain none.
+rice pudding | sesame | SAFE | No graph path to sesame; recognised ingredients contain none.
+chapati | milk | CHECK | Ingredients unverified (Wikidata, possibly incomplete); some recipes add milk or ghee, confirm with restaurant.
+chapati | egg | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+chapati | fish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+chapati | shellfish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+chapati | tree nuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+chapati | peanuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); peanut oil or cross-contact possible, confirm with restaurant.
+chapati | gluten | UNSAFE | Chapati -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+chapati | soy | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+chapati | sesame | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+jalebi | milk | UNSAFE | Jalebi -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy; also yogurt.
+jalebi | egg | SAFE | No graph path to egg; wheat flour, sugar, saffron, yogurt, ghee.
+jalebi | fish | SAFE | No graph path to fish; wheat flour, sugar, saffron, yogurt, ghee.
+jalebi | shellfish | SAFE | No graph path to shellfish; wheat flour, sugar, saffron, yogurt, ghee.
+jalebi | tree nuts | SAFE | No graph path to tree nuts; recognised ingredients contain none.
+jalebi | peanuts | SAFE | No graph path to peanuts; recognised ingredients contain none.
+jalebi | gluten | UNSAFE | Jalebi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+jalebi | soy | SAFE | No graph path to soy; recognised ingredients contain none.
+jalebi | sesame | SAFE | No graph path to sesame; recognised ingredients contain none.
+Turkish delight | milk | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | egg | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | fish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | shellfish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | tree nuts | CHECK | Ingredients unverified; often contains pistachios, hazelnuts or walnuts, so confirm with restaurant.
+Turkish delight | peanuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | gluten | CHECK | Ingredients unverified; usually starch-based but may be dusted or made with wheat starch, confirm with restaurant.
+Turkish delight | soy | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+Turkish delight | sesame | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+tempura | milk | SAFE | No graph path to milk; batter, shrimp, squid, soy sauce, dashi.
+tempura | egg | UNSAFE | Tempura -MADE_WITH-> Tempura batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+tempura | fish | UNSAFE | Tempura -MADE_WITH (often)-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish.
+tempura | shellfish | UNSAFE | Tempura -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs; also shrimp.
+tempura | tree nuts | SAFE | No graph path to tree nuts; recognised ingredients contain none.
+tempura | peanuts | SAFE | No graph path to peanuts; recognised ingredients contain none.
+tempura | gluten | UNSAFE | Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten; batter is wheat too.
+tempura | soy | UNSAFE | Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+tempura | sesame | CHECK | Graph finds no sesame, but tempura is often fried in sesame oil; confirm with restaurant.
+lavash | milk | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | egg | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | fish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | shellfish | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | tree nuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | peanuts | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | gluten | UNSAFE | Lavash -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+lavash | soy | CHECK | Ingredients unverified (Wikidata, possibly incomplete); confirm with restaurant.
+lavash | sesame | CHECK | Ingredients unverified; lavash is often topped with sesame seeds, so confirm with restaurant.
+nougat | milk | SAFE | No graph path to milk; egg, honey, sugar, nuts. Some commercial recipes add milk, so check label.
+nougat | egg | UNSAFE | Nougat -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+nougat | fish | SAFE | No graph path to fish; egg, honey, sugar, nuts.
+nougat | shellfish | SAFE | No graph path to shellfish; egg, honey, sugar, nuts.
+nougat | tree nuts | UNSAFE | Nougat -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts; also almond, pistachio, hazelnut.
+nougat | peanuts | SAFE | No graph path to peanuts; but cross-contact with nuts is possible.
+nougat | gluten | CHECK | Graph finds no gluten, but nougat is often layered with wafer paper that may contain wheat starch.
+nougat | soy | SAFE | No graph path to soy; recognised ingredients contain none.
+nougat | sesame | SAFE | No graph path to sesame; recognised ingredients contain none.

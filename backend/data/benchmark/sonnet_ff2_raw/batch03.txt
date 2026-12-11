@@ -1,0 +1,90 @@
+ramen | milk | SAFE | FoodForge recipe (noodles, chicken stock, soy sauce, miso, egg, nori, scallion) has no dairy; broth is not milk-based.
+ramen | egg | UNSAFE | Ramen -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+ramen | fish | CHECK | Graph shows none, but ramen broths often use fish dashi or fish cake; confirm with restaurant.
+ramen | shellfish | SAFE | FoodForge recipe lists no shellfish ingredients; only unusual versions add shrimp oil.
+ramen | tree nuts | SAFE | No tree nuts in FoodForge's ramen recipe or typical versions.
+ramen | peanuts | SAFE | No peanuts in FoodForge's ramen recipe or typical versions.
+ramen | gluten | UNSAFE | Ramen -MADE_WITH (often)-> White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten; noodles are wheat too.
+ramen | soy | UNSAFE | Ramen -MADE_WITH (often)-> White miso -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+ramen | sesame | CHECK | Graph shows none, but ramen is often topped with sesame seeds or sesame oil; confirm with restaurant.
+shawarma | milk | CHECK | Result unverified; marinades and sauces often include yogurt or garlic sauce with dairy.
+shawarma | egg | CHECK | Result unverified; garlic sauce (toum) can contain egg and ingredient data may be incomplete.
+shawarma | fish | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+shawarma | shellfish | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+shawarma | tree nuts | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+shawarma | peanuts | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+shawarma | gluten | UNSAFE | Shawarma -MADE_WITH (Wikidata)-> Taboon bread -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+shawarma | soy | CHECK | Result unverified; marinades or breads may contain soy, ingredient data may be incomplete.
+shawarma | sesame | CHECK | Result unverified; tahini sauce and sesame-topped breads are common, so confirm with restaurant.
+caramel | milk | UNSAFE | Caramel -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+caramel | egg | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no egg.
+caramel | fish | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no fish.
+caramel | shellfish | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no shellfish.
+caramel | tree nuts | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no tree nuts.
+caramel | peanuts | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no peanuts.
+caramel | gluten | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no gluten source.
+caramel | soy | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no soy.
+caramel | sesame | SAFE | FoodForge recipe (sugar, butter, heavy cream) contains no sesame.
+potato chip | milk | CHECK | Result unverified; flavored chips (cheese, sour cream) often contain dairy. Confirm with restaurant.
+potato chip | egg | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+potato chip | fish | CHECK | Result unverified; some seasonings contain fish ingredients. Confirm with restaurant.
+potato chip | shellfish | CHECK | Result unverified; some seasonings contain shellfish. Confirm with restaurant.
+potato chip | tree nuts | CHECK | Result unverified; cross-contact and seasonings possible. Confirm with restaurant.
+potato chip | peanuts | CHECK | Result unverified; may be fried in peanut oil or cross-contacted. Confirm with restaurant.
+potato chip | gluten | CHECK | Result unverified; flavorings may contain wheat. Confirm with restaurant.
+potato chip | soy | CHECK | Result unverified; seasonings and frying oils may contain soy. Confirm with restaurant.
+potato chip | sesame | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+ratatouille | milk | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no dairy.
+ratatouille | egg | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no egg.
+ratatouille | fish | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no fish.
+ratatouille | shellfish | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no shellfish.
+ratatouille | tree nuts | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no tree nuts.
+ratatouille | peanuts | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no peanuts.
+ratatouille | gluten | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no gluten source.
+ratatouille | soy | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no soy.
+ratatouille | sesame | SAFE | FoodForge recipe is all vegetables, olive oil and thyme; no sesame.
+moussaka | milk | UNSAFE | Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+moussaka | egg | CHECK | Graph shows none, but moussaka's bechamel topping is often enriched with egg yolk; confirm with restaurant.
+moussaka | fish | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no fish.
+moussaka | shellfish | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no shellfish.
+moussaka | tree nuts | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no tree nuts.
+moussaka | peanuts | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no peanuts.
+moussaka | gluten | UNSAFE | Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+moussaka | soy | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no soy.
+moussaka | sesame | SAFE | FoodForge recipe (eggplant, lamb, tomato, onion, bechamel) has no sesame.
+croissant | milk | UNSAFE | Croissant -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+croissant | egg | UNSAFE | Croissant -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+croissant | fish | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no fish.
+croissant | shellfish | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no shellfish.
+croissant | tree nuts | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no tree nuts; plain croissant assumed.
+croissant | peanuts | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no peanuts.
+croissant | gluten | UNSAFE | Croissant -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+croissant | soy | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no soy.
+croissant | sesame | SAFE | FoodForge recipe (wheat flour, butter, sugar, egg) has no sesame.
+hummus | milk | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no dairy.
+hummus | egg | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no egg.
+hummus | fish | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no fish.
+hummus | shellfish | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no shellfish.
+hummus | tree nuts | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no tree nuts.
+hummus | peanuts | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no peanuts.
+hummus | gluten | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no gluten source.
+hummus | soy | SAFE | FoodForge recipe (chickpeas, tahini, lemon, garlic, olive oil) has no soy.
+hummus | sesame | UNSAFE | Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+goulash | milk | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+goulash | egg | CHECK | Result unverified; goulash is often served with egg noodles or dumplings. Confirm with restaurant.
+goulash | fish | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+goulash | shellfish | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+goulash | tree nuts | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+goulash | peanuts | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+goulash | gluten | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+goulash | soy | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+goulash | sesame | CHECK | Result unverified, ingredient data may be incomplete; confirm with restaurant.
+paella | milk | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no dairy.
+paella | egg | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no egg.
+paella | fish | CHECK | Graph shows no fish, but seafood paella commonly uses fish stock or fish pieces; confirm with restaurant.
+paella | shellfish | UNSAFE | Paella -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs; also shrimp and mussels.
+paella | tree nuts | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no tree nuts.
+paella | peanuts | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no peanuts.
+paella | gluten | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no gluten source.
+paella | soy | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no soy.
+paella | sesame | SAFE | FoodForge recipe (rice, saffron, olive oil, tomato, chicken, shrimp, mussels, squid) has no sesame.

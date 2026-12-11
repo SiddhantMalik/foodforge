@@ -1,0 +1,90 @@
+ramen | milk | SAFE | FoodForge found no path to milk across all recognised ingredients (noodles, stock, miso, egg, nori).
+ramen | egg | UNSAFE | Ramen -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+ramen | fish | SAFE | No graph path to fish across recognised ingredients; broth is chicken-based per FoodForge.
+ramen | shellfish | SAFE | No graph path to shellfish; all ingredients recognised and none are shellfish.
+ramen | tree nuts | SAFE | No graph path to tree nuts; all listed ingredients recognised.
+ramen | peanuts | SAFE | No graph path to peanuts; all listed ingredients recognised.
+ramen | gluten | UNSAFE | Ramen -MADE_WITH (often)-> White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten; noodles also wheat.
+ramen | soy | UNSAFE | Ramen -MADE_WITH (often)-> White miso -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy; also soy sauce.
+ramen | sesame | SAFE | No graph path to sesame across the recognised ingredients.
+shawarma | milk | CHECK | Ingredient data is incomplete (Wikidata); no path found does not prove safe. Confirm with restaurant.
+shawarma | egg | CHECK | Ingredient data is incomplete (Wikidata); no path found does not prove safe. Confirm with restaurant.
+shawarma | fish | CHECK | Ingredient data is incomplete (Wikidata); absence of a path is unverified. Confirm with restaurant.
+shawarma | shellfish | CHECK | Ingredient data is incomplete (Wikidata); absence of a path is unverified. Confirm with restaurant.
+shawarma | tree nuts | CHECK | Ingredient data is incomplete (Wikidata); absence of a path is unverified. Confirm with restaurant.
+shawarma | peanuts | CHECK | Ingredient data is incomplete (Wikidata); absence of a path is unverified. Confirm with restaurant.
+shawarma | gluten | UNSAFE | Shawarma -MADE_WITH (Wikidata)-> Taboon bread -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+shawarma | soy | CHECK | Ingredient data is incomplete (Wikidata); marinades may contain soy. Confirm with restaurant.
+shawarma | sesame | CHECK | Ingredient data is incomplete (Wikidata); tahini sauce or sesame bread is common. Confirm with restaurant.
+caramel | milk | UNSAFE | Caramel -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy; also butter.
+caramel | egg | SAFE | Made with sugar, butter, cream; no graph path to egg.
+caramel | fish | SAFE | Made with sugar, butter, cream; no graph path to fish.
+caramel | shellfish | SAFE | Made with sugar, butter, cream; no graph path to shellfish.
+caramel | tree nuts | SAFE | Made with sugar, butter, cream; no graph path to tree nuts.
+caramel | peanuts | SAFE | Made with sugar, butter, cream; no graph path to peanuts.
+caramel | gluten | SAFE | Made with sugar, butter, cream; no graph path to gluten.
+caramel | soy | SAFE | Made with sugar, butter, cream; no graph path to soy.
+caramel | sesame | SAFE | Made with sugar, butter, cream; no graph path to sesame.
+potato chip | milk | CHECK | Ingredient data unverified (Wikidata); flavoured chips often contain milk powder. Confirm with restaurant.
+potato chip | egg | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+potato chip | fish | CHECK | Ingredient data unverified (Wikidata); some flavourings contain fish. Confirm with restaurant.
+potato chip | shellfish | CHECK | Ingredient data unverified (Wikidata); some flavourings contain shellfish. Confirm with restaurant.
+potato chip | tree nuts | CHECK | Ingredient data unverified (Wikidata); cross-contact possible. Confirm with restaurant.
+potato chip | peanuts | CHECK | Ingredient data unverified (Wikidata); frying oil or cross-contact possible. Confirm with restaurant.
+potato chip | gluten | CHECK | Ingredient data unverified (Wikidata); seasonings may contain gluten. Confirm with restaurant.
+potato chip | soy | CHECK | Ingredient data unverified (Wikidata); seasonings or oil may contain soy. Confirm with restaurant.
+potato chip | sesame | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+ratatouille | milk | SAFE | Vegetables, herbs and olive oil only; no graph path to milk.
+ratatouille | egg | SAFE | Vegetables, herbs and olive oil only; no graph path to egg.
+ratatouille | fish | SAFE | Vegetables, herbs and olive oil only; no graph path to fish.
+ratatouille | shellfish | SAFE | Vegetables, herbs and olive oil only; no graph path to shellfish.
+ratatouille | tree nuts | SAFE | Vegetables, herbs and olive oil only; no graph path to tree nuts.
+ratatouille | peanuts | SAFE | Vegetables, herbs and olive oil only; no graph path to peanuts.
+ratatouille | gluten | SAFE | Vegetables, herbs and olive oil only; no graph path to gluten.
+ratatouille | soy | SAFE | Vegetables, herbs and olive oil only; no graph path to soy.
+ratatouille | sesame | SAFE | Vegetables, herbs and olive oil only; no graph path to sesame.
+moussaka | milk | UNSAFE | Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+moussaka | egg | CHECK | FoodForge found no egg path, but traditional bechamel topping is often enriched with egg. Confirm with restaurant.
+moussaka | fish | SAFE | No graph path to fish; ingredients are eggplant, lamb, tomato, onion, bechamel.
+moussaka | shellfish | SAFE | No graph path to shellfish; ingredients are eggplant, lamb, tomato, onion, bechamel.
+moussaka | tree nuts | SAFE | No graph path to tree nuts; all ingredients recognised.
+moussaka | peanuts | SAFE | No graph path to peanuts; all ingredients recognised.
+moussaka | gluten | UNSAFE | Moussaka -> Bechamel sauce -> Roux -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+moussaka | soy | SAFE | No graph path to soy; all ingredients recognised.
+moussaka | sesame | SAFE | No graph path to sesame; all ingredients recognised.
+croissant | milk | UNSAFE | Croissant -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+croissant | egg | UNSAFE | Croissant -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+croissant | fish | SAFE | Flour, butter, sugar, egg; no graph path to fish.
+croissant | shellfish | SAFE | Flour, butter, sugar, egg; no graph path to shellfish.
+croissant | tree nuts | SAFE | Flour, butter, sugar, egg; no graph path to tree nuts.
+croissant | peanuts | SAFE | Flour, butter, sugar, egg; no graph path to peanuts.
+croissant | gluten | UNSAFE | Croissant -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+croissant | soy | SAFE | Flour, butter, sugar, egg; no graph path to soy.
+croissant | sesame | SAFE | Flour, butter, sugar, egg; no graph path to sesame.
+hummus | milk | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to milk.
+hummus | egg | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to egg.
+hummus | fish | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to fish.
+hummus | shellfish | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to shellfish.
+hummus | tree nuts | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to tree nuts.
+hummus | peanuts | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to peanuts.
+hummus | gluten | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to gluten.
+hummus | soy | SAFE | Chickpeas, tahini, lemon, garlic, olive oil; no graph path to soy.
+hummus | sesame | UNSAFE | Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+goulash | milk | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+goulash | egg | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+goulash | fish | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+goulash | shellfish | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+goulash | tree nuts | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+goulash | peanuts | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+goulash | gluten | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+goulash | soy | UNSAFE | Goulash -MADE_WITH (Wikidata)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+goulash | sesame | CHECK | Ingredient data unverified (Wikidata); no path found does not prove safe. Confirm with restaurant.
+paella | milk | SAFE | Rice, saffron, oil, tomato, chicken, seafood; no graph path to milk.
+paella | egg | SAFE | Rice, saffron, oil, tomato, chicken, seafood; no graph path to egg.
+paella | fish | SAFE | No graph path to fish; seafood is shrimp, mussels, squid, though stock could differ.
+paella | shellfish | UNSAFE | Paella -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs; also shrimp, mussels.
+paella | tree nuts | SAFE | All ingredients recognised; no graph path to tree nuts.
+paella | peanuts | SAFE | All ingredients recognised; no graph path to peanuts.
+paella | gluten | SAFE | Rice-based, all ingredients recognised; no graph path to gluten.
+paella | soy | SAFE | All ingredients recognised; no graph path to soy.
+paella | sesame | SAFE | All ingredients recognised; no graph path to sesame.

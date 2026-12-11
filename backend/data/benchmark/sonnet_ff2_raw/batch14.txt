@@ -1,0 +1,90 @@
+tabbouleh | milk | SAFE | FoodForge recipe (parsley, bulgur, tomato, mint, onion, olive oil, lemon) has no dairy.
+tabbouleh | egg | SAFE | FoodForge recipe has no egg; traditional tabbouleh contains none.
+tabbouleh | fish | SAFE | No fish in the FoodForge recipe or traditional tabbouleh.
+tabbouleh | shellfish | SAFE | No shellfish in the FoodForge recipe or traditional tabbouleh.
+tabbouleh | tree nuts | SAFE | No tree nuts in the FoodForge recipe or traditional tabbouleh.
+tabbouleh | peanuts | SAFE | No peanuts in the FoodForge recipe or traditional tabbouleh.
+tabbouleh | gluten | UNSAFE | Tabbouleh -MADE_WITH-> Bulgur -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+tabbouleh | soy | SAFE | No soy in the FoodForge recipe or traditional tabbouleh.
+tabbouleh | sesame | SAFE | No sesame in the FoodForge recipe or traditional tabbouleh.
+nasi goreng | milk | SAFE | FoodForge recipe (rice, kecap manis, shrimp paste, egg, shallot, garlic, chili) has no dairy.
+nasi goreng | egg | UNSAFE | Nasi goreng -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+nasi goreng | fish | CHECK | Graph shows no fish, but nasi goreng often uses fish sauce or anchovies; confirm with restaurant.
+nasi goreng | shellfish | UNSAFE | Nasi goreng -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+nasi goreng | tree nuts | SAFE | No tree nuts in the FoodForge recipe or typical nasi goreng.
+nasi goreng | peanuts | CHECK | Graph shows none, but peanuts or peanut-based toppings and crackers are common garnishes; confirm.
+nasi goreng | gluten | UNSAFE | Nasi goreng -MADE_WITH-> Kecap manis -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+nasi goreng | soy | UNSAFE | Nasi goreng -MADE_WITH-> Kecap manis -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+nasi goreng | sesame | SAFE | No sesame in the FoodForge recipe; confirm only if the kitchen finishes with sesame oil.
+bolognese sauce | milk | UNSAFE | Bolognese -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; recipe also includes milk.
+bolognese sauce | egg | SAFE | FoodForge recipe (beef, vegetables, tomato, pork belly, milk, Parmigiano) has no egg.
+bolognese sauce | fish | SAFE | No fish in the FoodForge recipe for ragù.
+bolognese sauce | shellfish | SAFE | No shellfish in the FoodForge recipe for ragù.
+bolognese sauce | tree nuts | SAFE | No tree nuts in the FoodForge recipe for ragù.
+bolognese sauce | peanuts | SAFE | No peanuts in the FoodForge recipe for ragù.
+bolognese sauce | gluten | CHECK | Graph shows none, but some kitchens thicken with flour or add pasta; confirm with restaurant.
+bolognese sauce | soy | SAFE | No soy in the FoodForge recipe for ragù.
+bolognese sauce | sesame | SAFE | No sesame in the FoodForge recipe for ragù.
+focaccia | milk | CHECK | Not in graph; some focaccia doughs or toppings include milk or cheese.
+focaccia | egg | CHECK | Not in graph; some recipes use egg wash or egg in dough.
+focaccia | fish | CHECK | Not in graph; toppings such as anchovies are possible.
+focaccia | shellfish | SAFE | Not in graph; shellfish is not a normal focaccia ingredient, though toppings vary.
+focaccia | tree nuts | CHECK | Not in graph; pesto or nut toppings are possible.
+focaccia | peanuts | SAFE | Not in graph; peanuts are not a normal focaccia ingredient.
+focaccia | gluten | UNSAFE | Not in graph, but focaccia is a wheat flour bread, so it contains gluten.
+focaccia | soy | CHECK | Not in graph; commercial doughs sometimes contain soy flour or soy oil.
+focaccia | sesame | CHECK | Not in graph; seeds are sometimes used as topping or in dough.
+kofta | milk | CHECK | Unverified; yogurt or milk-soaked bread may be in the mix or served alongside.
+kofta | egg | CHECK | Unverified; egg is a common binder in kofta.
+kofta | fish | SAFE | Unverified; kofta is meat or vegetable based, fish unlikely.
+kofta | shellfish | SAFE | Unverified; shellfish is not a normal kofta ingredient.
+kofta | tree nuts | CHECK | Unverified; some kofta recipes include pine nuts, almonds or pistachios.
+kofta | peanuts | SAFE | Unverified; peanuts are not typical in kofta.
+kofta | gluten | CHECK | Unverified; breadcrumbs or bulgur are common in kofta.
+kofta | soy | CHECK | Unverified; marinades or sauces may contain soy.
+kofta | sesame | CHECK | Unverified; kofta is often served with tahini or sesame.
+aspic | milk | SAFE | FoodForge recipe (gelatin, beef stock, egg) has no dairy.
+aspic | egg | UNSAFE | Aspic -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+aspic | fish | CHECK | Graph shows beef-based, but fish and seafood aspics exist; confirm with restaurant.
+aspic | shellfish | CHECK | Graph shows beef-based, but seafood aspics exist; confirm with restaurant.
+aspic | tree nuts | SAFE | No tree nuts in the FoodForge aspic recipe.
+aspic | peanuts | SAFE | No peanuts in the FoodForge aspic recipe.
+aspic | gluten | SAFE | No gluten ingredients in the FoodForge aspic recipe.
+aspic | soy | SAFE | No soy in the FoodForge aspic recipe.
+aspic | sesame | SAFE | No sesame in the FoodForge aspic recipe.
+croquette | milk | UNSAFE | Croquette -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; bechamel also contains milk.
+croquette | egg | UNSAFE | Croquette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+croquette | fish | CHECK | Graph shows potato-based, but croquettes may contain fish or seafood fillings; confirm.
+croquette | shellfish | CHECK | Graph shows none, but shrimp or crab croquettes are common; confirm filling.
+croquette | tree nuts | SAFE | No tree nuts in the FoodForge croquette recipe.
+croquette | peanuts | SAFE | No peanuts in the FoodForge croquette recipe.
+croquette | gluten | UNSAFE | Croquette -MADE_WITH-> Breadcrumbs -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+croquette | soy | SAFE | No soy in the FoodForge croquette recipe.
+croquette | sesame | SAFE | No sesame in the FoodForge croquette recipe.
+steak tartare | milk | SAFE | Not in graph; traditional tartare has no dairy, though some versions add butter or cheese.
+steak tartare | egg | UNSAFE | Not in graph, but classic steak tartare is topped or mixed with raw egg yolk.
+steak tartare | fish | CHECK | Not in graph; Worcestershire sauce and anchovy are common seasonings.
+steak tartare | shellfish | SAFE | Not in graph; shellfish is not a normal tartare ingredient.
+steak tartare | tree nuts | SAFE | Not in graph; tree nuts are not a normal tartare ingredient.
+steak tartare | peanuts | SAFE | Not in graph; peanuts are not a normal tartare ingredient.
+steak tartare | gluten | CHECK | Not in graph; Worcestershire, mustard or toast served with it may contain gluten.
+steak tartare | soy | CHECK | Not in graph; Worcestershire or soy sauce seasonings may contain soy.
+steak tartare | sesame | CHECK | Not in graph; some versions use sesame oil or seeds, especially Asian-style.
+cabbage roll | milk | CHECK | Unverified; sour cream or cheese is common in or with cabbage rolls.
+cabbage roll | egg | CHECK | Unverified; egg is often used as a binder in the filling.
+cabbage roll | fish | SAFE | Unverified; cabbage rolls are meat and rice based, fish unlikely.
+cabbage roll | shellfish | SAFE | Unverified; shellfish is not a normal ingredient.
+cabbage roll | tree nuts | SAFE | Unverified; tree nuts are not typical.
+cabbage roll | peanuts | SAFE | Unverified; peanuts are not typical.
+cabbage roll | gluten | CHECK | Unverified; breadcrumbs, flour or barley may be in the filling or sauce.
+cabbage roll | soy | SAFE | Unverified; soy is not typical, though sauces vary.
+cabbage roll | sesame | SAFE | Unverified; sesame is not typical.
+dal | milk | UNSAFE | Dal -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy.
+dal | egg | SAFE | FoodForge recipe (lentils, turmeric, onion, garlic, cumin, ghee) has no egg.
+dal | fish | SAFE | No fish in the FoodForge dal recipe.
+dal | shellfish | SAFE | No shellfish in the FoodForge dal recipe.
+dal | tree nuts | SAFE | No tree nuts in the FoodForge dal recipe.
+dal | peanuts | SAFE | No peanuts in the FoodForge dal recipe.
+dal | gluten | CHECK | Graph shows none, but asafoetida (hing) is often compounded with wheat flour; confirm.
+dal | soy | SAFE | No soy in the FoodForge dal recipe.
+dal | sesame | SAFE | No sesame in the FoodForge dal recipe.

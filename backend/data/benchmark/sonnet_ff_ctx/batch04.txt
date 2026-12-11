@@ -1,0 +1,90 @@
+taco | milk | FoodForge check_safety: UNSAFE. Proof path: Taco -MADE_WITH (often)-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy
+taco | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | gluten | FoodForge check_safety: UNSAFE. Proof path: Taco -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+taco | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+taco | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Taco (made with Corn tortilla (masa), Beef, Onion, Cilantro (coriander leaf), Lime, Wheat flour, Cheddar cheese, Sour cream)
+French toast | milk | FoodForge check_safety: UNSAFE. Proof path: French toast -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+French toast | egg | FoodForge check_safety: UNSAFE. Proof path: French toast -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+French toast | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: French toast (made with White bread, Egg, Milk, Butter)
+French toast | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: French toast (made with White bread, Egg, Milk, Butter)
+French toast | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: French toast (made with White bread, Egg, Milk, Butter)
+French toast | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: French toast (made with White bread, Egg, Milk, Butter)
+French toast | gluten | FoodForge check_safety: UNSAFE. Proof path: French toast -MADE_WITH-> White bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+French toast | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: French toast (made with White bread, Egg, Milk, Butter)
+French toast | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: French toast (made with White bread, Egg, Milk, Butter)
+soy sauce | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Soy sauce (made with Soybeans, Wheat flour)
+soy sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+soy sauce | soy | FoodForge check_safety: UNSAFE. Proof path: Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+soy sauce | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Soy sauce (made with Soybeans, Wheat flour)
+marzipan | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | egg | FoodForge check_safety: UNSAFE. Proof path: Marzipan -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+marzipan | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Marzipan -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+marzipan | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Marzipan (made with Almond, Sugar, Egg)
+marzipan | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Marzipan (made with Almond, Sugar, Egg)
+naan | milk | FoodForge check_safety: UNSAFE. Proof path: Naan -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+naan | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | gluten | FoodForge check_safety: UNSAFE. Proof path: Naan -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+naan | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+naan | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Naan (made with Wheat flour, Yogurt, Ghee, Milk, Butter)
+marmalade | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Marmalade (made with Orange, Sugar, Lemon)
+marmalade | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Marmalade (made with Orange, Sugar, Lemon)
+waffle | milk | FoodForge check_safety: UNSAFE. Proof path: Waffle -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+waffle | egg | FoodForge check_safety: UNSAFE. Proof path: Waffle -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+waffle | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+waffle | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+waffle | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+waffle | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+waffle | gluten | FoodForge check_safety: UNSAFE. Proof path: Waffle -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+waffle | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+waffle | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Waffle (made with Wheat flour, Egg, Milk, Butter, Sugar)
+blood sausage | milk | FoodForge check_safety: UNSAFE. Proof path: Blood sausage (black pudding) -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+blood sausage | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | gluten | FoodForge check_safety: UNSAFE. Proof path: Blood sausage (black pudding) -MADE_WITH (often)-> Rolled oats -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+blood sausage | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+blood sausage | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Blood sausage (black pudding) (made with Pork belly, Lard, Onion, Barley, Rolled oats, Milk)
+jam | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+jam | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.
+gazpacho | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | gluten | FoodForge check_safety: UNSAFE. Proof path: Gazpacho -MADE_WITH (often)-> Sourdough bread -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+gazpacho | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)
+gazpacho | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Gazpacho (made with Tomato, Cucumber, Bell pepper, Garlic, Extra-virgin olive oil, White wine vinegar, Sourdough bread)

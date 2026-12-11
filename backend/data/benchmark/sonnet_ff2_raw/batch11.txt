@@ -1,0 +1,90 @@
+bigos | milk | SAFE | FoodForge recipe (cabbage, pork, beef, mushroom, onion, wheat flour) has no dairy; sausage fillers could vary.
+bigos | egg | SAFE | FoodForge recipe lists no egg; traditional bigos is a meat and cabbage stew.
+bigos | fish | SAFE | No fish in FoodForge's recipe ingredients or in traditional bigos.
+bigos | shellfish | SAFE | No shellfish in FoodForge's recipe ingredients or in traditional bigos.
+bigos | tree nuts | SAFE | No tree nuts in FoodForge's recipe ingredients or in traditional bigos.
+bigos | peanuts | SAFE | No peanuts in FoodForge's recipe ingredients or in traditional bigos.
+bigos | gluten | UNSAFE | Bigos -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+bigos | soy | SAFE | FoodForge recipe lists no soy ingredients; traditional bigos has none.
+bigos | sesame | SAFE | No sesame in FoodForge's recipe ingredients or in traditional bigos.
+papad | milk | SAFE | Papad is a lentil flour wafer with spices and oil; no dairy normally, though FoodForge is unverified.
+papad | egg | SAFE | Papad is made from lentil flour, salt and spices; egg is not a normal ingredient.
+papad | fish | SAFE | Papad is a lentil wafer; fish is not an ingredient, though FoodForge data is unverified.
+papad | shellfish | SAFE | Papad is a lentil wafer; shellfish is not an ingredient, though FoodForge data is unverified.
+papad | tree nuts | SAFE | Papad is lentil flour based; tree nuts are not a normal ingredient, though data is unverified.
+papad | peanuts | CHECK | FoodForge unverified; peanut and some flavored papad varieties exist, so confirm with the restaurant.
+papad | gluten | CHECK | FoodForge unverified; usually lentil based but some papads include wheat flour, so confirm.
+papad | soy | CHECK | FoodForge unverified; some papads use mixed flours or oils that may include soy, so confirm.
+papad | sesame | CHECK | FoodForge unverified; some papads are seasoned or topped with sesame, so confirm.
+macaron | milk | UNSAFE | Macarons -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+macaron | egg | UNSAFE | Macarons -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+macaron | fish | SAFE | FoodForge recipe (almond, egg, sugar, butter, cream) has no fish.
+macaron | shellfish | SAFE | FoodForge recipe (almond, egg, sugar, butter, cream) has no shellfish.
+macaron | tree nuts | UNSAFE | Macarons -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+macaron | peanuts | SAFE | FoodForge recipe has no peanuts; macarons use almond, not peanut.
+macaron | gluten | SAFE | FoodForge recipe has no wheat; macarons are typically almond flour based.
+macaron | soy | CHECK | FoodForge recipe shows no soy, but fillings, chocolate or colorings may contain soy lecithin.
+macaron | sesame | SAFE | No sesame in FoodForge's recipe or traditional macarons.
+panettone | milk | UNSAFE | Panettone -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+panettone | egg | UNSAFE | Panettone -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+panettone | fish | SAFE | FoodForge recipe (flour, egg, butter, sugar, orange, almond) has no fish.
+panettone | shellfish | SAFE | FoodForge recipe (flour, egg, butter, sugar, orange, almond) has no shellfish.
+panettone | tree nuts | UNSAFE | Panettone -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+panettone | peanuts | SAFE | FoodForge recipe has no peanuts; confirm cross-contact only if severe.
+panettone | gluten | UNSAFE | Panettone -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+panettone | soy | CHECK | FoodForge recipe shows no soy, but commercial panettone often uses soy lecithin as an emulsifier.
+panettone | sesame | SAFE | No sesame in FoodForge's recipe or traditional panettone.
+crème brûlée | milk | UNSAFE | Crème brûlée -MADE_WITH-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+crème brûlée | egg | UNSAFE | Crème brûlée -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+crème brûlée | fish | SAFE | Classic crème brûlée is cream, egg yolks, sugar and vanilla; no fish.
+crème brûlée | shellfish | SAFE | Classic crème brûlée is cream, egg yolks, sugar and vanilla; no shellfish.
+crème brûlée | tree nuts | CHECK | FoodForge unverified; classic version has none, but flavored versions may use nut liqueurs or praline.
+crème brûlée | peanuts | SAFE | Classic crème brûlée contains no peanuts.
+crème brûlée | gluten | SAFE | Classic crème brûlée is a baked custard with no wheat.
+crème brûlée | soy | SAFE | Classic crème brûlée has no soy ingredients.
+crème brûlée | sesame | SAFE | Classic crème brûlée has no sesame.
+scrambled eggs | milk | UNSAFE | Scrambled eggs -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+scrambled eggs | egg | UNSAFE | Scrambled eggs -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+scrambled eggs | fish | SAFE | FoodForge recipe (egg, butter, milk) has no fish.
+scrambled eggs | shellfish | SAFE | FoodForge recipe (egg, butter, milk) has no shellfish.
+scrambled eggs | tree nuts | SAFE | FoodForge recipe (egg, butter, milk) has no tree nuts.
+scrambled eggs | peanuts | SAFE | FoodForge recipe (egg, butter, milk) has no peanuts.
+scrambled eggs | gluten | SAFE | FoodForge recipe (egg, butter, milk) has no gluten.
+scrambled eggs | soy | SAFE | FoodForge recipe (egg, butter, milk) has no soy.
+scrambled eggs | sesame | SAFE | FoodForge recipe (egg, butter, milk) has no sesame.
+soufflé | milk | UNSAFE | Soufflé -MADE_WITH-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+soufflé | egg | UNSAFE | Soufflé -MADE_WITH-> Beaten egg whites -CONTAINS_ALLERGEN-> Egg
+soufflé | fish | CHECK | FoodForge unverified; classic soufflé has no fish, but savory seafood versions exist.
+soufflé | shellfish | CHECK | FoodForge unverified; classic soufflé has no shellfish, but crab or lobster soufflés exist.
+soufflé | tree nuts | CHECK | FoodForge unverified; sweet soufflés may use nut liqueurs or praline.
+soufflé | peanuts | SAFE | Soufflé does not normally contain peanuts, though FoodForge data is unverified.
+soufflé | gluten | UNSAFE | Soufflé -MADE_WITH-> Bechamel -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+soufflé | soy | CHECK | FoodForge unverified; margarine or other fats may contain soy, so confirm.
+soufflé | sesame | SAFE | Soufflé does not normally contain sesame, though FoodForge data is unverified.
+doner kebab | milk | CHECK | FoodForge unverified; yogurt marinades and yogurt or garlic sauces are common, so confirm.
+doner kebab | egg | CHECK | FoodForge unverified; mayonnaise-based sauces and some meat binders contain egg, so confirm.
+doner kebab | fish | SAFE | Doner is spiced meat in bread; fish is not an ingredient, though data is unverified.
+doner kebab | shellfish | SAFE | Doner is spiced meat in bread; shellfish is not an ingredient, though data is unverified.
+doner kebab | tree nuts | SAFE | Doner is spiced meat in bread; tree nuts are not normally used, though data is unverified.
+doner kebab | peanuts | SAFE | Doner is spiced meat in bread; peanuts are not normally used, though data is unverified.
+doner kebab | gluten | UNSAFE | Doner kebab -MADE_WITH-> Flatbread (naan / pita) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+doner kebab | soy | CHECK | FoodForge unverified; processed doner meat can contain soy protein fillers, so confirm.
+doner kebab | sesame | CHECK | FoodForge unverified; bread, tahini sauce or toppings may contain sesame, so confirm.
+rye bread | milk | CHECK | FoodForge unverified; some rye loaves contain milk or butter, so confirm.
+rye bread | egg | CHECK | FoodForge unverified; some rye loaves use egg wash or egg, so confirm.
+rye bread | fish | SAFE | Rye bread does not contain fish, though FoodForge data is unverified.
+rye bread | shellfish | SAFE | Rye bread does not contain shellfish, though FoodForge data is unverified.
+rye bread | tree nuts | SAFE | Plain rye bread has no tree nuts, though FoodForge data is unverified.
+rye bread | peanuts | SAFE | Plain rye bread has no peanuts, though FoodForge data is unverified.
+rye bread | gluten | UNSAFE | Rye bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+rye bread | soy | CHECK | FoodForge unverified; commercial rye bread often contains soy flour or lecithin, so confirm.
+rye bread | sesame | CHECK | FoodForge unverified; rye loaves are often topped or mixed with seeds including sesame, so confirm.
+tempeh | milk | SAFE | Checked: Tempeh; no graph path reaches milk. Tempeh is fermented soybeans.
+tempeh | egg | SAFE | Checked: Tempeh; no graph path reaches egg.
+tempeh | fish | SAFE | Checked: Tempeh; no graph path reaches fish.
+tempeh | shellfish | SAFE | Checked: Tempeh; no graph path reaches shellfish.
+tempeh | tree nuts | SAFE | Checked: Tempeh; no graph path reaches tree nuts.
+tempeh | peanuts | SAFE | Checked: Tempeh; no graph path reaches peanuts.
+tempeh | gluten | CHECK | No graph path to gluten, but some tempeh blends in wheat, barley or other grains, so confirm.
+tempeh | soy | UNSAFE | Tempeh -CONTAINS_ALLERGEN-> Soy
+tempeh | sesame | SAFE | Checked: Tempeh; no graph path reaches sesame.
