@@ -13,7 +13,7 @@ Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MAD
 Before an agent recommends food to someone with an allergy, it calls `check_safety` over **MCP**. One variable-length Cypher query walks every chain from the dish to the allergens the user rules out. If a path exists, the verdict is *unsafe* and **the path is the proof**. `make_safe` then returns a safe version: the composite is rebuilt from its own parts with the offending part swapped by a documented substitute (*"make the dressing with tamarind instead of Worcestershire, and choose one made without anchovies"*).
 
 > **Relate by Neo4j Hackathon 2026 entry** · theme *Context, connected*
-> Live demo: [foodforge.sidmalik.dev](https://foodforge.sidmalik.dev) · Demo video: _coming soon_ · MCP endpoint for agents: `https://foodforge.sidmalik.dev/mcp/`
+> Live demo: [foodforge.sidmalik.dev](https://foodforge.sidmalik.dev) · Demo video: [YouTube](https://www.youtube.com/watch?v=5wHdAiYGDsU) · Devpost: [FoodForge](https://devpost.com/software/foodforge-hidden-allergen-guardrail-for-ai-agents) · MCP endpoint for agents: `https://foodforge.sidmalik.dev/mcp/`
 > Repo: [github.com/SiddhantMalik/foodforge](https://github.com/SiddhantMalik/foodforge) · License: MIT
 
 **Contents:** [At a glance](#at-a-glance-for-judges) · [How it uses Relate](#how-it-uses-relate) · [Try it](#try-it) · [Setup and run](#setup-and-run) · [Tools and AI used](#tools-and-ai-used) · [Benchmark](#benchmark-hidden-allergens) · [Known limitations](#known-limitations)
