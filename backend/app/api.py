@@ -383,7 +383,7 @@ def adapt(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     """Safe substitution: swap what breaks the diets/allergies for ingredients that do the same job,
     with the graph evidence for each swap."""
     g = engine().grounding
-    parsed = engine().ingredients.parse_text(body.text) if body.text else None
+    parsed = engine().ingredients.parse_text(body.text, strict=True) if body.text else None
     items = body.ingredients or (parsed["ingredients"] if parsed else [])
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
@@ -399,7 +399,7 @@ def check(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     """The guardrail: is this food safe for these allergies and diets? Unsafe answers come with the graph
     path that proves it (Caesar salad -> Caesar dressing -> Worcestershire sauce -> Anchovies -> Fish)."""
     g = engine().grounding
-    parsed = engine().ingredients.parse_text(body.text) if body.text else None
+    parsed = engine().ingredients.parse_text(body.text, strict=True) if body.text else None
     items = body.ingredients or (parsed["ingredients"] if parsed else [])
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
@@ -435,7 +435,10 @@ def get_profile(household: Optional[str] = None, x_household: Optional[str] = He
 def put_profile(body: ProfileUpdate, x_household: Optional[str] = Header(None)):
     d = body.model_dump()
     d["household"] = d["household"] or x_household
-    return engine().grounding.update_profile(**d)
+    try:
+        return engine().grounding.update_profile(**d)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.get("/api/households")

@@ -201,6 +201,9 @@ class InventionEngine:
             if chosen:
                 warnings.append("No dish passed every check. Closest match shown; it " +
                                 "; ".join(chosen[0]["reasons"]) + ".")
+        if req.get("unknown_constraints"):
+            warnings.insert(0, f"Couldn't check the allergy {', '.join(req['unknown_constraints'])}: FoodForge doesn't "
+                               "know it. Check every ingredient yourself.")
         step("select", chosen=len(chosen), warnings=warnings)
 
         # 9-10. explain + write
@@ -440,7 +443,10 @@ class InventionEngine:
         r["diets"] = sorted(set((r.get("diets") or []) + parsed.get("diets", [])))
         if "vegan" in r["diets"]:
             r["diets"] = sorted(set(r["diets"]) | {"vegetarian"})
-        r["allergens"] = sorted(set((r.get("allergens") or []) + parsed.get("allergens", [])))
+        from .allergens import normalize_allergens, normalize_diets
+        r["allergens"], bad_a = normalize_allergens((r.get("allergens") or []) + parsed.get("allergens", []))
+        r["diets"] = sorted({(normalize_diets([d])[0] or [d])[0] for d in r["diets"]})
+        r["unknown_constraints"] = bad_a
         r["unrecognised"] = parsed.get("unrecognised", [])
         r["fridge_mode"] = bool(r.get("fridge_mode") or parsed.get("fridge_mode"))
         r["max_extra"] = max(0, min(int(r.get("max_extra") if r.get("max_extra") is not None else 2), 6))

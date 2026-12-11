@@ -208,7 +208,7 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         diets, allergens, avoid = list(diets or []), list(allergens or []), list(avoid or [])
         unrecognised = []
         if text:
-            parsed = eng.ingredients.parse_text(text)
+            parsed = eng.ingredients.parse_text(text, strict=True)
             items += parsed["ingredients"]
             diets += parsed["diets"]
             allergens += parsed["allergens"]
@@ -232,7 +232,9 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         variable-length Cypher query over MADE_WITH and CONTAINS_ALLERGEN edges, e.g.
         "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies
         -CONTAINS_ALLERGEN-> Fish". 'hidden': true means the allergen is inside something the food is made from.
-        Allergen keys: dairy, egg, fish, shellfish, tree_nut, peanut, gluten, soy, sesame, mustard.
+        Allergen keys: dairy, egg, fish, shellfish, tree_nut, peanut, gluten, soy, sesame, mustard (common names
+        such as "milk", "peanuts", "tree nuts" or "wheat" are accepted; a name it can't map makes the verdict
+        'unverified', never 'safe').
         Diets: vegan, vegetarian, pescatarian, gluten_free, dairy_free, nut_free, egg_free.
         use_profile adds the stored allergies and diets of `household` (default "me"; many households share
         one FoodForge store, each its own Person node)."""
@@ -320,8 +322,11 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         """Write to the household taste graph (a Person node with LIKES / DISLIKES / HAS_IN_PANTRY edges).
         allergens and diets replace the stored lists when given; ingredients are names or ids. `household` picks
         the household (default "me"); a new id creates it. Several agents can write to one household at once."""
-        return get_engine().grounding.update_profile(allergens, diets, add_likes or [], add_dislikes or [],
-                                                     add_pantry or [], remove or [], household=household)
+        try:
+            return get_engine().grounding.update_profile(allergens, diets, add_likes or [], add_dislikes or [],
+                                                         add_pantry or [], remove or [], household=household)
+        except ValueError as e:
+            raise ToolError(str(e))
 
     @mcp.tool()
     def add_pairing(a: str, b: str, relation: str = "pairs", note: str = "") -> dict:

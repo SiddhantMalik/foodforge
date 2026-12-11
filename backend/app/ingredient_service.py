@@ -171,7 +171,12 @@ class IngredientService:
         return out
 
     # ------------------------------------------------------------------ text parsing
-    def parse_text(self, text: str) -> dict:
+    def parse_text(self, text: str, strict: bool = False) -> dict:
+        """Map free text to graph ingredients and constraints.
+
+        ``strict`` is for the guardrail: unless the text already lists three or more ingredients, a word from a
+        known dish name ("tikka", "tiramisu") that matches no ingredient is reported as unrecognised instead
+        of skipped, so a dish the graph can't break down is never checked as if it were only its known parts."""
         t = " " + text.lower() + " "
         # quantities like "2 cloves garlic" are units, not the spice
         t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " ", t)
@@ -214,7 +219,9 @@ class IngredientService:
                 for a in ALLERGEN_WORDS.get(m.group(1), ["gluten"] if m.group(1) in ("celiac", "coeliac") else []):
                     if a not in allergens:
                         allergens.append(a)
-        unrecognised = self._unrecognised(consumed, names)
+        # a dish name next to a full ingredient list ("carbonara with guanciale, eggs, pecorino") adds nothing;
+        # a dish name on its own ("chicken tikka masala") is the dish, and the guardrail must not skip it
+        unrecognised = self._unrecognised(consumed, names, strict and len(found) < 3)
         cuisines = [v for k, v in CUISINE_WORDS.items() if re.search(r"(?<![a-z])" + re.escape(k), t)]
         diets = sorted({v for k, v in DIET_WORDS.items() if k in t})
         creativity = None
@@ -241,7 +248,7 @@ class IngredientService:
                 "creativity": creativity, "meal_type": meal, "difficulty": difficulty, "max_minutes": mins,
                 "restaurant_quality": "restaurant" in t}
 
-    def _unrecognised(self, leftover: str, names: list[tuple[str, str]]) -> list[dict]:
+    def _unrecognised(self, leftover: str, names: list[tuple[str, str]], strict: bool = False) -> list[dict]:
         """Words left after matching that look like ingredients the graph doesn't know.
 
         Returned with the closest graph ingredient, if any, so the UI can say "did you mean ...?"
@@ -255,10 +262,10 @@ class IngredientService:
         for seg in re.split(r"[,;.:!?()/]| and | or | with | plus |&|\n", leftover):
             toks = [w for w in re.findall(r"[a-z][a-z'-]*", seg)
                     if w not in STOPWORDS and w not in words and not w.endswith("-inspired") and len(w) > 2]
-            if not toks or len(toks) > 3:
+            if not toks or (len(toks) > 3 and not strict):
                 continue
             phrase = " ".join(toks)
-            if phrase in seen or phrase in known or all(w in self.dish_words() for w in toks):
+            if phrase in seen or phrase in known or (not strict and all(w in self.dish_words() for w in toks)):
                 continue
             seen.add(phrase)
             close = difflib.get_close_matches(phrase, list(known), n=1, cutoff=0.78)
@@ -267,7 +274,7 @@ class IngredientService:
                 sugg = next((iid for n, iid in sorted(names, key=lambda x: len(x[0]))
                              if re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", n)), None)
             out.append({"text": phrase, "did_you_mean": sugg})
-        return out[:8]
+        return out if strict else out[:8]
 
     # ------------------------------------------------------------------ meta
     def meta(self) -> dict:

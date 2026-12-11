@@ -1,0 +1,64 @@
+"""Allergens as people and agents write them. An allergen name the guardrail can't map, or a dish it can't
+break down, must never come back "safe"."""
+import pytest
+
+from app.allergens import normalize_allergens, normalize_diets
+
+
+def check(client, text, allergens=(), diets=()):
+    r = client.post("/api/check", json={"text": text, "allergens": list(allergens), "diets": list(diets)})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+@pytest.mark.parametrize("name,keys", [
+    ("peanuts", ["peanut"]), ("Peanut allergy", ["peanut"]), ("milk", ["dairy"]), ("lactose", ["dairy"]),
+    ("eggs", ["egg"]), ("tree nuts", ["tree_nut"]), ("tree-nut", ["tree_nut"]), ("tree_nuts", ["tree_nut"]),
+    ("nuts", ["peanut", "tree_nut"]), ("wheat", ["gluten"]), ("coeliac", ["gluten"]), ("soya", ["soy"]),
+    ("crustaceans", ["shellfish"]), ("molluscs", ["shellfish"]), ("sesame seeds", ["sesame"]),
+    ("seafood", ["fish", "shellfish"]), ("FISH", ["fish"]), ("tree_nut", ["tree_nut"]),
+])
+def test_common_allergen_names_map_to_graph_keys(name, keys):
+    assert normalize_allergens([name]) == (keys, [])
+
+
+def test_unknown_names_are_returned_not_dropped():
+    assert normalize_allergens(["peanut", "banana"]) == (["peanut"], ["banana"])
+    assert normalize_diets(["gluten-free", "keto"]) == (["gluten_free"], ["keto"])
+
+
+@pytest.mark.parametrize("text,allergen", [
+    ("pad thai", "peanuts"), ("mayonnaise", "eggs"), ("dal makhani", "milk"), ("pesto pasta", "tree nuts"),
+    ("teriyaki chicken with rice", "wheat"), ("Caesar salad, hold the anchovies", "Fish"),
+])
+def test_everyday_allergen_names_find_the_path(client, text, allergen):
+    r = check(client, text, [allergen])
+    assert r["verdict"] == "unsafe" and r["unsafe"][0]["proof"], r
+
+
+def test_an_allergen_it_cannot_check_is_never_safe(client):
+    r = check(client, "plain basmati rice", ["kiwi"])
+    assert r["verdict"] == "unverified" and r["unknown_constraints"] == ["kiwi"] and r["notes"]
+
+
+def test_a_known_dish_word_is_not_skipped_by_the_guardrail(client):
+    # "tikka masala" is not broken down in the graph: checking only the chicken would wrongly say safe
+    r = check(client, "chicken tikka masala", ["milk"])
+    assert r["verdict"] == "unverified" and "tikka masala" in r["unknown"]
+
+
+def test_an_unknown_dish_alone_is_unverified_not_an_error(client):
+    r = check(client, "tiramisu", ["eggs"])
+    assert r["verdict"] == "unverified" and r["unknown"] == ["tiramisu"]
+
+
+def test_make_safe_reports_an_allergen_it_cannot_check(client):
+    r = client.post("/api/adapt", json={"text": "plain basmati rice", "allergens": ["kiwi"]}).json()
+    assert r["status"] == "unverified" and r["unknown_constraints"] == ["kiwi"]
+
+
+def test_household_refuses_an_allergy_it_cannot_check(client):
+    r = client.put("/api/profile", json={"household": "names-test", "allergens": ["kiwi"]})
+    assert r.status_code == 422 and "kiwi" in r.text
+    r = client.put("/api/profile", json={"household": "names-test", "allergens": ["peanuts", "milk"]})
+    assert r.status_code == 200 and r.json()["allergens"] == ["dairy", "peanut"]

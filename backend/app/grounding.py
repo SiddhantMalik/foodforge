@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from itertools import combinations
 
+from .allergens import normalize_allergens, normalize_diets
 from .api_keys import KEY_HOUSEHOLD
 from .staples import ALLERGEN_HINTS
 from .validation import ALLERGEN_DIETS, ingredient_allowed
@@ -72,6 +73,21 @@ DIET_FORBIDS_CATEGORY = {"vegetarian": ["meat", "poultry", "seafood"], "vegan": 
                          "pescatarian": ["meat", "poultry"]}
 DIET_FORBIDS_ID = {"vegetarian": ["ing:chicken_broth"], "vegan": ["ing:chicken_broth", "ing:honey"],
                    "pescatarian": ["ing:chicken_broth"]}
+
+
+def _constraints(diets, allergens) -> tuple[list[str], list[str], list[str]]:
+    """Graph keys for the diets and allergens asked for, and the names that map to no key."""
+    a, ua = normalize_allergens(allergens)
+    d, ud = normalize_diets(diets)
+    if "vegan" in d:
+        d = sorted(set(d) | {"vegetarian"})
+    return d, a, ua + ud
+
+
+def _unknown_constraint_note(names: list[str]) -> str:
+    return (f"FoodForge doesn't know the allergen or diet {', '.join(repr(n) for n in names)}, so it couldn't check "
+            "it. Use one of: dairy (milk), egg, gluten (wheat), soy, tree_nut, peanut, sesame, fish, shellfish, "
+            "mustard; or vegan, vegetarian, pescatarian, gluten_free, dairy_free, nut_free, egg_free.")
 
 
 def _path_text(nodes: list[dict], rels: list[dict]) -> str:
@@ -152,7 +168,7 @@ class Grounding:
             if iid in props:
                 ids.append(iid)
                 continue
-            parsed = self.e.ingredients.parse_text(str(x)) if str(x).strip() else {"ingredients": []}
+            parsed = self.e.ingredients.parse_text(str(x), strict=True) if str(x).strip() else {"ingredients": []}
             if parsed["ingredients"]:
                 ids += parsed["ingredients"]
                 unknown += [u["text"] for u in parsed.get("unrecognised", [])]
@@ -169,10 +185,7 @@ class Grounding:
         unrecognised word implies one, ``unverified`` when something couldn't be checked, else ``safe``."""
         props = self._props()
         ids, unknown = self._resolve(ingredients, props, unrecognised)
-        diets = sorted(set(diets or []))
-        if "vegan" in diets:
-            diets = sorted(set(diets) | {"vegetarian"})
-        allergens = sorted(set(allergens or []))
+        diets, allergens, bad = _constraints(diets, allergens)
         proofs = self.proofs(ids, allergens, diets)
         cons = {"diets": diets, "allergens": allergens, "avoid": []}
         findings = []
@@ -183,10 +196,11 @@ class Grounding:
                                  "hidden": any(p["hidden"] for p in proofs.get(iid, [])),
                                  "proof": proofs.get(iid, [])})
         flagged = self._flag_unknown(unknown, allergens, diets)
-        verdict = "unsafe" if (findings or flagged) else "unverified" if unknown else "safe"
+        verdict = "unsafe" if (findings or flagged) else "unverified" if (unknown or bad) else "safe"
         if verdict == "safe" and not diets and not allergens:
             verdict = "no_constraints"  # nothing was checked, so never report "safe"
         return {"verdict": verdict, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
+                "unknown_constraints": bad, "notes": [_unknown_constraint_note(bad)] if bad else [],
                 "unsafe": findings, "flagged_unknown": flagged, "unknown": unknown,
                 "checked": [{"id": i, "name": props[i]["name"],
                              "made_with": [props[c]["name"] for c in props[i].get("made_with") or [] if c in props]}
@@ -278,10 +292,8 @@ class Grounding:
         or meat the constraints rule out, e.g. "anchovy paste" under a fish allergy)."""
         props = self._props()
         ids, unknown = self._resolve(ingredients, props, unrecognised)
-        cons = {"diets": sorted(set(diets or [])), "allergens": sorted(set(allergens or [])),
-                "avoid": [_ing(a) for a in (avoid or [])]}
-        if "vegan" in cons["diets"]:
-            cons["diets"] = sorted(set(cons["diets"]) | {"vegetarian"})
+        d, a, bad = _constraints(diets, allergens)
+        cons = {"diets": d, "allergens": a, "avoid": [_ing(x) for x in (avoid or [])]}
         # what the recipe already contains; a swap may not add a major allergen outside this set
         recipe_allergens = set()
         for i in ids:
@@ -395,6 +407,8 @@ class Grounding:
                 warnings.append(f"Swapping {sw['replace']['name']} for {sw['with']['name']} adds "
                                 f"{', '.join(a.replace('_', ' ') for a in sw['with']['adds_allergens'])}, which the recipe "
                                 f"didn't have. Nothing else in the graph does the same job; check it's safe for everyone eating.")
+        if bad:
+            warnings.append(_unknown_constraint_note(bad))
         for f in flagged:
             warnings.append(f["note"])
         others = [u for u in unknown if u not in {f["text"] for f in flagged}]
@@ -410,14 +424,14 @@ class Grounding:
             warnings += [w for w in rb["recipe"]["warnings"] if w not in warnings]
         risky_swap = any(sw["with"]["adds_allergens"] for sw in swaps)
         inner_unverified = any(rb["recipe"]["status"] != "safe" for rb in rebuilt)
-        status = "unsafe" if flagged else "unverified" if (unknown or risky_swap or inner_unverified or
+        status = "unsafe" if flagged else "unverified" if (unknown or bad or risky_swap or inner_unverified or
                                                            (unverified and warnings)) else "safe"
         all_proofs = [dict(pp, ingredient={"id": i, "name": props[i]["name"]}) for i in ids for pp in proofs.get(i, [])]
         return {"constraints": cons, "status": status, "verified": status == "safe",
                 "kept": [{"id": i, "name": props[i]["name"]} for i in keep],
                 "swaps": swaps, "removed": removed, "rebuilt": rebuilt, "proof": all_proofs,
                 "hidden_allergens": [pp for pp in all_proofs if pp["hidden"]],
-                "unknown": unknown, "flagged_unknown": flagged,
+                "unknown": unknown, "flagged_unknown": flagged, "unknown_constraints": bad,
                 "result": [{"id": i, "name": props[i]["name"]} for i in final],
                 "warnings": warnings}
 
@@ -450,8 +464,8 @@ class Grounding:
         ids = parsed["ingredients"]
         if len(ids) < 2:
             raise ValueError("Found fewer than two known ingredients in that recipe.")
-        diets = sorted(set((diets or []) + parsed.get("diets", [])))
-        allergens = sorted(set((allergens or []) + parsed.get("allergens", [])))
+        diets, allergens, _bad = _constraints((diets or []) + parsed.get("diets", []),
+                                              (allergens or []) + parsed.get("allergens", []))
         core = ids[:10]
         res = self.e.analyze(core, parsed.get("cuisines") or [])
         # the strongest link for each ingredient, not every pair
@@ -511,10 +525,14 @@ class Grounding:
                       {"id": ME, "default": name or (DEFAULT_PERSON["name"] if ME == "person:me" else household),
                        "hh": ME[7:]}, tag="person:merge")
         sets = {}
+        a, ua = normalize_allergens(allergens) if allergens is not None else (None, [])
+        d, ud = normalize_diets(diets) if diets is not None else (None, [])
+        if ua or ud:  # never store an allergy the guardrail can't check: the household would think it's covered
+            raise ValueError(_unknown_constraint_note(ua + ud))
         if allergens is not None:
-            sets["allergens"] = sorted(set(allergens))
+            sets["allergens"] = a
         if diets is not None:
-            sets["diets"] = sorted(set(diets))
+            sets["diets"] = d
         if name:
             sets["name"] = name
         if sets:
