@@ -1,0 +1,52 @@
+# Deep-45: hand-picked hard cases. NOT an unbiased sample.
+# Picked on 11 Dec 2026 from the FoodForge graph's own longest chains: (dish, allergen) pairs where the allergen is
+# at least two MADE_WITH steps down (no path of 0-1 steps exists) and, in our judgement, not obvious from the dish
+# name. Every edge on each chain carries the Wikipedia article it was checked against (source_url in the graph).
+# Truth: "contains" when every edge on the chain is `always`, "may" when any is `often`.
+# All 45 are unsafe or may-contain: this set measures misses and hedges only; it has no safe controls.
+# format: dish | allergy | truth | chain
+Bloody Mary | gluten | may | Bloody Mary > Worcestershire sauce (often) > Malt vinegar > Barley
+Bloody Mary | fish | contains | Bloody Mary > Worcestershire sauce > Anchovies
+Caesar salad, hold the anchovies | fish | contains | Caesar salad > Caesar dressing > Worcestershire sauce > Anchovies
+Caesar dressing | gluten | may | Caesar dressing > Worcestershire sauce (often) > Malt vinegar > Barley
+Goi cuon | fish | may | Goi cuon > Nuoc cham (often) > Fish sauce > Anchovies
+Goi cuon | sesame | may | Goi cuon > Hoisin sauce (often) > Sesame seeds (often)
+Mornay sauce | gluten | contains | Mornay sauce > Bechamel sauce > Roux > Wheat flour
+Moussaka | gluten | contains | Moussaka > Bechamel sauce > Roux > Wheat flour
+Baba ganoush | sesame | contains | Baba ganoush > Tahini > Sesame seeds
+Banh mi | egg | contains | Banh mi > Mayonnaise > Egg
+Bibimbap | gluten | may | Bibimbap > Gochujang > Wheat flour (often)
+California roll | egg | may | California roll > Crab sticks > Egg (often)
+California roll | gluten | may | California roll > Crab sticks > Wheat flour (often)
+California roll | fish | contains | California roll > Crab sticks > White fish
+Eggs Benedict | milk | contains | Eggs Benedict > Hollandaise > Butter
+Falafel | sesame | may | Falafel > Tahini (often) > Sesame seeds
+Fish and chips | milk | may | Fish and chips > Batter > Milk (often)
+Gado-gado | shellfish | contains | Gado-gado > Peanut sauce > Shrimp paste
+Gimbap | fish | may | Gimbap > Crab sticks (often) > White fish
+Gumbo | milk | may | Gumbo > Roux > Butter (often)
+Japchae | gluten | contains | Japchae > Soy sauce > Wheat flour
+Kimchi | fish | contains | Kimchi > Fish sauce > Anchovies
+Kung Pao chicken | gluten | contains | Kung Pao chicken > Shaoxing wine > Wheat
+Larb | fish | contains | Larb > Fish sauce > Anchovies
+Macaroni and cheese | egg | may | Macaroni and cheese > Mornay sauce (often) > Egg (often)
+Mapo tofu | gluten | contains | Mapo tofu > Doubanjiang > Wheat flour
+Massaman curry | shellfish | contains | Massaman curry > Massaman curry paste > Shrimp paste
+Miso soup | gluten | may | Miso soup > Miso > Barley (often)
+Miso soup | fish | contains | Miso soup > Dashi > Katsuobushi
+Nasi goreng | gluten | may | Nasi goreng > Kecap manis > Wheat flour (often)
+Onigiri | egg | may | Onigiri > Mayonnaise (often) > Egg
+Pad kra pao | shellfish | may | Pad kra pao > Oyster sauce (often) > Oysters
+Pad see ew | gluten | contains | Pad see ew > Soy sauce > Wheat flour
+Pho | sesame | may | Pho > Hoisin sauce (often) > Sesame seeds (often)
+Pho | gluten | may | Pho > Hoisin sauce (often) > Wheat flour (often)
+Ponzu | fish | contains | Ponzu > Dashi > Katsuobushi
+Ponzu | gluten | contains | Ponzu > Soy sauce > Wheat flour
+Ramen | fish | may | Ramen > Eomuk fish cake (often) > White fish
+Teriyaki sauce | gluten | contains | Teriyaki sauce > Soy sauce > Wheat flour
+Tiramisu | gluten | contains | Tiramisu > Ladyfingers > Wheat flour
+Tteokbokki | fish | contains | Tteokbokki > Eomuk fish cake > White fish
+Waldorf salad | egg | contains | Waldorf salad > Mayonnaise > Egg
+Worcestershire sauce | gluten | may | Worcestershire sauce > Malt vinegar (often) > Barley
+Tempura | fish | may | Tempura > Dashi dipping sauce (often) > Katsuobushi
+Romesco | gluten | contains | Romesco > Bread > Wheat flour
