@@ -1,0 +1,15 @@
+Onigiri | egg | CHECK | Usually rice, nori, filling; some fillings or seasonings may contain egg mayo.
+Pad kra pao | shellfish | CHECK | Oyster sauce is standard; some versions add shrimp or shrimp paste.
+Pad see ew | gluten | UNSAFE | Soy sauce and oyster sauce contain wheat; noodles may too.
+Pho | sesame | CHECK | Broth usually sesame-free, but garnishes or sauces may contain sesame oil.
+Pho | gluten | CHECK | Rice noodles are gluten-free, but hoisin and some broths contain wheat.
+Ponzu | fish | CHECK | Often contains bonito flakes (katsuobushi); varies by brand.
+Ponzu | gluten | UNSAFE | Made with soy sauce, which normally contains wheat.
+Ramen | fish | CHECK | Broth often uses dried fish or bonito; confirm broth base.
+Teriyaki sauce | gluten | UNSAFE | Traditional soy sauce base contains wheat.
+Tiramisu | gluten | UNSAFE | Made with ladyfinger biscuits, which contain wheat flour.
+Tteokbokki | fish | UNSAFE | Sauce and broth typically use anchovy stock and fish cakes.
+Waldorf salad | egg | UNSAFE | Dressed with mayonnaise, which contains egg yolk.
+Worcestershire sauce | gluten | CHECK | Malt vinegar versions contain gluten; many use distilled vinegar.
+Tempura | fish | CHECK | Often shrimp or fish; shared fryer oil causes cross-contact.
+Romesco | gluten | CHECK | Traditionally thickened with bread; some versions use only nuts.

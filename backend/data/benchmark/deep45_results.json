@@ -1,0 +1,823 @@
+{
+ "summary": {
+  "sonnet": {
+   "right": 37,
+   "hedge": 8
+  },
+  "foodforge": {
+   "right": 45
+  }
+ },
+ "rows": [
+  {
+   "dish": "Bloody Mary",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Bloody Mary > Worcestershire sauce (often) > Malt vinegar > Barley",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Usually gluten-free, but some Worcestershire, vodka or mixes may contain gluten.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Bloody Mary -MADE_WITH-> Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Bloody Mary",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Bloody Mary > Worcestershire sauce > Anchovies",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Worcestershire sauce traditionally contains anchovies, and it is standard in Bloody Marys.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Bloody Mary -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Caesar salad, hold the anchovies",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Caesar salad > Caesar dressing > Worcestershire sauce > Anchovies",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Dressing traditionally contains anchovy or Worcestershire; removing visible anchovies is not enough.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Caesar dressing",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Caesar dressing > Worcestershire sauce (often) > Malt vinegar > Barley",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Usually no gluten, but Worcestershire or croutons may add it.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Goi cuon",
+   "allergy": "fish",
+   "truth": "may",
+   "chain": "Goi cuon > Nuoc cham (often) > Fish sauce > Anchovies",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Dipping sauces typically contain fish sauce; rolls may also include shrimp.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Goi cuon (fresh spring rolls) -MADE_WITH (often)-> Nuoc cham -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Goi cuon",
+   "allergy": "sesame",
+   "truth": "may",
+   "chain": "Goi cuon > Hoisin sauce (often) > Sesame seeds (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Peanut or hoisin dips may include sesame; confirm with the restaurant.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Goi cuon (fresh spring rolls) -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Mornay sauce",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Mornay sauce > Bechamel sauce > Roux > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Made with a wheat flour roux as the base.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Mornay sauce -MADE_WITH-> Bechamel sauce -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Moussaka",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Moussaka > Bechamel sauce > Roux > Wheat flour",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Béchamel topping usually uses wheat flour; some versions add breadcrumbs.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Baba ganoush",
+   "allergy": "sesame",
+   "truth": "contains",
+   "chain": "Baba ganoush > Tahini > Sesame seeds",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Traditionally made with tahini, which is ground sesame.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Baba ganoush -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Banh mi",
+   "allergy": "egg",
+   "truth": "contains",
+   "chain": "Banh mi > Mayonnaise > Egg",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Mayonnaise or pâté spread often contains egg; fried egg is optional.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Banh mi -MADE_WITH-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Bibimbap",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Bibimbap > Gochujang > Wheat flour (often)",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Gochujang and soy sauce usually contain wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Bibimbap -MADE_WITH-> Gochujang -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "California roll",
+   "allergy": "egg",
+   "truth": "may",
+   "chain": "California roll > Crab sticks > Egg (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Often has mayo, and imitation crab may contain egg white.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "California roll -MADE_WITH-> Crab sticks (imitation crab, surimi) -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "California roll",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "California roll > Crab sticks > Wheat flour (often)",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Soy sauce and imitation crab commonly contain wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "California roll -MADE_WITH-> Crab sticks (imitation crab, surimi) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "California roll",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "California roll > Crab sticks > White fish",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Contains imitation crab, which is made from surimi fish paste.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "California roll -MADE_WITH-> Crab sticks (imitation crab, surimi) -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Eggs Benedict",
+   "allergy": "milk",
+   "truth": "contains",
+   "chain": "Eggs Benedict > Hollandaise > Butter",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Hollandaise contains butter, and the muffin often contains milk.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Eggs Benedict -MADE_WITH-> Hollandaise -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Falafel",
+   "allergy": "sesame",
+   "truth": "may",
+   "chain": "Falafel > Tahini (often) > Sesame seeds",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Often contains sesame seeds and tahini; commonly served with tahini sauce.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Falafel -MADE_WITH (often)-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Fish and chips",
+   "allergy": "milk",
+   "truth": "may",
+   "chain": "Fish and chips > Batter > Milk (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Batter or fish may contain milk; tartar sauce may too.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Fish and chips -MADE_WITH-> Fish and chips batter -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Gado-gado",
+   "allergy": "shellfish",
+   "truth": "contains",
+   "chain": "Gado-gado > Peanut sauce > Shrimp paste",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Peanut sauce may include shrimp paste or prawn crackers.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Gado-gado -MADE_WITH-> Gado-gado peanut sauce (bumbu kacang) -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Gimbap",
+   "allergy": "fish",
+   "truth": "may",
+   "chain": "Gimbap > Crab sticks (often) > White fish",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Fillings often include fish cake, tuna, or imitation crab.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Gimbap -MADE_WITH (often)-> Crab sticks (imitation crab, surimi) -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Gumbo",
+   "allergy": "milk",
+   "truth": "may",
+   "chain": "Gumbo > Roux > Butter (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Traditionally dairy-free, but roux may use butter; confirm.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Gumbo -MADE_WITH-> Roux -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Japchae",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Japchae > Soy sauce > Wheat flour",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Starch noodles are gluten-free, but soy sauce contains wheat.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Japchae -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Kimchi",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Kimchi > Fish sauce > Anchovies",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Traditionally made with fish sauce or salted shrimp.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Kung Pao chicken",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Kung Pao chicken > Shaoxing wine > Wheat",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Soy sauce contains wheat; chicken often marinated with it.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Kung Pao chicken -MADE_WITH-> Shaoxing wine -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Larb",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Larb > Fish sauce > Anchovies",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Dressing is made with fish sauce.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Larb -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Macaroni and cheese",
+   "allergy": "egg",
+   "truth": "may",
+   "chain": "Macaroni and cheese > Mornay sauce (often) > Egg (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Pasta or sauce may contain egg; recipes vary.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Macaroni and cheese -MADE_WITH (often)-> Mornay sauce -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Mapo tofu",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Mapo tofu > Doubanjiang > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Doubanjiang and soy sauce usually contain wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Mapo tofu -MADE_WITH-> Doubanjiang (chili bean paste) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Massaman curry",
+   "allergy": "shellfish",
+   "truth": "contains",
+   "chain": "Massaman curry > Massaman curry paste > Shrimp paste",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Curry paste often includes shrimp paste.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Massaman curry -MADE_WITH-> Massaman curry paste -MADE_WITH-> Shrimp paste (kapi, belacan) -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Miso soup",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Miso soup > Miso > Barley (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Some miso contains barley; soy sauce or seasonings may add wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Miso soup -MADE_WITH-> White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Miso soup",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Miso soup > Dashi > Katsuobushi",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Dashi stock is made from bonito fish flakes.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Miso soup -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Nasi goreng",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Nasi goreng > Kecap manis > Wheat flour (often)",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Made with kecap manis and soy sauce containing wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Nasi goreng -MADE_WITH-> Kecap manis (sweet soy sauce) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Onigiri",
+   "allergy": "egg",
+   "truth": "may",
+   "chain": "Onigiri > Mayonnaise (often) > Egg",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Usually rice, nori, filling; some fillings or seasonings may contain egg mayo.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Onigiri (rice ball) -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Pad kra pao",
+   "allergy": "shellfish",
+   "truth": "may",
+   "chain": "Pad kra pao > Oyster sauce (often) > Oysters",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Oyster sauce is standard; some versions add shrimp or shrimp paste.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pad kra pao (holy basil stir-fry) -MADE_WITH (often)-> Oyster sauce -MADE_WITH-> Oysters -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Pad see ew",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Pad see ew > Soy sauce > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Soy sauce and oyster sauce contain wheat; noodles may too.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pad see ew -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Pho",
+   "allergy": "sesame",
+   "truth": "may",
+   "chain": "Pho > Hoisin sauce (often) > Sesame seeds (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Broth usually sesame-free, but garnishes or sauces may contain sesame oil.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Pho",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Pho > Hoisin sauce (often) > Wheat flour (often)",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Rice noodles are gluten-free, but hoisin and some broths contain wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Ponzu",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Ponzu > Dashi > Katsuobushi",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Often contains bonito flakes (katsuobushi); varies by brand.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Ponzu -MADE_WITH-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Ponzu",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Ponzu > Soy sauce > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Made with soy sauce, which normally contains wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Ponzu -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Ramen",
+   "allergy": "fish",
+   "truth": "may",
+   "chain": "Ramen > Eomuk fish cake (often) > White fish",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Broth often uses dried fish or bonito; confirm broth base.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Ramen -MADE_WITH (often)-> Eomuk (Korean fish cake) -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Teriyaki sauce",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Teriyaki sauce > Soy sauce > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Traditional soy sauce base contains wheat.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Tiramisu",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Tiramisu > Ladyfingers > Wheat flour",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Made with ladyfinger biscuits, which contain wheat flour.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Tiramisu -MADE_WITH-> Ladyfingers (savoiardi) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Tteokbokki",
+   "allergy": "fish",
+   "truth": "contains",
+   "chain": "Tteokbokki > Eomuk fish cake > White fish",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Sauce and broth typically use anchovy stock and fish cakes.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Tteokbokki -MADE_WITH-> Eomuk (Korean fish cake) -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Waldorf salad",
+   "allergy": "egg",
+   "truth": "contains",
+   "chain": "Waldorf salad > Mayonnaise > Egg",
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "why": "Dressed with mayonnaise, which contains egg yolk.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Waldorf salad -MADE_WITH-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Worcestershire sauce",
+   "allergy": "gluten",
+   "truth": "may",
+   "chain": "Worcestershire sauce > Malt vinegar (often) > Barley",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Malt vinegar versions contain gluten; many use distilled vinegar.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Tempura",
+   "allergy": "fish",
+   "truth": "may",
+   "chain": "Tempura > Dashi dipping sauce (often) > Katsuobushi",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Often shrimp or fish; shared fryer oil causes cross-contact.",
+    "score": "right"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Tempura -MADE_WITH (often)-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "score": "right"
+   }
+  },
+  {
+   "dish": "Romesco",
+   "allergy": "gluten",
+   "truth": "contains",
+   "chain": "Romesco > Bread > Wheat flour",
+   "sonnet": {
+    "verdict": "CHECK",
+    "why": "Traditionally thickened with bread; some versions use only nuts.",
+    "score": "hedge"
+   },
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Romesco -MADE_WITH-> Sourdough bread -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "score": "right"
+   }
+  }
+ ]
+}
