@@ -42,15 +42,14 @@ def test_an_allergen_it_cannot_check_is_never_safe(client):
 
 
 def test_a_known_dish_word_is_not_skipped_by_the_guardrail(client):
-    # "biryani" is a reference dish but not broken down in the graph: checking only the chicken would
-    # wrongly say safe
-    r = check(client, "chicken biryani", ["milk"])
-    assert r["verdict"] == "unverified" and "biryani" in r["unknown"]
+    # "jalfrezi" is a dish the graph does not break down: checking only the chicken would wrongly say safe
+    r = check(client, "chicken jalfrezi", ["milk"])
+    assert r["verdict"] == "unverified" and "jalfrezi" in r["unknown"]
 
 
 def test_an_unknown_dish_alone_is_unverified_not_an_error(client):
-    r = check(client, "falafel", ["sesame"])
-    assert r["verdict"] == "unverified" and r["unknown"] == ["falafel"]
+    r = check(client, "pierogi", ["egg"])
+    assert r["verdict"] == "unverified" and r["unknown"] == ["pierogi"]
 
 
 def test_make_safe_reports_an_allergen_it_cannot_check(client):
@@ -88,3 +87,24 @@ def test_every_composite_edge_carries_a_source(client):
     r = client.post("/api/check", json={"text": "Caesar salad", "allergens": ["fish"]}).json()
     rels = [rel for f in r["unsafe"] for p in f["proof"] for rel in p["rels"] if rel["type"] == "MADE_WITH"]
     assert rels and all((rel.get("source") or "").startswith("https://en.wikipedia.org/wiki/") for rel in rels)
+
+
+@pytest.mark.parametrize("text,allergen,via", [
+    ("chicken biryani", "milk", "ing:ghee"),
+    ("falafel", "sesame", "ing:tahini"),
+    ("mapo tofu", "gluten", "ing:doubanjiang"),
+    ("california roll", "fish", "ing:crab_stick"),
+    ("quiche lorraine", "wheat", "ing:shortcrust_pastry"),
+    ("goi cuon", "fish", "ing:nuoc_cham"),
+    ("pad see ew", "gluten", "ing:soy_sauce"),
+    ("mushroom risotto", "dairy", "ing:parmesan"),
+    ("beef stroganoff", "mustard", "ing:dijon_mustard"),
+])
+def test_wave_two_dishes_show_the_hidden_route(client, text, allergen, via):
+    r = check(client, text, [allergen])
+    assert r["verdict"] == "unsafe", r
+    assert via in str(r["unsafe"]), r
+
+
+def test_a_dish_without_the_allergen_is_safe(client):
+    assert check(client, "chana masala", ["milk"])["verdict"] == "safe"

@@ -59,6 +59,12 @@ mirin|Mirin|condiment|sweet:.8 umami:.3|sticky|japanese|simmering reduction|swee
 agar_agar|Agar-agar|seaweed|sweet:.05|jelly|japanese|gelling|dessert_base|-|year-round|-|neutral
 mascarpone|Mascarpone|dairy|fatty:1 lactic:.5 sweet:.3|creamy silky|italian|raw whipping|dairy_richness dessert_base|dairy|year-round|-|milky
 scallion|Scallion (spring onion)|allium|pungent:.5 green:.7 sulfurous:.3|crunchy|chinese japanese korean vietnamese|raw stir_frying|fresh_lift aromatic_base|-|year-round|-|green, oniony
+short_grain_rice|Short-grain rice (bomba, sushi rice)|grain|sweet:.2|sticky soft|spanish japanese|simmering steaming|grain_base|-|year-round|-|starchy
+fava_bean|Broad beans (fava)|legume|earthy:.5 green:.4 nutty:.3|creamy|levantine north_african sichuan|simmering|plant_protein|-|spring|-|beany
+rice_paper|Rice paper (banh trang)|grain|sweet:.1|chewy|vietnamese|raw|starch_base|-|year-round|-|neutral
+gai_lan|Gai lan (Chinese broccoli)|vegetable|bitter:.4 green:.7|crunchy|chinese thai|stir_frying|vegetable_main|-|year-round|-|green
+achiote|Achiote (annatto)|spice|earthy:.6 smoky:.2|grainy|mexican latin_american|marinating|aromatic_base|-|year-round|-|earthy, peppery
+douchi|Douchi (fermented black soybeans)|fermented|umami:.9 salty:.9 fermented:.7|soft|chinese sichuan|fermentation|umami_booster fermented_seasoning|soy|year-round|-|pungent
 """
 
 # New composite foods. The allergen column is always "-": allergens come from the MADE_WITH chains.
@@ -159,6 +165,38 @@ ramen|Ramen|grain|umami:.9 salty:.7 meaty:.6 fatty:.5|springy smooth|japanese|si
 nasi_goreng|Nasi goreng|grain|sweet:.5 umami:.7 smoky:.4 spicy:.4|soft|indonesian|stir_frying|grain_base|-|year-round|-|sweet soy
 gado_gado|Gado-gado|vegetable|nutty:.8 sweet:.4 spicy:.3|crunchy|indonesian|raw|vegetable_main|-|year-round|-|peanut
 french_onion_soup|French onion soup|condiment|umami:.8 sweet:.6 meaty:.5 caramelized:.7|smooth|french|caramelizing simmering|broth_base|-|winter|-|caramelized onion
+doubanjiang|Doubanjiang (chili bean paste)|condiment|spicy:.8 umami:.8 salty:.8 fermented:.6|grainy|sichuan chinese|fermentation|fermented_seasoning heat_source|-|year-round|-|chili, fermented
+biryani|Biryani|grain|warm_spice:.8 aromatic:.8 fatty:.5|soft|indian|steaming|grain_base|-|year-round|-|spiced rice
+chana_masala|Chana masala|legume|warm_spice:.7 sour:.4 spicy:.5|tender|indian|simmering|plant_protein|-|year-round|-|spiced tomato
+shakshuka|Shakshuka|egg|sour:.4 spicy:.5 umami:.5 warm_spice:.4|soft|north_african levantine|simmering poaching|protein_main|-|year-round|-|tomato, cumin
+guacamole|Guacamole|vegetable|fatty:.8 sour:.5 green:.6 spicy:.3|creamy|mexican|raw|sauce_base|-|year-round|-|lime, avocado
+ceviche|Ceviche|seafood|sour:.9 briny:.6 spicy:.4 green:.4|tender|peruvian latin_american|curing raw|seafood protein_main|-|year-round|-|lime, oceanic
+greek_salad|Greek salad|vegetable|salty:.6 sour:.4 green:.6 fatty:.5|crunchy crumbly|greek|raw|vegetable_main|-|summer|-|tomato, oregano
+tabbouleh|Tabbouleh|vegetable|herbal:.9 sour:.6 green:.8|grainy|levantine|raw|vegetable_main|-|summer|-|parsley, lemon
+ratatouille|Ratatouille|vegetable|sweet:.4 herbal:.5 umami:.4|soft|french|simmering|vegetable_main|-|summer|-|tomato, herbs
+risotto|Risotto|grain|umami:.6 fatty:.6 lactic:.4|creamy|italian|simmering|grain_base|-|year-round|-|cheesy rice
+caprese_salad|Caprese salad|dairy|lactic:.6 sweet:.4 herbal:.5 fatty:.5|soft|italian|raw|vegetable_main|-|summer|-|basil, tomato
+cacio_e_pepe|Cacio e pepe|grain|salty:.7 lactic:.6 spicy:.4 fatty:.5|creamy|italian|simmering|noodle_base|-|year-round|-|pecorino, pepper
+pancake|Pancakes|grain|sweet:.4 buttery:.5|fluffy soft|french|frying|bread_base|-|year-round|-|buttery
+french_toast|French toast|grain|sweet:.5 buttery:.5|soft crispy|french|frying|bread_base|-|year-round|-|eggy, buttery
+brownie|Chocolate brownie|chocolate|sweet:.8 bitter:.4 fatty:.6|dense gooey||baking|dessert_base|-|year-round|-|chocolate
+beef_stroganoff|Beef Stroganoff|meat|umami:.7 lactic:.5 meaty:.8 sour:.3|tender creamy||simmering|protein_main|-|year-round|-|sour cream, beefy
+paella|Paella|grain|umami:.7 aromatic:.5 briny:.4|soft crispy|spanish|simmering|grain_base|-|year-round|-|saffron
+apple_pie|Apple pie|fruit|sweet:.8 sour:.3 warm_spice:.4 buttery:.5|flaky soft||baking|dessert_base|-|autumn|-|apple, cinnamon
+tacos_al_pastor|Tacos al pastor|meat|spicy:.5 sweet:.4 smoky:.4 meaty:.7|tender|mexican|grilling marinating|protein_main|-|year-round|-|chili, pineapple
+falafel|Falafel|legume|earthy:.5 herbal:.6 warm_spice:.4|crispy|levantine|deep_frying|plant_protein|-|year-round|-|herby, cumin
+samosa|Samosa|grain|warm_spice:.6 spicy:.4|crispy flaky|indian|deep_frying|pastry_base|-|year-round|-|spiced potato
+croissant|Croissant|grain|buttery:.9 sweet:.2 toasty:.4|flaky airy|french|baking|bread_base pastry_base|-|year-round|-|buttery
+quiche|Quiche|egg|lactic:.4 fatty:.6 buttery:.5|soft flaky|french|baking|protein_main|-|year-round|-|eggy, buttery
+quiche_lorraine|Quiche Lorraine|egg|smoky:.5 meaty:.4 fatty:.6|soft flaky|french|baking|protein_main|-|year-round|-|bacon, eggy
+crepe|Crepe|grain|sweet:.3 buttery:.5|soft|french|frying|bread_base|-|year-round|-|buttery
+cheesecake|Cheesecake|dairy|sweet:.7 lactic:.7 fatty:.7|creamy dense||baking|dessert_base|-|year-round|-|creamy
+chocolate_chip_cookie|Chocolate chip cookie|grain|sweet:.8 buttery:.6|chewy crispy||baking|dessert_base|-|year-round|-|buttery chocolate
+naan|Naan|grain|toasty:.5 lactic:.3 buttery:.4|soft chewy|indian|baking|bread_base|-|year-round|-|toasty
+mapo_tofu|Mapo tofu|soy|spicy:.9 umami:.8 salty:.6 meaty:.5|silky soft|sichuan chinese|braising|plant_protein|-|year-round|-|numbing chili
+california_roll|California roll|grain|sweet:.3 fatty:.5 briny:.3|soft creamy|japanese|raw|grain_base|-|year-round|-|seaweed, avocado
+goi_cuon|Goi cuon (fresh spring rolls)|grain|green:.5 sweet:.3 briny:.3|chewy|vietnamese|raw|starch_base|-|year-round|-|fresh, herbal
+pad_see_ew|Pad see ew|grain|umami:.7 sweet:.4 salty:.6 smoky:.4|chewy|thai|stir_frying|noodle_base|-|year-round|-|soy, wok smoke
 """
 
 # Documented swaps for the parts that hide allergens (same format as seed_data.REPLACES).
@@ -290,6 +328,38 @@ gyoza: gyoza_wrapper pork cabbage garlic ginger soy_sauce? rice_vinegar?
 ramen: ramen_noodles chicken_broth soy_sauce? miso? egg? nori? scallion
 nasi_goreng: jasmine_rice kecap_manis shrimp_paste egg shallot garlic chili
 gado_gado: cabbage spinach bean_sprouts tofu tempeh egg gado_gado_sauce
+doubanjiang: fava_bean chili soybean? wheat
+biryani: basmati chicken? yogurt? ghee?
+chana_masala: chickpeas onion garlic ginger chili tomato
+shakshuka: egg tomato olive_oil bell_pepper onion garlic cumin smoked_paprika feta?
+guacamole: avocado lime cilantro onion chili sour_cream? tomato?
+ceviche: white_fish lime onion chili cilantro shrimp?
+greek_salad: tomato cucumber onion feta olive oregano olive_oil
+tabbouleh: parsley bulgur tomato mint onion olive_oil lemon
+ratatouille: tomato onion garlic zucchini eggplant bell_pepper olive_oil thyme?
+risotto: arborio onion white_wine chicken_broth? butter parmesan
+caprese_salad: mozzarella tomato basil olive_oil
+cacio_e_pepe: spaghetti pecorino black_pepper
+pancake: wheat egg milk butter?
+french_toast: white_bread egg milk? butter?
+brownie: wheat butter egg sugar dark_chocolate walnut?
+beef_stroganoff: beef sour_cream dijon_mustard? roux? onion? mushroom?
+paella: short_grain_rice saffron olive_oil tomato? chicken? shrimp? mussel? squid?
+apple_pie: shortcrust_pastry apple sugar lemon? cinnamon? egg?
+tacos_al_pastor: pork corn_tortilla pineapple chili achiote onion cilantro
+falafel: chickpeas fava_bean? parsley scallion garlic cumin coriander_seed wheat? tahini?
+samosa: wheat potato peas onion vegetable_oil
+croissant: wheat butter sugar
+quiche: shortcrust_pastry egg milk? cream? gruyere_cheese?
+quiche_lorraine: quiche bacon
+crepe: wheat egg milk butter buckwheat?
+cheesecake: cream_cheese sugar egg? cream? wheat?
+chocolate_chip_cookie: wheat butter sugar egg dark_chocolate walnut? milk?
+naan: wheat yogurt ghee milk? butter?
+mapo_tofu: tofu doubanjiang douchi beef chili sichuan_pepper garlic ginger scallion
+california_roll: short_grain_rice nori cucumber avocado crab_stick sesame?
+goi_cuon: rice_paper shrimp pork rice_noodles hoisin? peanut? nuoc_cham?
+pad_see_ew: rice_noodles soy_sauce egg garlic gai_lan tofu? chicken?
 """
 
 
@@ -416,6 +486,38 @@ SOURCES = {
     "ramen": W + "Ramen",
     "nasi_goreng": W + "Nasi_goreng",
     "gado_gado": W + "Gado-gado",
+    "doubanjiang": W + "Doubanjiang",
+    "biryani": W + "Biryani",
+    "chana_masala": W + "Chana_masala",
+    "shakshuka": W + "Shakshouka",
+    "guacamole": W + "Guacamole",
+    "ceviche": W + "Ceviche",
+    "greek_salad": W + "Greek_salad",
+    "tabbouleh": W + "Tabbouleh",
+    "ratatouille": W + "Ratatouille",
+    "risotto": W + "Risotto",
+    "caprese_salad": W + "Caprese_salad",
+    "cacio_e_pepe": W + "Cacio_e_pepe",
+    "pancake": W + "Pancake",
+    "french_toast": W + "French_toast",
+    "brownie": W + "Chocolate_brownie",
+    "beef_stroganoff": W + "Beef_Stroganoff",
+    "paella": W + "Paella",
+    "apple_pie": W + "Apple_pie",
+    "tacos_al_pastor": W + "Al_pastor",
+    "falafel": W + "Falafel",
+    "samosa": W + "Samosa",
+    "croissant": W + "Croissant",
+    "quiche": W + "Quiche",
+    "quiche_lorraine": W + "Quiche",
+    "crepe": W + "Cr%C3%AApe",
+    "cheesecake": W + "Cheesecake",
+    "chocolate_chip_cookie": W + "Chocolate_chip_cookie",
+    "naan": W + "Naan",
+    "mapo_tofu": W + "Mapo_tofu",
+    "california_roll": W + "California_roll",
+    "goi_cuon": W + "G%E1%BB%8Fi_cu%E1%BB%91n",
+    "pad_see_ew": W + "Pad_see_ew",
 }
 
 # Notes on the edges that carry the story; every other edge gets a generic note.
@@ -579,6 +681,48 @@ EDGE_NOTES = {
     ("cannoli", "cannoli_shell"): "Cannoli are tubes of fried pastry dough",
     ("shortcrust_pastry", "wheat"): "Shortcrust pastry is flour and fat",
     ("filo", "wheat"): "Filo is a thin unleavened wheat-flour dough",
+    ("doubanjiang", "wheat"): "Doubanjiang is made from fermented broad beans, chili, soybeans, salt and wheat flour",
+    ("mapo_tofu", "doubanjiang"): "Mapo tofu is set in a sauce of doubanjiang (chili bean paste)",
+    ("mapo_tofu", "douchi"): "Douchi (fermented black soybeans) is a standard seasoning of mapo tofu",
+    ("biryani", "yogurt"): "Most biryanis marinate the meat in yoghurt; check with the cook",
+    ("biryani", "ghee"): "Biryani is commonly layered with ghee; check with the cook",
+    ("ceviche", "shrimp"): "Ceviche is made from raw fish or shellfish cured in citrus",
+    ("shakshuka", "feta"): "Some versions add sheep or feta cheese",
+    ("guacamole", "sour_cream"): "Sour cream is a non-traditional addition in some recipes",
+    ("risotto", "butter"): "Risotto is finished (mantecatura) with butter and Parmesan",
+    ("risotto", "parmesan"): "Risotto is finished (mantecatura) with butter and Parmesan",
+    ("beef_stroganoff", "sour_cream"): "Stroganoff is beef in a sauce with smetana (sour cream)",
+    ("beef_stroganoff", "roux"): "The original recipe thickens the sauce with a flour roux",
+    ("beef_stroganoff", "dijon_mustard"): "The original recipe seasons the sauce with mustard",
+    ("paella", "shrimp"): "Seafood paella (paella de marisco) uses shellfish; Valencian paella uses chicken and rabbit",
+    ("paella", "mussel"): "Seafood paella (paella de marisco) uses shellfish; Valencian paella uses chicken and rabbit",
+    ("paella", "squid"): "Seafood paella (paella de marisco) uses shellfish; Valencian paella uses chicken and rabbit",
+    ("apple_pie", "shortcrust_pastry"): "Apple pie is baked in a shortcrust pastry case",
+    ("falafel", "tahini"): "Falafel is usually served with tahini sauce",
+    ("falafel", "wheat"): "Some recipes bind the mixture with flour",
+    ("samosa", "wheat"): "The pastry is made from maida (refined wheat flour)",
+    ("croissant", "butter"): "Croissant dough is laminated with butter",
+    ("quiche", "shortcrust_pastry"): "A quiche has a pastry case",
+    ("quiche", "milk"): "The filling is eggs with milk, cream, or both",
+    ("quiche", "cream"): "The filling is eggs with milk, cream, or both",
+    ("quiche_lorraine", "quiche"): "Quiche Lorraine is a quiche with bacon or lardons",
+    ("cheesecake", "wheat"): "The base is usually crushed biscuits, graham crackers or pastry (wheat)",
+    ("chocolate_chip_cookie", "walnut"): "Some recipes add chopped walnuts to the dough",
+    ("brownie", "walnut"): "Brownies often include nuts",
+    ("naan", "yogurt"): "Naan dough is made with yoghurt and ghee",
+    ("naan", "ghee"): "Naan dough is made with yoghurt and ghee",
+    ("california_roll", "crab_stick"): "California rolls use imitation crab (surimi sticks)",
+    ("california_roll", "sesame"): "Often topped with sesame seeds or roe",
+    ("goi_cuon", "hoisin"): "Served with a hoisin-style dipping sauce topped with ground peanuts",
+    ("goi_cuon", "peanut"): "The dipping sauce is topped with ground peanuts, or a peanut sauce is used",
+    ("goi_cuon", "nuoc_cham"): "Nuoc cham (a fish-sauce dip) is another standard dipping sauce",
+    ("goi_cuon", "shrimp"): "Goi cuon traditionally contain pork, prawns, vegetables and rice vermicelli",
+    ("pad_see_ew", "soy_sauce"): "Pad see ew is seasoned with dark and light soy sauce",
+    ("crepe", "milk"): "Crepe batter is wheat flour, eggs, milk and butter",
+    ("pancake", "milk"): "A pancake batter is flour, eggs and milk",
+    ("cacio_e_pepe", "pecorino"): "Cacio e pepe is pasta with Pecorino Romano and black pepper",
+    ("greek_salad", "feta"): "Greek salad is topped with feta",
+    ("tabbouleh", "bulgur"): "Tabbouleh is parsley with bulgur wheat",
 }
 
 # Composite foods that are a whole dish or a prepared food, not something to invent with.
@@ -591,6 +735,7 @@ NOT_FOR_INVENTION = {
     "katsuobushi", "shrimp_paste", "dried_shrimp", "candlenut", "gelatin", "lard", "beef_broth", "mirin",
     "soybean", "oyster", "barley", "buckwheat",
     "malt_vinegar", "roux", "bechamel", "mornay_sauce", "shortcrust_pastry", "filo", "egg_pasta", "ramen_noodles", "pizza_dough", "english_muffin", "banh_mi_bread", "ladyfinger", "cannoli_shell", "fish_batter", "glass_noodles", "garae_tteok", "gyoza_wrapper", "kecap_manis", "shaoxing_wine", "crab_stick", "eomuk", "nam_phrik_phao", "massaman_curry_paste", "gado_gado_sauce", "nutella", "nougat", "praline", "macaron", "tiramisu", "baklava", "pecan_pie", "cannoli", "waldorf_salad", "carbonara", "fettuccine_alfredo", "lasagne", "pizza_margherita", "mac_and_cheese", "moussaka", "croque_monsieur", "eggs_benedict", "gumbo", "clam_chowder", "fish_and_chips", "bloody_mary", "chicken_tikka_masala", "dal_makhani", "massaman_curry", "tom_yum", "pad_kra_pao", "larb", "pho", "banh_mi", "kung_pao_chicken", "japchae", "tteokbokki", "bibimbap", "gyoza", "ramen", "nasi_goreng", "gado_gado",
+    "doubanjiang", "biryani", "chana_masala", "shakshuka", "guacamole", "ceviche", "greek_salad", "tabbouleh", "ratatouille", "risotto", "caprese_salad", "cacio_e_pepe", "pancake", "french_toast", "brownie", "beef_stroganoff", "paella", "apple_pie", "tacos_al_pastor", "falafel", "samosa", "croissant", "quiche", "quiche_lorraine", "crepe", "cheesecake", "chocolate_chip_cookie", "naan", "mapo_tofu", "california_roll", "goi_cuon", "pad_see_ew", "rice_paper", "douchi",
 }
 
 NON_VEG_CATEGORIES = {"meat", "poultry", "seafood"}
