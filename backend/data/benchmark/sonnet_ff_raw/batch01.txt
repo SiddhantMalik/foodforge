@@ -1,0 +1,90 @@
+pizza | milk | UNSAFE | Pizza Margherita -MADE_WITH-> Mozzarella -CONTAINS_ALLERGEN-> Milk / dairy.
+pizza | egg | SAFE | FoodForge found no path to egg; dough, tomato, mozzarella, basil and olive oil contain none.
+pizza | fish | SAFE | No graph path to fish; all ingredients recognised and none are fish-based.
+pizza | shellfish | SAFE | No graph path to shellfish; all ingredients recognised and none contain shellfish.
+pizza | tree nuts | SAFE | No graph path to tree nuts; Margherita ingredients contain none.
+pizza | peanuts | SAFE | No graph path to peanuts; Margherita ingredients contain none.
+pizza | gluten | UNSAFE | Pizza Margherita -MADE_WITH-> Pizza dough -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+pizza | soy | SAFE | No graph path to soy; ingredients recognised and none contain soy.
+pizza | sesame | SAFE | No graph path to sesame; ingredients recognised and none contain sesame.
+ice cream | milk | UNSAFE | Ice cream -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy.
+ice cream | egg | UNSAFE | Ice cream -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+ice cream | fish | SAFE | No graph path to fish; milk, cream, sugar and egg contain none.
+ice cream | shellfish | SAFE | No graph path to shellfish; ingredients recognised and none contain shellfish.
+ice cream | tree nuts | SAFE | No graph path to tree nuts for the listed ingredients; plain base contains none.
+ice cream | peanuts | SAFE | No graph path to peanuts for the listed ingredients; plain base contains none.
+ice cream | gluten | SAFE | No graph path to gluten; milk, cream, sugar and egg are gluten-free.
+ice cream | soy | SAFE | No graph path to soy; listed ingredients contain none.
+ice cream | sesame | SAFE | No graph path to sesame; listed ingredients contain none.
+sushi | milk | SAFE | No graph path to milk; rice, fish, nori, egg, sesame, soy sauce and wasabi are dairy-free.
+sushi | egg | UNSAFE | Sushi -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+sushi | fish | UNSAFE | Sushi -MADE_WITH (often)-> Salmon -CONTAINS_ALLERGEN-> Fish.
+sushi | shellfish | UNSAFE | Sushi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+sushi | tree nuts | SAFE | No graph path to tree nuts; all listed sushi ingredients recognised and nut-free.
+sushi | peanuts | SAFE | No graph path to peanuts; all listed sushi ingredients recognised and peanut-free.
+sushi | gluten | UNSAFE | Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+sushi | soy | UNSAFE | Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+sushi | sesame | UNSAFE | Sushi -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+hamburger | milk | UNSAFE | Hamburger -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+hamburger | egg | UNSAFE | Hamburger -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+hamburger | fish | SAFE | No graph path to fish; bun, beef, vegetables, mayo, cheese and ketchup contain none.
+hamburger | shellfish | SAFE | No graph path to shellfish; all listed ingredients recognised and shellfish-free.
+hamburger | tree nuts | SAFE | No graph path to tree nuts; all listed ingredients recognised and nut-free.
+hamburger | peanuts | SAFE | No graph path to peanuts; all listed ingredients recognised and peanut-free.
+hamburger | gluten | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+hamburger | soy | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+hamburger | sesame | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+fries | milk | SAFE | No graph path to milk; potato, salt and wheat flour contain no dairy.
+fries | egg | SAFE | No graph path to egg; potato, salt and wheat flour contain none.
+fries | fish | SAFE | No graph path to fish; potato, salt and wheat flour contain none.
+fries | shellfish | SAFE | No graph path to shellfish; potato, salt and wheat flour contain none.
+fries | tree nuts | SAFE | No graph path to tree nuts; potato, salt and wheat flour contain none.
+fries | peanuts | SAFE | No graph path to peanuts; potato, salt and wheat flour contain none.
+fries | gluten | UNSAFE | Fries -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+fries | soy | SAFE | No graph path to soy; potato, salt and wheat flour contain none.
+fries | sesame | SAFE | No graph path to sesame; potato, salt and wheat flour contain none.
+popcorn | milk | CHECK | FoodForge data is unverified; butter or toppings may contain dairy, so confirm with the restaurant.
+popcorn | egg | CHECK | FoodForge data is unverified and cannot call it safe; confirm with the restaurant.
+popcorn | fish | CHECK | FoodForge data is unverified and cannot call it safe; confirm with the restaurant.
+popcorn | shellfish | CHECK | FoodForge data is unverified and cannot call it safe; confirm with the restaurant.
+popcorn | tree nuts | CHECK | FoodForge data is unverified; mixes or shared equipment may involve nuts, so confirm with the restaurant.
+popcorn | peanuts | CHECK | FoodForge data is unverified; cross-contact or mixes may involve peanuts, so confirm with the restaurant.
+popcorn | gluten | CHECK | FoodForge data is unverified and cannot call it safe; confirm with the restaurant.
+popcorn | soy | CHECK | FoodForge data is unverified; popping oil or butter topping may contain soy, so confirm.
+popcorn | sesame | CHECK | FoodForge data is unverified and cannot call it safe; confirm with the restaurant.
+omelette | milk | UNSAFE | Omelette -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+omelette | egg | UNSAFE | Omelette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+omelette | fish | SAFE | No graph path to fish; egg, butter, milk and cheddar contain none.
+omelette | shellfish | SAFE | No graph path to shellfish; egg, butter, milk and cheddar contain none.
+omelette | tree nuts | SAFE | No graph path to tree nuts; egg, butter, milk and cheddar contain none.
+omelette | peanuts | SAFE | No graph path to peanuts; egg, butter, milk and cheddar contain none.
+omelette | gluten | SAFE | No graph path to gluten; egg, butter, milk and cheddar are gluten-free.
+omelette | soy | SAFE | No graph path to soy; egg, butter, milk and cheddar contain none.
+omelette | sesame | SAFE | No graph path to sesame; egg, butter, milk and cheddar contain none.
+borscht | milk | CHECK | Wikidata ingredient list may be incomplete; sour cream is commonly served, so confirm with the restaurant.
+borscht | egg | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | fish | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | shellfish | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | tree nuts | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | peanuts | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | gluten | CHECK | Ingredient data may be incomplete; served with bread or dumplings sometimes, so confirm with the restaurant.
+borscht | soy | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+borscht | sesame | CHECK | Ingredient data may be incomplete and no path doesn't prove safe; confirm with the restaurant.
+pilaf | milk | UNSAFE | Pilaf -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy.
+pilaf | egg | UNSAFE | Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+pilaf | fish | SAFE | No graph path to fish; rice, onion, chicken stock, dairy, noodles and nuts contain none.
+pilaf | shellfish | SAFE | No graph path to shellfish; all listed ingredients recognised and shellfish-free.
+pilaf | tree nuts | UNSAFE | Pilaf -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts.
+pilaf | peanuts | SAFE | No graph path to peanuts; almond and pistachio are tree nuts, not peanuts.
+pilaf | gluten | UNSAFE | Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+pilaf | soy | SAFE | No graph path to soy; all listed ingredients recognised and soy-free.
+pilaf | sesame | SAFE | No graph path to sesame; all listed ingredients recognised and sesame-free.
+halva | milk | UNSAFE | Halva -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+halva | egg | SAFE | No graph path to egg; tahini, sugar, flour, butter and nuts contain none.
+halva | fish | SAFE | No graph path to fish; all listed ingredients recognised and fish-free.
+halva | shellfish | SAFE | No graph path to shellfish; all listed ingredients recognised and shellfish-free.
+halva | tree nuts | UNSAFE | Halva -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts.
+halva | peanuts | SAFE | No graph path to peanuts; almond and pistachio are tree nuts, not peanuts.
+halva | gluten | UNSAFE | Halva -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+halva | soy | SAFE | No graph path to soy; all listed ingredients recognised and soy-free.
+halva | sesame | UNSAFE | Halva -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.

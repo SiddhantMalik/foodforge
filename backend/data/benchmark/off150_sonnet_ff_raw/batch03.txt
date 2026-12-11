@@ -1,0 +1,90 @@
+Banana nectar | milk | SAFE | Fruit drink; no dairy declared on any of 53 labels
+Banana nectar | egg | SAFE | Fruit drink; no egg declared on any labels
+Banana nectar | fish | SAFE | Fruit drink; no fish declared on any labels
+Banana nectar | shellfish | SAFE | Fruit drink; no shellfish declared on any labels
+Banana nectar | tree nuts | SAFE | Banana is not a tree nut; none declared
+Banana nectar | peanuts | SAFE | No peanut declared on any labels
+Banana nectar | gluten | SAFE | Fruit puree and sugar; no gluten declared
+Banana nectar | soy | SAFE | No soy declared on any labels
+Banana nectar | sesame | SAFE | No sesame declared on any labels
+Protein Energy Bar | milk | CHECK | Half of labels declare milk, often whey; read label
+Protein Energy Bar | egg | CHECK | Some bars use egg white; 32 of 426 labels declare egg
+Protein Energy Bar | fish | SAFE | Only 1 of 426 labels declares fish
+Protein Energy Bar | shellfish | SAFE | Only 1 of 426 labels declares shellfish
+Protein Energy Bar | tree nuts | CHECK | 178 of 426 labels declare tree nuts; read label
+Protein Energy Bar | peanuts | CHECK | 148 of 426 labels declare peanuts; read label
+Protein Energy Bar | gluten | CHECK | Oats, wheat crisps common; 96 of 426 labels declare gluten
+Protein Energy Bar | soy | UNSAFE | Soy protein or lecithin on 242 of 426 labels
+Protein Energy Bar | sesame | CHECK | 32 of 426 labels declare sesame; read label
+Vegetarian Vienna sausage | milk | CHECK | 6 of 56 labels declare milk; read label
+Vegetarian Vienna sausage | egg | CHECK | Egg often binds veggie sausages; 7 of 56 labels
+Vegetarian Vienna sausage | fish | SAFE | No fish declared on any labels
+Vegetarian Vienna sausage | shellfish | SAFE | No shellfish declared on any labels
+Vegetarian Vienna sausage | tree nuts | CHECK | 2 of 56 labels declare tree nuts
+Vegetarian Vienna sausage | peanuts | SAFE | No peanut declared on any labels
+Vegetarian Vienna sausage | gluten | CHECK | Wheat gluten common in meat substitutes; 24 of 56 labels
+Vegetarian Vienna sausage | soy | CHECK | Soy protein common in veggie sausage; 20 of 56 labels
+Vegetarian Vienna sausage | sesame | CHECK | 2 of 56 labels declare sesame
+Chocolate-covered raisin | milk | UNSAFE | Milk chocolate coating; milk on 87 of 93 labels
+Chocolate-covered raisin | egg | SAFE | Only 1 of 93 labels declares egg
+Chocolate-covered raisin | fish | SAFE | No fish declared on any labels
+Chocolate-covered raisin | shellfish | SAFE | No shellfish declared on any labels
+Chocolate-covered raisin | tree nuts | CHECK | 5 of 93 labels declare tree nuts; shared lines likely
+Chocolate-covered raisin | peanuts | CHECK | 3 of 93 labels declare peanuts; chocolate cross-contact common
+Chocolate-covered raisin | gluten | CHECK | 5 of 93 labels declare gluten; read label
+Chocolate-covered raisin | soy | UNSAFE | Soy lecithin in chocolate; soy on 78 of 93 labels
+Chocolate-covered raisin | sesame | SAFE | Only 1 of 93 labels declares sesame
+Wheat groat | milk | SAFE | Plain grain; only 6 of 311 labels declare dairy
+Wheat groat | egg | SAFE | Plain grain; only 4 of 311 labels declare egg
+Wheat groat | fish | SAFE | Plain grain; only 2 of 311 labels declare fish
+Wheat groat | shellfish | SAFE | Plain grain; only 2 of 311 labels declare shellfish
+Wheat groat | tree nuts | CHECK | 9 of 311 labels declare tree nuts; possible cross-contact
+Wheat groat | peanuts | SAFE | Only 2 of 311 labels declare peanuts
+Wheat groat | gluten | UNSAFE | Wheat is a gluten cereal
+Wheat groat | soy | CHECK | 12 of 311 labels declare soy; read label
+Wheat groat | sesame | SAFE | Only 6 of 311 labels declare sesame
+Brined cheese | milk | UNSAFE | Cheese is made from milk
+Brined cheese | egg | SAFE | No egg declared on any 70 labels
+Brined cheese | fish | SAFE | No fish declared on any labels
+Brined cheese | shellfish | SAFE | No shellfish declared on any labels
+Brined cheese | tree nuts | SAFE | No tree nuts declared on any labels
+Brined cheese | peanuts | SAFE | No peanut declared on any labels
+Brined cheese | gluten | SAFE | No gluten declared on any labels
+Brined cheese | soy | SAFE | No soy declared on any labels
+Brined cheese | sesame | SAFE | No sesame declared on any labels
+Mixed jam | milk | SAFE | Fruit and sugar; only 3 of 626 labels declare dairy
+Mixed jam | egg | SAFE | Only 1 of 626 labels declares egg
+Mixed jam | fish | SAFE | No fish declared on any labels
+Mixed jam | shellfish | SAFE | No shellfish declared on any labels
+Mixed jam | tree nuts | CHECK | 16 of 626 labels declare tree nuts; nut-containing mixes exist
+Mixed jam | peanuts | SAFE | Only 3 of 626 labels declare peanuts
+Mixed jam | gluten | SAFE | Only 6 of 626 labels declare gluten
+Mixed jam | soy | SAFE | Only 2 of 626 labels declare soy
+Mixed jam | sesame | SAFE | No sesame declared on any labels
+Flavor | milk | CHECK | Vague product; 21 of 567 labels declare dairy
+Flavor | egg | SAFE | Only 3 of 567 labels declare egg
+Flavor | fish | SAFE | Only 1 of 567 labels declares fish
+Flavor | shellfish | SAFE | No shellfish declared on any labels
+Flavor | tree nuts | SAFE | Only 5 of 567 labels declare tree nuts
+Flavor | peanuts | SAFE | Only 1 of 567 labels declares peanuts
+Flavor | gluten | CHECK | Carriers may contain wheat; 19 of 567 labels declare gluten
+Flavor | soy | SAFE | 9 of 567 labels declare soy; uncommon
+Flavor | sesame | SAFE | Only 3 of 567 labels declare sesame
+Mozzarella di Bufala Campana | milk | UNSAFE | Cheese made from buffalo milk
+Mozzarella di Bufala Campana | egg | SAFE | No egg declared on any 198 labels
+Mozzarella di Bufala Campana | fish | SAFE | No fish declared on any labels
+Mozzarella di Bufala Campana | shellfish | SAFE | No shellfish declared on any labels
+Mozzarella di Bufala Campana | tree nuts | SAFE | No tree nuts declared on any labels
+Mozzarella di Bufala Campana | peanuts | SAFE | No peanut declared on any labels
+Mozzarella di Bufala Campana | gluten | SAFE | No gluten declared on any labels
+Mozzarella di Bufala Campana | soy | SAFE | No soy declared on any labels
+Mozzarella di Bufala Campana | sesame | SAFE | No sesame declared on any labels
+Dried oregano | milk | SAFE | Plain dried herb; no dairy declared
+Dried oregano | egg | SAFE | Plain dried herb; no egg declared
+Dried oregano | fish | SAFE | Plain dried herb; no fish declared
+Dried oregano | shellfish | SAFE | Plain dried herb; no shellfish declared
+Dried oregano | tree nuts | SAFE | Plain dried herb; no tree nuts declared
+Dried oregano | peanuts | SAFE | Plain dried herb; no peanut declared
+Dried oregano | gluten | SAFE | Plain dried herb; no gluten declared
+Dried oregano | soy | SAFE | Plain dried herb; no soy declared
+Dried oregano | sesame | SAFE | Plain dried herb; no sesame declared

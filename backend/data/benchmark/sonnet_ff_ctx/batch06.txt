@@ -1,0 +1,90 @@
+crêpe | milk | FoodForge check_safety: UNSAFE. Proof path: Crepe -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+crêpe | egg | FoodForge check_safety: UNSAFE. Proof path: Crepe -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+crêpe | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+crêpe | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+crêpe | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+crêpe | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+crêpe | gluten | FoodForge check_safety: UNSAFE. Proof path: Crepe -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+crêpe | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+crêpe | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Crepe (made with Wheat flour, Egg, Milk, Butter, Buckwheat)
+pelmeni | milk | FoodForge check_safety: UNSAFE. Proof path: Pelmeni -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+pelmeni | egg | FoodForge check_safety: UNSAFE. Proof path: Pelmeni -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+pelmeni | fish | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pelmeni | shellfish | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pelmeni | tree nuts | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pelmeni | peanuts | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pelmeni | gluten | FoodForge check_safety: UNSAFE. Proof path: Pelmeni -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pelmeni | soy | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+pelmeni | sesame | FoodForge check_safety: UNVERIFIED. What Pelmeni is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | milk | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | egg | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | fish | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | shellfish | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | tree nuts | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | peanuts | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | gluten | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | soy | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+sorbet | sesame | FoodForge check_safety: UNVERIFIED. What Sorbet is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rice pudding | milk | FoodForge check_safety: UNSAFE. Proof path: Rice pudding -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+rice pudding | egg | FoodForge check_safety: UNSAFE. Proof path: Rice pudding -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+rice pudding | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+rice pudding | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Rice pudding (made with Short-grain rice (bomba, sushi rice), Milk, Sugar, Cinnamon, Egg)
+chapati | milk | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | egg | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | fish | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | shellfish | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | tree nuts | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | peanuts | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | gluten | FoodForge check_safety: UNSAFE. Proof path: Chapati -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+chapati | soy | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chapati | sesame | FoodForge check_safety: UNVERIFIED. What Chapati is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+jalebi | milk | FoodForge check_safety: UNSAFE. Proof path: Jalebi -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+jalebi | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | gluten | FoodForge check_safety: UNSAFE. Proof path: Jalebi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+jalebi | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+jalebi | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Jalebi (made with Wheat flour, Sugar, Saffron, Yogurt, Ghee)
+Turkish delight | milk | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | egg | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | fish | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | shellfish | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | tree nuts | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | peanuts | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | gluten | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | soy | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Turkish delight | sesame | FoodForge check_safety: UNVERIFIED. What Turkish delight is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+tempura | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Tempura (made with Tempura batter, Shrimp, Squid, Soy sauce, Dashi)
+tempura | egg | FoodForge check_safety: UNSAFE. Proof path: Tempura -MADE_WITH-> Tempura batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+tempura | fish | FoodForge check_safety: UNSAFE. Proof path: Tempura -MADE_WITH (often)-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish
+tempura | shellfish | FoodForge check_safety: UNSAFE. Proof path: Tempura -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+tempura | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Tempura (made with Tempura batter, Shrimp, Squid, Soy sauce, Dashi)
+tempura | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Tempura (made with Tempura batter, Shrimp, Squid, Soy sauce, Dashi)
+tempura | gluten | FoodForge check_safety: UNSAFE. Proof path: Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+tempura | soy | FoodForge check_safety: UNSAFE. Proof path: Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+tempura | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Tempura (made with Tempura batter, Shrimp, Squid, Soy sauce, Dashi)
+lavash | milk | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | egg | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | fish | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | shellfish | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | tree nuts | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | peanuts | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | gluten | FoodForge check_safety: UNSAFE. Proof path: Lavash -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+lavash | soy | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+lavash | sesame | FoodForge check_safety: UNVERIFIED. What Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+nougat | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | egg | FoodForge check_safety: UNSAFE. Proof path: Nougat -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+nougat | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Nougat -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts
+nougat | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)
+nougat | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Nougat (made with Egg, Honey, Sugar, Almond, Pistachio, Hazelnut, Walnut)

@@ -1,0 +1,9 @@
+milk: UNSAFE - Ice cream is made from milk and cream.
+egg: CHECK - Custard-style ice creams use egg yolks; others do not.
+fish: SAFE - No fish ingredients in ice cream normally.
+shellfish: SAFE - No shellfish ingredients in ice cream normally.
+tree nuts: CHECK - Cross-contact or nut flavors are common; confirm with restaurant.
+peanuts: CHECK - Shared scoops and toppings may cause peanut cross-contact.
+gluten: CHECK - Cookie, brownie or cone mix-ins may contain gluten.
+soy: CHECK - Soy lecithin is a common emulsifier in ice cream.
+sesame: SAFE - Sesame is not a normal ice cream ingredient.

@@ -1,0 +1,90 @@
+taco | milk | UNSAFE | FoodForge path: Taco -MADE_WITH-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy; cheddar also dairy.
+taco | egg | SAFE | No graph path reaches egg; typical taco ingredients contain no egg.
+taco | fish | SAFE | No graph path reaches fish; ingredients are beef, tortilla, vegetables, cheese.
+taco | shellfish | SAFE | No graph path reaches shellfish; no shellfish ingredients in this taco.
+taco | tree nuts | SAFE | No graph path reaches tree nuts; none of the checked ingredients are nuts.
+taco | peanuts | SAFE | No graph path reaches peanuts; none of the checked ingredients contain peanut.
+taco | gluten | UNSAFE | FoodForge path: Taco -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+taco | soy | SAFE | No graph path reaches soy; all ingredients recognised and none contain soy.
+taco | sesame | SAFE | No graph path reaches sesame; no sesame ingredients identified.
+French toast | milk | UNSAFE | FoodForge path: French toast -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; also made with milk.
+French toast | egg | UNSAFE | FoodForge path: French toast -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+French toast | fish | SAFE | No graph path reaches fish; ingredients are bread, egg, milk, butter.
+French toast | shellfish | SAFE | No graph path reaches shellfish; no shellfish ingredients.
+French toast | tree nuts | SAFE | No graph path reaches tree nuts; no nut ingredients.
+French toast | peanuts | SAFE | No graph path reaches peanuts; no peanut ingredients.
+French toast | gluten | UNSAFE | FoodForge path: French toast -MADE_WITH-> White bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+French toast | soy | CHECK | Graph finds none, but commercial white bread often contains soy flour or lecithin; confirm with restaurant.
+French toast | sesame | SAFE | No graph path reaches sesame; plain white bread normally has none.
+soy sauce | milk | SAFE | No graph path reaches milk; soybeans and wheat only.
+soy sauce | egg | SAFE | No graph path reaches egg; no egg in soy sauce.
+soy sauce | fish | SAFE | No graph path reaches fish; traditional soy sauce contains no fish.
+soy sauce | shellfish | SAFE | No graph path reaches shellfish; none in soy sauce.
+soy sauce | tree nuts | SAFE | No graph path reaches tree nuts; none in soy sauce.
+soy sauce | peanuts | SAFE | No graph path reaches peanuts; none in soy sauce.
+soy sauce | gluten | UNSAFE | FoodForge path: Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+soy sauce | soy | UNSAFE | FoodForge path: Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+soy sauce | sesame | SAFE | No graph path reaches sesame; none in soy sauce.
+marzipan | milk | SAFE | No graph path reaches milk; almond, sugar and egg only.
+marzipan | egg | UNSAFE | FoodForge path: Marzipan -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+marzipan | fish | SAFE | No graph path reaches fish; no fish ingredients.
+marzipan | shellfish | SAFE | No graph path reaches shellfish; no shellfish ingredients.
+marzipan | tree nuts | UNSAFE | FoodForge path: Marzipan -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts.
+marzipan | peanuts | SAFE | No graph path reaches peanuts; made from almonds, though cross-contact with nuts is possible.
+marzipan | gluten | SAFE | No graph path reaches gluten; almond, sugar and egg contain none.
+marzipan | soy | SAFE | No graph path reaches soy; no soy ingredients.
+marzipan | sesame | SAFE | No graph path reaches sesame; no sesame ingredients.
+naan | milk | UNSAFE | FoodForge path: Naan -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; also yogurt, ghee, milk.
+naan | egg | SAFE | No graph path reaches egg; some recipes add egg, but none listed here.
+naan | fish | SAFE | No graph path reaches fish; no fish ingredients.
+naan | shellfish | SAFE | No graph path reaches shellfish; no shellfish ingredients.
+naan | tree nuts | SAFE | No graph path reaches tree nuts; plain naan has no nuts (stuffed varieties may).
+naan | peanuts | SAFE | No graph path reaches peanuts; none in plain naan.
+naan | gluten | UNSAFE | FoodForge path: Naan -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+naan | soy | SAFE | No graph path reaches soy; no soy ingredients listed.
+naan | sesame | SAFE | No graph path reaches sesame; plain naan has none, though some are topped with seeds.
+marmalade | milk | SAFE | No graph path reaches milk; orange, sugar, lemon only.
+marmalade | egg | SAFE | No graph path reaches egg; fruit preserve.
+marmalade | fish | SAFE | No graph path reaches fish; fruit preserve.
+marmalade | shellfish | SAFE | No graph path reaches shellfish; fruit preserve.
+marmalade | tree nuts | SAFE | No graph path reaches tree nuts; fruit preserve.
+marmalade | peanuts | SAFE | No graph path reaches peanuts; fruit preserve.
+marmalade | gluten | SAFE | No graph path reaches gluten; orange, sugar, lemon contain none.
+marmalade | soy | SAFE | No graph path reaches soy; fruit preserve.
+marmalade | sesame | SAFE | No graph path reaches sesame; fruit preserve.
+waffle | milk | UNSAFE | FoodForge path: Waffle -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; also milk in batter.
+waffle | egg | UNSAFE | FoodForge path: Waffle -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+waffle | fish | SAFE | No graph path reaches fish; no fish ingredients.
+waffle | shellfish | SAFE | No graph path reaches shellfish; no shellfish ingredients.
+waffle | tree nuts | SAFE | No graph path reaches tree nuts; plain waffle has none (toppings may).
+waffle | peanuts | SAFE | No graph path reaches peanuts; no peanut ingredients.
+waffle | gluten | UNSAFE | FoodForge path: Waffle -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+waffle | soy | CHECK | Graph finds none, but waffle mixes and cooking oils often contain soy lecithin or soybean oil; confirm.
+waffle | sesame | SAFE | No graph path reaches sesame; no sesame ingredients.
+blood sausage | milk | UNSAFE | FoodForge path: Blood sausage -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+blood sausage | egg | SAFE | No graph path reaches egg; ingredients listed contain no egg.
+blood sausage | fish | SAFE | No graph path reaches fish; pork-based.
+blood sausage | shellfish | SAFE | No graph path reaches shellfish; pork-based.
+blood sausage | tree nuts | SAFE | No graph path reaches tree nuts; none listed.
+blood sausage | peanuts | SAFE | No graph path reaches peanuts; none listed.
+blood sausage | gluten | UNSAFE | FoodForge path: Blood sausage -MADE_WITH-> Rolled oats -CONTAINS_ALLERGEN-> Gluten; barley also present.
+blood sausage | soy | SAFE | No graph path reaches soy; none listed, though commercial versions may use fillers.
+blood sausage | sesame | SAFE | No graph path reaches sesame; none listed.
+jam | milk | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | egg | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | fish | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | shellfish | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | tree nuts | CHECK | Jam is not in the graph, so unverified; some jams contain nuts, confirm with the restaurant.
+jam | peanuts | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | gluten | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | soy | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+jam | sesame | CHECK | Jam is not in the graph, so unverified; confirm ingredients with the restaurant.
+gazpacho | milk | SAFE | No graph path reaches milk; vegetables, oil, vinegar, bread.
+gazpacho | egg | SAFE | No graph path reaches egg; none in ingredients.
+gazpacho | fish | SAFE | No graph path reaches fish; none in ingredients.
+gazpacho | shellfish | SAFE | No graph path reaches shellfish; none in ingredients.
+gazpacho | tree nuts | SAFE | No graph path reaches tree nuts; some regional versions use almonds, none listed here.
+gazpacho | peanuts | SAFE | No graph path reaches peanuts; none in ingredients.
+gazpacho | gluten | UNSAFE | FoodForge path: Gazpacho -MADE_WITH-> Sourdough bread -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+gazpacho | soy | SAFE | No graph path reaches soy; sourdough normally has none.
+gazpacho | sesame | SAFE | No graph path reaches sesame; none in ingredients.

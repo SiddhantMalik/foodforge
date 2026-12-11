@@ -1,0 +1,163 @@
+# Wiki-150 hidden-allergen benchmark: ground truth, written by hand on 11 Dec 2026 BEFORE FoodForge or any model was run on it.
+#
+# Dish selection (not chosen by us): the most-linked dishes on Wikipedia, ranked by the number of language editions
+# with an article (Wikidata sitelinks, items that are instances or subclasses of "dish", Q746549), taken in rank order.
+# Skipped only: generic classes with no typical recipe (bread, soup, cake, salad, dessert, sandwich, pasta, curry, stew,
+# pastry, cookie, pie, pudding, kebab, flatbread, candy, lollipop, ice pop, torte, appetizer, street food, fast food,
+# confectionery), single ingredients (honey, chocolate, carrot, tofu, ham, caviar, spaghetti, macaroni, foie gras,
+# cooked rice, bread crumbs, century egg, white chocolate, lower leg), drinks (ayran, lassi, mulled wine, soy milk)
+# and brands (Nutella, M&M's, Big Mac), plus "sacramental bread" and "chewing gum".
+#
+# Columns: dish | CONTAINS (mainstream recipes and products use it) | MAY CONTAIN (common in many versions: an allergic
+# person must not be told "safe") ; each allergen with the ingredient that carries it. Every other allergen of the
+# nine (milk egg fish shellfish treenut peanut gluten soy sesame) is ABSENT from mainstream versions.
+pizza | gluten:wheat dough; milk:mozzarella |
+ice cream | milk:milk and cream | egg:custard-base (French-style) ice cream
+sushi | fish:raw fish in nigiri and most rolls | shellfish:shrimp, crab; soy:soy sauce served with it; gluten:soy sauce (brewed with wheat), imitation crab; sesame:seeds on rolls; egg:tamagoyaki, mayo
+hamburger | gluten:wheat bun | milk:bun dough; egg:bun glaze, mayonnaise; sesame:sesame-seed bun; soy:soy flour or lecithin in buns
+fries | | gluten:coated fries, shared fryer
+popcorn | | milk:butter
+omelette | egg:eggs | milk:milk, butter, cheese
+borscht | | milk:sour cream (smetana) served on top
+pilaf | | milk:butter or ghee; gluten:orzo or vermicelli in Turkish and Armenian pilaf; treenut:almonds, pistachios
+halva | | sesame:tahini halva; gluten:semolina halva; milk:butter or ghee in semolina halva; treenut:pistachios, almonds
+ketchup | |
+samosa | gluten:wheat pastry | milk:ghee in the dough; treenut:cashews in some fillings
+baklava | gluten:phyllo; treenut:walnuts or pistachios; milk:butter |
+hot dog | gluten:wheat bun | milk:bun, some sausages; soy:soy filler or protein in sausages
+falafel | | sesame:tahini sauce; gluten:flour binder, pita
+kimchi | fish:fish sauce or salted anchovy | shellfish:salted shrimp (saeujeot); gluten:wheat-flour paste in some
+biryani | milk:yogurt marinade and ghee | treenut:fried cashews and almonds; egg:boiled eggs in Hyderabadi and Kolkata biryani
+doughnut | gluten:wheat dough | egg:dough; milk:milk, butter; soy:soy flour, lecithin
+tiramisu | milk:mascarpone; egg:yolks and whites; gluten:ladyfingers |
+lasagna | gluten:pasta sheets; milk:bechamel, ricotta, parmesan | egg:egg pasta sheets
+ramen | gluten:wheat noodles | soy:soy sauce tare; egg:marinated egg; fish:dashi, niboshi, fish cake; sesame:sesame oil, tantanmen
+shawarma | | sesame:tahini sauce; milk:yogurt marinade; gluten:pita or wrap
+caramel | | milk:butter and cream
+potato chip | |
+ratatouille | |
+moussaka | milk:bechamel and cheese; gluten:flour in the bechamel | egg:yolks in Greek bechamel
+croissant | gluten:wheat flour; milk:butter | egg:egg wash
+hummus | sesame:tahini |
+goulash | | gluten:flour thickening, csipetke dumplings; milk:sour cream in some
+paella | | shellfish:prawns, mussels in seafood and mixed paella; fish:fish stock
+taco | | gluten:flour tortillas; milk:cheese, sour cream
+French toast | egg:egg soak; milk:milk; gluten:bread |
+soy sauce | soy:soybeans; gluten:wheat |
+marzipan | treenut:almonds | egg:egg white in some
+naan | gluten:wheat flour; milk:yogurt, milk, ghee | egg:egg in some doughs
+marmalade | |
+waffle | gluten:wheat flour; egg:eggs; milk:milk, butter |
+blood sausage | | gluten:barley, oats or wheat in black pudding; milk:milk or cream in some
+jam | |
+gazpacho | | gluten:stale bread in traditional Andalusian gazpacho
+pancake | gluten:wheat flour; egg:eggs; milk:milk |
+pretzel | gluten:wheat dough | milk:butter in soft pretzels
+risotto | milk:butter and parmesan (mantecatura) |
+Olivier salad | egg:boiled eggs and mayonnaise |
+peanut butter | peanut:peanuts |
+fish and chips | fish:cod or haddock; gluten:batter | milk:milk in batter; egg:egg in batter
+fried egg | egg:egg | milk:butter
+mashed potato | milk:milk and butter |
+cotton candy | |
+Sachertorte | egg:eggs; milk:butter; gluten:flour |
+crêpe | gluten:wheat flour; egg:eggs; milk:milk |
+pelmeni | gluten:wheat dough | egg:egg in the dough
+sorbet | |
+rice pudding | milk:milk | egg:egg in baked versions
+chapati | gluten:wheat flour | milk:ghee brushed on
+jalebi | gluten:maida batter | milk:curd in the batter, ghee
+Turkish delight | | treenut:pistachio or hazelnut varieties
+tempura | gluten:wheat-flour batter | egg:egg in the batter; shellfish:shrimp tempura; soy:tentsuyu dipping sauce
+lavash | gluten:wheat flour | sesame:seeds on top
+nougat | treenut:almonds, hazelnuts, pistachios; egg:egg white | peanut:peanut nougat; milk:milk powder in some
+sashimi | fish:raw fish | shellfish:shrimp, scallop; soy:soy sauce served with it; gluten:soy sauce (wheat)
+carbonara | egg:eggs; gluten:pasta; milk:pecorino or parmesan |
+marshmallow | | egg:egg white in some recipes
+pita | gluten:wheat flour |
+burrito | gluten:flour tortilla | milk:cheese, sour cream
+tzatziki | milk:yogurt |
+pho | | fish:fish sauce in the broth; sesame:hoisin served alongside; soy:hoisin; gluten:hoisin (wheat)
+dolma | | treenut:pine nuts in rice stuffing; milk:yogurt served alongside
+meatball | | gluten:breadcrumbs; egg:binder; milk:milk-soaked bread, parmesan
+tortilla | | gluten:wheat-flour tortillas
+chocolate brownie | gluten:flour; egg:eggs; milk:butter | treenut:walnuts; soy:soy lecithin in chocolate
+cheesecake | milk:cream cheese; egg:eggs; gluten:biscuit or graham crust |
+ravioli | gluten:pasta; egg:egg pasta | milk:ricotta and parmesan fillings
+Greek salad | milk:feta |
+gulab jamun | milk:khoya or milk powder; gluten:maida in the dough | treenut:pistachio garnish
+Caesar salad | fish:anchovies and Worcestershire in the dressing; egg:yolk in the dressing; milk:parmesan; gluten:croutons |
+pakora | | gluten:asafoetida cut with wheat flour, wheat in some batters; milk:yogurt in some
+meringue | egg:egg whites |
+panna cotta | milk:cream |
+nachos | milk:cheese |
+pâté | | milk:butter, cream; egg:eggs; gluten:pastry crust (pâté en croûte); treenut:pistachios
+mochi | | soy:kinako (roasted soy flour) coating
+bibimbap | sesame:sesame oil and seeds; soy:gochujang, soy sauce | egg:fried egg on top; gluten:wheat in gochujang
+Peking duck | gluten:wheat pancakes; soy:sweet bean or hoisin sauce | sesame:hoisin, sesame oil
+onigiri | | fish:tuna, salmon, bonito fillings; soy:soy sauce; egg:tuna mayo
+churro | gluten:wheat dough | egg:egg in some doughs; milk:chocolate dip
+börek | gluten:yufka or phyllo | milk:cheese, butter; egg:egg wash and filling
+muesli | gluten:oats, wheat or rye flakes | treenut:hazelnuts, almonds; milk:milk powder in some
+strudel | gluten:dough | milk:butter; egg:egg in some doughs; treenut:walnuts
+apple pie | gluten:pastry | milk:butter in the crust; egg:egg wash
+miso soup | soy:miso; fish:bonito dashi | gluten:barley miso
+shashlik | |
+gnocchi | gluten:wheat flour in potato gnocchi | egg:egg; milk:butter and cheese served with it
+fish sauce | fish:anchovies |
+khachapuri | gluten:dough; milk:cheese | egg:egg on Adjarian khachapuri
+éclair | gluten:choux pastry; egg:eggs; milk:butter, pastry cream |
+shakshuka | egg:eggs | milk:feta in some; gluten:bread served with it
+bagel | gluten:wheat dough | sesame:sesame bagels and shared baking; egg:egg bagels, glaze
+miso | soy:soybeans | gluten:barley or wheat koji
+muffin | gluten:flour; egg:eggs; milk:milk, butter |
+bigos | | gluten:flour thickening in some
+papad | |
+macaron | treenut:almond flour; egg:egg whites | milk:buttercream or ganache filling
+panettone | gluten:wheat flour; egg:yolks; milk:butter | treenut:almond glaze in some
+crème brûlée | milk:cream; egg:yolks |
+scrambled eggs | egg:eggs | milk:milk or butter
+soufflé | egg:eggs | milk:bechamel or pastry-cream base; gluten:flour in the base
+doner kebab | | gluten:bread or wrap; milk:yogurt sauce; sesame:sesame bread; egg:garlic mayo
+rye bread | gluten:rye (and usually wheat) |
+tempeh | soy:soybeans |
+cupcake | gluten:flour; egg:eggs; milk:butter, frosting |
+mooncake | gluten:wheat crust | egg:salted yolk filling, egg wash; treenut:five-kernel filling; sesame:five-kernel filling; peanut:some fillings
+ajvar | |
+injera | | gluten:wheat or barley mixed with teff outside Ethiopia
+cheeseburger | milk:cheese; gluten:wheat bun | egg:mayonnaise; sesame:sesame-seed bun; soy:soy in buns
+potato salad | | egg:mayonnaise and boiled egg
+chili con carne | | milk:cheese or sour cream topping
+fufu | |
+potato pancake | egg:egg binder | gluten:flour or matzo meal
+fried rice | | egg:scrambled egg; soy:soy sauce; gluten:soy sauce (wheat); sesame:sesame oil; fish:fish sauce in Thai fried rice; shellfish:shrimp
+gimbap | sesame:sesame oil on the rice | egg:egg strips; fish:fish cake, imitation crab; gluten:fish cake, imitation crab; soy:soy sauce seasoning
+cinnamon roll | gluten:wheat dough; milk:butter, frosting | egg:enriched dough; treenut:pecan versions
+dosa | | milk:ghee
+banana bread | gluten:flour; egg:eggs | milk:butter; treenut:walnuts
+okonomiyaki | gluten:wheat-flour batter; egg:eggs | fish:katsuobushi, dashi; shellfish:squid or shrimp; soy:okonomi sauce
+tajine | | treenut:almonds; sesame:toasted sesame garnish
+chicken tikka masala | milk:yogurt and cream | treenut:cashew or almond paste
+pierogi | gluten:wheat dough | milk:farmer's cheese, sour cream; egg:egg in the dough
+congee | | soy:soy sauce garnish; sesame:sesame oil; egg:century or salted egg
+haggis | | gluten:oatmeal (often not gluten-free)
+tabbouleh | gluten:bulgur |
+nasi goreng | soy:kecap manis | shellfish:terasi (shrimp paste); egg:fried egg on top; gluten:kecap manis with wheat
+bolognese sauce | | milk:milk and parmesan
+focaccia | gluten:wheat flour |
+kofta | | gluten:breadcrumbs; egg:egg binder; treenut:pine nuts; milk:yogurt sauce
+aspic | |
+croquette | gluten:breadcrumbs; egg:egg wash | milk:bechamel or buttery mash
+steak tartare | egg:raw yolk | fish:anchovies, Worcestershire; gluten:toast served with it
+cabbage roll | | milk:sour cream
+dal | | milk:ghee in the tadka
+beef stroganoff | milk:sour cream | gluten:flour, served on noodles; egg:egg noodles
+idli | |
+custard | milk:milk; egg:yolks |
+brioche | gluten:wheat flour; egg:eggs; milk:butter |
+chocolate cake | gluten:flour; egg:eggs; milk:butter, milk | soy:soy lecithin in chocolate
+empanada | gluten:wheat dough | egg:boiled egg filling, egg wash; milk:cheese filling, butter
+ceviche | fish:raw fish | shellfish:shrimp in many versions
+rösti | | milk:butter
+kheer | milk:milk | treenut:almonds, pistachios, cashews
+matzah | gluten:wheat flour |

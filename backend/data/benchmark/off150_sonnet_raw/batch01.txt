@@ -1,0 +1,90 @@
+Food decoration | milk | CHECK | Icings and chocolate decorations often contain milk powder.
+Food decoration | egg | CHECK | Royal icing or meringue decorations may contain egg white.
+Food decoration | fish | SAFE | Fish ingredients are not typical in decorations.
+Food decoration | shellfish | SAFE | Shellfish ingredients are not typical in decorations.
+Food decoration | tree nuts | CHECK | Some decorations include nut pieces or marzipan.
+Food decoration | peanuts | CHECK | Cross-contact or peanut pieces possible; read label.
+Food decoration | gluten | CHECK | Wafer or starch-based decorations may contain wheat.
+Food decoration | soy | CHECK | Soy lecithin is common in coatings and sprinkles.
+Food decoration | sesame | SAFE | Sesame is not typical in decorations.
+Almond cookie | milk | CHECK | Butter or milk powder is common in cookies.
+Almond cookie | egg | CHECK | Eggs are a common cookie binder.
+Almond cookie | fish | SAFE | No fish ingredients expected in cookies.
+Almond cookie | shellfish | SAFE | No shellfish ingredients expected in cookies.
+Almond cookie | tree nuts | UNSAFE | Almond is a tree nut.
+Almond cookie | peanuts | CHECK | Possible cross-contact with peanuts in nut bakeries.
+Almond cookie | gluten | CHECK | Usually wheat flour, but some are almond-flour gluten-free.
+Almond cookie | soy | CHECK | Soy lecithin or soy flour may be used.
+Almond cookie | sesame | CHECK | Sesame seeds or cross-contact possible in bakeries.
+Panettone | milk | UNSAFE | Traditionally made with butter and milk.
+Panettone | egg | UNSAFE | Traditionally made with many egg yolks.
+Panettone | fish | SAFE | No fish ingredients expected.
+Panettone | shellfish | SAFE | No shellfish ingredients expected.
+Panettone | tree nuts | CHECK | Some varieties include almonds or hazelnut glaze.
+Panettone | peanuts | CHECK | Cross-contact possible with nut-containing bakery lines.
+Panettone | gluten | UNSAFE | Made with wheat flour.
+Panettone | soy | CHECK | Emulsifiers like soy lecithin may be added.
+Panettone | sesame | CHECK | Cross-contact possible in bakery production.
+Wheat vermicelli | milk | SAFE | Wheat noodles do not normally contain milk.
+Wheat vermicelli | egg | CHECK | Some wheat noodles contain egg.
+Wheat vermicelli | fish | SAFE | No fish ingredients expected.
+Wheat vermicelli | shellfish | SAFE | No shellfish ingredients expected.
+Wheat vermicelli | tree nuts | SAFE | No tree nuts expected in plain vermicelli.
+Wheat vermicelli | peanuts | SAFE | No peanuts expected in plain vermicelli.
+Wheat vermicelli | gluten | UNSAFE | Made from wheat.
+Wheat vermicelli | soy | SAFE | Soy is not typical in plain wheat vermicelli.
+Wheat vermicelli | sesame | SAFE | No sesame expected in plain vermicelli.
+Fresh strawberry | milk | SAFE | Fresh fruit contains no milk.
+Fresh strawberry | egg | SAFE | Fresh fruit contains no egg.
+Fresh strawberry | fish | SAFE | Fresh fruit contains no fish.
+Fresh strawberry | shellfish | SAFE | Fresh fruit contains no shellfish.
+Fresh strawberry | tree nuts | SAFE | Fresh fruit contains no tree nuts.
+Fresh strawberry | peanuts | SAFE | Fresh fruit contains no peanuts.
+Fresh strawberry | gluten | SAFE | Fresh fruit contains no gluten.
+Fresh strawberry | soy | SAFE | Fresh fruit contains no soy.
+Fresh strawberry | sesame | SAFE | Fresh fruit contains no sesame.
+Dark chocolate sprinkle | milk | CHECK | Dark chocolate often has milk traces or milk fat.
+Dark chocolate sprinkle | egg | SAFE | Egg is not typical in chocolate sprinkles.
+Dark chocolate sprinkle | fish | SAFE | No fish ingredients expected.
+Dark chocolate sprinkle | shellfish | SAFE | No shellfish ingredients expected.
+Dark chocolate sprinkle | tree nuts | CHECK | Chocolate often carries nut cross-contact warnings.
+Dark chocolate sprinkle | peanuts | CHECK | Chocolate often carries peanut cross-contact warnings.
+Dark chocolate sprinkle | gluten | CHECK | Wheat starch or flour may be used in sprinkles.
+Dark chocolate sprinkle | soy | CHECK | Soy lecithin is a common chocolate emulsifier.
+Dark chocolate sprinkle | sesame | SAFE | Sesame is not typical in chocolate sprinkles.
+Red onion | milk | SAFE | Fresh vegetable contains no milk.
+Red onion | egg | SAFE | Fresh vegetable contains no egg.
+Red onion | fish | SAFE | Fresh vegetable contains no fish.
+Red onion | shellfish | SAFE | Fresh vegetable contains no shellfish.
+Red onion | tree nuts | SAFE | Fresh vegetable contains no tree nuts.
+Red onion | peanuts | SAFE | Fresh vegetable contains no peanuts.
+Red onion | gluten | SAFE | Fresh vegetable contains no gluten.
+Red onion | soy | SAFE | Fresh vegetable contains no soy.
+Red onion | sesame | SAFE | Fresh vegetable contains no sesame.
+Mountain cheese | milk | UNSAFE | Cheese is made from milk.
+Mountain cheese | egg | SAFE | Egg is not used in hard mountain cheese.
+Mountain cheese | fish | SAFE | No fish ingredients expected.
+Mountain cheese | shellfish | SAFE | No shellfish ingredients expected.
+Mountain cheese | tree nuts | SAFE | No tree nuts expected in cheese.
+Mountain cheese | peanuts | SAFE | No peanuts expected in cheese.
+Mountain cheese | gluten | SAFE | Natural cheese contains no gluten.
+Mountain cheese | soy | SAFE | Soy is not used in traditional cheese.
+Mountain cheese | sesame | SAFE | No sesame expected in cheese.
+Fry | milk | CHECK | Unclear product; coatings or seasoning may contain milk.
+Fry | egg | CHECK | Unclear product; batter or coating may contain egg.
+Fry | fish | CHECK | Unclear product; shared fryer oil or fish possible.
+Fry | shellfish | CHECK | Unclear product; shared fryer or shellfish possible.
+Fry | tree nuts | CHECK | Unclear product; read label for nut ingredients.
+Fry | peanuts | CHECK | Peanut oil may be used for frying.
+Fry | gluten | CHECK | Batter or coating may contain wheat.
+Fry | soy | CHECK | Soybean oil or soy in coating is common.
+Fry | sesame | CHECK | Sesame oil or seasoning possible; read label.
+Mochi | milk | CHECK | Fillings or ice cream mochi may contain milk.
+Mochi | egg | CHECK | Some fillings or coatings contain egg.
+Mochi | fish | SAFE | No fish ingredients expected.
+Mochi | shellfish | SAFE | No shellfish ingredients expected.
+Mochi | tree nuts | CHECK | Fillings may include nuts or nut pastes.
+Mochi | peanuts | CHECK | Peanut fillings or powder are common in some mochi.
+Mochi | gluten | CHECK | Rice-based, but dusting starch or fillings may contain wheat.
+Mochi | soy | CHECK | Kinako (soy flour) and red bean pastes are common.
+Mochi | sesame | CHECK | Black sesame filling or topping is common.

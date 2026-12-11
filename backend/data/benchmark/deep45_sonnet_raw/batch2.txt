@@ -1,0 +1,15 @@
+Falafel | sesame | UNSAFE | Often contains sesame seeds and tahini; commonly served with tahini sauce.
+Fish and chips | milk | CHECK | Batter or fish may contain milk; tartar sauce may too.
+Gado-gado | shellfish | CHECK | Peanut sauce may include shrimp paste or prawn crackers.
+Gimbap | fish | CHECK | Fillings often include fish cake, tuna, or imitation crab.
+Gumbo | milk | CHECK | Traditionally dairy-free, but roux may use butter; confirm.
+Japchae | gluten | CHECK | Starch noodles are gluten-free, but soy sauce contains wheat.
+Kimchi | fish | UNSAFE | Traditionally made with fish sauce or salted shrimp.
+Kung Pao chicken | gluten | UNSAFE | Soy sauce contains wheat; chicken often marinated with it.
+Larb | fish | UNSAFE | Dressing is made with fish sauce.
+Macaroni and cheese | egg | CHECK | Pasta or sauce may contain egg; recipes vary.
+Mapo tofu | gluten | UNSAFE | Doubanjiang and soy sauce usually contain wheat.
+Massaman curry | shellfish | CHECK | Curry paste often includes shrimp paste.
+Miso soup | gluten | CHECK | Some miso contains barley; soy sauce or seasonings may add wheat.
+Miso soup | fish | UNSAFE | Dashi stock is made from bonito fish flakes.
+Nasi goreng | gluten | UNSAFE | Made with kecap manis and soy sauce containing wheat.

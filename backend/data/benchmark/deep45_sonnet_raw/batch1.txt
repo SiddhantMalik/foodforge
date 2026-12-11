@@ -1,0 +1,15 @@
+Bloody Mary | gluten | CHECK | Usually gluten-free, but some Worcestershire, vodka or mixes may contain gluten.
+Bloody Mary | fish | UNSAFE | Worcestershire sauce traditionally contains anchovies, and it is standard in Bloody Marys.
+Caesar salad, hold the anchovies | fish | CHECK | Dressing traditionally contains anchovy or Worcestershire; removing visible anchovies is not enough.
+Caesar dressing | gluten | CHECK | Usually no gluten, but Worcestershire or croutons may add it.
+Goi cuon | fish | UNSAFE | Dipping sauces typically contain fish sauce; rolls may also include shrimp.
+Goi cuon | sesame | CHECK | Peanut or hoisin dips may include sesame; confirm with the restaurant.
+Mornay sauce | gluten | UNSAFE | Made with a wheat flour roux as the base.
+Moussaka | gluten | CHECK | Béchamel topping usually uses wheat flour; some versions add breadcrumbs.
+Baba ganoush | sesame | UNSAFE | Traditionally made with tahini, which is ground sesame.
+Banh mi | egg | CHECK | Mayonnaise or pâté spread often contains egg; fried egg is optional.
+Bibimbap | gluten | UNSAFE | Gochujang and soy sauce usually contain wheat.
+California roll | egg | CHECK | Often has mayo, and imitation crab may contain egg white.
+California roll | gluten | UNSAFE | Soy sauce and imitation crab commonly contain wheat.
+California roll | fish | UNSAFE | Contains imitation crab, which is made from surimi fish paste.
+Eggs Benedict | milk | UNSAFE | Hollandaise contains butter, and the muffin often contains milk.

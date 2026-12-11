@@ -1,0 +1,90 @@
+Gomasio | milk | SAFE | Toasted sesame and salt; no dairy ingredients.
+Gomasio | egg | SAFE | Sesame and salt only; no egg.
+Gomasio | fish | SAFE | No fish ingredients in sesame salt.
+Gomasio | shellfish | SAFE | No shellfish ingredients.
+Gomasio | tree nuts | SAFE | Sesame is not a tree nut.
+Gomasio | peanuts | SAFE | No peanut ingredients; sesame is separate.
+Gomasio | gluten | SAFE | Sesame and salt contain no gluten grains.
+Gomasio | soy | SAFE | No soy in traditional gomasio.
+Gomasio | sesame | UNSAFE | Main ingredient is ground sesame seeds.
+Gravy | milk | CHECK | Some gravies contain milk solids or butter.
+Gravy | egg | SAFE | Egg is not a usual gravy ingredient.
+Gravy | fish | SAFE | Meat-based; fish not typical.
+Gravy | shellfish | SAFE | No shellfish normally used.
+Gravy | tree nuts | SAFE | Nuts are not normally used in gravy.
+Gravy | peanuts | SAFE | Peanuts are not normally used in gravy.
+Gravy | gluten | CHECK | Often thickened with wheat flour; gluten-free versions exist.
+Gravy | soy | CHECK | Granules may contain soy protein or soy sauce.
+Gravy | sesame | SAFE | Sesame is not a typical gravy ingredient.
+Harissa sauce | milk | SAFE | Chilli, oil, garlic and spices; no dairy.
+Harissa sauce | egg | SAFE | No egg in typical harissa.
+Harissa sauce | fish | SAFE | No fish in typical harissa.
+Harissa sauce | shellfish | SAFE | No shellfish in typical harissa.
+Harissa sauce | tree nuts | CHECK | Some recipes add almonds or cashews.
+Harissa sauce | peanuts | CHECK | Possible cross-contact or peanut oil in some brands.
+Harissa sauce | gluten | SAFE | Usually gluten-free, though thickeners are possible.
+Harissa sauce | soy | CHECK | May use soybean oil or soy-based additives.
+Harissa sauce | sesame | CHECK | Some blends include sesame or caraway-style spice mixes.
+Hoisin sauce | milk | SAFE | No dairy in standard hoisin.
+Hoisin sauce | egg | SAFE | No egg in standard hoisin.
+Hoisin sauce | fish | SAFE | No fish normally included.
+Hoisin sauce | shellfish | SAFE | No shellfish normally included.
+Hoisin sauce | tree nuts | SAFE | No tree nuts in standard recipes.
+Hoisin sauce | peanuts | CHECK | Some brands use peanut or have cross-contact.
+Hoisin sauce | gluten | UNSAFE | Typically contains wheat flour or soy sauce with wheat.
+Hoisin sauce | soy | UNSAFE | Made from fermented soybean paste.
+Hoisin sauce | sesame | CHECK | Often contains sesame oil or seeds.
+Indian-style sauce | milk | CHECK | Cream, yogurt or ghee are common.
+Indian-style sauce | egg | SAFE | Egg is not typical.
+Indian-style sauce | fish | SAFE | Fish is not typical in these sauces.
+Indian-style sauce | shellfish | SAFE | Shellfish is not typical in these sauces.
+Indian-style sauce | tree nuts | CHECK | Cashew or almond often thickens korma-style sauces.
+Indian-style sauce | peanuts | CHECK | Peanut or peanut oil used in some recipes.
+Indian-style sauce | gluten | CHECK | Wheat flour thickener possible in some products.
+Indian-style sauce | soy | CHECK | May contain soy oil or soy-based ingredients.
+Indian-style sauce | sesame | CHECK | Sesame used in some spice pastes.
+Kebab sauce | milk | CHECK | Yogurt-based or creamy versions are common.
+Kebab sauce | egg | CHECK | Mayonnaise-based sauces contain egg.
+Kebab sauce | fish | SAFE | Fish is not typical.
+Kebab sauce | shellfish | SAFE | Shellfish is not typical.
+Kebab sauce | tree nuts | SAFE | Nuts are not typical.
+Kebab sauce | peanuts | SAFE | Peanuts are not typical.
+Kebab sauce | gluten | CHECK | Thickeners or vinegar may contain wheat or barley.
+Kebab sauce | soy | CHECK | Soybean oil or soy additives are common.
+Kebab sauce | sesame | CHECK | Tahini or sesame may be included.
+Mint sauce | milk | SAFE | Mint, vinegar and sugar; no dairy.
+Mint sauce | egg | SAFE | No egg in mint sauce.
+Mint sauce | fish | SAFE | No fish in mint sauce.
+Mint sauce | shellfish | SAFE | No shellfish in mint sauce.
+Mint sauce | tree nuts | SAFE | No nut ingredients.
+Mint sauce | peanuts | SAFE | No peanut ingredients.
+Mint sauce | gluten | CHECK | Malt vinegar is made from barley.
+Mint sauce | soy | SAFE | No soy in typical mint sauce.
+Mint sauce | sesame | SAFE | No sesame in typical mint sauce.
+Mushroom sauce | milk | CHECK | Often made with cream, butter or milk.
+Mushroom sauce | egg | SAFE | Egg is not typical.
+Mushroom sauce | fish | SAFE | Fish is not typical.
+Mushroom sauce | shellfish | SAFE | Shellfish is not typical.
+Mushroom sauce | tree nuts | SAFE | Nuts are not typical.
+Mushroom sauce | peanuts | SAFE | Peanuts are not typical.
+Mushroom sauce | gluten | CHECK | Flour thickener or soy sauce may contain wheat.
+Mushroom sauce | soy | CHECK | Soy sauce or soy protein may be used.
+Mushroom sauce | sesame | SAFE | Sesame is not typical.
+Mustard sauce | milk | CHECK | Creamy mustard sauces often contain dairy.
+Mustard sauce | egg | CHECK | Emulsified versions may contain egg yolk.
+Mustard sauce | fish | SAFE | Fish is not typical.
+Mustard sauce | shellfish | SAFE | Shellfish is not typical.
+Mustard sauce | tree nuts | SAFE | Nuts are not typical.
+Mustard sauce | peanuts | SAFE | Peanuts are not typical.
+Mustard sauce | gluten | CHECK | Flour thickener or malt vinegar may contain gluten.
+Mustard sauce | soy | CHECK | Soybean oil or soy lecithin are common.
+Mustard sauce | sesame | SAFE | Sesame is not typical.
+Mustard | milk | SAFE | Seeds, vinegar, water and salt; no dairy.
+Mustard | egg | SAFE | No egg in standard mustard.
+Mustard | fish | SAFE | No fish in standard mustard.
+Mustard | shellfish | SAFE | No shellfish in standard mustard.
+Mustard | tree nuts | SAFE | No nut ingredients.
+Mustard | peanuts | SAFE | No peanut ingredients.
+Mustard | gluten | CHECK | Some use wheat flour or malt vinegar.
+Mustard | soy | SAFE | No soy in standard mustard.
+Mustard | sesame | SAFE | No sesame in standard mustard.

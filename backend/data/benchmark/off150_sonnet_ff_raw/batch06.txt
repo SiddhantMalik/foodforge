@@ -1,0 +1,90 @@
+Fried tomato sauce | milk | SAFE | Tomato and oil base; only 4 of 222 labels declare dairy.
+Fried tomato sauce | egg | SAFE | No egg in typical recipe; 1 of 222 labels declare it.
+Fried tomato sauce | fish | SAFE | No labels declare fish; not a typical ingredient.
+Fried tomato sauce | shellfish | SAFE | No labels declare shellfish; not a typical ingredient.
+Fried tomato sauce | tree nuts | SAFE | Only 2 of 222 labels declare tree nuts.
+Fried tomato sauce | peanuts | SAFE | No labels declare peanut.
+Fried tomato sauce | gluten | SAFE | Rarely thickened with flour; 1 of 222 labels declare gluten.
+Fried tomato sauce | soy | CHECK | 5 of 222 labels declare soy; read the label.
+Fried tomato sauce | sesame | SAFE | No labels declare sesame.
+Cancoillotte | milk | UNSAFE | Melted cheese spread made with milk; 151 of 156 labels.
+Cancoillotte | egg | SAFE | No labels declare egg; plain cheese product.
+Cancoillotte | fish | SAFE | No labels declare fish.
+Cancoillotte | shellfish | SAFE | No labels declare shellfish.
+Cancoillotte | tree nuts | SAFE | Only 3 of 156 labels declare tree nuts.
+Cancoillotte | peanuts | SAFE | No labels declare peanut.
+Cancoillotte | gluten | SAFE | No labels declare gluten.
+Cancoillotte | soy | SAFE | No labels declare soy.
+Cancoillotte | sesame | SAFE | No labels declare sesame.
+Fourme d'Ambert cheese from cow's milk | milk | UNSAFE | Cheese made from cow's milk.
+Fourme d'Ambert cheese from cow's milk | egg | SAFE | Blue cheese; egg is not a normal ingredient.
+Fourme d'Ambert cheese from cow's milk | fish | SAFE | Fish is not an ingredient in blue cheese.
+Fourme d'Ambert cheese from cow's milk | shellfish | SAFE | Shellfish is not an ingredient in blue cheese.
+Fourme d'Ambert cheese from cow's milk | tree nuts | SAFE | Tree nuts are not used in this cheese.
+Fourme d'Ambert cheese from cow's milk | peanuts | SAFE | Peanuts are not used in this cheese.
+Fourme d'Ambert cheese from cow's milk | gluten | CHECK | Blue mold cultures can be grown on bread; confirm on label.
+Fourme d'Ambert cheese from cow's milk | soy | SAFE | Soy is not used in this cheese.
+Fourme d'Ambert cheese from cow's milk | sesame | SAFE | Sesame is not used in this cheese.
+Stretched-curd cheese | milk | UNSAFE | Cheese made with milk; 1749 of 1911 labels declare it.
+Stretched-curd cheese | egg | SAFE | Only 4 of 1911 labels declare egg.
+Stretched-curd cheese | fish | SAFE | No labels declare fish.
+Stretched-curd cheese | shellfish | SAFE | No labels declare shellfish.
+Stretched-curd cheese | tree nuts | SAFE | Only 2 of 1911 labels declare tree nuts.
+Stretched-curd cheese | peanuts | SAFE | No labels declare peanut.
+Stretched-curd cheese | gluten | SAFE | Only 6 of 1911 labels declare gluten.
+Stretched-curd cheese | soy | SAFE | Only 4 of 1911 labels declare soy.
+Stretched-curd cheese | sesame | SAFE | No labels declare sesame.
+Chocolate drop | milk | CHECK | 16 of 36 labels declare milk; dark versions may be free.
+Chocolate drop | egg | SAFE | Only 1 of 36 labels declare egg.
+Chocolate drop | fish | SAFE | No labels declare fish.
+Chocolate drop | shellfish | SAFE | No labels declare shellfish.
+Chocolate drop | tree nuts | SAFE | No labels declare tree nuts.
+Chocolate drop | peanuts | SAFE | No labels declare peanut.
+Chocolate drop | gluten | CHECK | 1 of 36 labels declare gluten; read the label.
+Chocolate drop | soy | CHECK | Soy lecithin common; 16 of 36 labels declare soy.
+Chocolate drop | sesame | SAFE | No labels declare sesame.
+Purée | milk | CHECK | 520 of 1154 labels declare milk; varies by type.
+Purée | egg | CHECK | 24 of 1154 labels declare egg; read the label.
+Purée | fish | SAFE | Only 10 of 1154 labels declare fish.
+Purée | shellfish | SAFE | Only 3 of 1154 labels declare shellfish.
+Purée | tree nuts | CHECK | 25 of 1154 labels declare tree nuts.
+Purée | peanuts | SAFE | Only 6 of 1154 labels declare peanut.
+Purée | gluten | CHECK | 77 of 1154 labels declare gluten.
+Purée | soy | CHECK | 53 of 1154 labels declare soy.
+Purée | sesame | SAFE | Only 6 of 1154 labels declare sesame.
+Lemon cheesecake | milk | UNSAFE | Made with cream cheese and cream; 35 of 37 labels.
+Lemon cheesecake | egg | UNSAFE | Cheesecake recipe uses egg; 27 of 37 labels.
+Lemon cheesecake | fish | SAFE | No fish in recipe; no labels declare it.
+Lemon cheesecake | shellfish | SAFE | No shellfish in recipe; no labels declare it.
+Lemon cheesecake | tree nuts | CHECK | 2 of 37 labels declare tree nuts; base may contain nuts.
+Lemon cheesecake | peanuts | SAFE | No peanut in recipe; no labels declare it.
+Lemon cheesecake | gluten | UNSAFE | Wheat flour or biscuit base; 31 of 37 labels.
+Lemon cheesecake | soy | CHECK | 8 of 37 labels declare soy; read the label.
+Lemon cheesecake | sesame | SAFE | No sesame in recipe; no labels declare it.
+Candied lemon | milk | CHECK | 1 of 31 labels declare dairy; may be coated.
+Candied lemon | egg | CHECK | 3 of 31 labels declare egg; read the label.
+Candied lemon | fish | CHECK | 3 of 31 labels declare fish; unexpected, read the label.
+Candied lemon | shellfish | SAFE | No labels declare shellfish.
+Candied lemon | tree nuts | SAFE | No labels declare tree nuts.
+Candied lemon | peanuts | SAFE | No labels declare peanut.
+Candied lemon | gluten | CHECK | 1 of 31 labels declare gluten.
+Candied lemon | soy | SAFE | No labels declare soy.
+Candied lemon | sesame | CHECK | 1 of 31 labels declare sesame.
+cut | milk | CHECK | Vague product; 36 of 523 labels declare dairy.
+cut | egg | CHECK | Vague product; 6 of 523 labels declare egg.
+cut | fish | SAFE | No labels declare fish.
+cut | shellfish | SAFE | No labels declare shellfish.
+cut | tree nuts | CHECK | 14 of 523 labels declare tree nuts.
+cut | peanuts | SAFE | No labels declare peanut.
+cut | gluten | CHECK | 12 of 523 labels declare gluten.
+cut | soy | CHECK | 11 of 523 labels declare soy.
+cut | sesame | SAFE | No labels declare sesame.
+Egg preparation | milk | CHECK | 25 of 93 labels declare milk.
+Egg preparation | egg | UNSAFE | Made with egg; 88 of 93 labels.
+Egg preparation | fish | CHECK | 5 of 93 labels declare fish.
+Egg preparation | shellfish | CHECK | 5 of 93 labels declare shellfish.
+Egg preparation | tree nuts | CHECK | 3 of 93 labels declare tree nuts.
+Egg preparation | peanuts | SAFE | Only 1 of 93 labels declare peanut.
+Egg preparation | gluten | CHECK | 13 of 93 labels declare gluten.
+Egg preparation | soy | CHECK | 16 of 93 labels declare soy.
+Egg preparation | sesame | CHECK | 5 of 93 labels declare sesame.

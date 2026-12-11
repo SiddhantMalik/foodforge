@@ -1,0 +1,90 @@
+chocolate brownie | milk | UNSAFE | Made with butter and milk chocolate.
+chocolate brownie | egg | UNSAFE | Eggs are a core brownie ingredient.
+chocolate brownie | fish | SAFE | No fish ingredients in a standard brownie.
+chocolate brownie | shellfish | SAFE | No shellfish ingredients in a standard brownie.
+chocolate brownie | tree nuts | CHECK | Walnuts or pecans are often added; cross-contact possible.
+chocolate brownie | peanuts | CHECK | Nut mix-ins and shared kitchen cross-contact are possible.
+chocolate brownie | gluten | UNSAFE | Made with wheat flour.
+chocolate brownie | soy | CHECK | Chocolate often contains soy lecithin; confirm ingredients.
+chocolate brownie | sesame | SAFE | No sesame in a standard brownie.
+cheesecake | milk | UNSAFE | Cream cheese, cream, and butter crust.
+cheesecake | egg | UNSAFE | Eggs set the filling.
+cheesecake | fish | SAFE | No fish ingredients.
+cheesecake | shellfish | SAFE | No shellfish ingredients.
+cheesecake | tree nuts | CHECK | Some crusts or toppings contain nuts; confirm.
+cheesecake | peanuts | SAFE | Not a standard ingredient; mention cross-contact risk.
+cheesecake | gluten | UNSAFE | Graham or biscuit crust contains wheat.
+cheesecake | soy | CHECK | Crust margarine or additives may contain soy.
+cheesecake | sesame | SAFE | No sesame in a standard cheesecake.
+ravioli | milk | CHECK | Ricotta or cheese fillings and cream sauces are common.
+ravioli | egg | UNSAFE | Fresh pasta dough contains eggs.
+ravioli | fish | SAFE | Standard ravioli contains no fish.
+ravioli | shellfish | CHECK | Some ravioli have seafood fillings; confirm the filling.
+ravioli | tree nuts | SAFE | Not usual, though pesto sauces may contain pine nuts.
+ravioli | peanuts | SAFE | No peanuts in standard ravioli.
+ravioli | gluten | UNSAFE | Pasta is made from wheat flour.
+ravioli | soy | CHECK | Fillings and sauces may contain soy additives.
+ravioli | sesame | SAFE | No sesame in standard ravioli.
+Greek salad | milk | UNSAFE | Contains feta cheese.
+Greek salad | egg | SAFE | No egg in a standard Greek salad.
+Greek salad | fish | SAFE | No fish in a standard Greek salad.
+Greek salad | shellfish | SAFE | No shellfish in a standard Greek salad.
+Greek salad | tree nuts | SAFE | No nuts in a standard Greek salad.
+Greek salad | peanuts | SAFE | No peanuts in a standard Greek salad.
+Greek salad | gluten | SAFE | Vegetables, olives, and feta contain no gluten.
+Greek salad | soy | SAFE | Olive oil dressing; no soy normally.
+Greek salad | sesame | SAFE | No sesame in a standard Greek salad.
+gulab jamun | milk | UNSAFE | Made from milk solids (khoya) and milk.
+gulab jamun | egg | SAFE | Traditionally egg-free.
+gulab jamun | fish | SAFE | No fish ingredients.
+gulab jamun | shellfish | SAFE | No shellfish ingredients.
+gulab jamun | tree nuts | CHECK | Often garnished with pistachio or almond; confirm.
+gulab jamun | peanuts | SAFE | Not a standard ingredient.
+gulab jamun | gluten | CHECK | Many recipes add wheat flour (maida) as binder.
+gulab jamun | soy | SAFE | No soy in traditional preparation.
+gulab jamun | sesame | SAFE | No sesame in traditional preparation.
+Caesar salad | milk | UNSAFE | Parmesan cheese in salad and dressing.
+Caesar salad | egg | UNSAFE | Dressing is traditionally made with egg yolk.
+Caesar salad | fish | UNSAFE | Dressing contains anchovies.
+Caesar salad | shellfish | SAFE | No shellfish unless shrimp is added.
+Caesar salad | tree nuts | SAFE | No tree nuts normally.
+Caesar salad | peanuts | SAFE | No peanuts normally.
+Caesar salad | gluten | UNSAFE | Croutons are made from wheat bread.
+Caesar salad | soy | CHECK | Worcestershire sauce and oils in dressing may contain soy.
+Caesar salad | sesame | SAFE | No sesame normally; some breads may have it.
+pakora | milk | CHECK | Some batters include yogurt; confirm preparation.
+pakora | egg | SAFE | Gram flour batter is normally egg-free.
+pakora | fish | SAFE | Vegetable pakora contains no fish.
+pakora | shellfish | SAFE | Vegetable pakora contains no shellfish.
+pakora | tree nuts | SAFE | No tree nuts normally.
+pakora | peanuts | CHECK | Fried in shared oil; peanut oil sometimes used.
+pakora | gluten | CHECK | Gram flour is gluten-free, but wheat flour is sometimes added.
+pakora | soy | CHECK | Frying oil may be soybean oil.
+pakora | sesame | SAFE | No sesame normally; chutneys may vary.
+meringue | milk | SAFE | Only egg whites and sugar.
+meringue | egg | UNSAFE | Made from whipped egg whites.
+meringue | fish | SAFE | No fish ingredients.
+meringue | shellfish | SAFE | No shellfish ingredients.
+meringue | tree nuts | SAFE | No nuts in standard meringue.
+meringue | peanuts | SAFE | No peanuts in standard meringue.
+meringue | gluten | SAFE | Egg whites and sugar contain no gluten.
+meringue | soy | SAFE | No soy in standard meringue.
+meringue | sesame | SAFE | No sesame in standard meringue.
+panna cotta | milk | UNSAFE | Made from cream and milk.
+panna cotta | egg | SAFE | Set with gelatin, not eggs.
+panna cotta | fish | CHECK | Gelatin source varies; fish gelatin is occasionally used.
+panna cotta | shellfish | SAFE | No shellfish ingredients.
+panna cotta | tree nuts | SAFE | No nuts in standard panna cotta.
+panna cotta | peanuts | SAFE | No peanuts in standard panna cotta.
+panna cotta | gluten | SAFE | No gluten ingredients; check toppings.
+panna cotta | soy | SAFE | No soy in standard recipe.
+panna cotta | sesame | SAFE | No sesame in standard panna cotta.
+nachos | milk | UNSAFE | Topped with melted cheese and often sour cream.
+nachos | egg | SAFE | No egg in standard nachos.
+nachos | fish | SAFE | No fish in standard nachos.
+nachos | shellfish | SAFE | No shellfish in standard nachos.
+nachos | tree nuts | SAFE | No tree nuts normally.
+nachos | peanuts | SAFE | No peanuts normally; fryer oil may vary.
+nachos | gluten | CHECK | Corn chips are usually gluten-free; toppings and cross-contact vary.
+nachos | soy | CHECK | Chips fried in soybean oil; seasonings may contain soy.
+nachos | sesame | SAFE | No sesame in standard nachos.

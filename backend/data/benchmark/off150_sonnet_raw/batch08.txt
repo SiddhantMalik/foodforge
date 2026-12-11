@@ -1,0 +1,90 @@
+Three Cheese Pizza | milk | UNSAFE | Made with cheese, a dairy product.
+Three Cheese Pizza | egg | CHECK | Dough or toppings may contain egg.
+Three Cheese Pizza | fish | SAFE | No fish normally in cheese pizza.
+Three Cheese Pizza | shellfish | SAFE | No shellfish normally in cheese pizza.
+Three Cheese Pizza | tree nuts | SAFE | No nuts normally in cheese pizza.
+Three Cheese Pizza | peanuts | SAFE | No peanuts normally in cheese pizza.
+Three Cheese Pizza | gluten | UNSAFE | Wheat flour crust contains gluten.
+Three Cheese Pizza | soy | CHECK | Dough may contain soy flour or soybean oil.
+Three Cheese Pizza | sesame | CHECK | Crust may include sesame or have cross-contact.
+Marinated olive | milk | CHECK | Stuffing or marinade might include cheese.
+Marinated olive | egg | SAFE | Olives and marinade normally contain no egg.
+Marinated olive | fish | CHECK | Stuffing may be anchovy.
+Marinated olive | shellfish | SAFE | No shellfish normally in marinated olives.
+Marinated olive | tree nuts | CHECK | Stuffing may be almond.
+Marinated olive | peanuts | SAFE | No peanuts normally in marinated olives.
+Marinated olive | gluten | SAFE | Olives and marinade are normally gluten-free.
+Marinated olive | soy | CHECK | Marinade may contain soy sauce or soybean oil.
+Marinated olive | sesame | CHECK | Marinade may include sesame oil or seeds.
+Pistachio butter | milk | CHECK | Some pistachio spreads add milk powder.
+Pistachio butter | egg | SAFE | No egg normally in nut butter.
+Pistachio butter | fish | SAFE | No fish normally in nut butter.
+Pistachio butter | shellfish | SAFE | No shellfish normally in nut butter.
+Pistachio butter | tree nuts | UNSAFE | Pistachios are tree nuts.
+Pistachio butter | peanuts | CHECK | Possible cross-contact or peanut added in processing.
+Pistachio butter | gluten | SAFE | Nut butter is normally gluten-free.
+Pistachio butter | soy | CHECK | May contain soy lecithin as emulsifier.
+Pistachio butter | sesame | CHECK | Shared equipment may cause sesame cross-contact.
+Smoked duck breast | milk | CHECK | Cure or glaze may contain milk derivatives.
+Smoked duck breast | egg | SAFE | Duck meat contains no egg.
+Smoked duck breast | fish | SAFE | Duck is poultry, not fish.
+Smoked duck breast | shellfish | SAFE | Duck is not shellfish.
+Smoked duck breast | tree nuts | SAFE | No nuts normally in smoked duck.
+Smoked duck breast | peanuts | SAFE | No peanuts normally in smoked duck.
+Smoked duck breast | gluten | CHECK | Marinade or glaze may contain wheat.
+Smoked duck breast | soy | CHECK | Marinade or glaze may contain soy sauce.
+Smoked duck breast | sesame | SAFE | No sesame normally in smoked duck.
+Braised ham | milk | CHECK | Processed ham may contain casein or lactose.
+Braised ham | egg | SAFE | Ham normally contains no egg.
+Braised ham | fish | SAFE | Pork is not fish.
+Braised ham | shellfish | SAFE | Pork is not shellfish.
+Braised ham | tree nuts | SAFE | No nuts normally in ham.
+Braised ham | peanuts | SAFE | No peanuts normally in ham.
+Braised ham | gluten | CHECK | Braising sauce or fillers may contain wheat.
+Braised ham | soy | CHECK | Processed ham may contain soy protein.
+Braised ham | sesame | SAFE | No sesame normally in ham.
+White pepper | milk | SAFE | Single spice with no dairy.
+White pepper | egg | SAFE | Single spice with no egg.
+White pepper | fish | SAFE | Single spice with no fish.
+White pepper | shellfish | SAFE | Single spice with no shellfish.
+White pepper | tree nuts | SAFE | Single spice with no nuts.
+White pepper | peanuts | SAFE | Single spice with no peanuts.
+White pepper | gluten | SAFE | Pure pepper is gluten-free.
+White pepper | soy | SAFE | Single spice with no soy.
+White pepper | sesame | SAFE | Single spice with no sesame.
+Sesame | milk | SAFE | Sesame seeds contain no dairy.
+Sesame | egg | SAFE | Sesame seeds contain no egg.
+Sesame | fish | SAFE | Sesame seeds contain no fish.
+Sesame | shellfish | SAFE | Sesame seeds contain no shellfish.
+Sesame | tree nuts | SAFE | Sesame is a seed, not a tree nut.
+Sesame | peanuts | SAFE | Sesame is not peanut.
+Sesame | gluten | SAFE | Sesame seeds are naturally gluten-free.
+Sesame | soy | SAFE | Sesame seeds contain no soy.
+Sesame | sesame | UNSAFE | The product is sesame itself.
+Salty fritter | milk | CHECK | Batter may contain milk.
+Salty fritter | egg | CHECK | Batter commonly contains egg.
+Salty fritter | fish | CHECK | Filling may include fish.
+Salty fritter | shellfish | CHECK | Filling may include shrimp or other shellfish.
+Salty fritter | tree nuts | SAFE | No nuts normally in savory fritters.
+Salty fritter | peanuts | CHECK | May be fried in peanut oil.
+Salty fritter | gluten | UNSAFE | Fritter batter typically uses wheat flour.
+Salty fritter | soy | CHECK | Fried in soybean oil or seasoned with soy.
+Salty fritter | sesame | CHECK | May include sesame seeds or sesame oil.
+Bolognese-style vegetarian sauce | milk | CHECK | May contain cream, butter or cheese.
+Bolognese-style vegetarian sauce | egg | SAFE | Tomato-based sauce normally has no egg.
+Bolognese-style vegetarian sauce | fish | CHECK | Some sauces use Worcestershire or anchovy for flavor.
+Bolognese-style vegetarian sauce | shellfish | SAFE | No shellfish normally in vegetarian sauce.
+Bolognese-style vegetarian sauce | tree nuts | SAFE | No nuts normally in this sauce.
+Bolognese-style vegetarian sauce | peanuts | SAFE | No peanuts normally in this sauce.
+Bolognese-style vegetarian sauce | gluten | CHECK | Meat substitute or thickener may contain wheat.
+Bolognese-style vegetarian sauce | soy | CHECK | Meat substitute is often soy protein.
+Bolognese-style vegetarian sauce | sesame | SAFE | No sesame normally in this sauce.
+Nectarine | milk | SAFE | Fresh fruit contains no dairy.
+Nectarine | egg | SAFE | Fresh fruit contains no egg.
+Nectarine | fish | SAFE | Fresh fruit contains no fish.
+Nectarine | shellfish | SAFE | Fresh fruit contains no shellfish.
+Nectarine | tree nuts | SAFE | Stone fruit flesh is not a tree nut.
+Nectarine | peanuts | SAFE | Fresh fruit contains no peanuts.
+Nectarine | gluten | SAFE | Fresh fruit is gluten-free.
+Nectarine | soy | SAFE | Fresh fruit contains no soy.
+Nectarine | sesame | SAFE | Fresh fruit contains no sesame.

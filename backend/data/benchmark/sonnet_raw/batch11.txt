@@ -1,0 +1,90 @@
+bigos | milk | SAFE | Meat, cabbage and sauerkraut stew has no dairy normally.
+bigos | egg | SAFE | No egg in traditional hunter's stew.
+bigos | fish | SAFE | Made with pork, sausage and cabbage, no fish.
+bigos | shellfish | SAFE | No shellfish in the traditional recipe.
+bigos | tree nuts | SAFE | No nuts used in the stew.
+bigos | peanuts | SAFE | No peanuts in the recipe.
+bigos | gluten | CHECK | Sausages or flour thickener may contain gluten.
+bigos | soy | CHECK | Processed sausages may contain soy protein.
+bigos | sesame | SAFE | No sesame in the recipe.
+papad | milk | SAFE | Lentil flour wafer, no dairy.
+papad | egg | SAFE | Made from lentil flour, spices and salt.
+papad | fish | SAFE | No fish ingredients.
+papad | shellfish | SAFE | No shellfish ingredients.
+papad | tree nuts | SAFE | No tree nuts in standard papad.
+papad | peanuts | CHECK | Fried in shared oil; some regional varieties use peanut.
+papad | gluten | CHECK | Some brands add wheat flour or wheat-based asafoetida.
+papad | soy | SAFE | Lentil based, soy not normally used.
+papad | sesame | CHECK | Some varieties include sesame or are fried in sesame oil.
+macaron | milk | UNSAFE | Buttercream or ganache filling contains butter or cream.
+macaron | egg | UNSAFE | Shells are made from egg whites.
+macaron | fish | SAFE | No fish ingredients.
+macaron | shellfish | SAFE | No shellfish ingredients.
+macaron | tree nuts | UNSAFE | Shells are made with ground almonds.
+macaron | peanuts | CHECK | Possible cross-contact in bakeries handling nut products.
+macaron | gluten | CHECK | Usually flourless, but bakery cross-contact is possible.
+macaron | soy | CHECK | Chocolate fillings and colourings may contain soy lecithin.
+macaron | sesame | SAFE | Sesame not normally used.
+panettone | milk | UNSAFE | Enriched with butter and often milk.
+panettone | egg | UNSAFE | Dough is enriched with egg yolks.
+panettone | fish | SAFE | No fish ingredients.
+panettone | shellfish | SAFE | No shellfish ingredients.
+panettone | tree nuts | CHECK | Some versions have almond glaze or nut fillings.
+panettone | peanuts | SAFE | No peanuts in the traditional recipe.
+panettone | gluten | UNSAFE | Made from wheat flour.
+panettone | soy | CHECK | Commercial versions may contain soy lecithin emulsifier.
+panettone | sesame | SAFE | Sesame not normally used.
+crème brûlée | milk | UNSAFE | Custard is made with heavy cream.
+crème brûlée | egg | UNSAFE | Custard is set with egg yolks.
+crème brûlée | fish | SAFE | No fish ingredients.
+crème brûlée | shellfish | SAFE | No shellfish ingredients.
+crème brûlée | tree nuts | SAFE | No nuts in the classic recipe.
+crème brûlée | peanuts | SAFE | No peanuts in the classic recipe.
+crème brûlée | gluten | SAFE | Cream, yolks, sugar and vanilla only.
+crème brûlée | soy | SAFE | No soy in the classic recipe.
+crème brûlée | sesame | SAFE | No sesame in the recipe.
+scrambled eggs | milk | CHECK | Often cooked with butter, milk or cream.
+scrambled eggs | egg | UNSAFE | Made entirely of eggs.
+scrambled eggs | fish | SAFE | No fish ingredients.
+scrambled eggs | shellfish | SAFE | No shellfish ingredients.
+scrambled eggs | tree nuts | SAFE | No nuts used.
+scrambled eggs | peanuts | SAFE | No peanuts used.
+scrambled eggs | gluten | SAFE | No gluten ingredients normally.
+scrambled eggs | soy | CHECK | Cooking fat may be soy-based margarine or oil.
+scrambled eggs | sesame | SAFE | No sesame used.
+soufflé | milk | UNSAFE | Made with milk-based béchamel, butter and often cheese.
+soufflé | egg | UNSAFE | Relies on beaten egg whites and yolks.
+soufflé | fish | SAFE | No fish in standard soufflé.
+soufflé | shellfish | SAFE | No shellfish in standard soufflé.
+soufflé | tree nuts | SAFE | No nuts in standard recipe.
+soufflé | peanuts | SAFE | No peanuts in standard recipe.
+soufflé | gluten | UNSAFE | Base is typically thickened with wheat flour.
+soufflé | soy | SAFE | Soy not normally used.
+soufflé | sesame | SAFE | Sesame not normally used.
+doner kebab | milk | UNSAFE | Usually served with yogurt-based sauce; meat may be marinated in yogurt.
+doner kebab | egg | CHECK | Minced meat cones may use egg as binder.
+doner kebab | fish | SAFE | Made from lamb, beef or chicken.
+doner kebab | shellfish | SAFE | No shellfish ingredients.
+doner kebab | tree nuts | SAFE | No nuts normally used.
+doner kebab | peanuts | SAFE | No peanuts normally used.
+doner kebab | gluten | UNSAFE | Served in wheat flatbread or pita.
+doner kebab | soy | CHECK | Processed meat and sauces may contain soy.
+doner kebab | sesame | CHECK | Bread may have sesame topping; tahini sauce possible.
+rye bread | milk | CHECK | Some loaves contain milk powder or butter.
+rye bread | egg | SAFE | Not normally made with egg.
+rye bread | fish | SAFE | No fish ingredients.
+rye bread | shellfish | SAFE | No shellfish ingredients.
+rye bread | tree nuts | SAFE | No nuts in plain loaf.
+rye bread | peanuts | SAFE | No peanuts in plain loaf.
+rye bread | gluten | UNSAFE | Rye contains gluten and loaves usually include wheat.
+rye bread | soy | CHECK | Commercial loaves may contain soy flour or lecithin.
+rye bread | sesame | CHECK | Seed toppings or seeded varieties may include sesame.
+tempeh | milk | SAFE | Fermented soybean cake, no dairy.
+tempeh | egg | SAFE | No egg ingredients.
+tempeh | fish | SAFE | No fish ingredients.
+tempeh | shellfish | SAFE | No shellfish ingredients.
+tempeh | tree nuts | SAFE | No tree nuts in standard tempeh.
+tempeh | peanuts | SAFE | Soybean based, though legume cross-reactivity is possible.
+tempeh | gluten | CHECK | Some tempeh includes grains such as wheat or barley.
+tempeh | soy | UNSAFE | Made from fermented soybeans.
+tempeh | sesame | SAFE | Sesame not normally used.

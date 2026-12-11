@@ -1,0 +1,90 @@
+beef stroganoff | milk | FoodForge check_safety: UNSAFE. Proof path: Beef Stroganoff -MADE_WITH-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy
+beef stroganoff | egg | FoodForge check_safety: UNSAFE. Proof path: Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+beef stroganoff | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+beef stroganoff | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+beef stroganoff | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+beef stroganoff | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+beef stroganoff | gluten | FoodForge check_safety: UNSAFE. Proof path: Beef Stroganoff -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+beef stroganoff | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+beef stroganoff | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Beef Stroganoff (made with Beef, Sour cream, Dijon mustard, Roux, Onion, Mushroom (cremini), Egg noodles)
+idli | milk | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | egg | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | fish | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | shellfish | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | tree nuts | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | peanuts | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | gluten | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | soy | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+idli | sesame | FoodForge check_safety: UNVERIFIED. What Idli is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+custard | milk | FoodForge check_safety: UNSAFE. Proof path: Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+custard | egg | FoodForge check_safety: UNSAFE. Proof path: Custard -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+custard | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+custard | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Custard (made with Milk, Egg, Sugar, Vanilla)
+brioche | milk | FoodForge check_safety: UNSAFE. Proof path: Brioche -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+brioche | egg | FoodForge check_safety: UNSAFE. Proof path: Brioche -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+brioche | fish | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+brioche | shellfish | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+brioche | tree nuts | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+brioche | peanuts | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+brioche | gluten | FoodForge check_safety: UNSAFE. Proof path: Brioche -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+brioche | soy | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+brioche | sesame | FoodForge check_safety: UNVERIFIED. What Brioche is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | milk | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | egg | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | fish | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | shellfish | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | tree nuts | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | peanuts | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | gluten | FoodForge check_safety: UNSAFE. Proof path: Chocolate cake -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+chocolate cake | soy | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+chocolate cake | sesame | FoodForge check_safety: UNVERIFIED. What Chocolate cake, Chocolate is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+empanada | milk | FoodForge check_safety: UNSAFE. Proof path: Empanada -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+empanada | egg | FoodForge check_safety: UNSAFE. Proof path: Empanada -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+empanada | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+empanada | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+empanada | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+empanada | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+empanada | gluten | FoodForge check_safety: UNSAFE. Proof path: Empanada -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+empanada | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+empanada | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Empanada (made with Wheat flour, Beef, Onion, Butter, Lard, Egg, Cheddar cheese)
+ceviche | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | fish | FoodForge check_safety: UNSAFE. Proof path: Ceviche -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish
+ceviche | shellfish | FoodForge check_safety: UNSAFE. Proof path: Ceviche -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+ceviche | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+ceviche | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Ceviche (made with White fish (sea bass), Lime, Onion, Fresh chili, Cilantro (coriander leaf), Shrimp)
+rösti | milk | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | egg | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | fish | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | shellfish | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | tree nuts | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | peanuts | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | gluten | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | soy | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rösti | sesame | FoodForge check_safety: UNVERIFIED. What Rösti is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+kheer | milk | FoodForge check_safety: UNSAFE. Proof path: Kheer -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+kheer | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Kheer -MADE_WITH (often)-> Cashew -CONTAINS_ALLERGEN-> Tree nuts
+kheer | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+kheer | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Kheer (made with Basmati rice, Milk, Sugar, Green cardamom, Almond, Pistachio, Cashew)
+matzah | milk | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | egg | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | fish | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | shellfish | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | tree nuts | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | peanuts | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | gluten | FoodForge check_safety: UNSAFE. Proof path: Matzah -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+matzah | soy | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+matzah | sesame | FoodForge check_safety: UNVERIFIED. What Matzah is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.

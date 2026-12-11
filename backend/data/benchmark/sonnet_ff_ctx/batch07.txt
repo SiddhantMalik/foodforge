@@ -1,0 +1,90 @@
+sashimi | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Sashimi (made with Tuna, Salmon, Shrimp, Soy sauce, Wasabi)
+sashimi | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Sashimi (made with Tuna, Salmon, Shrimp, Soy sauce, Wasabi)
+sashimi | fish | FoodForge check_safety: UNSAFE. Proof path: Sashimi -MADE_WITH (often)-> Salmon -CONTAINS_ALLERGEN-> Fish
+sashimi | shellfish | FoodForge check_safety: UNSAFE. Proof path: Sashimi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+sashimi | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Sashimi (made with Tuna, Salmon, Shrimp, Soy sauce, Wasabi)
+sashimi | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Sashimi (made with Tuna, Salmon, Shrimp, Soy sauce, Wasabi)
+sashimi | gluten | FoodForge check_safety: UNSAFE. Proof path: Sashimi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+sashimi | soy | FoodForge check_safety: UNSAFE. Proof path: Sashimi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+sashimi | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Sashimi (made with Tuna, Salmon, Shrimp, Soy sauce, Wasabi)
+carbonara | milk | FoodForge check_safety: UNSAFE. Proof path: Spaghetti alla carbonara -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+carbonara | egg | FoodForge check_safety: UNSAFE. Proof path: Spaghetti alla carbonara -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+carbonara | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+carbonara | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+carbonara | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+carbonara | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+carbonara | gluten | FoodForge check_safety: UNSAFE. Proof path: Spaghetti alla carbonara -MADE_WITH-> Spaghetti (wheat pasta) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+carbonara | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+carbonara | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Spaghetti alla carbonara (made with Spaghetti (wheat pasta), Egg, Pecorino Romano, Guanciale (cured pork jowl), Black pepper, Parmigiano-Reggiano)
+marshmallow | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+marshmallow | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Marshmallows (made with Sugar, Gelatin (from pork or beef))
+pita | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | gluten | FoodForge check_safety: UNSAFE. Proof path: Pita -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pita | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+pita | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Pita (made with Wheat flour, Extra-virgin olive oil)
+burrito | milk | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | egg | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | fish | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | shellfish | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | tree nuts | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | peanuts | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | gluten | FoodForge check_safety: UNSAFE. Proof path: Burrito -MADE_WITH (Wikidata)-> Wheat tortilla -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+burrito | soy | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+burrito | sesame | FoodForge check_safety: UNVERIFIED. What Burrito, Wheat tortilla is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+tzatziki | milk | FoodForge check_safety: UNSAFE. Proof path: Tzatziki -MADE_WITH-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy
+tzatziki | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+tzatziki | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Tzatziki (made with Yogurt, Cucumber, Garlic, Extra-virgin olive oil, Dill)
+pho | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Pho (made with Rice noodles, Beef stock, Beef, Fish sauce, Onion, Ginger, Star anise, Cinnamon, Hoisin sauce, Lime, Thai basil, Bean sprouts)
+pho | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Pho (made with Rice noodles, Beef stock, Beef, Fish sauce, Onion, Ginger, Star anise, Cinnamon, Hoisin sauce, Lime, Thai basil, Bean sprouts)
+pho | fish | FoodForge check_safety: UNSAFE. Proof path: Pho -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish
+pho | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pho (made with Rice noodles, Beef stock, Beef, Fish sauce, Onion, Ginger, Star anise, Cinnamon, Hoisin sauce, Lime, Thai basil, Bean sprouts)
+pho | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Pho (made with Rice noodles, Beef stock, Beef, Fish sauce, Onion, Ginger, Star anise, Cinnamon, Hoisin sauce, Lime, Thai basil, Bean sprouts)
+pho | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pho (made with Rice noodles, Beef stock, Beef, Fish sauce, Onion, Ginger, Star anise, Cinnamon, Hoisin sauce, Lime, Thai basil, Bean sprouts)
+pho | gluten | FoodForge check_safety: UNSAFE. Proof path: Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pho | soy | FoodForge check_safety: UNSAFE. Proof path: Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+pho | sesame | FoodForge check_safety: UNSAFE. Proof path: Pho -MADE_WITH (often)-> Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+dolma | milk | FoodForge check_safety: UNSAFE. Proof path: Dolma (stuffed vine leaves) -MADE_WITH (often)-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy
+dolma | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Dolma (stuffed vine leaves) -MADE_WITH (often)-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts
+dolma | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+dolma | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Dolma (stuffed vine leaves) (made with Grape leaves (vine leaves), Short-grain rice (bomba, sushi rice), Onion, Extra-virgin olive oil, Lemon, Pine nuts, Yogurt)
+meatball | milk | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | egg | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | fish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | shellfish | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | tree nuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | peanuts | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | gluten | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | soy | FoodForge check_safety: UNVERIFIED. Not in the graph.
+meatball | sesame | FoodForge check_safety: UNVERIFIED. Not in the graph.
+tortilla | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Corn tortilla (masa)
+tortilla | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Corn tortilla (masa)
+tortilla | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Corn tortilla (masa)
+tortilla | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Corn tortilla (masa)
+tortilla | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Corn tortilla (masa)
+tortilla | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Corn tortilla (masa)
+tortilla | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Corn tortilla (masa)
+tortilla | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Corn tortilla (masa)
+tortilla | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Corn tortilla (masa)

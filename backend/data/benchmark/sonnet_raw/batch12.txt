@@ -1,0 +1,90 @@
+cupcake | milk | UNSAFE | Made with butter and milk
+cupcake | egg | UNSAFE | Eggs are a core batter ingredient
+cupcake | fish | SAFE | No fish ingredients in cupcakes
+cupcake | shellfish | SAFE | No shellfish ingredients in cupcakes
+cupcake | tree nuts | CHECK | Nut toppings or bakery cross-contact possible
+cupcake | peanuts | CHECK | Bakery cross-contact or toppings may contain peanuts
+cupcake | gluten | UNSAFE | Made with wheat flour
+cupcake | soy | CHECK | Soy lecithin or oil often used
+cupcake | sesame | CHECK | Bakery cross-contact with sesame possible
+mooncake | milk | CHECK | Some crusts and fillings contain milk or butter
+mooncake | egg | UNSAFE | Salted yolk filling and egg wash typical
+mooncake | fish | SAFE | No fish ingredients normally
+mooncake | shellfish | SAFE | No shellfish ingredients normally
+mooncake | tree nuts | CHECK | Many fillings use almonds, walnuts or mixed nuts
+mooncake | peanuts | CHECK | Peanut fillings and oil are common
+mooncake | gluten | UNSAFE | Wheat flour pastry crust
+mooncake | soy | CHECK | Soy oil or bean fillings possible
+mooncake | sesame | CHECK | Sesame paste or seeds common in fillings
+ajvar | milk | SAFE | Roasted pepper and eggplant relish, no dairy
+ajvar | egg | SAFE | No egg ingredients
+ajvar | fish | SAFE | No fish ingredients
+ajvar | shellfish | SAFE | No shellfish ingredients
+ajvar | tree nuts | SAFE | No nuts in traditional recipe
+ajvar | peanuts | SAFE | No peanuts in traditional recipe
+ajvar | gluten | SAFE | Vegetables, oil and vinegar only
+ajvar | soy | CHECK | Vegetable oil may be soybean oil
+ajvar | sesame | SAFE | No sesame in traditional recipe
+injera | milk | SAFE | Fermented teff batter, no dairy
+injera | egg | SAFE | No egg in batter
+injera | fish | SAFE | No fish ingredients
+injera | shellfish | SAFE | No shellfish ingredients
+injera | tree nuts | SAFE | No nuts in batter
+injera | peanuts | SAFE | No peanuts in batter
+injera | gluten | CHECK | Teff is gluten-free but often blended with wheat
+injera | soy | SAFE | No soy ingredients
+injera | sesame | SAFE | No sesame in batter
+cheeseburger | milk | UNSAFE | Contains cheese, often buttered bun
+cheeseburger | egg | CHECK | Bun glaze or mayo sauce may contain egg
+cheeseburger | fish | SAFE | No fish normally
+cheeseburger | shellfish | SAFE | No shellfish normally
+cheeseburger | tree nuts | SAFE | No nuts normally
+cheeseburger | peanuts | SAFE | No peanuts normally
+cheeseburger | gluten | UNSAFE | Wheat bun
+cheeseburger | soy | CHECK | Bun, patty fillers or sauces may contain soy
+cheeseburger | sesame | CHECK | Sesame seed bun is common
+potato salad | milk | CHECK | Some recipes add sour cream or dairy
+potato salad | egg | UNSAFE | Mayonnaise dressing, often boiled eggs too
+potato salad | fish | SAFE | No fish normally
+potato salad | shellfish | SAFE | No shellfish normally
+potato salad | tree nuts | SAFE | No nuts normally
+potato salad | peanuts | SAFE | No peanuts normally
+potato salad | gluten | SAFE | Potatoes and dressing, no wheat normally
+potato salad | soy | CHECK | Mayonnaise often contains soybean oil
+potato salad | sesame | SAFE | No sesame normally
+chili con carne | milk | CHECK | Cheese or sour cream toppings possible
+chili con carne | egg | SAFE | No egg normally
+chili con carne | fish | CHECK | Worcestershire sauce may contain anchovies
+chili con carne | shellfish | SAFE | No shellfish normally
+chili con carne | tree nuts | SAFE | No nuts normally
+chili con carne | peanuts | SAFE | No peanuts normally
+chili con carne | gluten | CHECK | Stock, spice mixes or thickeners may contain wheat
+chili con carne | soy | CHECK | Stock, seasoning or textured protein may contain soy
+chili con carne | sesame | SAFE | No sesame normally
+fufu | milk | SAFE | Pounded cassava, yam or plantain, no dairy
+fufu | egg | SAFE | No egg ingredients
+fufu | fish | SAFE | Fufu itself has no fish; soup is separate
+fufu | shellfish | SAFE | Fufu itself has no shellfish
+fufu | tree nuts | SAFE | No nuts in fufu
+fufu | peanuts | SAFE | No peanuts in fufu
+fufu | gluten | SAFE | Made from cassava, yam or plantain
+fufu | soy | SAFE | No soy ingredients
+fufu | sesame | SAFE | No sesame ingredients
+potato pancake | milk | CHECK | Some recipes add milk or fry in butter
+potato pancake | egg | UNSAFE | Egg is the usual binder
+potato pancake | fish | SAFE | No fish ingredients
+potato pancake | shellfish | SAFE | No shellfish ingredients
+potato pancake | tree nuts | SAFE | No nuts normally
+potato pancake | peanuts | CHECK | May be fried in peanut oil
+potato pancake | gluten | UNSAFE | Flour or matzo meal binder
+potato pancake | soy | CHECK | Frying oil may be soybean oil
+potato pancake | sesame | SAFE | No sesame normally
+fried rice | milk | SAFE | No dairy normally
+fried rice | egg | UNSAFE | Scrambled egg is a standard ingredient
+fried rice | fish | CHECK | Fish sauce or oyster sauce may be used
+fried rice | shellfish | CHECK | Shrimp or oyster sauce commonly added
+fried rice | tree nuts | SAFE | No nuts normally
+fried rice | peanuts | CHECK | May be cooked in peanut oil
+fried rice | gluten | UNSAFE | Soy sauce usually contains wheat
+fried rice | soy | UNSAFE | Seasoned with soy sauce
+fried rice | sesame | CHECK | Sesame oil often used for flavor

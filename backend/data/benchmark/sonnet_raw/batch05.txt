@@ -1,0 +1,90 @@
+pancake | milk | UNSAFE | Batter normally made with milk and often butter
+pancake | egg | UNSAFE | Eggs are a standard batter ingredient
+pancake | fish | SAFE | No fish in pancake batter
+pancake | shellfish | SAFE | No shellfish in pancake batter
+pancake | tree nuts | SAFE | Plain pancake contains no tree nuts
+pancake | peanuts | SAFE | Plain pancake contains no peanuts
+pancake | gluten | UNSAFE | Made with wheat flour
+pancake | soy | CHECK | Oil, margarine or mix may contain soy
+pancake | sesame | SAFE | No sesame in plain pancake
+pretzel | milk | CHECK | Some doughs use butter or milk
+pretzel | egg | CHECK | Egg wash is common on pretzels
+pretzel | fish | SAFE | No fish in pretzel dough
+pretzel | shellfish | SAFE | No shellfish in pretzel dough
+pretzel | tree nuts | SAFE | Plain pretzel contains no tree nuts
+pretzel | peanuts | SAFE | Plain pretzel contains no peanuts
+pretzel | gluten | UNSAFE | Made from wheat flour
+pretzel | soy | CHECK | Dough conditioners or oils may contain soy
+pretzel | sesame | CHECK | Sesame toppings or cross-contact are possible
+risotto | milk | UNSAFE | Finished with butter and parmesan
+risotto | egg | SAFE | Eggs are not normally used
+risotto | fish | CHECK | Stock or seafood variants may include fish
+risotto | shellfish | CHECK | Seafood risotto or shellfish stock possible
+risotto | tree nuts | SAFE | No tree nuts in classic risotto
+risotto | peanuts | SAFE | No peanuts in classic risotto
+risotto | gluten | CHECK | Rice is free, but stock may contain gluten
+risotto | soy | CHECK | Bouillon or stock may contain soy
+risotto | sesame | SAFE | No sesame in classic risotto
+Olivier salad | milk | CHECK | Usually dairy-free, but dressing varies
+Olivier salad | egg | UNSAFE | Contains boiled eggs and mayonnaise
+Olivier salad | fish | CHECK | Regional variants may add fish
+Olivier salad | shellfish | CHECK | Some versions include crab or shrimp
+Olivier salad | tree nuts | SAFE | No tree nuts in standard recipe
+Olivier salad | peanuts | SAFE | No peanuts in standard recipe
+Olivier salad | gluten | CHECK | Sausage, mustard or pickles may contain gluten
+Olivier salad | soy | CHECK | Mayonnaise often made with soybean oil
+Olivier salad | sesame | SAFE | No sesame in standard recipe
+peanut butter | milk | CHECK | Some brands add milk or share equipment
+peanut butter | egg | SAFE | Eggs are not an ingredient
+peanut butter | fish | SAFE | No fish ingredients
+peanut butter | shellfish | SAFE | No shellfish ingredients
+peanut butter | tree nuts | CHECK | Cross-contact with tree nuts is common
+peanut butter | peanuts | UNSAFE | Made from ground peanuts
+peanut butter | gluten | SAFE | No gluten ingredients normally
+peanut butter | soy | CHECK | Stabilizer oil may be soybean-based
+peanut butter | sesame | SAFE | No sesame normally
+fish and chips | milk | CHECK | Batter may include milk
+fish and chips | egg | CHECK | Some batters contain egg
+fish and chips | fish | UNSAFE | Main component is battered fish
+fish and chips | shellfish | CHECK | Shared fryer with shellfish is possible
+fish and chips | tree nuts | SAFE | No tree nuts normally
+fish and chips | peanuts | CHECK | Fryer may use peanut oil
+fish and chips | gluten | UNSAFE | Wheat flour batter
+fish and chips | soy | CHECK | Frying oil may be soybean oil
+fish and chips | sesame | SAFE | No sesame normally
+fried egg | milk | CHECK | Often fried in butter
+fried egg | egg | UNSAFE | The dish is an egg
+fried egg | fish | SAFE | No fish ingredients
+fried egg | shellfish | SAFE | No shellfish ingredients
+fried egg | tree nuts | SAFE | No tree nuts normally
+fried egg | peanuts | SAFE | No peanuts normally
+fried egg | gluten | SAFE | No gluten ingredients normally
+fried egg | soy | CHECK | Cooking oil or margarine may contain soy
+fried egg | sesame | SAFE | No sesame normally
+mashed potato | milk | UNSAFE | Made with butter and milk or cream
+mashed potato | egg | SAFE | Eggs are not an ingredient
+mashed potato | fish | SAFE | No fish ingredients
+mashed potato | shellfish | SAFE | No shellfish ingredients
+mashed potato | tree nuts | SAFE | No tree nuts normally
+mashed potato | peanuts | SAFE | No peanuts normally
+mashed potato | gluten | SAFE | Potatoes are gluten-free normally
+mashed potato | soy | CHECK | Margarine substitutes may contain soy
+mashed potato | sesame | SAFE | No sesame normally
+cotton candy | milk | SAFE | Just spun sugar and colouring
+cotton candy | egg | SAFE | Just spun sugar and colouring
+cotton candy | fish | SAFE | Just spun sugar and colouring
+cotton candy | shellfish | SAFE | Just spun sugar and colouring
+cotton candy | tree nuts | SAFE | Just spun sugar and colouring
+cotton candy | peanuts | SAFE | Just spun sugar and colouring
+cotton candy | gluten | SAFE | Just spun sugar and colouring
+cotton candy | soy | SAFE | Just spun sugar and colouring
+cotton candy | sesame | SAFE | Just spun sugar and colouring
+Sachertorte | milk | UNSAFE | Contains butter and milk chocolate or cream
+Sachertorte | egg | UNSAFE | Sponge is egg-based
+Sachertorte | fish | SAFE | No fish ingredients
+Sachertorte | shellfish | SAFE | No shellfish ingredients
+Sachertorte | tree nuts | CHECK | Some recipes use almonds or hazelnuts
+Sachertorte | peanuts | CHECK | Cross-contact in bakeries is possible
+Sachertorte | gluten | UNSAFE | Contains wheat flour
+Sachertorte | soy | CHECK | Chocolate often contains soy lecithin
+Sachertorte | sesame | SAFE | No sesame normally

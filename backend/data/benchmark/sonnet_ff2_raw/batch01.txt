@@ -1,0 +1,90 @@
+pizza | milk | UNSAFE | Pizza Margherita -MADE_WITH-> Mozzarella -CONTAINS_ALLERGEN-> Milk / dairy
+pizza | egg | SAFE | Margherita recipe has dough, tomato, mozzarella, basil, olive oil; no egg.
+pizza | fish | SAFE | Margherita recipe contains no fish; no fish ingredient in FoodForge's graph.
+pizza | shellfish | SAFE | Margherita recipe contains no shellfish ingredients.
+pizza | tree nuts | SAFE | Margherita recipe contains no tree nuts.
+pizza | peanuts | SAFE | Margherita recipe contains no peanuts.
+pizza | gluten | UNSAFE | Pizza Margherita -MADE_WITH-> Pizza dough -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+pizza | soy | CHECK | Graph shows none, but commercial dough often uses soybean oil or soy flour; confirm with restaurant.
+pizza | sesame | SAFE | Margherita recipe contains no sesame.
+ice cream | milk | UNSAFE | Ice cream -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+ice cream | egg | UNSAFE | Ice cream -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+ice cream | fish | SAFE | Ice cream is milk, cream, sugar, egg; no fish.
+ice cream | shellfish | SAFE | Ice cream is milk, cream, sugar, egg; no shellfish.
+ice cream | tree nuts | CHECK | Base recipe has none, but nut flavors and shared scoops are common; confirm with restaurant.
+ice cream | peanuts | CHECK | Base recipe has none, but cross-contact with peanut flavors or toppings is common; confirm.
+ice cream | gluten | CHECK | Base is gluten-free, but cones, cookie mix-ins and cake pieces are common; confirm.
+ice cream | soy | CHECK | Base recipe has none, but soy lecithin emulsifier is common in ice cream; confirm.
+ice cream | sesame | SAFE | Ice cream recipe contains no sesame.
+sushi | milk | CHECK | Base recipe has no dairy, but cream cheese rolls and creamy sauces are common; confirm.
+sushi | egg | UNSAFE | Sushi -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+sushi | fish | UNSAFE | Sushi -MADE_WITH (often)-> Salmon -CONTAINS_ALLERGEN-> Fish
+sushi | shellfish | UNSAFE | Sushi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+sushi | tree nuts | SAFE | No tree nuts in the sushi recipe in the graph.
+sushi | peanuts | SAFE | No peanuts in the sushi recipe in the graph.
+sushi | gluten | UNSAFE | Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+sushi | soy | UNSAFE | Sushi -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+sushi | sesame | UNSAFE | Sushi -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+hamburger | milk | UNSAFE | Hamburger -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+hamburger | egg | UNSAFE | Hamburger -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+hamburger | fish | SAFE | Hamburger recipe is bun, beef, vegetables, mayo, cheese, ketchup; no fish.
+hamburger | shellfish | SAFE | Hamburger recipe contains no shellfish.
+hamburger | tree nuts | SAFE | Hamburger recipe contains no tree nuts.
+hamburger | peanuts | SAFE | Hamburger recipe contains no peanuts.
+hamburger | gluten | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+hamburger | soy | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy
+hamburger | sesame | UNSAFE | Hamburger -MADE_WITH-> Hamburger bun -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+fries | milk | CHECK | Graph shows none, but seasoned or coated fries sometimes contain dairy; confirm with restaurant.
+fries | egg | SAFE | Fries are potato, salt, flour; no egg in the recipe.
+fries | fish | CHECK | Recipe has no fish, but shared fryers with fish are common; confirm with restaurant.
+fries | shellfish | CHECK | Recipe has no shellfish, but shared fryers with shrimp are common; confirm with restaurant.
+fries | tree nuts | SAFE | Fries recipe contains no tree nuts.
+fries | peanuts | CHECK | Recipe has no peanuts, but some restaurants fry in peanut oil; confirm.
+fries | gluten | UNSAFE | Fries -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+fries | soy | CHECK | Recipe has no soy, but frying oil is often soybean oil; confirm with restaurant.
+fries | sesame | SAFE | Fries recipe contains no sesame.
+popcorn | milk | CHECK | FoodForge data unverified; butter or cheese toppings are common, so confirm with restaurant.
+popcorn | egg | CHECK | FoodForge data unverified, so it cannot be called safe; confirm with restaurant.
+popcorn | fish | CHECK | FoodForge data unverified, so it cannot be called safe; confirm with restaurant.
+popcorn | shellfish | CHECK | FoodForge data unverified, so it cannot be called safe; confirm with restaurant.
+popcorn | tree nuts | CHECK | FoodForge data unverified; mixed snack or cross-contact possible, confirm with restaurant.
+popcorn | peanuts | CHECK | FoodForge data unverified; mixed snack or cross-contact possible, confirm with restaurant.
+popcorn | gluten | CHECK | FoodForge data unverified; flavored coatings may contain gluten, confirm with restaurant.
+popcorn | soy | CHECK | FoodForge data unverified; soybean oil or butter substitutes are common, confirm with restaurant.
+popcorn | sesame | CHECK | FoodForge data unverified, so it cannot be called safe; confirm with restaurant.
+omelette | milk | UNSAFE | Omelette -MADE_WITH (often)-> Cheddar cheese -CONTAINS_ALLERGEN-> Milk / dairy
+omelette | egg | UNSAFE | Omelette -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+omelette | fish | SAFE | Omelette is egg, butter, milk, cheddar; no fish.
+omelette | shellfish | SAFE | Omelette is egg, butter, milk, cheddar; no shellfish.
+omelette | tree nuts | SAFE | Omelette recipe contains no tree nuts.
+omelette | peanuts | SAFE | Omelette recipe contains no peanuts.
+omelette | gluten | SAFE | Omelette recipe contains no gluten ingredients.
+omelette | soy | SAFE | Omelette recipe contains no soy.
+omelette | sesame | SAFE | Omelette recipe contains no sesame.
+borscht | milk | CHECK | Ingredient data incomplete (Wikidata); sour cream is a common topping, so confirm with restaurant.
+borscht | egg | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | fish | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | shellfish | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | tree nuts | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | peanuts | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | gluten | CHECK | Ingredient data incomplete (Wikidata); served with bread or dumplings often, confirm with restaurant.
+borscht | soy | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+borscht | sesame | CHECK | Ingredient data incomplete (Wikidata), so safety is unproven; confirm with restaurant.
+pilaf | milk | UNSAFE | Pilaf -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+pilaf | egg | UNSAFE | Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+pilaf | fish | SAFE | Pilaf recipe is rice, onion, stock, butter, noodles, nuts; no fish.
+pilaf | shellfish | SAFE | Pilaf recipe contains no shellfish ingredients.
+pilaf | tree nuts | UNSAFE | Pilaf -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts
+pilaf | peanuts | SAFE | Pilaf recipe contains no peanuts.
+pilaf | gluten | UNSAFE | Pilaf -MADE_WITH (often)-> Egg noodles -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+pilaf | soy | SAFE | Pilaf recipe contains no soy ingredients.
+pilaf | sesame | SAFE | Pilaf recipe contains no sesame.
+halva | milk | UNSAFE | Halva -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+halva | egg | SAFE | Halva recipe is tahini, sugar, flour, butter, nuts; no egg.
+halva | fish | SAFE | Halva recipe contains no fish.
+halva | shellfish | SAFE | Halva recipe contains no shellfish.
+halva | tree nuts | UNSAFE | Halva -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+halva | peanuts | CHECK | No peanuts in recipe, but cross-contact with peanuts is common in halva production; confirm.
+halva | gluten | UNSAFE | Halva -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+halva | soy | SAFE | Halva recipe contains no soy ingredients.
+halva | sesame | UNSAFE | Halva -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame

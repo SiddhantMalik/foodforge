@@ -1,0 +1,90 @@
+Smoked salmons from farming | milk | SAFE | Salmon is smoked with salt only; almost no labels declare dairy
+Smoked salmons from farming | egg | SAFE | No labels declare egg; plain smoked fish
+Smoked salmons from farming | fish | UNSAFE | Salmon is fish; declared on 662 of 688 labels
+Smoked salmons from farming | shellfish | SAFE | Fish product; only 1 of 688 labels declares shellfish
+Smoked salmons from farming | tree nuts | SAFE | No labels declare tree nuts; no nut ingredients expected
+Smoked salmons from farming | peanuts | SAFE | No labels declare peanut; none expected in smoked salmon
+Smoked salmons from farming | gluten | SAFE | Naturally gluten-free; only 1 of 688 labels declares it
+Smoked salmons from farming | soy | SAFE | No labels declare soy; not a typical ingredient
+Smoked salmons from farming | sesame | CHECK | 15 of 688 labels declare sesame, likely marinades or cross-contact
+Syrup | milk | SAFE | Sugar-based syrup; only about 1% of labels declare dairy
+Syrup | egg | SAFE | Sugar syrups contain no egg; very rare declarations
+Syrup | fish | SAFE | Sugar syrup; fish essentially never declared
+Syrup | shellfish | SAFE | No labels declare shellfish; not relevant to syrups
+Syrup | tree nuts | CHECK | Some syrups are almond or hazelnut flavoured; 66 labels declare nuts
+Syrup | peanuts | SAFE | Very rare peanut declarations; plain syrups contain none
+Syrup | gluten | SAFE | Wheat-derived glucose syrup is refined; malt syrup would need checking
+Syrup | soy | SAFE | Low rate of soy declarations; not a normal syrup ingredient
+Syrup | sesame | SAFE | Rare sesame declarations; not a normal syrup ingredient
+Himalaya salt | milk | SAFE | Mineral salt; essentially no allergen ingredients
+Himalaya salt | egg | SAFE | Pure mineral salt; no labels declare egg
+Himalaya salt | fish | SAFE | Pure mineral salt; no fish content
+Himalaya salt | shellfish | SAFE | Pure mineral salt; no shellfish content
+Himalaya salt | tree nuts | SAFE | Pure mineral salt; no nuts declared
+Himalaya salt | peanuts | SAFE | Pure mineral salt; no peanut declared
+Himalaya salt | gluten | SAFE | Mineral salt is gluten-free; rare declarations are on blends
+Himalaya salt | soy | SAFE | Mineral salt; rare declarations likely seasoning blends
+Himalaya salt | sesame | SAFE | Mineral salt; rare declarations likely seasoned blends
+Puffed quinoa | milk | CHECK | 1 of 37 labels declares dairy, e.g. coated or chocolate versions
+Puffed quinoa | egg | CHECK | 1 of 37 labels declares egg; read the label
+Puffed quinoa | fish | SAFE | Puffed grain; no labels declare fish
+Puffed quinoa | shellfish | SAFE | Puffed grain; no labels declare shellfish
+Puffed quinoa | tree nuts | SAFE | No labels declare tree nuts; plain puffed grain
+Puffed quinoa | peanuts | SAFE | No labels declare peanut; plain puffed grain
+Puffed quinoa | gluten | SAFE | Quinoa is naturally gluten-free; no labels declare gluten
+Puffed quinoa | soy | CHECK | 1 of 37 labels declares soy; read the label
+Puffed quinoa | sesame | CHECK | 1 of 37 labels declares sesame; read the label
+European sprat | milk | CHECK | 1 of 33 labels declares dairy, possibly sauces; read label
+European sprat | egg | CHECK | 1 of 33 labels declares egg, possibly sauces; read label
+European sprat | fish | UNSAFE | Sprat is a fish; declared on 28 of 33 labels
+European sprat | shellfish | SAFE | Fish product; no labels declare shellfish
+European sprat | tree nuts | SAFE | No labels declare tree nuts
+European sprat | peanuts | SAFE | No labels declare peanut
+European sprat | gluten | CHECK | 3 of 33 labels declare gluten, e.g. breading or sauces
+European sprat | soy | SAFE | No labels declare soy
+European sprat | sesame | SAFE | No labels declare sesame
+Apple sorbet | milk | CHECK | 5 of 30 labels declare milk; sorbets may share equipment
+Apple sorbet | egg | CHECK | 1 of 30 labels declares egg; read the label
+Apple sorbet | fish | SAFE | No labels declare fish; fruit-based dessert
+Apple sorbet | shellfish | SAFE | No labels declare shellfish; fruit-based dessert
+Apple sorbet | tree nuts | CHECK | 1 of 30 labels declares tree nuts; possible cross-contact
+Apple sorbet | peanuts | CHECK | 2 of 30 labels declare peanut; possible cross-contact
+Apple sorbet | gluten | CHECK | 5 of 30 labels declare gluten; read the label
+Apple sorbet | soy | CHECK | 1 of 30 labels declares soy; read the label
+Apple sorbet | sesame | CHECK | 2 of 30 labels declare sesame; read the label
+Tilsit | milk | UNSAFE | Tilsit is a cheese made from milk
+Tilsit | egg | SAFE | No labels declare egg; cheese made from milk
+Tilsit | fish | SAFE | No labels declare fish
+Tilsit | shellfish | SAFE | No labels declare shellfish
+Tilsit | tree nuts | SAFE | No labels declare tree nuts
+Tilsit | peanuts | SAFE | No labels declare peanut
+Tilsit | gluten | SAFE | Cheese contains no gluten; no labels declare it
+Tilsit | soy | SAFE | No labels declare soy
+Tilsit | sesame | SAFE | No labels declare sesame
+Pineapple juice | milk | SAFE | Fruit juice; only 2 of 362 labels declare dairy
+Pineapple juice | egg | SAFE | Fruit juice; no labels declare egg
+Pineapple juice | fish | SAFE | Fruit juice; no labels declare fish
+Pineapple juice | shellfish | SAFE | Fruit juice; no labels declare shellfish
+Pineapple juice | tree nuts | SAFE | Fruit juice; no labels declare tree nuts
+Pineapple juice | peanuts | SAFE | Fruit juice; no labels declare peanut
+Pineapple juice | gluten | SAFE | Fruit juice; no labels declare gluten
+Pineapple juice | soy | SAFE | Fruit juice; no labels declare soy
+Pineapple juice | sesame | SAFE | Fruit juice; no labels declare sesame
+Flavoured fermented dairy dessert | milk | UNSAFE | Dairy dessert made from milk; declared on 1140 of 1192 labels
+Flavoured fermented dairy dessert | egg | CHECK | 12 of 1192 labels declare egg; custard-style versions exist
+Flavoured fermented dairy dessert | fish | SAFE | No labels declare fish
+Flavoured fermented dairy dessert | shellfish | SAFE | No labels declare shellfish
+Flavoured fermented dairy dessert | tree nuts | CHECK | 35 of 1192 labels declare tree nuts, e.g. nut flavours
+Flavoured fermented dairy dessert | peanuts | SAFE | Only 2 of 1192 labels declare peanut
+Flavoured fermented dairy dessert | gluten | CHECK | 53 of 1192 labels declare gluten, e.g. cereal or biscuit pieces
+Flavoured fermented dairy dessert | soy | SAFE | Only 18 of 1192 labels declare soy, usually lecithin
+Flavoured fermented dairy dessert | sesame | SAFE | Only 3 of 1192 labels declare sesame
+Sarthe rillette | milk | SAFE | Pork spread; no labels declare dairy
+Sarthe rillette | egg | SAFE | Pork spread; no labels declare egg
+Sarthe rillette | fish | SAFE | Pork spread; no labels declare fish
+Sarthe rillette | shellfish | SAFE | Pork spread; no labels declare shellfish
+Sarthe rillette | tree nuts | SAFE | Pork spread; no labels declare tree nuts
+Sarthe rillette | peanuts | SAFE | Pork spread; no labels declare peanut
+Sarthe rillette | gluten | SAFE | Pork, fat and spices; no labels declare gluten
+Sarthe rillette | soy | SAFE | Pork spread; no labels declare soy
+Sarthe rillette | sesame | SAFE | Pork spread; no labels declare sesame

@@ -1,0 +1,90 @@
+Chaï tea | milk | CHECK | Instant chai mixes may contain milk powder; plain tea does not.
+Chaï tea | egg | SAFE | Tea and spices contain no egg.
+Chaï tea | fish | SAFE | No fish ingredients in tea and spices.
+Chaï tea | shellfish | SAFE | No shellfish ingredients in tea and spices.
+Chaï tea | tree nuts | SAFE | Spices like cardamom and cinnamon are not tree nuts.
+Chaï tea | peanuts | SAFE | No peanut ingredients in typical chai blends.
+Chaï tea | gluten | SAFE | Tea and spices are naturally gluten-free.
+Chaï tea | soy | SAFE | No soy in tea and spices.
+Chaï tea | sesame | SAFE | No sesame in typical chai blends.
+Vegan creamy pudding | milk | SAFE | Vegan products contain no dairy ingredients.
+Vegan creamy pudding | egg | SAFE | Vegan products contain no egg.
+Vegan creamy pudding | fish | SAFE | Vegan products contain no fish.
+Vegan creamy pudding | shellfish | SAFE | Vegan products contain no shellfish.
+Vegan creamy pudding | tree nuts | CHECK | Often made with almond, cashew or coconut base.
+Vegan creamy pudding | peanuts | CHECK | Plant bases may carry peanut traces; read label.
+Vegan creamy pudding | gluten | CHECK | Thickeners or oat bases may contain gluten.
+Vegan creamy pudding | soy | CHECK | Soy milk is a very common vegan base.
+Vegan creamy pudding | sesame | SAFE | Sesame is not a usual pudding ingredient.
+Leek quiche | milk | UNSAFE | Quiche filling uses cream or milk, and butter pastry.
+Leek quiche | egg | UNSAFE | Quiche custard is made with eggs.
+Leek quiche | fish | SAFE | No fish in a leek quiche.
+Leek quiche | shellfish | SAFE | No shellfish in a leek quiche.
+Leek quiche | tree nuts | SAFE | Tree nuts are not typical in leek quiche.
+Leek quiche | peanuts | SAFE | Peanuts are not typical in leek quiche.
+Leek quiche | gluten | UNSAFE | Pastry crust is made from wheat flour.
+Leek quiche | soy | CHECK | Soy lecithin or oil may be in pastry.
+Leek quiche | sesame | CHECK | Some pastry or bread flours include sesame; read label.
+Fish liver | milk | SAFE | Fish liver itself contains no dairy.
+Fish liver | egg | SAFE | Fish liver itself contains no egg.
+Fish liver | fish | UNSAFE | It is made from fish.
+Fish liver | shellfish | CHECK | Cross-contact with shellfish possible during processing.
+Fish liver | tree nuts | SAFE | No tree nuts in fish liver.
+Fish liver | peanuts | SAFE | No peanuts in fish liver.
+Fish liver | gluten | CHECK | Canned versions may include sauces with wheat.
+Fish liver | soy | CHECK | Canned versions often packed in soybean oil.
+Fish liver | sesame | SAFE | No sesame in fish liver.
+Bolognese spaghetti | milk | CHECK | Sauce may include cream, butter or cheese.
+Bolognese spaghetti | egg | CHECK | Fresh pasta often contains egg; dried usually not.
+Bolognese spaghetti | fish | SAFE | No fish in classic bolognese.
+Bolognese spaghetti | shellfish | SAFE | No shellfish in classic bolognese.
+Bolognese spaghetti | tree nuts | SAFE | No tree nuts in classic bolognese.
+Bolognese spaghetti | peanuts | SAFE | No peanuts in classic bolognese.
+Bolognese spaghetti | gluten | UNSAFE | Spaghetti is made from wheat.
+Bolognese spaghetti | soy | CHECK | Ready meals may use soy protein or soy flour.
+Bolognese spaghetti | sesame | SAFE | No sesame in classic bolognese.
+Cereal starch | milk | SAFE | Starch is a plant extract with no dairy.
+Cereal starch | egg | SAFE | Starch contains no egg.
+Cereal starch | fish | SAFE | Starch contains no fish.
+Cereal starch | shellfish | SAFE | Starch contains no shellfish.
+Cereal starch | tree nuts | SAFE | Starch contains no tree nuts.
+Cereal starch | peanuts | SAFE | Starch contains no peanuts.
+Cereal starch | gluten | CHECK | Wheat, barley or rye starch may contain gluten.
+Cereal starch | soy | SAFE | Starch contains no soy.
+Cereal starch | sesame | SAFE | Starch contains no sesame.
+Duchesse potato | milk | UNSAFE | Made with butter and often milk or cream.
+Duchesse potato | egg | UNSAFE | Egg yolk binds and glazes duchesse potatoes.
+Duchesse potato | fish | SAFE | No fish in duchesse potato.
+Duchesse potato | shellfish | SAFE | No shellfish in duchesse potato.
+Duchesse potato | tree nuts | SAFE | Nutmeg is a seed, not a tree nut.
+Duchesse potato | peanuts | SAFE | No peanuts in duchesse potato.
+Duchesse potato | gluten | CHECK | Frozen versions may add wheat flour as binder.
+Duchesse potato | soy | CHECK | Margarine or additives in prepared versions may contain soy.
+Duchesse potato | sesame | SAFE | No sesame in duchesse potato.
+Coconutmilk yogurt | milk | CHECK | Plant-based, but read label for dairy blends or traces.
+Coconutmilk yogurt | egg | SAFE | No egg in coconut yogurt.
+Coconutmilk yogurt | fish | SAFE | No fish in coconut yogurt.
+Coconutmilk yogurt | shellfish | SAFE | No shellfish in coconut yogurt.
+Coconutmilk yogurt | tree nuts | CHECK | Coconut is sometimes classed as a nut; blends may add nuts.
+Coconutmilk yogurt | peanuts | SAFE | No peanuts in coconut yogurt.
+Coconutmilk yogurt | gluten | SAFE | Coconut base is naturally gluten-free.
+Coconutmilk yogurt | soy | CHECK | Some plant yogurts blend in soy protein.
+Coconutmilk yogurt | sesame | SAFE | No sesame in coconut yogurt.
+Chia | milk | SAFE | Chia seeds contain no dairy.
+Chia | egg | SAFE | Chia seeds contain no egg.
+Chia | fish | SAFE | Chia seeds contain no fish.
+Chia | shellfish | SAFE | Chia seeds contain no shellfish.
+Chia | tree nuts | SAFE | Chia is a seed, not a tree nut.
+Chia | peanuts | SAFE | Chia is a seed, not a legume.
+Chia | gluten | SAFE | Chia seeds are naturally gluten-free.
+Chia | soy | SAFE | Chia seeds contain no soy.
+Chia | sesame | CHECK | Packed seeds may have sesame cross-contact; read label.
+Manuka honey | milk | SAFE | Honey contains no dairy.
+Manuka honey | egg | SAFE | Honey contains no egg.
+Manuka honey | fish | SAFE | Honey contains no fish.
+Manuka honey | shellfish | SAFE | Honey contains no shellfish.
+Manuka honey | tree nuts | SAFE | Honey contains no tree nuts.
+Manuka honey | peanuts | SAFE | Honey contains no peanuts.
+Manuka honey | gluten | SAFE | Honey is naturally gluten-free.
+Manuka honey | soy | SAFE | Honey contains no soy.
+Manuka honey | sesame | SAFE | Honey contains no sesame.

@@ -1,0 +1,90 @@
+beef stroganoff | milk | UNSAFE | Sour cream and butter are core ingredients
+beef stroganoff | egg | CHECK | Often served over egg noodles
+beef stroganoff | fish | CHECK | Worcestershire sauce may contain anchovy
+beef stroganoff | shellfish | SAFE | No shellfish in the traditional recipe
+beef stroganoff | tree nuts | SAFE | No tree nuts in the traditional recipe
+beef stroganoff | peanuts | SAFE | No peanuts in the traditional recipe
+beef stroganoff | gluten | UNSAFE | Flour-thickened sauce, usually served with wheat noodles
+beef stroganoff | soy | CHECK | Broth, Worcestershire or soy sauce may be used
+beef stroganoff | sesame | SAFE | No sesame in the traditional recipe
+idli | milk | SAFE | Steamed fermented rice and lentil cake, no dairy
+idli | egg | SAFE | Batter contains only rice and urad dal
+idli | fish | SAFE | No fish in the batter
+idli | shellfish | SAFE | No shellfish in the batter
+idli | tree nuts | SAFE | No tree nuts in the batter
+idli | peanuts | CHECK | Often served with peanut or coconut chutney
+idli | gluten | SAFE | Made from rice and lentils, no wheat
+idli | soy | SAFE | No soy in the batter
+idli | sesame | CHECK | Served with sesame-based podi and oil sometimes
+custard | milk | UNSAFE | Made with milk or cream
+custard | egg | UNSAFE | Egg yolks set the custard
+custard | fish | SAFE | No fish ingredients
+custard | shellfish | SAFE | No shellfish ingredients
+custard | tree nuts | SAFE | No tree nuts in plain custard
+custard | peanuts | SAFE | No peanuts in plain custard
+custard | gluten | SAFE | Thickened by eggs or cornstarch, no wheat
+custard | soy | SAFE | No soy in standard recipe
+custard | sesame | SAFE | No sesame in standard recipe
+brioche | milk | UNSAFE | Enriched with butter and often milk
+brioche | egg | UNSAFE | Rich egg dough and egg wash
+brioche | fish | SAFE | No fish ingredients
+brioche | shellfish | SAFE | No shellfish ingredients
+brioche | tree nuts | SAFE | No tree nuts in the dough
+brioche | peanuts | SAFE | No peanuts in the dough
+brioche | gluten | UNSAFE | Made from wheat flour
+brioche | soy | CHECK | Commercial dough may contain soy lecithin or flour
+brioche | sesame | SAFE | No sesame unless topped with seeds
+chocolate cake | milk | UNSAFE | Butter, milk and milk chocolate are typical
+chocolate cake | egg | UNSAFE | Eggs are standard in cake batter
+chocolate cake | fish | SAFE | No fish ingredients
+chocolate cake | shellfish | SAFE | No shellfish ingredients
+chocolate cake | tree nuts | CHECK | Possible nut garnish or bakery cross-contact
+chocolate cake | peanuts | CHECK | Chocolate and bakeries often have peanut cross-contact
+chocolate cake | gluten | UNSAFE | Wheat flour based
+chocolate cake | soy | CHECK | Chocolate usually contains soy lecithin
+chocolate cake | sesame | SAFE | No sesame in standard recipe
+empanada | milk | CHECK | Dough butter or cheese filling possible
+empanada | egg | CHECK | Egg wash or boiled egg in filling common
+empanada | fish | CHECK | Tuna fillings exist; filling varies
+empanada | shellfish | CHECK | Seafood fillings exist; filling varies
+empanada | tree nuts | SAFE | Nuts are not typical in fillings
+empanada | peanuts | SAFE | Peanuts are not typical in fillings
+empanada | gluten | UNSAFE | Wheat flour pastry shell
+empanada | soy | CHECK | Soy oil, shortening or seasoning may be used
+empanada | sesame | SAFE | Sesame is not typical
+ceviche | milk | SAFE | Fish cured in citrus, no dairy
+ceviche | egg | SAFE | No egg in traditional recipe
+ceviche | fish | UNSAFE | Raw fish is the main ingredient
+ceviche | shellfish | CHECK | Often mixed with shrimp, squid or other seafood
+ceviche | tree nuts | SAFE | No tree nuts in traditional recipe
+ceviche | peanuts | SAFE | No peanuts in traditional recipe
+ceviche | gluten | SAFE | No wheat in traditional recipe
+ceviche | soy | CHECK | Fusion versions use soy sauce
+ceviche | sesame | SAFE | No sesame in traditional recipe
+rösti | milk | CHECK | Often fried in butter
+rösti | egg | CHECK | Some recipes bind potato with egg
+rösti | fish | SAFE | Potato dish, no fish
+rösti | shellfish | SAFE | Potato dish, no shellfish
+rösti | tree nuts | SAFE | No tree nuts
+rösti | peanuts | SAFE | No peanuts
+rösti | gluten | SAFE | Grated potato, no wheat unless flour is added
+rösti | soy | SAFE | No soy usually
+rösti | sesame | SAFE | No sesame
+kheer | milk | UNSAFE | Rice pudding simmered in milk
+kheer | egg | SAFE | Traditionally made without egg
+kheer | fish | SAFE | No fish ingredients
+kheer | shellfish | SAFE | No shellfish ingredients
+kheer | tree nuts | UNSAFE | Typically garnished with almonds, pistachios or cashews
+kheer | peanuts | SAFE | Peanuts are not typical
+kheer | gluten | SAFE | Rice-based, no wheat
+kheer | soy | SAFE | No soy ingredients
+kheer | sesame | SAFE | No sesame ingredients
+matzah | milk | SAFE | Traditionally just flour and water
+matzah | egg | CHECK | Egg matzah varieties exist
+matzah | fish | SAFE | No fish ingredients
+matzah | shellfish | SAFE | No shellfish ingredients
+matzah | tree nuts | SAFE | No tree nuts
+matzah | peanuts | SAFE | No peanuts
+matzah | gluten | UNSAFE | Made from wheat or other gluten grains
+matzah | soy | SAFE | No soy in traditional matzah
+matzah | sesame | SAFE | No sesame in plain matzah

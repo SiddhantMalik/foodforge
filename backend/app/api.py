@@ -411,7 +411,9 @@ def check(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     diets, allergens, _ = _with_profile(body, x_household)
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
-    return g.check(items, diets, allergens, unrecognised=unrecognised)
+    from .grounding import one_phrase
+    return g.check(items, diets, allergens, unrecognised=unrecognised, phrase=None if body.ingredients else body.text,
+                   ambiguous=bool(parsed) and not body.ingredients and one_phrase(body.text))
 
 
 @app.get("/api/made-of")

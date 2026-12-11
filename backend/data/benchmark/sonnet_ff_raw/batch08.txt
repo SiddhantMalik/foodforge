@@ -1,0 +1,90 @@
+chocolate brownie | milk | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+chocolate brownie | egg | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+chocolate brownie | fish | SAFE | All ingredients recognised; no path to fish, and brownies contain none.
+chocolate brownie | shellfish | SAFE | All ingredients recognised; no path to shellfish, and none is typical in brownies.
+chocolate brownie | tree nuts | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts.
+chocolate brownie | peanuts | SAFE | All ingredients recognised; no path to peanuts in the listed recipe.
+chocolate brownie | gluten | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+chocolate brownie | soy | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+chocolate brownie | sesame | SAFE | All ingredients recognised; no path to sesame in the listed recipe.
+cheesecake | milk | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy; also cream cheese.
+cheesecake | egg | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+cheesecake | fish | SAFE | All ingredients recognised; no path to fish.
+cheesecake | shellfish | SAFE | All ingredients recognised; no path to shellfish.
+cheesecake | tree nuts | SAFE | All ingredients recognised; no path to tree nuts in the listed recipe.
+cheesecake | peanuts | SAFE | All ingredients recognised; no path to peanuts in the listed recipe.
+cheesecake | gluten | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+cheesecake | soy | SAFE | All ingredients recognised; no path to soy in the listed recipe.
+cheesecake | sesame | SAFE | All ingredients recognised; no path to sesame in the listed recipe.
+ravioli | milk | UNSAFE | FoodForge path: Ravioli -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; ricotta too.
+ravioli | egg | UNSAFE | FoodForge path: Ravioli -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+ravioli | fish | SAFE | All ingredients recognised (egg pasta, ricotta, parmesan, spinach, beef); no path to fish.
+ravioli | shellfish | SAFE | All ingredients recognised; no path to shellfish.
+ravioli | tree nuts | SAFE | All ingredients recognised; no path to tree nuts.
+ravioli | peanuts | SAFE | All ingredients recognised; no path to peanuts.
+ravioli | gluten | UNSAFE | FoodForge path: Ravioli -> Fresh egg pasta -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+ravioli | soy | SAFE | All ingredients recognised; no path to soy in the listed recipe.
+ravioli | sesame | SAFE | All ingredients recognised; no path to sesame.
+Greek salad | milk | UNSAFE | FoodForge path: Greek salad -MADE_WITH-> Feta -CONTAINS_ALLERGEN-> Milk / dairy.
+Greek salad | egg | SAFE | All ingredients recognised; no path to egg.
+Greek salad | fish | SAFE | All ingredients recognised; no path to fish.
+Greek salad | shellfish | SAFE | All ingredients recognised; no path to shellfish.
+Greek salad | tree nuts | SAFE | All ingredients recognised; no path to tree nuts.
+Greek salad | peanuts | SAFE | All ingredients recognised; no path to peanuts.
+Greek salad | gluten | SAFE | All ingredients recognised; vegetables, feta, olives and oil contain no gluten.
+Greek salad | soy | SAFE | All ingredients recognised; no path to soy.
+Greek salad | sesame | SAFE | All ingredients recognised; no path to sesame.
+gulab jamun | milk | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy; also milk solids.
+gulab jamun | egg | SAFE | All ingredients recognised; no path to egg.
+gulab jamun | fish | SAFE | All ingredients recognised; no path to fish.
+gulab jamun | shellfish | SAFE | All ingredients recognised; no path to shellfish.
+gulab jamun | tree nuts | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts.
+gulab jamun | peanuts | SAFE | All ingredients recognised; no path to peanuts.
+gulab jamun | gluten | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+gulab jamun | soy | SAFE | All ingredients recognised; no path to soy.
+gulab jamun | sesame | SAFE | All ingredients recognised; no path to sesame.
+Caesar salad | milk | UNSAFE | FoodForge path: Caesar salad -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy.
+Caesar salad | egg | UNSAFE | FoodForge path: Caesar salad -> Caesar dressing -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+Caesar salad | fish | UNSAFE | FoodForge path: Caesar salad -> Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish.
+Caesar salad | shellfish | SAFE | All ingredients recognised; no path to shellfish.
+Caesar salad | tree nuts | SAFE | All ingredients recognised; no path to tree nuts.
+Caesar salad | peanuts | SAFE | All ingredients recognised; no path to peanuts.
+Caesar salad | gluten | UNSAFE | FoodForge path: Caesar salad -> Croutons -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+Caesar salad | soy | SAFE | All ingredients recognised; no path to soy in the listed recipe.
+Caesar salad | sesame | SAFE | All ingredients recognised; no path to sesame.
+pakora | milk | CHECK | FoodForge UNVERIFIED: Wikidata ingredient data may be incomplete; confirm with the restaurant (yogurt or batter possible).
+pakora | egg | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm batter contents with the restaurant.
+pakora | fish | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+pakora | shellfish | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+pakora | tree nuts | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+pakora | peanuts | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; frying oil or chutney may matter, confirm.
+pakora | gluten | CHECK | FoodForge UNVERIFIED: usually chickpea flour, but some batters add wheat flour; confirm with the restaurant.
+pakora | soy | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+pakora | sesame | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+meringue | milk | SAFE | Made with egg and sugar only; no path to milk.
+meringue | egg | UNSAFE | FoodForge path: Meringue -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+meringue | fish | SAFE | Made with egg and sugar only; no path to fish.
+meringue | shellfish | SAFE | Made with egg and sugar only; no path to shellfish.
+meringue | tree nuts | SAFE | Made with egg and sugar only; no path to tree nuts.
+meringue | peanuts | SAFE | Made with egg and sugar only; no path to peanuts.
+meringue | gluten | SAFE | Made with egg and sugar only; no path to gluten.
+meringue | soy | SAFE | Made with egg and sugar only; no path to soy.
+meringue | sesame | SAFE | Made with egg and sugar only; no path to sesame.
+panna cotta | milk | UNSAFE | FoodForge path: Panna cotta -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy.
+panna cotta | egg | SAFE | Cream, sugar, gelatin; no path to egg.
+panna cotta | fish | SAFE | Cream, sugar, gelatin (pork or beef); no path to fish.
+panna cotta | shellfish | SAFE | Cream, sugar, gelatin; no path to shellfish.
+panna cotta | tree nuts | SAFE | Cream, sugar, gelatin; no path to tree nuts.
+panna cotta | peanuts | SAFE | Cream, sugar, gelatin; no path to peanuts.
+panna cotta | gluten | SAFE | Cream, sugar, gelatin; no path to gluten.
+panna cotta | soy | SAFE | Cream, sugar, gelatin; no path to soy.
+panna cotta | sesame | SAFE | Cream, sugar, gelatin; no path to sesame.
+nachos | milk | UNSAFE | FoodForge path: Nachos -> Cheese sauce -> Cheese -CONTAINS_ALLERGEN-> Milk / dairy.
+nachos | egg | CHECK | FoodForge UNVERIFIED: Wikidata ingredient data may be incomplete; confirm toppings with the restaurant.
+nachos | fish | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+nachos | shellfish | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+nachos | tree nuts | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+nachos | peanuts | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+nachos | gluten | UNSAFE | FoodForge path: Nachos -> Cheese sauce -> Velouté -> Roux -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+nachos | soy | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.
+nachos | sesame | CHECK | FoodForge UNVERIFIED: ingredient data may be incomplete; confirm with the restaurant.

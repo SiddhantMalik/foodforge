@@ -1,0 +1,90 @@
+Pickled onion | milk | SAFE | Onions, vinegar, brine; dairy is rarely declared
+Pickled onion | egg | SAFE | No egg in pickled onion; almost no labels declare it
+Pickled onion | fish | SAFE | No fish ingredient; no labels declare it
+Pickled onion | shellfish | SAFE | No shellfish ingredient; no labels declare it
+Pickled onion | tree nuts | SAFE | No tree nut ingredient; no labels declare it
+Pickled onion | peanuts | SAFE | No peanut ingredient; no labels declare it
+Pickled onion | gluten | CHECK | Malt vinegar or additives may bring in barley gluten
+Pickled onion | soy | SAFE | No soy normally used; very few labels declare it
+Pickled onion | sesame | SAFE | No sesame ingredient; no labels declare it
+Still soft drink | milk | SAFE | Water, sugar, flavouring; dairy rarely declared
+Still soft drink | egg | SAFE | No egg in soft drinks; almost never declared
+Still soft drink | fish | SAFE | No fish ingredient; no labels declare it
+Still soft drink | shellfish | SAFE | No shellfish ingredient; no labels declare it
+Still soft drink | tree nuts | SAFE | No tree nut ingredient; no labels declare it
+Still soft drink | peanuts | SAFE | No peanut ingredient; no labels declare it
+Still soft drink | gluten | SAFE | Gluten-free drink base; only 2 of 315 labels declare it
+Still soft drink | soy | SAFE | No soy ingredient; no labels declare it
+Still soft drink | sesame | SAFE | No sesame ingredient; no labels declare it
+Common wheat rusk | milk | CHECK | Some rusks contain milk; 6 of 57 labels declare it
+Common wheat rusk | egg | CHECK | Some rusks contain egg; 3 of 57 labels declare it
+Common wheat rusk | fish | SAFE | No fish ingredient; no labels declare it
+Common wheat rusk | shellfish | SAFE | No shellfish ingredient; no labels declare it
+Common wheat rusk | tree nuts | SAFE | No tree nut ingredient; no labels declare it
+Common wheat rusk | peanuts | SAFE | No peanut ingredient; no labels declare it
+Common wheat rusk | gluten | UNSAFE | Made from wheat; 55 of 57 labels declare gluten
+Common wheat rusk | soy | CHECK | Soy flour or lecithin sometimes used; 4 of 57 labels
+Common wheat rusk | sesame | CHECK | Some rusks carry sesame; 3 of 57 labels declare it
+Tortelloni | milk | UNSAFE | Cheese filling; 245 of 291 labels declare milk
+Tortelloni | egg | UNSAFE | Egg pasta dough; 251 of 291 labels declare egg
+Tortelloni | fish | CHECK | Some fillings include fish; 9 of 291 labels declare it
+Tortelloni | shellfish | CHECK | Some seafood fillings exist; 8 of 291 labels declare it
+Tortelloni | tree nuts | CHECK | Pesto or nut fillings possible; 13 of 291 labels
+Tortelloni | peanuts | SAFE | No peanut in tortelloni; no labels declare it
+Tortelloni | gluten | UNSAFE | Wheat pasta; 276 of 291 labels declare gluten
+Tortelloni | soy | CHECK | Soy flour or lecithin sometimes used; 21 of 291 labels
+Tortelloni | sesame | SAFE | Rarely used; only 3 of 291 labels declare it
+Cooked pork roast | milk | CHECK | Gravy or coating may add dairy; 3 of 44 labels
+Cooked pork roast | egg | CHECK | Binders or coatings may add egg; 3 of 44 labels
+Cooked pork roast | fish | SAFE | No fish ingredient; no labels declare it
+Cooked pork roast | shellfish | SAFE | No shellfish ingredient; no labels declare it
+Cooked pork roast | tree nuts | CHECK | Some labels declare tree nuts; 3 of 44
+Cooked pork roast | peanuts | SAFE | No peanut ingredient; no labels declare it
+Cooked pork roast | gluten | CHECK | Gravy, seasoning or fillers may add gluten; 3 of 44
+Cooked pork roast | soy | CHECK | Soy protein or sauces sometimes added; 4 of 44 labels
+Cooked pork roast | sesame | SAFE | No sesame ingredient; no labels declare it
+Glutinous rice | milk | SAFE | Plain rice; no labels declare dairy
+Glutinous rice | egg | SAFE | Plain rice; no labels declare egg
+Glutinous rice | fish | CHECK | Prepared rice dishes may include fish; 2 of 37 labels
+Glutinous rice | shellfish | CHECK | Prepared dishes may include shellfish; 3 of 37 labels
+Glutinous rice | tree nuts | SAFE | No tree nut ingredient; no labels declare it
+Glutinous rice | peanuts | SAFE | No peanut ingredient; no labels declare it
+Glutinous rice | gluten | CHECK | Rice is gluten-free but some products declare gluten; 2 of 37
+Glutinous rice | soy | CHECK | Some products include soy; 4 of 37 labels declare it
+Glutinous rice | sesame | CHECK | Sesame used in some rice products; 3 of 37 labels
+Chicken curry | milk | UNSAFE | Cream or yoghurt common; 117 of 190 labels declare milk
+Chicken curry | egg | CHECK | 30 of 190 labels declare egg
+Chicken curry | fish | CHECK | Fish sauce or paste possible; 27 of 190 labels
+Chicken curry | shellfish | CHECK | Shrimp paste possible; 18 of 190 labels declare it
+Chicken curry | tree nuts | CHECK | Cashew or almond often used; 12 of 190 labels
+Chicken curry | peanuts | CHECK | Peanut used in some curries; 7 of 190 labels
+Chicken curry | gluten | CHECK | Thickeners or sauces may contain wheat; 55 of 190 labels
+Chicken curry | soy | CHECK | Soy sauce or soy protein possible; 47 of 190 labels
+Chicken curry | sesame | CHECK | Sesame used in some spice mixes; 11 of 190 labels
+Chicken couscous | milk | CHECK | Dairy in sauce or cheese; 17 of 54 labels declare it
+Chicken couscous | egg | CHECK | Some recipes include egg; 8 of 54 labels declare it
+Chicken couscous | fish | SAFE | No fish in couscous recipe; no labels declare it
+Chicken couscous | shellfish | SAFE | No shellfish in couscous recipe; no labels declare it
+Chicken couscous | tree nuts | SAFE | No tree nuts in recipe; no labels declare it
+Chicken couscous | peanuts | SAFE | No peanuts in recipe; no labels declare it
+Chicken couscous | gluten | UNSAFE | Couscous is wheat semolina; 49 of 54 labels declare gluten
+Chicken couscous | soy | CHECK | Sauces may contain soy; 2 of 54 labels declare it
+Chicken couscous | sesame | SAFE | Not in recipe; only 1 of 54 labels declares it
+Smoked farmed trout | milk | SAFE | Fish and salt; no labels declare dairy
+Smoked farmed trout | egg | SAFE | No egg ingredient; no labels declare it
+Smoked farmed trout | fish | UNSAFE | Trout is a fish; 50 of 52 labels declare fish
+Smoked farmed trout | shellfish | SAFE | No shellfish ingredient; only 1 of 52 labels declares it
+Smoked farmed trout | tree nuts | SAFE | No tree nut ingredient; no labels declare it
+Smoked farmed trout | peanuts | SAFE | No peanut ingredient; no labels declare it
+Smoked farmed trout | gluten | SAFE | Plain smoked fish; no labels declare gluten
+Smoked farmed trout | soy | SAFE | No soy ingredient; no labels declare it
+Smoked farmed trout | sesame | SAFE | No sesame ingredient; no labels declare it
+Marshmallow | milk | CHECK | Some marshmallows contain milk; 32 of 563 labels declare it
+Marshmallow | egg | CHECK | Egg white is common in some recipes, not all
+Marshmallow | fish | SAFE | Gelatin is usually pork or beef; rarely fish
+Marshmallow | shellfish | SAFE | No shellfish ingredient; 1 of 563 labels declares it
+Marshmallow | tree nuts | SAFE | No tree nut ingredient; 1 of 563 labels declares it
+Marshmallow | peanuts | SAFE | No peanut ingredient; no labels declare it
+Marshmallow | gluten | CHECK | Starch or glucose syrup may be wheat-based; 28 of 563 labels
+Marshmallow | soy | CHECK | Soy lecithin sometimes used; 34 of 563 labels declare it
+Marshmallow | sesame | SAFE | No sesame ingredient; 1 of 563 labels declares it

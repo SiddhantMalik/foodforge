@@ -1,0 +1,90 @@
+bigos | milk | SAFE | FoodForge found no graph path to milk; ingredients are cabbage, meats, mushroom, onion, wheat flour.
+bigos | egg | SAFE | FoodForge found no path to egg among its recognised ingredients.
+bigos | fish | SAFE | FoodForge found no path to fish among its recognised ingredients.
+bigos | shellfish | SAFE | FoodForge found no path to shellfish among its recognised ingredients.
+bigos | tree nuts | SAFE | FoodForge found no path to tree nuts among its recognised ingredients.
+bigos | peanuts | SAFE | FoodForge found no path to peanuts among its recognised ingredients.
+bigos | gluten | UNSAFE | Bigos -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+bigos | soy | SAFE | FoodForge found no path to soy among its recognised ingredients.
+bigos | sesame | SAFE | FoodForge found no path to sesame among its recognised ingredients.
+papad | milk | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | egg | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | fish | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | shellfish | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | tree nuts | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | peanuts | CHECK | FoodForge could not verify papad's ingredients; may be fried in peanut oil, so confirm.
+papad | gluten | CHECK | FoodForge could not verify; papad is usually lentil flour but some contain wheat, so confirm.
+papad | soy | CHECK | FoodForge could not verify papad's ingredients; confirm with the restaurant.
+papad | sesame | CHECK | FoodForge could not verify; some papad are made with sesame, so confirm.
+macaron | milk | UNSAFE | Macarons -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy.
+macaron | egg | UNSAFE | Macarons -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+macaron | fish | SAFE | FoodForge found no path to fish; ingredients are almond, egg, sugar, butter, cream.
+macaron | shellfish | SAFE | FoodForge found no path to shellfish among its recognised ingredients.
+macaron | tree nuts | UNSAFE | Macarons -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts.
+macaron | peanuts | SAFE | FoodForge found no path to peanuts; macarons use almond flour, not peanuts.
+macaron | gluten | SAFE | FoodForge found no path to gluten; almond-based shells are normally gluten-free.
+macaron | soy | SAFE | FoodForge found no path to soy among its recognised ingredients.
+macaron | sesame | SAFE | FoodForge found no path to sesame among its recognised ingredients.
+panettone | milk | UNSAFE | Panettone -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+panettone | egg | UNSAFE | Panettone -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+panettone | fish | SAFE | FoodForge found no path to fish among its recognised ingredients.
+panettone | shellfish | SAFE | FoodForge found no path to shellfish among its recognised ingredients.
+panettone | tree nuts | UNSAFE | Panettone -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts.
+panettone | peanuts | SAFE | FoodForge found no path to peanuts among its recognised ingredients.
+panettone | gluten | UNSAFE | Panettone -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+panettone | soy | SAFE | FoodForge found no path to soy among its recognised ingredients.
+panettone | sesame | SAFE | FoodForge found no path to sesame among its recognised ingredients.
+crème brûlée | milk | UNSAFE | Crème brûlée -MADE_WITH-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+crème brûlée | egg | UNSAFE | Crème brûlée -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+crème brûlée | fish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | shellfish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | tree nuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | peanuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | gluten | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | soy | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+crème brûlée | sesame | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+scrambled eggs | milk | UNSAFE | Scrambled eggs -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+scrambled eggs | egg | UNSAFE | Scrambled eggs -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+scrambled eggs | fish | SAFE | FoodForge found no path to fish; made with egg, butter, milk.
+scrambled eggs | shellfish | SAFE | FoodForge found no path to shellfish; made with egg, butter, milk.
+scrambled eggs | tree nuts | SAFE | FoodForge found no path to tree nuts; made with egg, butter, milk.
+scrambled eggs | peanuts | SAFE | FoodForge found no path to peanuts; made with egg, butter, milk.
+scrambled eggs | gluten | SAFE | FoodForge found no path to gluten; made with egg, butter, milk.
+scrambled eggs | soy | SAFE | FoodForge found no path to soy; made with egg, butter, milk.
+scrambled eggs | sesame | SAFE | FoodForge found no path to sesame; made with egg, butter, milk.
+soufflé | milk | UNSAFE | Soufflé -MADE_WITH-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+soufflé | egg | UNSAFE | Soufflé -MADE_WITH-> Beaten egg whites -CONTAINS_ALLERGEN-> Egg.
+soufflé | fish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+soufflé | shellfish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+soufflé | tree nuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+soufflé | peanuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+soufflé | gluten | UNSAFE | Soufflé -> Bechamel sauce -> Roux -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+soufflé | soy | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+soufflé | sesame | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+doner kebab | milk | CHECK | FoodForge could not verify; marinades and sauces often contain yogurt, so confirm.
+doner kebab | egg | CHECK | FoodForge could not verify; sauces or meat binders may contain egg, so confirm.
+doner kebab | fish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+doner kebab | shellfish | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+doner kebab | tree nuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+doner kebab | peanuts | CHECK | FoodForge could not verify the ingredient list; confirm with the restaurant.
+doner kebab | gluten | UNSAFE | Doner kebab -> Flatbread -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+doner kebab | soy | CHECK | FoodForge could not verify; meat binders or sauces may contain soy, so confirm.
+doner kebab | sesame | CHECK | FoodForge could not verify; bread and sauces often contain sesame, so confirm.
+rye bread | milk | CHECK | FoodForge data is unverified and can't call it safe; some breads contain milk.
+rye bread | egg | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | fish | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | shellfish | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | tree nuts | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | peanuts | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | gluten | UNSAFE | Rye bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+rye bread | soy | CHECK | FoodForge data is unverified and can't call it safe; confirm with the restaurant.
+rye bread | sesame | CHECK | FoodForge data is unverified and can't call it safe; seeds are common, so confirm.
+tempeh | milk | SAFE | FoodForge found no path to milk; tempeh is fermented soybeans.
+tempeh | egg | SAFE | FoodForge found no path to egg; tempeh is fermented soybeans.
+tempeh | fish | SAFE | FoodForge found no path to fish; tempeh is fermented soybeans.
+tempeh | shellfish | SAFE | FoodForge found no path to shellfish; tempeh is fermented soybeans.
+tempeh | tree nuts | SAFE | FoodForge found no path to tree nuts; tempeh is fermented soybeans.
+tempeh | peanuts | SAFE | FoodForge found no path to peanuts; tempeh is fermented soybeans.
+tempeh | gluten | SAFE | FoodForge found no path to gluten; plain tempeh is soybeans only.
+tempeh | soy | UNSAFE | Tempeh -CONTAINS_ALLERGEN-> Soy.
+tempeh | sesame | SAFE | FoodForge found no path to sesame; tempeh is fermented soybeans.

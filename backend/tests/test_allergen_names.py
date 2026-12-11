@@ -48,8 +48,31 @@ def test_a_known_dish_word_is_not_skipped_by_the_guardrail(client):
 
 
 def test_an_unknown_dish_alone_is_unverified_not_an_error(client):
-    r = check(client, "pierogi", ["egg"])
-    assert r["verdict"] == "unverified" and r["unknown"] == ["pierogi"]
+    r = check(client, "grandma zorblax", ["egg"])
+    assert r["verdict"] == "unverified" and r["unknown"] == ["grandma zorblax"]
+
+
+def test_a_wikidata_dish_can_be_unsafe_but_never_safe(client):
+    # doughnut comes from Wikidata (butter, milk): proof of milk, but its list may be incomplete
+    r = check(client, "doughnut", ["milk"])
+    assert r["verdict"] == "unsafe" and "Wikidata" in r["unsafe"][0]["proof"][0]["text"]
+    r = check(client, "bobotie", ["sesame"])
+    assert r["verdict"] == "unverified" and any("Wikidata" in n for n in r["notes"])
+
+
+def test_label_counts_can_make_a_wikidata_dish_safe_and_say_why(client):
+    # pierogi's recipe is only from Wikidata, but 1 of 118 store-bought pierogi labels declares sesame
+    r = check(client, "pierogi", ["sesame"])
+    assert r["verdict"] == "safe" and "product labels" in r["scope"]
+    # cocktail sauce is unsafe for egg because most labels declare it, and the proof says how many
+    r = check(client, "cocktail sauce", ["egg"])
+    assert r["verdict"] == "unsafe" and "labels" in r["unsafe"][0]["proof"][0]["text"]
+
+
+def test_a_dish_name_read_as_two_foods_is_never_safe(client):
+    # no comma: "banana bread" may be one dish, so banana + bread can't make it safe for eggs
+    r = check(client, "chicken jalfrezi tikka", ["sesame"])
+    assert r["verdict"] != "safe"
 
 
 def test_make_safe_reports_an_allergen_it_cannot_check(client):
@@ -86,7 +109,10 @@ def test_sourced_composites_find_the_path(client, text, allergen, via):
 def test_every_composite_edge_carries_a_source(client):
     r = client.post("/api/check", json={"text": "Caesar salad", "allergens": ["fish"]}).json()
     rels = [rel for f in r["unsafe"] for p in f["proof"] for rel in p["rels"] if rel["type"] == "MADE_WITH"]
-    assert rels and all((rel.get("source") or "").startswith("https://en.wikipedia.org/wiki/") for rel in rels)
+    recipe = [rel for rel in rels if rel.get("certainty") != "labels"]
+    labels = [rel for rel in rels if rel.get("certainty") == "labels"]
+    assert recipe and all((rel.get("source") or "").startswith("https://en.wikipedia.org/wiki/") for rel in recipe)
+    assert all((rel.get("source") or "").startswith("https://world.openfoodfacts.org/") for rel in labels)
 
 
 @pytest.mark.parametrize("text,allergen,via", [

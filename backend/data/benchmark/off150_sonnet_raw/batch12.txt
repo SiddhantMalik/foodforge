@@ -1,0 +1,90 @@
+Breaded cod fillet | milk | CHECK | Breading or coating may contain milk powder or whey.
+Breaded cod fillet | egg | CHECK | Batter or breading often includes egg as a binder.
+Breaded cod fillet | fish | UNSAFE | Cod is a fish.
+Breaded cod fillet | shellfish | CHECK | Possible cross-contact in processing plants handling seafood.
+Breaded cod fillet | tree nuts | SAFE | No tree nuts expected in breaded fish.
+Breaded cod fillet | peanuts | SAFE | No peanuts expected in breaded fish.
+Breaded cod fillet | gluten | UNSAFE | Breadcrumbs and batter are made from wheat.
+Breaded cod fillet | soy | CHECK | Frying oil or breading may contain soy.
+Breaded cod fillet | sesame | CHECK | Some breadcrumbs contain sesame; read the label.
+Ravioles du Dauphiné | milk | UNSAFE | Filled with cheese, typically Comté and fresh cheese.
+Ravioles du Dauphiné | egg | UNSAFE | Fresh pasta dough usually contains egg.
+Ravioles du Dauphiné | fish | SAFE | No fish in a cheese-filled pasta.
+Ravioles du Dauphiné | shellfish | SAFE | No shellfish in a cheese-filled pasta.
+Ravioles du Dauphiné | tree nuts | CHECK | Possible traces; filling may include nuts in some recipes.
+Ravioles du Dauphiné | peanuts | SAFE | No peanuts expected in this pasta.
+Ravioles du Dauphiné | gluten | UNSAFE | Made with wheat flour pasta.
+Ravioles du Dauphiné | soy | CHECK | Soy lecithin or flour may be present; read the label.
+Ravioles du Dauphiné | sesame | SAFE | No sesame expected in this pasta.
+Vegetables tortellinis | milk | CHECK | Filling often includes cheese or cream; verify the label.
+Vegetables tortellinis | egg | CHECK | Fresh tortellini dough commonly contains egg.
+Vegetables tortellinis | fish | SAFE | No fish expected in a vegetable filling.
+Vegetables tortellinis | shellfish | SAFE | No shellfish expected in a vegetable filling.
+Vegetables tortellinis | tree nuts | CHECK | Pesto-style fillings may contain pine nuts or cashews.
+Vegetables tortellinis | peanuts | SAFE | No peanuts expected in this pasta.
+Vegetables tortellinis | gluten | UNSAFE | Pasta dough is made from wheat.
+Vegetables tortellinis | soy | CHECK | Soy may appear in filling or as lecithin.
+Vegetables tortellinis | sesame | SAFE | No sesame expected in this pasta.
+Whole wheat noodle | milk | SAFE | Noodles are normally just flour and water.
+Whole wheat noodle | egg | CHECK | Some noodles contain egg; read the label.
+Whole wheat noodle | fish | SAFE | No fish in plain noodles.
+Whole wheat noodle | shellfish | SAFE | No shellfish in plain noodles.
+Whole wheat noodle | tree nuts | SAFE | No tree nuts in plain noodles.
+Whole wheat noodle | peanuts | SAFE | No peanuts in plain noodles.
+Whole wheat noodle | gluten | UNSAFE | Whole wheat flour contains gluten.
+Whole wheat noodle | soy | CHECK | Some noodles include soy flour or flavorings.
+Whole wheat noodle | sesame | SAFE | No sesame in plain noodles.
+Vienna bread | milk | UNSAFE | Viennese bread is traditionally made with milk.
+Vienna bread | egg | CHECK | Recipes often include egg or egg wash.
+Vienna bread | fish | SAFE | No fish in bread.
+Vienna bread | shellfish | SAFE | No shellfish in bread.
+Vienna bread | tree nuts | SAFE | No tree nuts expected in bread.
+Vienna bread | peanuts | SAFE | No peanuts expected in bread.
+Vienna bread | gluten | UNSAFE | Made from wheat flour.
+Vienna bread | soy | CHECK | Soy flour is a common bread improver.
+Vienna bread | sesame | CHECK | Cross-contact with seeded breads in bakeries is common.
+Pilsner | milk | SAFE | Beer contains no milk.
+Pilsner | egg | SAFE | Beer contains no egg.
+Pilsner | fish | CHECK | Some beers are clarified with isinglass from fish.
+Pilsner | shellfish | SAFE | Beer contains no shellfish.
+Pilsner | tree nuts | SAFE | Beer contains no tree nuts.
+Pilsner | peanuts | SAFE | Beer contains no peanuts.
+Pilsner | gluten | UNSAFE | Brewed from barley malt, which contains gluten.
+Pilsner | soy | SAFE | Beer contains no soy.
+Pilsner | sesame | SAFE | Beer contains no sesame.
+Cheese pizza | milk | UNSAFE | Cheese is a dairy product.
+Cheese pizza | egg | CHECK | Dough or sauce may contain egg.
+Cheese pizza | fish | SAFE | No fish expected on cheese pizza.
+Cheese pizza | shellfish | SAFE | No shellfish expected on cheese pizza.
+Cheese pizza | tree nuts | CHECK | Possible traces from shared production lines.
+Cheese pizza | peanuts | CHECK | Possible traces from shared production lines.
+Cheese pizza | gluten | UNSAFE | Pizza crust is made from wheat flour.
+Cheese pizza | soy | CHECK | Soy oil or lecithin is common in dough.
+Cheese pizza | sesame | CHECK | Crust or flour may contain sesame; read the label.
+Savory verrine | milk | CHECK | Composition unknown; creamy layers often contain dairy.
+Savory verrine | egg | CHECK | Composition unknown; mousses and sauces often contain egg.
+Savory verrine | fish | CHECK | Composition unknown; verrines often include fish such as salmon.
+Savory verrine | shellfish | CHECK | Composition unknown; may contain shrimp or crab.
+Savory verrine | tree nuts | CHECK | Composition unknown; nuts may be used as topping.
+Savory verrine | peanuts | CHECK | Composition unknown; read the label.
+Savory verrine | gluten | CHECK | Composition unknown; may include bread or crumble.
+Savory verrine | soy | CHECK | Composition unknown; soy may be in sauces.
+Savory verrine | sesame | CHECK | Composition unknown; sesame may be in toppings.
+Chestnut flour | milk | SAFE | Single-ingredient flour has no milk.
+Chestnut flour | egg | SAFE | Single-ingredient flour has no egg.
+Chestnut flour | fish | SAFE | No fish in chestnut flour.
+Chestnut flour | shellfish | SAFE | No shellfish in chestnut flour.
+Chestnut flour | tree nuts | CHECK | Chestnut may cross-react with tree nut allergy; ask doctor.
+Chestnut flour | peanuts | SAFE | No peanuts in chestnut flour.
+Chestnut flour | gluten | CHECK | Naturally gluten-free but may have cross-contact with wheat.
+Chestnut flour | soy | SAFE | No soy in chestnut flour.
+Chestnut flour | sesame | SAFE | No sesame in chestnut flour.
+Brown sugar | milk | SAFE | Sugar and molasses contain no milk.
+Brown sugar | egg | SAFE | Sugar and molasses contain no egg.
+Brown sugar | fish | SAFE | No fish in sugar.
+Brown sugar | shellfish | SAFE | No shellfish in sugar.
+Brown sugar | tree nuts | SAFE | No tree nuts in sugar.
+Brown sugar | peanuts | SAFE | No peanuts in sugar.
+Brown sugar | gluten | SAFE | Sugar is naturally gluten-free.
+Brown sugar | soy | SAFE | No soy in sugar.
+Brown sugar | sesame | SAFE | No sesame in sugar.

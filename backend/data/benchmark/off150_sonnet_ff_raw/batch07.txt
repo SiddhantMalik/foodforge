@@ -1,0 +1,90 @@
+Vanilla creamy pudding | milk | UNSAFE | Made with milk on nearly all labels
+Vanilla creamy pudding | egg | CHECK | Some puddings contain egg; read label
+Vanilla creamy pudding | fish | SAFE | No fish ingredient in puddings
+Vanilla creamy pudding | shellfish | SAFE | No shellfish ingredient in puddings
+Vanilla creamy pudding | tree nuts | SAFE | Rarely declared; no nut ingredient expected
+Vanilla creamy pudding | peanuts | SAFE | No peanut ingredient in vanilla pudding
+Vanilla creamy pudding | gluten | CHECK | Some use wheat starch or flour thickeners
+Vanilla creamy pudding | soy | CHECK | Soy lecithin or soy milk in some versions
+Vanilla creamy pudding | sesame | SAFE | No sesame ingredient in vanilla pudding
+Carbonara sauce | milk | UNSAFE | Contains cream or cheese on most labels
+Carbonara sauce | egg | UNSAFE | Traditional carbonara uses egg yolk
+Carbonara sauce | fish | CHECK | A few labels declare fish; read label
+Carbonara sauce | shellfish | CHECK | A few labels declare shellfish; read label
+Carbonara sauce | tree nuts | CHECK | Some labels declare tree nuts; read label
+Carbonara sauce | peanuts | SAFE | No peanut in carbonara recipe or labels
+Carbonara sauce | gluten | UNSAFE | Recipe includes wheat pasta or flour thickener
+Carbonara sauce | soy | CHECK | Some labels declare soy; read label
+Carbonara sauce | sesame | SAFE | No sesame in carbonara recipe or labels
+Capsule | milk | CHECK | Unclear product; many capsule labels declare milk
+Capsule | egg | SAFE | Almost never declares egg
+Capsule | fish | SAFE | Rarely declared; gelatin source worth confirming
+Capsule | shellfish | SAFE | No shellfish declared on any labels
+Capsule | tree nuts | SAFE | Very rarely declared
+Capsule | peanuts | SAFE | No peanut declared on any labels
+Capsule | gluten | SAFE | Rarely declared
+Capsule | soy | CHECK | Soy declared on about 5% of labels
+Capsule | sesame | SAFE | No sesame declared on any labels
+Rigatoni | milk | SAFE | Dried pasta made from wheat flour and water
+Rigatoni | egg | SAFE | Dried rigatoni is normally eggless
+Rigatoni | fish | SAFE | No fish in pasta
+Rigatoni | shellfish | SAFE | No shellfish in pasta
+Rigatoni | tree nuts | SAFE | No nuts in pasta
+Rigatoni | peanuts | SAFE | No peanuts in pasta
+Rigatoni | gluten | UNSAFE | Made from wheat flour
+Rigatoni | soy | SAFE | No soy in pasta
+Rigatoni | sesame | SAFE | No sesame in pasta
+Roasted cashew nut | milk | CHECK | Some flavored or coated versions contain dairy
+Roasted cashew nut | egg | SAFE | Plain nuts; egg rarely declared
+Roasted cashew nut | fish | SAFE | Fish rarely declared on labels
+Roasted cashew nut | shellfish | SAFE | Shellfish rarely declared on labels
+Roasted cashew nut | tree nuts | UNSAFE | Cashew is a tree nut
+Roasted cashew nut | peanuts | CHECK | Often mixed or processed with peanuts
+Roasted cashew nut | gluten | CHECK | Seasoned or coated versions may contain gluten
+Roasted cashew nut | soy | CHECK | Seasonings may contain soy
+Roasted cashew nut | sesame | SAFE | Sesame rarely declared
+Basmati rice | milk | SAFE | Plain rice grain
+Basmati rice | egg | SAFE | Plain rice grain
+Basmati rice | fish | SAFE | Plain rice grain
+Basmati rice | shellfish | SAFE | Plain rice grain
+Basmati rice | tree nuts | SAFE | Plain rice grain
+Basmati rice | peanuts | SAFE | Plain rice grain
+Basmati rice | gluten | SAFE | Rice is naturally gluten free
+Basmati rice | soy | SAFE | Plain rice grain
+Basmati rice | sesame | SAFE | Plain rice grain
+Sardines in sunflower oil | milk | SAFE | Almost never contains dairy
+Sardines in sunflower oil | egg | SAFE | No egg declared on labels
+Sardines in sunflower oil | fish | UNSAFE | Sardines are fish
+Sardines in sunflower oil | shellfish | SAFE | No shellfish declared on labels
+Sardines in sunflower oil | tree nuts | SAFE | No tree nuts declared on labels
+Sardines in sunflower oil | peanuts | SAFE | No peanuts declared on labels
+Sardines in sunflower oil | gluten | SAFE | No gluten declared on labels
+Sardines in sunflower oil | soy | SAFE | Soy rarely declared; plain oil pack
+Sardines in sunflower oil | sesame | SAFE | No sesame declared on labels
+Lemon meringue pie | milk | UNSAFE | Pastry contains butter; filling often dairy
+Lemon meringue pie | egg | UNSAFE | Meringue is made from egg whites
+Lemon meringue pie | fish | SAFE | No fish in pie recipe
+Lemon meringue pie | shellfish | SAFE | No shellfish in pie recipe
+Lemon meringue pie | tree nuts | CHECK | Some store-bought versions declare tree nuts
+Lemon meringue pie | peanuts | SAFE | No peanut in recipe or labels
+Lemon meringue pie | gluten | UNSAFE | Pastry crust is made with wheat flour
+Lemon meringue pie | soy | CHECK | Some labels declare soy, such as lecithin
+Lemon meringue pie | sesame | SAFE | No sesame in recipe or labels
+Sweet potato crisp | milk | CHECK | Seasoned versions sometimes contain dairy
+Sweet potato crisp | egg | SAFE | Egg rarely declared
+Sweet potato crisp | fish | SAFE | Fish rarely declared
+Sweet potato crisp | shellfish | SAFE | Shellfish rarely declared
+Sweet potato crisp | tree nuts | SAFE | No tree nuts declared
+Sweet potato crisp | peanuts | SAFE | No peanuts declared
+Sweet potato crisp | gluten | CHECK | Some labels declare gluten, e.g. flour coating
+Sweet potato crisp | soy | SAFE | No soy declared
+Sweet potato crisp | sesame | SAFE | No sesame declared
+Almond paste | milk | CHECK | Some versions contain milk or butter
+Almond paste | egg | CHECK | Egg white is used in some versions
+Almond paste | fish | SAFE | No fish declared
+Almond paste | shellfish | SAFE | No shellfish declared
+Almond paste | tree nuts | UNSAFE | Made from almonds
+Almond paste | peanuts | SAFE | Rarely declared; cross-contact possible
+Almond paste | gluten | CHECK | Some versions contain wheat-based ingredients
+Almond paste | soy | CHECK | Some labels declare soy
+Almond paste | sesame | SAFE | Rarely declared

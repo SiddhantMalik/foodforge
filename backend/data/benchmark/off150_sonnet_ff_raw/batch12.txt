@@ -1,0 +1,90 @@
+Breaded cod fillet | milk | CHECK | A few labels declare dairy in the breading; read label.
+Breaded cod fillet | egg | CHECK | Breading or batter sometimes contains egg; read label.
+Breaded cod fillet | fish | UNSAFE | Cod is a fish.
+Breaded cod fillet | shellfish | CHECK | Rare labels declare shellfish; cross-contact possible, read label.
+Breaded cod fillet | tree nuts | SAFE | No tree nuts in typical recipe or labels.
+Breaded cod fillet | peanuts | SAFE | No peanut in typical recipe or labels.
+Breaded cod fillet | gluten | UNSAFE | Wheat-based breading, declared on every label.
+Breaded cod fillet | soy | CHECK | Some breadings or oils contain soy; read label.
+Breaded cod fillet | sesame | SAFE | No sesame in typical recipe or labels.
+Ravioles du Dauphiné | milk | UNSAFE | Cheese filling; milk declared on all labels.
+Ravioles du Dauphiné | egg | UNSAFE | Egg pasta and filling; declared on nearly all labels.
+Ravioles du Dauphiné | fish | SAFE | No fish in cheese ravioli.
+Ravioles du Dauphiné | shellfish | SAFE | No shellfish in cheese ravioli.
+Ravioles du Dauphiné | tree nuts | SAFE | No tree nuts in typical recipe.
+Ravioles du Dauphiné | peanuts | SAFE | No peanut in typical recipe.
+Ravioles du Dauphiné | gluten | UNSAFE | Wheat pasta dough.
+Ravioles du Dauphiné | soy | SAFE | No soy declared on any label.
+Ravioles du Dauphiné | sesame | SAFE | No sesame in typical recipe.
+Vegetables tortellinis | milk | UNSAFE | Cheese filling; milk declared on most labels.
+Vegetables tortellinis | egg | CHECK | Egg pasta in nearly half of labels.
+Vegetables tortellinis | fish | SAFE | No fish declared on any label.
+Vegetables tortellinis | shellfish | CHECK | Rarely declared on a label; read label.
+Vegetables tortellinis | tree nuts | CHECK | Some fillings use nuts such as pine or walnut.
+Vegetables tortellinis | peanuts | SAFE | No peanut declared on any label.
+Vegetables tortellinis | gluten | UNSAFE | Wheat pasta dough.
+Vegetables tortellinis | soy | CHECK | Some labels declare soy; read label.
+Vegetables tortellinis | sesame | SAFE | No sesame declared on any label.
+Whole wheat noodle | milk | SAFE | Noodles rarely contain dairy; nearly no labels declare it.
+Whole wheat noodle | egg | CHECK | Many noodles contain egg; eggless versions exist.
+Whole wheat noodle | fish | SAFE | No fish in noodles; one stray label only.
+Whole wheat noodle | shellfish | SAFE | No shellfish declared on any label.
+Whole wheat noodle | tree nuts | SAFE | Nuts not an ingredient in noodles.
+Whole wheat noodle | peanuts | SAFE | No peanut declared on any label.
+Whole wheat noodle | gluten | UNSAFE | Made from whole wheat flour.
+Whole wheat noodle | soy | CHECK | Some labels declare soy; read label.
+Whole wheat noodle | sesame | SAFE | No sesame declared on any label.
+Vienna bread | milk | UNSAFE | Enriched dough with butter and milk.
+Vienna bread | egg | UNSAFE | Egg declared on most labels.
+Vienna bread | fish | SAFE | Fish is not an ingredient in bread.
+Vienna bread | shellfish | SAFE | No shellfish in bread.
+Vienna bread | tree nuts | SAFE | Nuts are not a normal ingredient.
+Vienna bread | peanuts | SAFE | No peanut in bread.
+Vienna bread | gluten | UNSAFE | Made with wheat flour.
+Vienna bread | soy | CHECK | Soy flour is common in bakery bread; read label.
+Vienna bread | sesame | CHECK | Sesame topping or flour appears on some labels.
+Pilsner | milk | SAFE | Beer contains no dairy.
+Pilsner | egg | SAFE | No egg in beer.
+Pilsner | fish | SAFE | No fish in beer.
+Pilsner | shellfish | SAFE | No shellfish in beer.
+Pilsner | tree nuts | SAFE | No tree nuts in beer.
+Pilsner | peanuts | SAFE | No peanut in beer.
+Pilsner | gluten | UNSAFE | Brewed from barley malt.
+Pilsner | soy | SAFE | No soy in beer.
+Pilsner | sesame | SAFE | No sesame in beer.
+Cheese pizza | milk | UNSAFE | Cheese topping.
+Cheese pizza | egg | CHECK | Some labels declare egg; read label.
+Cheese pizza | fish | CHECK | A few labels declare fish; read label.
+Cheese pizza | shellfish | SAFE | Not in a cheese pizza; very few labels declare it.
+Cheese pizza | tree nuts | CHECK | Some labels declare nuts; read label.
+Cheese pizza | peanuts | SAFE | Not an ingredient; only rare label mentions.
+Cheese pizza | gluten | UNSAFE | Wheat dough crust.
+Cheese pizza | soy | CHECK | Soy declared on many labels; read label.
+Cheese pizza | sesame | SAFE | Not an ingredient; only rare label mentions.
+Savory verrine | milk | UNSAFE | Milk declared on most labels.
+Savory verrine | egg | CHECK | Egg declared on nearly half the labels.
+Savory verrine | fish | UNSAFE | Fish declared on most labels.
+Savory verrine | shellfish | CHECK | Crustaceans or molluscs declared on many labels.
+Savory verrine | tree nuts | CHECK | Nuts declared on some labels.
+Savory verrine | peanuts | SAFE | No peanut declared on any label.
+Savory verrine | gluten | CHECK | Gluten cereals declared on about half the labels.
+Savory verrine | soy | CHECK | Soy declared on a few labels.
+Savory verrine | sesame | CHECK | Sesame declared on a few labels.
+Chestnut flour | milk | SAFE | Plain ground chestnut contains no dairy.
+Chestnut flour | egg | SAFE | Plain ground chestnut contains no egg.
+Chestnut flour | fish | SAFE | No fish in chestnut flour.
+Chestnut flour | shellfish | SAFE | No shellfish in chestnut flour.
+Chestnut flour | tree nuts | CHECK | Chestnut counts as a tree nut in some allergen lists.
+Chestnut flour | peanuts | SAFE | Not an ingredient; check for shared-facility warning.
+Chestnut flour | gluten | CHECK | Naturally gluten-free, but may be milled with wheat.
+Chestnut flour | soy | SAFE | No soy in plain chestnut flour.
+Chestnut flour | sesame | SAFE | No sesame in plain chestnut flour.
+Brown sugar | milk | SAFE | Plain sugar, no dairy.
+Brown sugar | egg | SAFE | Plain sugar, no egg.
+Brown sugar | fish | SAFE | Plain sugar, no fish.
+Brown sugar | shellfish | SAFE | Plain sugar, no shellfish.
+Brown sugar | tree nuts | SAFE | Plain sugar, no tree nuts.
+Brown sugar | peanuts | SAFE | Plain sugar, no peanut.
+Brown sugar | gluten | SAFE | Plain sugar, no gluten.
+Brown sugar | soy | SAFE | Plain sugar, no soy.
+Brown sugar | sesame | SAFE | Plain sugar, no sesame.

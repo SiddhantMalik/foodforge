@@ -1,0 +1,90 @@
+pizza | milk | UNSAFE | Cheese is a standard topping
+pizza | egg | CHECK | Some doughs contain egg
+pizza | fish | CHECK | Anchovy toppings or shared prep possible
+pizza | shellfish | CHECK | Seafood toppings and cross-contact possible
+pizza | tree nuts | CHECK | Pesto may contain pine nuts or other nuts
+pizza | peanuts | SAFE | Peanuts are not a normal ingredient
+pizza | gluten | UNSAFE | Wheat flour crust
+pizza | soy | CHECK | Dough or oils may contain soy
+pizza | sesame | CHECK | Crust may carry sesame seeds
+ice cream | milk | UNSAFE | Made with milk and cream
+ice cream | egg | CHECK | Custard-style bases use egg yolks
+ice cream | fish | SAFE | No fish ingredients expected
+ice cream | shellfish | SAFE | No shellfish ingredients expected
+ice cream | tree nuts | CHECK | Flavors and mix-ins often contain nuts
+ice cream | peanuts | CHECK | Peanut flavors and shared scoops possible
+ice cream | gluten | CHECK | Cones and cookie mix-ins contain wheat
+ice cream | soy | CHECK | Soy lecithin is a common emulsifier
+ice cream | sesame | SAFE | Sesame is not a usual ingredient
+sushi | milk | SAFE | Traditionally dairy-free
+sushi | egg | CHECK | Tamago and mayo-based sauces contain egg
+sushi | fish | UNSAFE | Raw or cooked fish is central
+sushi | shellfish | CHECK | Shrimp, crab or roe may be included
+sushi | tree nuts | SAFE | Nuts are not typical
+sushi | peanuts | SAFE | Peanuts are not typical
+sushi | gluten | CHECK | Soy sauce contains wheat
+sushi | soy | UNSAFE | Soy sauce served and often used
+sushi | sesame | CHECK | Sesame seeds common as garnish
+hamburger | milk | CHECK | Cheese, buns or sauces may contain milk
+hamburger | egg | CHECK | Buns and mayo-based sauces may contain egg
+hamburger | fish | SAFE | No fish ingredients expected
+hamburger | shellfish | SAFE | No shellfish ingredients expected
+hamburger | tree nuts | SAFE | Nuts are not typical
+hamburger | peanuts | SAFE | Peanuts are not typical
+hamburger | gluten | UNSAFE | Wheat bun
+hamburger | soy | CHECK | Buns, patties and sauces may contain soy
+hamburger | sesame | CHECK | Buns often topped with sesame seeds
+fries | milk | CHECK | Seasoning or coating may contain milk
+fries | egg | SAFE | Plain potato fries contain no egg
+fries | fish | CHECK | Shared fryer with fish possible
+fries | shellfish | CHECK | Shared fryer with shellfish possible
+fries | tree nuts | SAFE | Nuts are not typical
+fries | peanuts | CHECK | May be fried in peanut oil
+fries | gluten | CHECK | Coated fries or shared fryer contain wheat
+fries | soy | CHECK | Often fried in soybean oil
+fries | sesame | SAFE | Sesame is not a usual ingredient
+popcorn | milk | CHECK | Butter or flavored seasoning may contain milk
+popcorn | egg | SAFE | No egg ingredients expected
+popcorn | fish | SAFE | No fish ingredients expected
+popcorn | shellfish | SAFE | No shellfish ingredients expected
+popcorn | tree nuts | CHECK | Mixes and shared equipment may include nuts
+popcorn | peanuts | CHECK | Mixes and shared equipment may include peanuts
+popcorn | gluten | SAFE | Corn is naturally gluten-free
+popcorn | soy | CHECK | Soy oil or buttery topping possible
+popcorn | sesame | SAFE | Sesame is not a usual ingredient
+omelette | milk | CHECK | Milk or butter often added to eggs
+omelette | egg | UNSAFE | Made from eggs
+omelette | fish | SAFE | No fish ingredients expected
+omelette | shellfish | SAFE | No shellfish ingredients expected
+omelette | tree nuts | SAFE | Nuts are not typical
+omelette | peanuts | SAFE | Peanuts are not typical
+omelette | gluten | SAFE | No wheat in basic omelette
+omelette | soy | CHECK | Cooking oil or margarine may contain soy
+omelette | sesame | SAFE | Sesame is not a usual ingredient
+borscht | milk | CHECK | Often served with sour cream
+borscht | egg | CHECK | Boiled egg garnish is common
+borscht | fish | SAFE | No fish ingredients expected
+borscht | shellfish | SAFE | No shellfish ingredients expected
+borscht | tree nuts | SAFE | Nuts are not typical
+borscht | peanuts | SAFE | Peanuts are not typical
+borscht | gluten | CHECK | Served with bread or dumplings; stock may vary
+borscht | soy | SAFE | Soy is not a usual ingredient
+borscht | sesame | SAFE | Sesame is not a usual ingredient
+pilaf | milk | CHECK | Butter or ghee often used
+pilaf | egg | SAFE | No egg ingredients expected
+pilaf | fish | SAFE | No fish ingredients expected
+pilaf | shellfish | SAFE | No shellfish ingredients expected
+pilaf | tree nuts | CHECK | Almonds or pistachios common in some versions
+pilaf | peanuts | SAFE | Peanuts are not typical
+pilaf | gluten | CHECK | Orzo or vermicelli and broth may contain wheat
+pilaf | soy | SAFE | Soy is not a usual ingredient
+pilaf | sesame | SAFE | Sesame is not a usual ingredient
+halva | milk | CHECK | Some recipes include milk or butter
+halva | egg | SAFE | No egg ingredients expected
+halva | fish | SAFE | No fish ingredients expected
+halva | shellfish | SAFE | No shellfish ingredients expected
+halva | tree nuts | CHECK | Pistachio or almond varieties and cross-contact
+halva | peanuts | CHECK | Cross-contact or peanut varieties possible
+halva | gluten | CHECK | Semolina-based halva contains wheat
+halva | soy | CHECK | Soy lecithin or soapwort-substitutes possible
+halva | sesame | UNSAFE | Made from sesame paste

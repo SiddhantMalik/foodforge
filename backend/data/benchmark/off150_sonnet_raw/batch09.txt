@@ -1,0 +1,90 @@
+Orange nectar | milk | SAFE | Fruit juice drink, no dairy ingredients expected.
+Orange nectar | egg | SAFE | Fruit juice drink, no egg ingredients expected.
+Orange nectar | fish | SAFE | Fruit juice drink, no fish ingredients expected.
+Orange nectar | shellfish | SAFE | Fruit juice drink, no shellfish ingredients expected.
+Orange nectar | tree nuts | SAFE | Fruit juice drink, no nut ingredients expected.
+Orange nectar | peanuts | SAFE | Fruit juice drink, no peanut ingredients expected.
+Orange nectar | gluten | SAFE | Fruit juice drink, no gluten grains expected.
+Orange nectar | soy | SAFE | Fruit juice drink, no soy ingredients expected.
+Orange nectar | sesame | SAFE | Fruit juice drink, no sesame ingredients expected.
+Fresh mandarin orange | milk | SAFE | Plain fresh fruit, naturally dairy-free.
+Fresh mandarin orange | egg | SAFE | Plain fresh fruit, naturally egg-free.
+Fresh mandarin orange | fish | SAFE | Plain fresh fruit, naturally fish-free.
+Fresh mandarin orange | shellfish | SAFE | Plain fresh fruit, naturally shellfish-free.
+Fresh mandarin orange | tree nuts | SAFE | Plain fresh fruit, naturally nut-free.
+Fresh mandarin orange | peanuts | SAFE | Plain fresh fruit, naturally peanut-free.
+Fresh mandarin orange | gluten | SAFE | Plain fresh fruit, naturally gluten-free.
+Fresh mandarin orange | soy | SAFE | Plain fresh fruit, naturally soy-free.
+Fresh mandarin orange | sesame | SAFE | Plain fresh fruit, naturally sesame-free.
+Lychees in syrup | milk | SAFE | Fruit and sugar syrup, no dairy expected.
+Lychees in syrup | egg | SAFE | Fruit and sugar syrup, no egg expected.
+Lychees in syrup | fish | SAFE | Fruit and sugar syrup, no fish expected.
+Lychees in syrup | shellfish | SAFE | Fruit and sugar syrup, no shellfish expected.
+Lychees in syrup | tree nuts | SAFE | Fruit and sugar syrup, no nuts expected.
+Lychees in syrup | peanuts | SAFE | Fruit and sugar syrup, no peanuts expected.
+Lychees in syrup | gluten | SAFE | Fruit and sugar syrup, no gluten expected.
+Lychees in syrup | soy | SAFE | Fruit and sugar syrup, no soy expected.
+Lychees in syrup | sesame | SAFE | Fruit and sugar syrup, no sesame expected.
+Coconut cream | milk | SAFE | Plant-based coconut product, not dairy despite the name.
+Coconut cream | egg | SAFE | Coconut and water only, no egg expected.
+Coconut cream | fish | SAFE | Coconut product, no fish expected.
+Coconut cream | shellfish | SAFE | Coconut product, no shellfish expected.
+Coconut cream | tree nuts | CHECK | Coconut is sometimes classed as a tree nut.
+Coconut cream | peanuts | SAFE | Coconut is not a peanut; none expected.
+Coconut cream | gluten | SAFE | Coconut product, no gluten grains expected.
+Coconut cream | soy | CHECK | Some brands add soy-based emulsifiers or stabilizers.
+Coconut cream | sesame | SAFE | Coconut product, no sesame expected.
+Fruit mouss | milk | UNSAFE | Mousse is normally made with cream or dairy.
+Fruit mouss | egg | CHECK | Mousse often uses egg whites or yolks.
+Fruit mouss | fish | SAFE | No fish expected, though gelatin source is worth noting.
+Fruit mouss | shellfish | SAFE | No shellfish expected in fruit mousse.
+Fruit mouss | tree nuts | CHECK | May contain nuts or traces from shared production.
+Fruit mouss | peanuts | CHECK | Possible traces from shared dessert production lines.
+Fruit mouss | gluten | CHECK | Some mousses include biscuit pieces or wheat-based thickeners.
+Fruit mouss | soy | CHECK | Soy lecithin is common in prepared desserts.
+Fruit mouss | sesame | SAFE | No sesame expected in fruit mousse.
+Peach sorbet | milk | CHECK | Pure sorbet is dairy-free, but some recipes add milk.
+Peach sorbet | egg | CHECK | Some sorbets use egg white for texture.
+Peach sorbet | fish | SAFE | No fish expected in fruit sorbet.
+Peach sorbet | shellfish | SAFE | No shellfish expected in fruit sorbet.
+Peach sorbet | tree nuts | SAFE | Fruit, sugar and water; no nuts expected.
+Peach sorbet | peanuts | SAFE | Fruit, sugar and water; no peanuts expected.
+Peach sorbet | gluten | SAFE | No gluten ingredients expected in fruit sorbet.
+Peach sorbet | soy | SAFE | No soy expected in basic sorbet.
+Peach sorbet | sesame | SAFE | No sesame expected in fruit sorbet.
+Apple soft drink | milk | SAFE | Carbonated fruit drink, no dairy expected.
+Apple soft drink | egg | SAFE | Carbonated fruit drink, no egg expected.
+Apple soft drink | fish | SAFE | Carbonated fruit drink, no fish expected.
+Apple soft drink | shellfish | SAFE | Carbonated fruit drink, no shellfish expected.
+Apple soft drink | tree nuts | SAFE | Carbonated fruit drink, no nuts expected.
+Apple soft drink | peanuts | SAFE | Carbonated fruit drink, no peanuts expected.
+Apple soft drink | gluten | SAFE | Carbonated fruit drink, no gluten expected.
+Apple soft drink | soy | SAFE | Carbonated fruit drink, no soy expected.
+Apple soft drink | sesame | SAFE | Carbonated fruit drink, no sesame expected.
+Gravy | milk | CHECK | Some gravies contain milk, butter or cream.
+Gravy | egg | SAFE | Egg is not a typical gravy ingredient.
+Gravy | fish | CHECK | Some gravy mixes include Worcestershire sauce or anchovy.
+Gravy | shellfish | SAFE | Shellfish is not a typical gravy ingredient.
+Gravy | tree nuts | SAFE | Nuts are not typical in gravy.
+Gravy | peanuts | SAFE | Peanuts are not typical in gravy.
+Gravy | gluten | CHECK | Often thickened with wheat flour; read the label.
+Gravy | soy | CHECK | Soy sauce or hydrolyzed soy protein is common.
+Gravy | sesame | SAFE | Sesame is not typical in gravy.
+Grapefruit syrup | milk | SAFE | Fruit and sugar syrup, no dairy expected.
+Grapefruit syrup | egg | SAFE | Fruit and sugar syrup, no egg expected.
+Grapefruit syrup | fish | SAFE | Fruit and sugar syrup, no fish expected.
+Grapefruit syrup | shellfish | SAFE | Fruit and sugar syrup, no shellfish expected.
+Grapefruit syrup | tree nuts | SAFE | Fruit and sugar syrup, no nuts expected.
+Grapefruit syrup | peanuts | SAFE | Fruit and sugar syrup, no peanuts expected.
+Grapefruit syrup | gluten | SAFE | Fruit and sugar syrup, no gluten expected.
+Grapefruit syrup | soy | SAFE | Fruit and sugar syrup, no soy expected.
+Grapefruit syrup | sesame | SAFE | Fruit and sugar syrup, no sesame expected.
+Cane sugar | milk | SAFE | Pure sugar, no dairy.
+Cane sugar | egg | SAFE | Pure sugar, no egg.
+Cane sugar | fish | SAFE | Pure sugar, no fish.
+Cane sugar | shellfish | SAFE | Pure sugar, no shellfish.
+Cane sugar | tree nuts | SAFE | Pure sugar, no nuts.
+Cane sugar | peanuts | SAFE | Pure sugar, no peanuts.
+Cane sugar | gluten | SAFE | Pure sugar, no gluten.
+Cane sugar | soy | SAFE | Pure sugar, no soy.
+Cane sugar | sesame | SAFE | Pure sugar, no sesame.

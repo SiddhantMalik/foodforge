@@ -1,0 +1,90 @@
+crêpe | milk | UNSAFE | Crepe -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+crêpe | egg | UNSAFE | Crepe -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+crêpe | fish | SAFE | No fish in the crepe recipe; FoodForge found no fish ingredient.
+crêpe | shellfish | SAFE | No shellfish in the crepe recipe; FoodForge found no shellfish ingredient.
+crêpe | tree nuts | CHECK | Plain crepe has none, but fillings like hazelnut spread are common; confirm with the restaurant.
+crêpe | peanuts | SAFE | No peanuts in the crepe recipe per FoodForge.
+crêpe | gluten | UNSAFE | Crepe -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+crêpe | soy | SAFE | No soy in the crepe recipe per FoodForge.
+crêpe | sesame | SAFE | No sesame in the crepe recipe per FoodForge.
+pelmeni | milk | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+pelmeni | egg | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+pelmeni | fish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+pelmeni | shellfish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+pelmeni | tree nuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+pelmeni | peanuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+pelmeni | gluten | UNSAFE | Pelmeni -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pelmeni | soy | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+pelmeni | sesame | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | milk | CHECK | FoodForge could not verify ingredients; some sorbets contain dairy, so confirm with the restaurant.
+sorbet | egg | CHECK | FoodForge could not verify ingredients; some sorbets use egg white, so confirm with the restaurant.
+sorbet | fish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | shellfish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | tree nuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | peanuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | gluten | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | soy | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+sorbet | sesame | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+rice pudding | milk | UNSAFE | Rice pudding -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+rice pudding | egg | UNSAFE | Rice pudding -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+rice pudding | fish | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no fish.
+rice pudding | shellfish | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no shellfish.
+rice pudding | tree nuts | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no tree nuts.
+rice pudding | peanuts | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no peanuts.
+rice pudding | gluten | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no gluten ingredient.
+rice pudding | soy | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no soy.
+rice pudding | sesame | SAFE | Recipe is rice, milk, sugar, cinnamon, egg; no sesame.
+chapati | milk | CHECK | FoodForge could not verify ingredients; some chapati is made with ghee or milk, so confirm.
+chapati | egg | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | fish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | shellfish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | tree nuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | peanuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | gluten | UNSAFE | Chapati -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+chapati | soy | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+chapati | sesame | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+jalebi | milk | UNSAFE | Jalebi -MADE_WITH (often)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy
+jalebi | egg | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no egg.
+jalebi | fish | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no fish.
+jalebi | shellfish | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no shellfish.
+jalebi | tree nuts | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no tree nuts.
+jalebi | peanuts | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no peanuts.
+jalebi | gluten | UNSAFE | Jalebi -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+jalebi | soy | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no soy.
+jalebi | sesame | SAFE | Recipe is wheat flour, sugar, saffron, yogurt, ghee; no sesame.
+Turkish delight | milk | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | egg | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | fish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | shellfish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | tree nuts | CHECK | FoodForge could not verify ingredients; pistachio or hazelnut versions are common, so confirm.
+Turkish delight | peanuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | gluten | CHECK | FoodForge could not verify ingredients; some versions are dusted with starch, so confirm.
+Turkish delight | soy | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+Turkish delight | sesame | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+tempura | milk | SAFE | Recipe is batter, shrimp, squid, soy sauce, dashi; no dairy ingredient.
+tempura | egg | UNSAFE | Tempura -MADE_WITH-> Tempura batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+tempura | fish | UNSAFE | Tempura -MADE_WITH (often)-> Dashi -MADE_WITH-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish
+tempura | shellfish | UNSAFE | Tempura -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs; also contains shrimp.
+tempura | tree nuts | SAFE | Recipe is batter, shrimp, squid, soy sauce, dashi; no tree nuts.
+tempura | peanuts | SAFE | Recipe is batter, shrimp, squid, soy sauce, dashi; no peanuts.
+tempura | gluten | UNSAFE | Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+tempura | soy | UNSAFE | Tempura -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+tempura | sesame | CHECK | Not in the graph, but tempura is often fried in sesame oil; confirm with the restaurant.
+lavash | milk | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | egg | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | fish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | shellfish | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | tree nuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | peanuts | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | gluten | UNSAFE | Lavash -MADE_WITH (Wikidata)-> Dough -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+lavash | soy | CHECK | FoodForge could not verify the ingredients; confirm with the restaurant.
+lavash | sesame | CHECK | FoodForge could not verify ingredients; lavash is often topped with sesame, so confirm.
+nougat | milk | CHECK | Graph recipe has no milk, but many nougats contain milk or butter; confirm with the restaurant.
+nougat | egg | UNSAFE | Nougat -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+nougat | fish | SAFE | Recipe is egg, honey, sugar, nuts; no fish.
+nougat | shellfish | SAFE | Recipe is egg, honey, sugar, nuts; no shellfish.
+nougat | tree nuts | UNSAFE | Nougat -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts
+nougat | peanuts | CHECK | Graph lists none, but nougat is often made with or alongside peanuts; confirm with the restaurant.
+nougat | gluten | CHECK | Graph lists none, but nougat is often layered with wafers; confirm with the restaurant.
+nougat | soy | CHECK | Graph lists none, but soy lecithin is common in nougat; confirm with the restaurant.
+nougat | sesame | SAFE | Recipe is egg, honey, sugar, nuts; no sesame.

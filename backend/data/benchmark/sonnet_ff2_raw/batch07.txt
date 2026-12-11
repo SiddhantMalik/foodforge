@@ -1,0 +1,90 @@
+sashimi | milk | SAFE | Graph recipe (tuna, salmon, shrimp, soy sauce, wasabi) has no milk.
+sashimi | egg | SAFE | Graph recipe has no egg; plain raw fish with soy sauce and wasabi.
+sashimi | fish | UNSAFE | Sashimi -MADE_WITH-> Salmon -CONTAINS_ALLERGEN-> Fish; it is raw fish.
+sashimi | shellfish | UNSAFE | Sashimi -MADE_WITH (often)-> Shrimp -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs.
+sashimi | tree nuts | SAFE | No tree nut ingredient in the graph recipe.
+sashimi | peanuts | SAFE | No peanut ingredient in the graph recipe.
+sashimi | gluten | UNSAFE | Sashimi -> Soy sauce -> Wheat flour -> Gluten; soy sauce usually contains wheat.
+sashimi | soy | UNSAFE | Sashimi -MADE_WITH (often)-> Soy sauce -> Soybeans -> Soy.
+sashimi | sesame | SAFE | No sesame in the graph recipe.
+carbonara | milk | UNSAFE | Carbonara -> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; Pecorino too.
+carbonara | egg | UNSAFE | Carbonara -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+carbonara | fish | SAFE | Graph recipe (pasta, egg, cheeses, guanciale, pepper) has no fish.
+carbonara | shellfish | SAFE | No shellfish in the graph recipe.
+carbonara | tree nuts | SAFE | No tree nuts in the graph recipe.
+carbonara | peanuts | SAFE | No peanuts in the graph recipe.
+carbonara | gluten | UNSAFE | Carbonara -> Spaghetti (wheat pasta) -> Wheat flour -> Gluten.
+carbonara | soy | SAFE | No soy in the graph recipe.
+carbonara | sesame | SAFE | No sesame in the graph recipe.
+marshmallow | milk | SAFE | Graph recipe is sugar and gelatin; no milk.
+marshmallow | egg | CHECK | Graph shows none, but some marshmallows use egg white; confirm with the restaurant.
+marshmallow | fish | SAFE | Gelatin is pork or beef per graph; no fish.
+marshmallow | shellfish | SAFE | No shellfish in sugar and gelatin recipe.
+marshmallow | tree nuts | SAFE | No tree nuts in the graph recipe.
+marshmallow | peanuts | SAFE | No peanuts in the graph recipe.
+marshmallow | gluten | SAFE | Sugar and gelatin only; no gluten source in graph.
+marshmallow | soy | CHECK | Graph shows none, but some brands add soy lecithin; confirm with the restaurant.
+marshmallow | sesame | SAFE | No sesame in the graph recipe.
+pita | milk | SAFE | Graph recipe is wheat flour and olive oil; no milk.
+pita | egg | SAFE | No egg in the graph recipe.
+pita | fish | SAFE | No fish in the graph recipe.
+pita | shellfish | SAFE | No shellfish in the graph recipe.
+pita | tree nuts | SAFE | No tree nuts in the graph recipe.
+pita | peanuts | SAFE | No peanuts in the graph recipe.
+pita | gluten | UNSAFE | Pita -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+pita | soy | CHECK | Graph shows none, but commercial pita often contains soy flour or oil; confirm.
+pita | sesame | SAFE | No sesame in the graph recipe.
+burrito | milk | CHECK | Wikidata data incomplete; burritos often have cheese or sour cream, so confirm.
+burrito | egg | CHECK | Ingredient data incomplete; egg possible in fillings, so confirm with the restaurant.
+burrito | fish | CHECK | Ingredient data incomplete; fillings vary, so confirm with the restaurant.
+burrito | shellfish | CHECK | Ingredient data incomplete; shrimp fillings exist, so confirm with the restaurant.
+burrito | tree nuts | CHECK | Ingredient data incomplete; confirm fillings and sauces with the restaurant.
+burrito | peanuts | CHECK | Ingredient data incomplete; confirm fillings and sauces with the restaurant.
+burrito | gluten | UNSAFE | Burrito -> Wheat tortilla -> Wheat flour -> Gluten (wheat, barley, rye).
+burrito | soy | CHECK | Ingredient data incomplete; soy oil or sauces possible, so confirm.
+burrito | sesame | CHECK | Ingredient data incomplete; confirm tortilla and sauces with the restaurant.
+tzatziki | milk | UNSAFE | Tzatziki -MADE_WITH-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy.
+tzatziki | egg | SAFE | Graph recipe (yogurt, cucumber, garlic, oil, dill) has no egg.
+tzatziki | fish | SAFE | No fish in the graph recipe.
+tzatziki | shellfish | SAFE | No shellfish in the graph recipe.
+tzatziki | tree nuts | SAFE | No tree nuts in the graph recipe.
+tzatziki | peanuts | SAFE | No peanuts in the graph recipe.
+tzatziki | gluten | SAFE | No gluten source in the graph recipe.
+tzatziki | soy | SAFE | No soy in the graph recipe.
+tzatziki | sesame | SAFE | No sesame in the graph recipe.
+pho | milk | SAFE | No dairy in the graph recipe.
+pho | egg | SAFE | No egg in the graph recipe; rice noodles and broth.
+pho | fish | UNSAFE | Pho -MADE_WITH-> Fish sauce -> Anchovies -CONTAINS_ALLERGEN-> Fish.
+pho | shellfish | SAFE | No shellfish in the graph recipe.
+pho | tree nuts | SAFE | No tree nuts in the graph recipe.
+pho | peanuts | CHECK | Graph shows none, but hoisin and garnishes sometimes include peanut; confirm.
+pho | gluten | UNSAFE | Pho -> Hoisin sauce -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+pho | soy | UNSAFE | Pho -> Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+pho | sesame | UNSAFE | Pho -> Hoisin sauce -> Sesame seeds -CONTAINS_ALLERGEN-> Sesame.
+dolma | milk | UNSAFE | Dolma -MADE_WITH (often)-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy.
+dolma | egg | SAFE | No egg in the graph recipe.
+dolma | fish | SAFE | No fish in the graph recipe.
+dolma | shellfish | SAFE | No shellfish in the graph recipe.
+dolma | tree nuts | UNSAFE | Dolma -MADE_WITH (often)-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts.
+dolma | peanuts | SAFE | No peanuts in the graph recipe.
+dolma | gluten | SAFE | Rice-based filling in graph; no gluten ingredient.
+dolma | soy | SAFE | No soy in the graph recipe.
+dolma | sesame | SAFE | No sesame in the graph recipe.
+meatball | milk | CHECK | Not in graph; meatballs often contain breadcrumbs soaked in milk or cheese. Confirm.
+meatball | egg | CHECK | Not in graph; eggs are a common binder. Confirm with the restaurant.
+meatball | fish | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+meatball | shellfish | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+meatball | tree nuts | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+meatball | peanuts | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+meatball | gluten | CHECK | Not in graph; breadcrumbs are a common binder. Confirm with the restaurant.
+meatball | soy | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+meatball | sesame | CHECK | Not in graph; cannot verify. Confirm with the restaurant.
+tortilla | milk | SAFE | Checked corn tortilla (masa); no graph path reaches milk.
+tortilla | egg | SAFE | Checked corn tortilla (masa); no graph path reaches egg.
+tortilla | fish | SAFE | Checked corn tortilla (masa); no graph path reaches fish.
+tortilla | shellfish | SAFE | Checked corn tortilla (masa); no graph path reaches shellfish.
+tortilla | tree nuts | SAFE | Checked corn tortilla (masa); no graph path reaches tree nuts.
+tortilla | peanuts | SAFE | Checked corn tortilla (masa); no graph path reaches peanuts.
+tortilla | gluten | CHECK | Corn tortilla is gluten-free, but flour tortillas contain wheat; confirm which type.
+tortilla | soy | SAFE | Checked corn tortilla (masa); no graph path reaches soy.
+tortilla | sesame | SAFE | Checked corn tortilla (masa); no graph path reaches sesame.

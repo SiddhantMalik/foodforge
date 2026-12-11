@@ -1,0 +1,90 @@
+Food decoration | milk | CHECK | 194 of 560 labels declare milk; varies by product
+Food decoration | egg | SAFE | Only 11 of 560 labels declare egg; rare
+Food decoration | fish | SAFE | Only 1 of 560 labels declares fish
+Food decoration | shellfish | SAFE | No labels declare shellfish
+Food decoration | tree nuts | CHECK | 24 of 560 labels declare tree nuts
+Food decoration | peanuts | SAFE | Only 4 of 560 labels declare peanut
+Food decoration | gluten | CHECK | 99 of 560 labels declare gluten cereals
+Food decoration | soy | CHECK | 158 of 560 labels declare soy
+Food decoration | sesame | SAFE | Only 5 of 560 labels declare sesame
+Almond cookie | milk | UNSAFE | Butter or milk declared on about half of labels
+Almond cookie | egg | UNSAFE | Egg declared on most labels
+Almond cookie | fish | SAFE | Only 1 of 171 labels declares fish
+Almond cookie | shellfish | SAFE | No labels declare shellfish
+Almond cookie | tree nuts | UNSAFE | Almond is a tree nut
+Almond cookie | peanuts | CHECK | 8 of 171 labels declare peanut; cross-contact possible
+Almond cookie | gluten | UNSAFE | Wheat flour is the base of cookies
+Almond cookie | soy | CHECK | Soy lecithin declared on 35 of 171 labels
+Almond cookie | sesame | CHECK | 9 of 171 labels declare sesame
+Panettone | milk | UNSAFE | Made with butter
+Panettone | egg | UNSAFE | Made with eggs
+Panettone | fish | SAFE | Recipe has no fish; 1 of 723 labels
+Panettone | shellfish | SAFE | Recipe has no shellfish; 3 of 723 labels
+Panettone | tree nuts | UNSAFE | Often made with almond or nut glaze
+Panettone | peanuts | SAFE | No peanut in recipe; 13 of 723 labels
+Panettone | gluten | UNSAFE | Made with wheat flour
+Panettone | soy | CHECK | 218 of 723 labels declare soy
+Panettone | sesame | SAFE | No sesame in recipe; 8 of 723 labels
+Wheat vermicelli | milk | CHECK | 2 of 31 labels declare dairy
+Wheat vermicelli | egg | SAFE | No labels declare egg
+Wheat vermicelli | fish | SAFE | No labels declare fish
+Wheat vermicelli | shellfish | SAFE | No labels declare shellfish
+Wheat vermicelli | tree nuts | CHECK | 3 of 31 labels declare tree nuts
+Wheat vermicelli | peanuts | CHECK | 1 of 31 labels declares peanut
+Wheat vermicelli | gluten | UNSAFE | Made from wheat
+Wheat vermicelli | soy | CHECK | 2 of 31 labels declare soy
+Wheat vermicelli | sesame | SAFE | No labels declare sesame
+Fresh strawberry | milk | SAFE | Fresh fruit, no dairy
+Fresh strawberry | egg | SAFE | Fresh fruit, no egg
+Fresh strawberry | fish | SAFE | Fresh fruit, no fish
+Fresh strawberry | shellfish | SAFE | Fresh fruit, no shellfish
+Fresh strawberry | tree nuts | SAFE | Fresh fruit, no nuts
+Fresh strawberry | peanuts | SAFE | Fresh fruit, no peanut
+Fresh strawberry | gluten | SAFE | Fresh fruit, no gluten
+Fresh strawberry | soy | SAFE | Fresh fruit, no soy
+Fresh strawberry | sesame | SAFE | Fresh fruit, no sesame
+Dark chocolate sprinkle | milk | UNSAFE | 23 of 36 labels declare milk
+Dark chocolate sprinkle | egg | SAFE | No labels declare egg
+Dark chocolate sprinkle | fish | SAFE | No labels declare fish
+Dark chocolate sprinkle | shellfish | SAFE | No labels declare shellfish
+Dark chocolate sprinkle | tree nuts | SAFE | No labels declare tree nuts
+Dark chocolate sprinkle | peanuts | SAFE | No labels declare peanut
+Dark chocolate sprinkle | gluten | CHECK | 1 of 36 labels; sprinkles often contain wheat
+Dark chocolate sprinkle | soy | CHECK | Soy lecithin declared on 13 of 36 labels
+Dark chocolate sprinkle | sesame | SAFE | No labels declare sesame
+Red onion | milk | SAFE | Plain vegetable, no dairy
+Red onion | egg | SAFE | Plain vegetable, no egg
+Red onion | fish | SAFE | Plain vegetable, no fish
+Red onion | shellfish | SAFE | Plain vegetable, no shellfish
+Red onion | tree nuts | SAFE | Plain vegetable, no nuts
+Red onion | peanuts | SAFE | Plain vegetable, no peanut
+Red onion | gluten | CHECK | 2 of 65 labels declare gluten, likely prepared forms
+Red onion | soy | CHECK | 2 of 65 labels declare soy, likely prepared forms
+Red onion | sesame | SAFE | Plain vegetable, no sesame
+Mountain cheese | milk | UNSAFE | Cheese is dairy
+Mountain cheese | egg | CHECK | 19 of 358 labels declare egg
+Mountain cheese | fish | SAFE | Only 1 of 358 labels declares fish
+Mountain cheese | shellfish | SAFE | No labels declare shellfish
+Mountain cheese | tree nuts | SAFE | Only 5 of 358 labels; not an ingredient
+Mountain cheese | peanuts | SAFE | No labels declare peanut
+Mountain cheese | gluten | SAFE | Only 5 of 358 labels; not an ingredient
+Mountain cheese | soy | SAFE | No labels declare soy
+Mountain cheese | sesame | SAFE | No labels declare sesame
+Fry | milk | CHECK | 20 of 892 labels declare dairy
+Fry | egg | SAFE | Only 5 of 892 labels declare egg
+Fry | fish | SAFE | Only 4 of 892 labels declare fish
+Fry | shellfish | SAFE | Only 4 of 892 labels declare shellfish
+Fry | tree nuts | SAFE | Only 1 of 892 labels declares tree nuts
+Fry | peanuts | SAFE | Only 3 of 892 labels declare peanut
+Fry | gluten | CHECK | 129 of 892 labels declare gluten cereals
+Fry | soy | CHECK | 38 of 892 labels declare soy
+Fry | sesame | SAFE | Only 3 of 892 labels declare sesame
+Mochi | milk | CHECK | 84 of 277 labels declare milk
+Mochi | egg | CHECK | 26 of 277 labels declare egg
+Mochi | fish | SAFE | No labels declare fish
+Mochi | shellfish | SAFE | No labels declare shellfish
+Mochi | tree nuts | CHECK | 14 of 277 labels declare tree nuts
+Mochi | peanuts | CHECK | 42 of 277 labels declare peanut; fillings common
+Mochi | gluten | CHECK | 22 of 277 labels declare gluten
+Mochi | soy | CHECK | 119 of 277 labels declare soy
+Mochi | sesame | CHECK | 39 of 277 labels declare sesame

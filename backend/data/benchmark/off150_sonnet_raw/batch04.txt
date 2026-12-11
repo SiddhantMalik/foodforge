@@ -1,0 +1,90 @@
+Pork salami | milk | CHECK | Some salami uses milk powder or lactose as a binder.
+Pork salami | egg | SAFE | Cured pork sausage normally contains no egg.
+Pork salami | fish | SAFE | Made from pork, with no fish ingredients.
+Pork salami | shellfish | SAFE | Made from pork, with no shellfish ingredients.
+Pork salami | tree nuts | SAFE | Nuts are not a normal salami ingredient.
+Pork salami | peanuts | SAFE | Peanuts are not a normal salami ingredient.
+Pork salami | gluten | CHECK | Some recipes add wheat-based fillers or flavourings.
+Pork salami | soy | CHECK | Soy protein is sometimes used as filler in cured meats.
+Pork salami | sesame | SAFE | Sesame is not a normal salami ingredient.
+Scotch whisky | milk | SAFE | Distilled grain spirit with no dairy.
+Scotch whisky | egg | SAFE | Distilled grain spirit with no egg.
+Scotch whisky | fish | SAFE | No fish ingredients; fining agents are not used in whisky.
+Scotch whisky | shellfish | SAFE | No shellfish ingredients.
+Scotch whisky | tree nuts | SAFE | No nuts; cask ageing does not add nut protein.
+Scotch whisky | peanuts | SAFE | No peanut ingredients.
+Scotch whisky | gluten | CHECK | Made from barley; distillation removes most gluten, but coeliacs differ.
+Scotch whisky | soy | SAFE | No soy ingredients.
+Scotch whisky | sesame | SAFE | No sesame ingredients.
+Dried red kidney bean | milk | SAFE | Plain dried legume with no dairy.
+Dried red kidney bean | egg | SAFE | Plain dried legume with no egg.
+Dried red kidney bean | fish | SAFE | Plain dried legume with no fish.
+Dried red kidney bean | shellfish | SAFE | Plain dried legume with no shellfish.
+Dried red kidney bean | tree nuts | SAFE | A legume, not a tree nut.
+Dried red kidney bean | peanuts | SAFE | Related legume, but contains no peanut itself.
+Dried red kidney bean | gluten | SAFE | Naturally gluten-free, though packing cross-contact is possible.
+Dried red kidney bean | soy | SAFE | Different legume from soy, no soy ingredient.
+Dried red kidney bean | sesame | SAFE | Plain dried legume with no sesame.
+Olive veal | milk | CHECK | Stuffed veal rolls often include cheese or butter.
+Olive veal | egg | CHECK | Stuffing or coating may contain egg.
+Olive veal | fish | SAFE | Veal dish with no usual fish ingredients.
+Olive veal | shellfish | SAFE | Veal dish with no usual shellfish ingredients.
+Olive veal | tree nuts | CHECK | Stuffings sometimes include pine nuts or other nuts.
+Olive veal | peanuts | SAFE | Peanuts are not a usual ingredient.
+Olive veal | gluten | CHECK | Breadcrumb stuffing or sauce thickeners may contain wheat.
+Olive veal | soy | CHECK | Prepared sauces or stuffing may contain soy.
+Olive veal | sesame | SAFE | Sesame is not a usual ingredient.
+Blackberry | milk | SAFE | Fresh fruit with no dairy.
+Blackberry | egg | SAFE | Fresh fruit with no egg.
+Blackberry | fish | SAFE | Fresh fruit with no fish.
+Blackberry | shellfish | SAFE | Fresh fruit with no shellfish.
+Blackberry | tree nuts | SAFE | Fruit, not a tree nut.
+Blackberry | peanuts | SAFE | Fresh fruit with no peanut.
+Blackberry | gluten | SAFE | Fresh fruit is naturally gluten-free.
+Blackberry | soy | SAFE | Fresh fruit with no soy.
+Blackberry | sesame | SAFE | Fresh fruit with no sesame.
+Pizza pocket | milk | UNSAFE | Filled with cheese, and dough often contains milk.
+Pizza pocket | egg | CHECK | Dough or glaze may contain egg.
+Pizza pocket | fish | SAFE | No usual fish ingredients, unless toppings include anchovy.
+Pizza pocket | shellfish | SAFE | No usual shellfish ingredients.
+Pizza pocket | tree nuts | SAFE | Nuts are not usual ingredients; check for traces.
+Pizza pocket | peanuts | SAFE | Peanuts are not usual ingredients; check for traces.
+Pizza pocket | gluten | UNSAFE | Wheat flour pastry pocket.
+Pizza pocket | soy | CHECK | Soy flour or oil is common in dough.
+Pizza pocket | sesame | CHECK | Sesame may be in dough or topping.
+Semi-skimmed pasteurised milk | milk | UNSAFE | It is dairy milk.
+Semi-skimmed pasteurised milk | egg | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | fish | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | shellfish | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | tree nuts | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | peanuts | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | gluten | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | soy | SAFE | Contains only milk.
+Semi-skimmed pasteurised milk | sesame | SAFE | Contains only milk.
+Iridescent shark | milk | SAFE | Plain fish with no dairy.
+Iridescent shark | egg | SAFE | Plain fish with no egg.
+Iridescent shark | fish | UNSAFE | It is a fish (iridescent shark catfish).
+Iridescent shark | shellfish | SAFE | Fish, not shellfish; check for cross-contact.
+Iridescent shark | tree nuts | SAFE | Plain fish with no nuts.
+Iridescent shark | peanuts | SAFE | Plain fish with no peanuts.
+Iridescent shark | gluten | SAFE | Plain fish; check for batter or coating.
+Iridescent shark | soy | SAFE | Plain fish with no soy.
+Iridescent shark | sesame | SAFE | Plain fish with no sesame.
+Chocolate spread | milk | CHECK | Most contain milk powder; some are dairy-free.
+Chocolate spread | egg | SAFE | Egg is not a usual ingredient.
+Chocolate spread | fish | SAFE | No fish ingredients.
+Chocolate spread | shellfish | SAFE | No shellfish ingredients.
+Chocolate spread | tree nuts | CHECK | Often made with hazelnuts or other nuts.
+Chocolate spread | peanuts | CHECK | May contain peanuts or traces from shared lines.
+Chocolate spread | gluten | CHECK | Usually gluten-free but some contain wheat or barley malt.
+Chocolate spread | soy | CHECK | Soy lecithin is a common emulsifier.
+Chocolate spread | sesame | SAFE | Sesame is not a usual ingredient.
+Cracked olive | milk | SAFE | Brined olives with no dairy.
+Cracked olive | egg | SAFE | Brined olives with no egg.
+Cracked olive | fish | SAFE | Brined olives with no fish.
+Cracked olive | shellfish | SAFE | Brined olives with no shellfish.
+Cracked olive | tree nuts | SAFE | Olive is a fruit, not a tree nut.
+Cracked olive | peanuts | SAFE | Brined olives with no peanuts.
+Cracked olive | gluten | SAFE | Naturally gluten-free.
+Cracked olive | soy | SAFE | Brined olives with no soy.
+Cracked olive | sesame | SAFE | Brined olives with no sesame.

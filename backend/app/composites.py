@@ -738,18 +738,29 @@ NOT_FOR_INVENTION = {
     "doubanjiang", "biryani", "chana_masala", "shakshuka", "guacamole", "ceviche", "greek_salad", "tabbouleh", "ratatouille", "risotto", "caprese_salad", "cacio_e_pepe", "pancake", "french_toast", "brownie", "beef_stroganoff", "paella", "apple_pie", "tacos_al_pastor", "falafel", "samosa", "croissant", "quiche", "quiche_lorraine", "crepe", "cheesecake", "chocolate_chip_cookie", "naan", "mapo_tofu", "california_roll", "goi_cuon", "pad_see_ew", "rice_paper", "douchi",
 }
 
+# wave 3: the dev half of the Wiki-150 benchmark (see app/composites_wave3.py)
+from . import composites_wave3 as _w3  # noqa: E402
+
+BASE_INGREDIENTS += _w3.BASE
+COMPOSITE_INGREDIENTS += _w3.COMPOSITES
+SOURCES.update(_w3.SOURCES)
+NOT_FOR_INVENTION |= {r.split("|")[0] for r in _w3.COMPOSITES.strip().splitlines()} | {"cassava", "grape_leaf"}
+
 NON_VEG_CATEGORIES = {"meat", "poultry", "seafood"}
 CERTAINTY_RANK = {"always": 2, "often": 1}
 
 
 def parse_composition() -> dict[str, list[tuple[str, str]]]:
     out: dict[str, list[tuple[str, str]]] = {}
-    for line in COMPOSITION.strip().splitlines():
+    for line in (COMPOSITION + "\n" + _w3.COMPOSITION + "\n" + _w3.EXTEND + "\n" + _w3.POST_BENCHMARK).strip().splitlines():
         line = line.split("#")[0].strip()
         if not line:
             continue
         parent, _, rest = line.partition(":")
-        out[parent.strip()] = [(c.rstrip("?"), "often" if c.endswith("?") else "always") for c in rest.split()]
+        kids = out.setdefault(parent.strip(), [])  # a later line for the same parent adds parts
+        for c in rest.split():
+            if c.rstrip("?") not in {k for k, _ in kids}:
+                kids.append((c.rstrip("?"), "often" if c.endswith("?") else "always"))
     return out
 
 

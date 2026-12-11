@@ -1,0 +1,90 @@
+ramen | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+ramen | egg | FoodForge check_safety: UNSAFE. Proof path: Ramen -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+ramen | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+ramen | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+ramen | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+ramen | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+ramen | gluten | FoodForge check_safety: UNSAFE. Proof path: Ramen -MADE_WITH (often)-> White miso -MADE_WITH (often)-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+ramen | soy | FoodForge check_safety: UNSAFE. Proof path: Ramen -MADE_WITH (often)-> White miso -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+ramen | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Ramen (made with Ramen noodles, Chicken stock, Soy sauce, White miso, Egg, Nori, Scallion (spring onion))
+shawarma | milk | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | egg | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | fish | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | shellfish | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | tree nuts | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | peanuts | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | gluten | FoodForge check_safety: UNSAFE. Proof path: Shawarma -MADE_WITH (Wikidata)-> Taboon bread -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+shawarma | soy | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+shawarma | sesame | FoodForge check_safety: UNVERIFIED. What Shawarma, Taboon bread, Lavash is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+caramel | milk | FoodForge check_safety: UNSAFE. Proof path: Caramel -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+caramel | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+caramel | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Caramel (made with Sugar, Butter, Heavy cream)
+potato chip | milk | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | egg | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | fish | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | shellfish | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | tree nuts | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | peanuts | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | gluten | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | soy | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+potato chip | sesame | FoodForge check_safety: UNVERIFIED. What Potato chip is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+ratatouille | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+ratatouille | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Ratatouille (made with Tomato, Onion, Garlic, Zucchini, Eggplant, Bell pepper, Extra-virgin olive oil, Thyme)
+moussaka | milk | FoodForge check_safety: UNSAFE. Proof path: Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+moussaka | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | gluten | FoodForge check_safety: UNSAFE. Proof path: Moussaka -MADE_WITH-> Bechamel sauce -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+moussaka | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+moussaka | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Moussaka (made with Eggplant, Lamb, Tomato, Onion, Bechamel sauce)
+croissant | milk | FoodForge check_safety: UNSAFE. Proof path: Croissant -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+croissant | egg | FoodForge check_safety: UNSAFE. Proof path: Croissant -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+croissant | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+croissant | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+croissant | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+croissant | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+croissant | gluten | FoodForge check_safety: UNSAFE. Proof path: Croissant -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+croissant | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+croissant | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Croissant (made with Wheat flour, Butter, Sugar, Egg)
+hummus | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Hummus (made with Chickpeas, Tahini, Lemon, Garlic, Extra-virgin olive oil)
+hummus | sesame | FoodForge check_safety: UNSAFE. Proof path: Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+goulash | milk | FoodForge check_safety: UNSAFE. Proof path: Goulash -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+goulash | egg | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+goulash | fish | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+goulash | shellfish | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+goulash | tree nuts | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+goulash | peanuts | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+goulash | gluten | FoodForge check_safety: UNSAFE. Proof path: Goulash -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+goulash | soy | FoodForge check_safety: UNSAFE. Proof path: Goulash -MADE_WITH (Wikidata)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+goulash | sesame | FoodForge check_safety: UNVERIFIED. What Goulash, Paprika is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+paella | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | shellfish | FoodForge check_safety: UNSAFE. Proof path: Paella -MADE_WITH (often)-> Squid -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+paella | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)
+paella | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Paella (made with Short-grain rice (bomba, sushi rice), Saffron, Extra-virgin olive oil, Tomato, Chicken, Shrimp, Mussels, Squid)

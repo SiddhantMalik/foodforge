@@ -1,0 +1,90 @@
+Smoked salmons from farming | milk | SAFE | Salmon, salt and smoke; no dairy ingredient expected
+Smoked salmons from farming | egg | SAFE | Fish product with no egg ingredient
+Smoked salmons from farming | fish | UNSAFE | Salmon is a fish
+Smoked salmons from farming | shellfish | SAFE | Salmon is a finfish, not a crustacean or mollusc
+Smoked salmons from farming | tree nuts | SAFE | No nut ingredients in plain smoked salmon
+Smoked salmons from farming | peanuts | SAFE | No peanut ingredients in plain smoked salmon
+Smoked salmons from farming | gluten | SAFE | No gluten-containing grains in plain smoked salmon
+Smoked salmons from farming | soy | SAFE | No soy ingredient in plain smoked salmon
+Smoked salmons from farming | sesame | SAFE | No sesame in plain smoked salmon
+Syrup | milk | SAFE | Sugar-based syrup normally contains no dairy
+Syrup | egg | SAFE | Syrups do not normally contain egg
+Syrup | fish | SAFE | No fish in syrup
+Syrup | shellfish | SAFE | No shellfish in syrup
+Syrup | tree nuts | CHECK | Flavoured syrups may contain almond or hazelnut flavouring
+Syrup | peanuts | SAFE | Peanut is not a typical syrup ingredient
+Syrup | gluten | CHECK | Glucose syrup may derive from wheat; read label
+Syrup | soy | SAFE | Soy is not a typical syrup ingredient
+Syrup | sesame | SAFE | Sesame is not a typical syrup ingredient
+Himalaya salt | milk | SAFE | Pure mineral salt
+Himalaya salt | egg | SAFE | Pure mineral salt
+Himalaya salt | fish | SAFE | Pure mineral salt
+Himalaya salt | shellfish | SAFE | Pure mineral salt
+Himalaya salt | tree nuts | SAFE | Pure mineral salt
+Himalaya salt | peanuts | SAFE | Pure mineral salt
+Himalaya salt | gluten | SAFE | Pure mineral salt
+Himalaya salt | soy | SAFE | Pure mineral salt
+Himalaya salt | sesame | SAFE | Pure mineral salt
+Puffed quinoa | milk | SAFE | Quinoa grain has no dairy
+Puffed quinoa | egg | SAFE | Quinoa grain has no egg
+Puffed quinoa | fish | SAFE | No fish ingredient
+Puffed quinoa | shellfish | SAFE | No shellfish ingredient
+Puffed quinoa | tree nuts | SAFE | No nut ingredient in puffed quinoa
+Puffed quinoa | peanuts | SAFE | No peanut ingredient in puffed quinoa
+Puffed quinoa | gluten | CHECK | Naturally gluten-free, but cross-contact possible; check label
+Puffed quinoa | soy | SAFE | No soy ingredient
+Puffed quinoa | sesame | SAFE | No sesame ingredient
+European sprat | milk | SAFE | Plain fish, no dairy
+European sprat | egg | SAFE | Plain fish, no egg
+European sprat | fish | UNSAFE | Sprat is a fish
+European sprat | shellfish | SAFE | Sprat is a finfish, not shellfish
+European sprat | tree nuts | SAFE | No nut ingredient
+European sprat | peanuts | SAFE | No peanut ingredient
+European sprat | gluten | SAFE | No gluten-containing grains
+European sprat | soy | SAFE | No soy ingredient in plain sprat
+European sprat | sesame | SAFE | No sesame ingredient
+Apple sorbet | milk | SAFE | Sorbet is dairy-free by definition
+Apple sorbet | egg | CHECK | Some sorbets use egg white for texture
+Apple sorbet | fish | SAFE | No fish ingredient
+Apple sorbet | shellfish | SAFE | No shellfish ingredient
+Apple sorbet | tree nuts | SAFE | No nut ingredient in fruit sorbet
+Apple sorbet | peanuts | SAFE | No peanut ingredient in fruit sorbet
+Apple sorbet | gluten | SAFE | Fruit, sugar and water; no gluten grains
+Apple sorbet | soy | SAFE | No soy ingredient expected
+Apple sorbet | sesame | SAFE | No sesame ingredient
+Tilsit | milk | UNSAFE | Tilsit is a cow's milk cheese
+Tilsit | egg | CHECK | Some cheeses use egg-derived lysozyme; read label
+Tilsit | fish | SAFE | No fish ingredient
+Tilsit | shellfish | SAFE | No shellfish ingredient
+Tilsit | tree nuts | SAFE | No nut ingredient in cheese
+Tilsit | peanuts | SAFE | No peanut ingredient in cheese
+Tilsit | gluten | SAFE | Cheese has no gluten grains
+Tilsit | soy | SAFE | No soy ingredient in cheese
+Tilsit | sesame | SAFE | No sesame in plain cheese
+Pineapple juice | milk | SAFE | Fruit juice, no dairy
+Pineapple juice | egg | SAFE | Fruit juice, no egg
+Pineapple juice | fish | SAFE | Fruit juice, no fish
+Pineapple juice | shellfish | SAFE | Fruit juice, no shellfish
+Pineapple juice | tree nuts | SAFE | Fruit juice, no nuts
+Pineapple juice | peanuts | SAFE | Fruit juice, no peanuts
+Pineapple juice | gluten | SAFE | Fruit juice, no gluten grains
+Pineapple juice | soy | SAFE | Fruit juice, no soy
+Pineapple juice | sesame | SAFE | Fruit juice, no sesame
+Flavoured fermented dairy dessert | milk | UNSAFE | Fermented dairy product made from milk
+Flavoured fermented dairy dessert | egg | CHECK | Desserts may contain egg; read label
+Flavoured fermented dairy dessert | fish | SAFE | No fish ingredient expected
+Flavoured fermented dairy dessert | shellfish | SAFE | No shellfish ingredient expected
+Flavoured fermented dairy dessert | tree nuts | CHECK | Flavourings or toppings may include nuts
+Flavoured fermented dairy dessert | peanuts | SAFE | Peanut unlikely, though cross-contact is possible
+Flavoured fermented dairy dessert | gluten | CHECK | Thickeners or cereal pieces may contain gluten
+Flavoured fermented dairy dessert | soy | CHECK | Soy lecithin or starch may be added
+Flavoured fermented dairy dessert | sesame | SAFE | Sesame not expected in dairy dessert
+Sarthe rillette | milk | CHECK | Some charcuterie recipes add milk proteins; read label
+Sarthe rillette | egg | SAFE | Traditional pork rillette has no egg
+Sarthe rillette | fish | SAFE | Pork spread, no fish
+Sarthe rillette | shellfish | SAFE | Pork spread, no shellfish
+Sarthe rillette | tree nuts | SAFE | No nut ingredient in traditional rillette
+Sarthe rillette | peanuts | SAFE | No peanut ingredient in traditional rillette
+Sarthe rillette | gluten | CHECK | Some recipes add gluten-containing fillers or seasoning
+Sarthe rillette | soy | CHECK | Soy protein may be used in processed meats
+Sarthe rillette | sesame | SAFE | No sesame in traditional rillette

@@ -31,7 +31,14 @@ export default function Guardrail() {
     catch (e: any) { setErr(e.message); setRes(null); } finally { setBusy(false); }
   };
   const pick = (e: typeof EXAMPLES[number]) => { setText(e.text); setAllergens(e.allergens); setDiets(e.diets); run(e.text, e.allergens, e.diets); };
-  const unsafe = res && res.proof.length > 0;
+  // A path from label counts ("on 30 of 190 labels") is "may contain" unless at least half the labels declare it,
+  // the same rule as check_safety. A recipe chain, or a label majority, makes it unsafe.
+  const labelShare = (p: AdaptResult["proof"][number]) => {
+    const r = p.rels.find((x) => x.certainty === "labels"); const m = r?.note?.match(/on (\d+) of (\d+) labels/);
+    return r ? (m ? Number(m[1]) / Number(m[2]) : 0) : null;
+  };
+  const labelOnly = !!res && res.proof.length > 0 && res.proof.every((p) => { const s = labelShare(p); return s !== null && s < 0.5; });
+  const unsafe = res && res.proof.length > 0 && !labelOnly;
   const hidden = res?.hidden_allergens ?? [];
 
   return (
@@ -60,14 +67,16 @@ export default function Guardrail() {
           {!res && !busy && <div className="rounded-lg border border-dashed border-cream-100/15 p-10 text-center text-cream-400">Pick an example or type a dish.</div>}
           {res && <>
             <Card className={unsafe ? "border-ember-500/40 p-5" : "p-5"}>
-              {unsafe ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-ember-200"><ShieldAlert size={22} />Not safe as made</div>
+              {labelOnly ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-saffron-300"><ShieldQuestion size={22} />May contain it: read the label</div>
+                : unsafe ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-ember-200"><ShieldAlert size={22} />Not safe as made</div>
                 : !res.constraints.allergens.length && !res.constraints.diets.length ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-saffron-300"><ShieldQuestion size={22} />Nothing to check against: pick an allergy or a diet</div>
                 : res.status === "safe" ? <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-forest-300"><ShieldCheck size={22} />Safe: every ingredient was checked</div>
                 : <div className="flex items-center gap-2 font-semibold tracking-tight text-[20px] text-saffron-300"><ShieldQuestion size={22} />Not verified</div>}
-              {hidden.length > 0 && <p className="mt-1 text-[13px] text-cream-300">{hidden.length === 1 ? "The allergen is" : "Allergens are"} hidden inside something the dish is made from. A tag on the dish would not show you why; the path does.</p>}
+              {labelOnly && <p className="mt-1 text-[13px] text-cream-300">Some store-bought versions declare it on the label. The path says how many, from Open Food Facts.</p>}
+              {!labelOnly && hidden.length > 0 && <p className="mt-1 text-[13px] text-cream-300">{hidden.length === 1 ? "The allergen is" : "Allergens are"} hidden inside something the dish is made from. A tag on the dish would not show you why; the path does.</p>}
               <div className="mt-4 space-y-3">
                 {res.proof.map((p) => <div key={p.text}><ProofChain p={p} />
-                  {p.rels.filter((r) => r.type === "MADE_WITH" && r.note).slice(-1).map((r) => <div key={r.note!} className="mt-1 text-[11.5px] text-cream-400">{r.note}{r.source && <> · <a href={r.source} target="_blank" rel="noreferrer" className="underline hover:text-cream-200">source</a></>}</div>)}
+                  {p.rels.filter((r) => r.type === "MADE_WITH" && r.note).slice(-1).map((r) => <div key={r.note!} className="mt-1 text-[11.5px] text-cream-400">{r.certainty === "labels" ? "Open Food Facts: " : ""}{r.note}{r.source && <> · <a href={r.source} target="_blank" rel="noreferrer" className="underline hover:text-cream-200">source</a></>}</div>)}
                 </div>)}
               </div>
               {res.unknown.length > 0 && <p className="mt-3 text-[12.5px] text-saffron-300">Not in the graph, so not checked: {res.unknown.join(", ")}</p>}

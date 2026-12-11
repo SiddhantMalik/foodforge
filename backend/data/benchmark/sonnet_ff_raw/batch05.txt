@@ -1,0 +1,90 @@
+pancake | milk | UNSAFE | Pancakes -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy; also made with milk.
+pancake | egg | UNSAFE | Pancakes -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+pancake | fish | SAFE | No graph path to fish; ingredients are flour, egg, milk, butter.
+pancake | shellfish | SAFE | No graph path to shellfish; ingredients are flour, egg, milk, butter.
+pancake | tree nuts | SAFE | No graph path to tree nuts; ingredients are flour, egg, milk, butter.
+pancake | peanuts | SAFE | No graph path to peanuts; ingredients are flour, egg, milk, butter.
+pancake | gluten | UNSAFE | Pancakes -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+pancake | soy | SAFE | No graph path to soy; ingredients are flour, egg, milk, butter.
+pancake | sesame | SAFE | No graph path to sesame; ingredients are flour, egg, milk, butter.
+pretzel | milk | UNSAFE | Pretzel -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+pretzel | egg | SAFE | No graph path to egg; made with wheat flour, salt, butter.
+pretzel | fish | SAFE | No graph path to fish; made with wheat flour, salt, butter.
+pretzel | shellfish | SAFE | No graph path to shellfish; made with wheat flour, salt, butter.
+pretzel | tree nuts | SAFE | No graph path to tree nuts; made with wheat flour, salt, butter.
+pretzel | peanuts | SAFE | No graph path to peanuts; made with wheat flour, salt, butter.
+pretzel | gluten | UNSAFE | Pretzel -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+pretzel | soy | SAFE | No graph path to soy; made with wheat flour, salt, butter.
+pretzel | sesame | SAFE | No graph path to sesame; made with wheat flour, salt, butter.
+risotto | milk | UNSAFE | Risotto -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; also butter.
+risotto | egg | SAFE | No graph path to egg; ingredients are rice, onion, wine, stock, butter, Parmesan.
+risotto | fish | SAFE | No graph path to fish; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+risotto | shellfish | SAFE | No graph path to shellfish; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+risotto | tree nuts | SAFE | No graph path to tree nuts; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+risotto | peanuts | SAFE | No graph path to peanuts; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+risotto | gluten | SAFE | No graph path to gluten; rice-based, though stock could occasionally contain additives.
+risotto | soy | SAFE | No graph path to soy; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+risotto | sesame | SAFE | No graph path to sesame; ingredients are rice, onion, wine, chicken stock, butter, Parmesan.
+Olivier salad | milk | CHECK | UNVERIFIED Wikidata ingredients; dressings or mayonnaise may contain dairy, so confirm with the restaurant.
+Olivier salad | egg | UNSAFE | Olivier salad -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg.
+Olivier salad | fish | CHECK | UNVERIFIED incomplete ingredient list; confirm no fish is included with the restaurant.
+Olivier salad | shellfish | CHECK | UNVERIFIED incomplete ingredient list; some versions add seafood, so confirm with the restaurant.
+Olivier salad | tree nuts | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+Olivier salad | peanuts | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+Olivier salad | gluten | CHECK | UNVERIFIED ingredient list; sausage, mayonnaise or additives may contain gluten, so confirm.
+Olivier salad | soy | CHECK | UNVERIFIED; mayonnaise commonly uses soybean oil, so confirm with the restaurant.
+Olivier salad | sesame | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+peanut butter | milk | SAFE | No graph path to milk; peanut butter is normally just peanuts.
+peanut butter | egg | SAFE | No graph path to egg; peanut butter is normally just peanuts.
+peanut butter | fish | SAFE | No graph path to fish; peanut butter is normally just peanuts.
+peanut butter | shellfish | SAFE | No graph path to shellfish; peanut butter is normally just peanuts.
+peanut butter | tree nuts | SAFE | No graph path to tree nuts; peanuts are legumes, though facility cross-contact is possible.
+peanut butter | peanuts | UNSAFE | Peanut -CONTAINS_ALLERGEN-> Peanuts.
+peanut butter | gluten | SAFE | No graph path to gluten; peanut butter is normally just peanuts.
+peanut butter | soy | SAFE | No graph path to soy; some brands add soy-based stabiliser oil, but graph shows none.
+peanut butter | sesame | SAFE | No graph path to sesame; peanut butter is normally just peanuts.
+fish and chips | milk | UNSAFE | Fish and chips -MADE_WITH-> Fish and chips batter -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy.
+fish and chips | egg | UNSAFE | Fish and chips -MADE_WITH-> Fish and chips batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+fish and chips | fish | UNSAFE | Fish and chips -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish.
+fish and chips | shellfish | SAFE | No graph path to shellfish; shared fryer cross-contact is possible but not indicated.
+fish and chips | tree nuts | SAFE | No graph path to tree nuts; ingredients are fish, batter, potato, beer, vinegar.
+fish and chips | peanuts | SAFE | No graph path to peanuts; ingredients are fish, batter, potato, beer, vinegar.
+fish and chips | gluten | UNSAFE | Fish and chips -MADE_WITH (often)-> Beer -CONTAINS_ALLERGEN-> Gluten; batter is also wheat-based.
+fish and chips | soy | SAFE | No graph path to soy; ingredients are fish, batter, potato, beer, vinegar.
+fish and chips | sesame | SAFE | No graph path to sesame; ingredients are fish, batter, potato, beer, vinegar.
+fried egg | milk | CHECK | UNVERIFIED Wikidata data; often fried in butter, so confirm with the restaurant.
+fried egg | egg | UNSAFE | Fried egg -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg.
+fried egg | fish | CHECK | UNVERIFIED incomplete ingredient list; likely none but confirm with the restaurant.
+fried egg | shellfish | CHECK | UNVERIFIED incomplete ingredient list; likely none but confirm with the restaurant.
+fried egg | tree nuts | CHECK | UNVERIFIED incomplete ingredient list; likely none but confirm with the restaurant.
+fried egg | peanuts | CHECK | UNVERIFIED incomplete ingredient list; cooking oil may be peanut oil, so confirm.
+fried egg | gluten | CHECK | UNVERIFIED incomplete ingredient list; likely none but confirm with the restaurant.
+fried egg | soy | CHECK | UNVERIFIED; cooking oil or spread may contain soy, so confirm with the restaurant.
+fried egg | sesame | CHECK | UNVERIFIED; may be fried in sesame oil in some kitchens, so confirm.
+mashed potato | milk | CHECK | UNVERIFIED data; mashed potato usually contains milk or butter, so confirm with the restaurant.
+mashed potato | egg | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | fish | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | shellfish | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | tree nuts | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | peanuts | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | gluten | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+mashed potato | soy | CHECK | UNVERIFIED; margarine or additives may contain soy, so confirm with the restaurant.
+mashed potato | sesame | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.
+cotton candy | milk | SAFE | No graph path to milk; made only with sugar.
+cotton candy | egg | SAFE | No graph path to egg; made only with sugar.
+cotton candy | fish | SAFE | No graph path to fish; made only with sugar.
+cotton candy | shellfish | SAFE | No graph path to shellfish; made only with sugar.
+cotton candy | tree nuts | SAFE | No graph path to tree nuts; made only with sugar.
+cotton candy | peanuts | SAFE | No graph path to peanuts; made only with sugar.
+cotton candy | gluten | SAFE | No graph path to gluten; made only with sugar.
+cotton candy | soy | SAFE | No graph path to soy; made only with sugar.
+cotton candy | sesame | SAFE | No graph path to sesame; made only with sugar.
+Sachertorte | milk | UNSAFE | Sachertorte -MADE_WITH (Wikidata)-> Chantilly cream -> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy.
+Sachertorte | egg | UNSAFE | Graph unverified, but Sachertorte sponge is made with eggs; Sponge cake normally contains egg.
+Sachertorte | fish | CHECK | UNVERIFIED Wikidata ingredients; unlikely but confirm with the restaurant.
+Sachertorte | shellfish | CHECK | UNVERIFIED Wikidata ingredients; unlikely but confirm with the restaurant.
+Sachertorte | tree nuts | CHECK | UNVERIFIED; some recipes use almonds or marzipan, so confirm with the restaurant.
+Sachertorte | peanuts | CHECK | UNVERIFIED incomplete ingredient list; cross-contact possible, confirm with the restaurant.
+Sachertorte | gluten | UNSAFE | Sachertorte -MADE_WITH (Wikidata)-> Sponge cake -> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye).
+Sachertorte | soy | CHECK | UNVERIFIED; chocolate often contains soy lecithin, so confirm with the restaurant.
+Sachertorte | sesame | CHECK | UNVERIFIED incomplete ingredient list; confirm with the restaurant.

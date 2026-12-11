@@ -1,0 +1,90 @@
+taco | milk | UNSAFE | Taco -MADE_WITH (often)-> Sour cream -CONTAINS_ALLERGEN-> Milk / dairy
+taco | egg | SAFE | Graph recipe (tortilla, beef, onion, cilantro, lime, flour, cheddar, sour cream) has no egg.
+taco | fish | SAFE | Graph recipe has no fish ingredient; typical taco is beef-based.
+taco | shellfish | SAFE | Graph recipe has no shellfish ingredient; beef taco.
+taco | tree nuts | SAFE | No tree nuts in the graph recipe ingredients.
+taco | peanuts | SAFE | No peanuts in the graph recipe ingredients.
+taco | gluten | UNSAFE | Taco -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+taco | soy | SAFE | No soy in graph recipe ingredients.
+taco | sesame | SAFE | No sesame in graph recipe ingredients.
+French toast | milk | UNSAFE | French toast -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+French toast | egg | UNSAFE | French toast -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+French toast | fish | SAFE | Graph recipe (bread, egg, milk, butter) has no fish.
+French toast | shellfish | SAFE | Graph recipe (bread, egg, milk, butter) has no shellfish.
+French toast | tree nuts | SAFE | Graph recipe has no tree nuts.
+French toast | peanuts | SAFE | Graph recipe has no peanuts.
+French toast | gluten | UNSAFE | French toast -MADE_WITH-> White bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+French toast | soy | CHECK | Graph shows none, but commercial white bread often contains soy; confirm with the restaurant.
+French toast | sesame | SAFE | Graph recipe has no sesame.
+soy sauce | milk | SAFE | Graph recipe is soybeans and wheat flour; no dairy.
+soy sauce | egg | SAFE | Graph recipe is soybeans and wheat flour; no egg.
+soy sauce | fish | SAFE | Graph recipe is soybeans and wheat flour; no fish.
+soy sauce | shellfish | SAFE | Graph recipe is soybeans and wheat flour; no shellfish.
+soy sauce | tree nuts | SAFE | Graph recipe is soybeans and wheat flour; no tree nuts.
+soy sauce | peanuts | SAFE | Graph recipe is soybeans and wheat flour; no peanuts.
+soy sauce | gluten | UNSAFE | Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+soy sauce | soy | UNSAFE | Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+soy sauce | sesame | SAFE | Graph recipe is soybeans and wheat flour; no sesame.
+marzipan | milk | SAFE | Graph recipe is almond, sugar, egg; no dairy.
+marzipan | egg | UNSAFE | Marzipan -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+marzipan | fish | SAFE | Graph recipe is almond, sugar, egg; no fish.
+marzipan | shellfish | SAFE | Graph recipe is almond, sugar, egg; no shellfish.
+marzipan | tree nuts | UNSAFE | Marzipan -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+marzipan | peanuts | CHECK | Graph shows none, but some marzipan or substitutes and shared equipment involve peanuts; confirm with the restaurant.
+marzipan | gluten | SAFE | Graph recipe is almond, sugar, egg; no gluten grains.
+marzipan | soy | SAFE | Graph recipe has no soy.
+marzipan | sesame | SAFE | Graph recipe has no sesame.
+naan | milk | UNSAFE | Naan -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+naan | egg | CHECK | Graph lists no egg, but many naan recipes add egg; confirm with the restaurant.
+naan | fish | SAFE | Graph recipe (flour, yogurt, ghee, milk, butter) has no fish.
+naan | shellfish | SAFE | Graph recipe has no shellfish.
+naan | tree nuts | SAFE | Graph recipe has no tree nuts.
+naan | peanuts | SAFE | Graph recipe has no peanuts.
+naan | gluten | UNSAFE | Naan -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+naan | soy | SAFE | Graph recipe has no soy.
+naan | sesame | CHECK | Graph lists none, but naan is often topped with sesame seeds; confirm with the restaurant.
+marmalade | milk | SAFE | Graph recipe is orange, sugar, lemon; no dairy.
+marmalade | egg | SAFE | Graph recipe is orange, sugar, lemon; no egg.
+marmalade | fish | SAFE | Graph recipe is orange, sugar, lemon; no fish.
+marmalade | shellfish | SAFE | Graph recipe is orange, sugar, lemon; no shellfish.
+marmalade | tree nuts | SAFE | Graph recipe is orange, sugar, lemon; no tree nuts.
+marmalade | peanuts | SAFE | Graph recipe is orange, sugar, lemon; no peanuts.
+marmalade | gluten | SAFE | Graph recipe is orange, sugar, lemon; no gluten.
+marmalade | soy | SAFE | Graph recipe is orange, sugar, lemon; no soy.
+marmalade | sesame | SAFE | Graph recipe is orange, sugar, lemon; no sesame.
+waffle | milk | UNSAFE | Waffle -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+waffle | egg | UNSAFE | Waffle -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+waffle | fish | SAFE | Graph recipe (flour, egg, milk, butter, sugar) has no fish.
+waffle | shellfish | SAFE | Graph recipe has no shellfish.
+waffle | tree nuts | SAFE | Graph recipe has no tree nuts.
+waffle | peanuts | SAFE | Graph recipe has no peanuts.
+waffle | gluten | UNSAFE | Waffle -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+waffle | soy | SAFE | Graph recipe has no soy.
+waffle | sesame | SAFE | Graph recipe has no sesame.
+blood sausage | milk | UNSAFE | Blood sausage (black pudding) -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+blood sausage | egg | SAFE | Graph recipe (pork belly, lard, onion, barley, oats, milk) has no egg.
+blood sausage | fish | SAFE | Graph recipe has no fish.
+blood sausage | shellfish | SAFE | Graph recipe has no shellfish.
+blood sausage | tree nuts | SAFE | Graph recipe has no tree nuts.
+blood sausage | peanuts | SAFE | Graph recipe has no peanuts.
+blood sausage | gluten | UNSAFE | Blood sausage (black pudding) -MADE_WITH (often)-> Rolled oats -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+blood sausage | soy | SAFE | Graph recipe has no soy.
+blood sausage | sesame | SAFE | Graph recipe has no sesame.
+jam | milk | SAFE | Not in graph; jam is fruit, sugar and pectin, no dairy.
+jam | egg | SAFE | Not in graph; jam is fruit, sugar and pectin, no egg.
+jam | fish | SAFE | Not in graph; jam has no fish.
+jam | shellfish | SAFE | Not in graph; jam has no shellfish.
+jam | tree nuts | CHECK | Not in graph; plain jam has none, but nut-containing jams exist; confirm with the restaurant.
+jam | peanuts | CHECK | Not in graph; plain jam has none, but cross-contact is possible; confirm with the restaurant.
+jam | gluten | SAFE | Not in graph; jam has no gluten grains.
+jam | soy | SAFE | Not in graph; jam has no soy.
+jam | sesame | SAFE | Not in graph; jam has no sesame.
+gazpacho | milk | SAFE | Graph recipe (vegetables, olive oil, vinegar, sourdough) has no dairy.
+gazpacho | egg | SAFE | Graph recipe has no egg.
+gazpacho | fish | SAFE | Graph recipe has no fish.
+gazpacho | shellfish | SAFE | Graph recipe has no shellfish.
+gazpacho | tree nuts | SAFE | Graph recipe has no tree nuts.
+gazpacho | peanuts | SAFE | Graph recipe has no peanuts.
+gazpacho | gluten | UNSAFE | Gazpacho -MADE_WITH (often)-> Sourdough bread -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+gazpacho | soy | SAFE | Graph recipe has no soy.
+gazpacho | sesame | SAFE | Graph recipe has no sesame.

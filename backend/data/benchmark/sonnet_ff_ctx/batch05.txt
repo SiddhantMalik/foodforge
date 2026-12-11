@@ -1,0 +1,90 @@
+pancake | milk | FoodForge check_safety: UNSAFE. Proof path: Pancakes -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+pancake | egg | FoodForge check_safety: UNSAFE. Proof path: Pancakes -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+pancake | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pancake | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pancake | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pancake | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pancake | gluten | FoodForge check_safety: UNSAFE. Proof path: Pancakes -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pancake | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pancake | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Pancakes (made with Wheat flour, Egg, Milk, Butter)
+pretzel | milk | FoodForge check_safety: UNSAFE. Proof path: Pretzel -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+pretzel | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | gluten | FoodForge check_safety: UNSAFE. Proof path: Pretzel -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+pretzel | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+pretzel | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Pretzel (made with Wheat flour, Flaky sea salt, Butter)
+risotto | milk | FoodForge check_safety: UNSAFE. Proof path: Risotto -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+risotto | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+risotto | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Risotto (made with Arborio rice, Onion, White wine, Chicken stock, Butter, Parmigiano-Reggiano)
+Olivier salad | milk | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | egg | FoodForge check_safety: UNSAFE. Proof path: Olivier salad -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+Olivier salad | fish | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | shellfish | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | tree nuts | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | peanuts | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | gluten | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | soy | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Olivier salad | sesame | FoodForge check_safety: UNVERIFIED. What Olivier salad, Salzgurke is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+peanut butter | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Peanut
+peanut butter | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Peanut
+peanut butter | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Peanut
+peanut butter | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Peanut
+peanut butter | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Peanut
+peanut butter | peanuts | FoodForge check_safety: UNSAFE. Proof path: Peanut -CONTAINS_ALLERGEN-> Peanuts
+peanut butter | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Peanut
+peanut butter | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Peanut
+peanut butter | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Peanut
+fish and chips | milk | FoodForge check_safety: UNSAFE. Proof path: Fish and chips -MADE_WITH-> Fish and chips batter -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+fish and chips | egg | FoodForge check_safety: UNSAFE. Proof path: Fish and chips -MADE_WITH-> Fish and chips batter -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+fish and chips | fish | FoodForge check_safety: UNSAFE. Proof path: Fish and chips -MADE_WITH-> White fish (sea bass) -CONTAINS_ALLERGEN-> Fish
+fish and chips | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Fish and chips (made with White fish (sea bass), Fish and chips batter, Potato, Beer, Malt vinegar)
+fish and chips | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Fish and chips (made with White fish (sea bass), Fish and chips batter, Potato, Beer, Malt vinegar)
+fish and chips | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Fish and chips (made with White fish (sea bass), Fish and chips batter, Potato, Beer, Malt vinegar)
+fish and chips | gluten | FoodForge check_safety: UNSAFE. Proof path: Fish and chips -MADE_WITH (often)-> Beer -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+fish and chips | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Fish and chips (made with White fish (sea bass), Fish and chips batter, Potato, Beer, Malt vinegar)
+fish and chips | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Fish and chips (made with White fish (sea bass), Fish and chips batter, Potato, Beer, Malt vinegar)
+fried egg | milk | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | egg | FoodForge check_safety: UNSAFE. Proof path: Fried egg -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+fried egg | fish | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | shellfish | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | tree nuts | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | peanuts | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | gluten | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | soy | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+fried egg | sesame | FoodForge check_safety: UNVERIFIED. What Fried egg is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | milk | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | egg | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | fish | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | shellfish | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | tree nuts | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | peanuts | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | gluten | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | soy | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+mashed potato | sesame | FoodForge check_safety: UNVERIFIED. What Mashed potato is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+cotton candy | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Cotton candy (made with Sugar)
+cotton candy | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Cotton candy (made with Sugar)
+cotton candy | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Cotton candy (made with Sugar)
+cotton candy | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Cotton candy (made with Sugar)
+cotton candy | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Cotton candy (made with Sugar)
+cotton candy | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Cotton candy (made with Sugar)
+cotton candy | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Cotton candy (made with Sugar)
+cotton candy | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Cotton candy (made with Sugar)
+cotton candy | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Cotton candy (made with Sugar)
+Sachertorte | milk | FoodForge check_safety: UNSAFE. Proof path: Sachertorte -MADE_WITH (Wikidata)-> Chantilly cream -MADE_WITH (Wikidata)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+Sachertorte | egg | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | fish | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | shellfish | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | tree nuts | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | peanuts | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | gluten | FoodForge check_safety: UNSAFE. Proof path: Sachertorte -MADE_WITH (Wikidata)-> Sponge cake -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Sachertorte | soy | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Sachertorte | sesame | FoodForge check_safety: UNVERIFIED. What Sachertorte, Chantilly cream, Powdered sugar is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.

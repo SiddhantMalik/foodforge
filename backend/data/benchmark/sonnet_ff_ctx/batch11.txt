@@ -1,0 +1,90 @@
+bigos | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | gluten | FoodForge check_safety: UNSAFE. Proof path: Bigos (hunter's stew) -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+bigos | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+bigos | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Bigos (hunter's stew) (made with Cabbage, Pork belly, Beef, Mushroom (cremini), Onion, Wheat flour)
+papad | milk | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | egg | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | fish | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | shellfish | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | tree nuts | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | peanuts | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | gluten | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | soy | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+papad | sesame | FoodForge check_safety: UNVERIFIED. What Papad is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+macaron | milk | FoodForge check_safety: UNSAFE. Proof path: Macarons -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+macaron | egg | FoodForge check_safety: UNSAFE. Proof path: Macarons -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+macaron | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+macaron | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+macaron | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Macarons -MADE_WITH-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+macaron | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+macaron | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+macaron | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+macaron | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Macarons (made with Almond, Egg, Sugar, Butter, Heavy cream)
+panettone | milk | FoodForge check_safety: UNSAFE. Proof path: Panettone -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+panettone | egg | FoodForge check_safety: UNSAFE. Proof path: Panettone -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+panettone | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Panettone (made with Wheat flour, Egg, Butter, Sugar, Orange, Almond)
+panettone | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Panettone (made with Wheat flour, Egg, Butter, Sugar, Orange, Almond)
+panettone | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Panettone -MADE_WITH (often)-> Almond -CONTAINS_ALLERGEN-> Tree nuts
+panettone | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Panettone (made with Wheat flour, Egg, Butter, Sugar, Orange, Almond)
+panettone | gluten | FoodForge check_safety: UNSAFE. Proof path: Panettone -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+panettone | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Panettone (made with Wheat flour, Egg, Butter, Sugar, Orange, Almond)
+panettone | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Panettone (made with Wheat flour, Egg, Butter, Sugar, Orange, Almond)
+crème brûlée | milk | FoodForge check_safety: UNSAFE. Proof path: Crème brûlée -MADE_WITH (Wikidata)-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+crème brûlée | egg | FoodForge check_safety: UNSAFE. Proof path: Crème brûlée -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg
+crème brûlée | fish | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | shellfish | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | tree nuts | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | peanuts | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | gluten | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | soy | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+crème brûlée | sesame | FoodForge check_safety: UNVERIFIED. What Crème brûlée is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+scrambled eggs | milk | FoodForge check_safety: UNSAFE. Proof path: Scrambled eggs -MADE_WITH (often)-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+scrambled eggs | egg | FoodForge check_safety: UNSAFE. Proof path: Scrambled eggs -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+scrambled eggs | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | soy | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches soy. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+scrambled eggs | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Scrambled eggs (made with Egg, Butter, Milk)
+soufflé | milk | FoodForge check_safety: UNSAFE. Proof path: Soufflé -MADE_WITH (Wikidata)-> Custard -MADE_WITH-> Milk -CONTAINS_ALLERGEN-> Milk / dairy
+soufflé | egg | FoodForge check_safety: UNSAFE. Proof path: Soufflé -MADE_WITH (Wikidata)-> Beaten egg whites -CONTAINS_ALLERGEN-> Egg
+soufflé | fish | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+soufflé | shellfish | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+soufflé | tree nuts | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+soufflé | peanuts | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+soufflé | gluten | FoodForge check_safety: UNSAFE. Proof path: Soufflé -MADE_WITH (Wikidata)-> Bechamel sauce -MADE_WITH-> Roux -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+soufflé | soy | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+soufflé | sesame | FoodForge check_safety: UNVERIFIED. What Soufflé is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | milk | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | egg | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | fish | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | shellfish | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | tree nuts | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | peanuts | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | gluten | FoodForge check_safety: UNSAFE. Proof path: Doner kebab -MADE_WITH (Wikidata)-> Flatbread (naan / pita) -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+doner kebab | soy | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+doner kebab | sesame | FoodForge check_safety: UNVERIFIED. What Doner kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+rye bread | milk | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | egg | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | fish | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | gluten | FoodForge check_safety: UNSAFE. Proof path: Rye bread -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+rye bread | soy | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+rye bread | sesame | FoodForge check_safety: UNVERIFIED. FoodForge's allergen data for Rye bread comes from a dataset and isn't verified, so it can't call it safe.
+tempeh | milk | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches milk. Checked: Tempeh
+tempeh | egg | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches egg. Checked: Tempeh
+tempeh | fish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches fish. Checked: Tempeh
+tempeh | shellfish | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches shellfish. Checked: Tempeh
+tempeh | tree nuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches tree nuts. Checked: Tempeh
+tempeh | peanuts | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches peanuts. Checked: Tempeh
+tempeh | gluten | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches gluten. Checked: Tempeh
+tempeh | soy | FoodForge check_safety: UNSAFE. Proof path: Tempeh -CONTAINS_ALLERGEN-> Soy
+tempeh | sesame | FoodForge check_safety: SAFE. Every part was recognised and no graph path reaches sesame. Checked: Tempeh

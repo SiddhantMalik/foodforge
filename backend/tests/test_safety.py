@@ -43,7 +43,9 @@ def test_no_inside_a_word_is_not_an_avoid(client):
 
 def test_unknown_meat_word_is_unsafe_for_vegetarians(client):
     r = adapt(client, ingredients=["spaghetti", "egg", "prosciutto"], diets=["vegetarian"])
-    assert r["status"] == "unsafe" and r["flagged_unknown"][0]["text"] == "prosciutto"
+    # prosciutto is now a Wikidata food (partial list): never safe for a vegetarian
+    assert r["status"] != "safe"
+    assert any("Wikidata" in w for w in r["warnings"])
 
 
 def test_recipe_check_carries_unrecognised_words(client):

@@ -1,0 +1,90 @@
+Rice in pot | milk | CHECK | 9 of 30 labels declare milk; read the label
+Rice in pot | egg | CHECK | 1 of 30 labels declares egg; read the label
+Rice in pot | fish | SAFE | No labels declare fish; plain rice dish
+Rice in pot | shellfish | SAFE | No labels declare shellfish
+Rice in pot | tree nuts | SAFE | No labels declare tree nuts
+Rice in pot | peanuts | SAFE | No labels declare peanuts
+Rice in pot | gluten | CHECK | 3 of 30 labels declare gluten cereals; read the label
+Rice in pot | soy | CHECK | 5 of 30 labels declare soy; read the label
+Rice in pot | sesame | CHECK | 2 of 30 labels declare sesame; read the label
+Dragée | milk | CHECK | Chocolate coating may contain milk; unverified, read the label
+Dragée | egg | CHECK | Glazes can contain egg; unverified, read the label
+Dragée | fish | SAFE | No fish in sugar-coated almonds or chocolate normally
+Dragée | shellfish | SAFE | No shellfish in dragées; confectioner's glaze is not shellfish
+Dragée | tree nuts | UNSAFE | Made with almond, a tree nut
+Dragée | peanuts | CHECK | Cross-contact with peanuts possible in confectionery; read the label
+Dragée | gluten | CHECK | Wheat starch or glaze may be used; read the label
+Dragée | soy | CHECK | Soy lecithin is common in chocolate coatings; read the label
+Dragée | sesame | CHECK | Unverified; cross-contact possible, read the label
+St. Jacques shell | milk | UNSAFE | 67 of 73 labels declare milk (cream sauce)
+St. Jacques shell | egg | CHECK | 25 of 73 labels declare egg; read the label
+St. Jacques shell | fish | UNSAFE | 49 of 73 labels declare fish
+St. Jacques shell | shellfish | UNSAFE | Contains scallops, a mollusc; 72 of 73 labels declare it
+St. Jacques shell | tree nuts | CHECK | 2 of 73 labels declare tree nuts; read the label
+St. Jacques shell | peanuts | SAFE | No labels declare peanuts
+St. Jacques shell | gluten | UNSAFE | 65 of 73 labels declare gluten (breadcrumbs, sauce)
+St. Jacques shell | soy | CHECK | 3 of 73 labels declare soy; read the label
+St. Jacques shell | sesame | CHECK | 3 of 73 labels declare sesame; read the label
+Coffee tiramisu | milk | UNSAFE | Mascarpone and cream; 40 of 42 labels declare milk
+Coffee tiramisu | egg | UNSAFE | Egg in the cream; 38 of 42 labels declare egg
+Coffee tiramisu | fish | SAFE | Recipe has no fish; no labels declare it
+Coffee tiramisu | shellfish | SAFE | Recipe has no shellfish; no labels declare it
+Coffee tiramisu | tree nuts | CHECK | 3 of 42 labels declare tree nuts; read the label
+Coffee tiramisu | peanuts | CHECK | 1 of 42 labels declares peanuts; read the label
+Coffee tiramisu | gluten | UNSAFE | Ladyfinger biscuits are wheat; 36 of 42 labels declare gluten
+Coffee tiramisu | soy | CHECK | 5 of 42 labels declare soy; read the label
+Coffee tiramisu | sesame | SAFE | Recipe has no sesame; no labels declare it
+Plain waffle | milk | UNSAFE | Milk and butter in batter; 121 of 227 labels declare milk
+Plain waffle | egg | UNSAFE | Egg in batter; 211 of 227 labels declare egg
+Plain waffle | fish | SAFE | No fish in waffle recipe or labels
+Plain waffle | shellfish | SAFE | No shellfish in waffle recipe or labels
+Plain waffle | tree nuts | SAFE | Not in recipe; only 1 of 227 labels declares it
+Plain waffle | peanuts | SAFE | Not in recipe; no labels declare peanuts
+Plain waffle | gluten | UNSAFE | Wheat flour; 219 of 227 labels declare gluten
+Plain waffle | soy | UNSAFE | 155 of 227 labels declare soy
+Plain waffle | sesame | SAFE | Not in recipe; no labels declare sesame
+Tunas in oil | milk | SAFE | Only 5 of 1162 labels declare milk
+Tunas in oil | egg | SAFE | Only 6 of 1162 labels declare egg
+Tunas in oil | fish | UNSAFE | Tuna is fish; 1037 of 1162 labels declare fish
+Tunas in oil | shellfish | SAFE | Only 1 of 1162 labels declares shellfish
+Tunas in oil | tree nuts | SAFE | Only 1 of 1162 labels declares tree nuts
+Tunas in oil | peanuts | SAFE | Only 1 of 1162 labels declares peanuts
+Tunas in oil | gluten | SAFE | No labels declare gluten
+Tunas in oil | soy | CHECK | Soy oil or broth: 51 of 1162 labels declare soy
+Tunas in oil | sesame | SAFE | No labels declare sesame
+Gouda Holland | milk | UNSAFE | Cheese is milk; 76 of 81 labels declare it
+Gouda Holland | egg | SAFE | No labels declare egg
+Gouda Holland | fish | SAFE | No labels declare fish
+Gouda Holland | shellfish | SAFE | No labels declare shellfish
+Gouda Holland | tree nuts | SAFE | No labels declare tree nuts
+Gouda Holland | peanuts | SAFE | No labels declare peanuts
+Gouda Holland | gluten | SAFE | No labels declare gluten
+Gouda Holland | soy | SAFE | No labels declare soy
+Gouda Holland | sesame | SAFE | No labels declare sesame
+Raw Puff pastry | milk | UNSAFE | Puff pastry contains butter or milk
+Raw Puff pastry | egg | CHECK | 2 of 67 labels declare egg; read the label
+Raw Puff pastry | fish | SAFE | No labels declare fish
+Raw Puff pastry | shellfish | SAFE | No labels declare shellfish
+Raw Puff pastry | tree nuts | SAFE | No labels declare tree nuts
+Raw Puff pastry | peanuts | SAFE | No labels declare peanuts
+Raw Puff pastry | gluten | UNSAFE | Wheat flour; 60 of 67 labels declare gluten
+Raw Puff pastry | soy | SAFE | Only 1 of 67 labels declares soy
+Raw Puff pastry | sesame | SAFE | No labels declare sesame
+Sweet potato fry | milk | SAFE | No labels declare milk
+Sweet potato fry | egg | SAFE | No labels declare egg
+Sweet potato fry | fish | SAFE | No labels declare fish
+Sweet potato fry | shellfish | SAFE | No labels declare shellfish
+Sweet potato fry | tree nuts | SAFE | No labels declare tree nuts
+Sweet potato fry | peanuts | SAFE | No labels declare peanuts
+Sweet potato fry | gluten | CHECK | 5 of 38 labels declare gluten (batter); read the label
+Sweet potato fry | soy | CHECK | 5 of 38 labels declare soy; read the label
+Sweet potato fry | sesame | SAFE | No labels declare sesame
+Extruded flake | milk | CHECK | 112 of 1301 labels declare milk; read the label
+Extruded flake | egg | SAFE | No labels declare egg
+Extruded flake | fish | SAFE | Only 1 of 1301 labels declares fish
+Extruded flake | shellfish | SAFE | No labels declare shellfish
+Extruded flake | tree nuts | CHECK | 52 of 1301 labels declare tree nuts; read the label
+Extruded flake | peanuts | CHECK | 68 of 1301 labels declare peanuts; read the label
+Extruded flake | gluten | UNSAFE | Cereal-based; 849 of 1301 labels declare gluten
+Extruded flake | soy | CHECK | 74 of 1301 labels declare soy; read the label
+Extruded flake | sesame | CHECK | 40 of 1301 labels declare sesame; read the label

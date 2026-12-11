@@ -1,0 +1,90 @@
+Three Cheese Pizza | milk | UNSAFE | Cheese is declared on all labels.
+Three Cheese Pizza | egg | CHECK | Some labels declare egg, for example in dough.
+Three Cheese Pizza | fish | SAFE | Standard recipe has no fish; almost no labels declare it.
+Three Cheese Pizza | shellfish | CHECK | A few labels declare shellfish; read the label.
+Three Cheese Pizza | tree nuts | SAFE | No nuts in the standard recipe; almost no labels declare them.
+Three Cheese Pizza | peanuts | SAFE | No labels declare peanut; not in the recipe.
+Three Cheese Pizza | gluten | UNSAFE | Wheat pizza dough, declared on most labels.
+Three Cheese Pizza | soy | CHECK | Some labels declare soy, such as oil or dough additives.
+Three Cheese Pizza | sesame | SAFE | Rarely declared; not in the standard recipe.
+Marinated olive | milk | CHECK | Some marinades include cheese or dairy; read the label.
+Marinated olive | egg | SAFE | No labels declare egg.
+Marinated olive | fish | SAFE | No labels declare fish.
+Marinated olive | shellfish | SAFE | No labels declare shellfish.
+Marinated olive | tree nuts | SAFE | Almost never declared; olives are not nuts.
+Marinated olive | peanuts | SAFE | No labels declare peanut.
+Marinated olive | gluten | SAFE | Almost never declared.
+Marinated olive | soy | SAFE | No labels declare soy.
+Marinated olive | sesame | SAFE | No labels declare sesame.
+Pistachio butter | milk | CHECK | Pure nut butter has none, but spreads often add dairy.
+Pistachio butter | egg | SAFE | Nearly no labels declare egg.
+Pistachio butter | fish | SAFE | No labels declare fish.
+Pistachio butter | shellfish | SAFE | No labels declare shellfish.
+Pistachio butter | tree nuts | UNSAFE | Pistachios are a tree nut, declared on most labels.
+Pistachio butter | peanuts | SAFE | No labels declare peanut as an ingredient.
+Pistachio butter | gluten | SAFE | Nearly no labels declare gluten.
+Pistachio butter | soy | CHECK | Some labels declare soy, such as lecithin.
+Pistachio butter | sesame | CHECK | Some labels declare sesame; read the label.
+Smoked duck breast | milk | CHECK | Many labels declare milk, for example in curing mixes.
+Smoked duck breast | egg | SAFE | No labels declare egg.
+Smoked duck breast | fish | SAFE | No labels declare fish.
+Smoked duck breast | shellfish | SAFE | No labels declare shellfish.
+Smoked duck breast | tree nuts | SAFE | No labels declare tree nuts.
+Smoked duck breast | peanuts | SAFE | No labels declare peanut.
+Smoked duck breast | gluten | SAFE | Nearly no labels declare gluten.
+Smoked duck breast | soy | SAFE | No labels declare soy.
+Smoked duck breast | sesame | SAFE | No labels declare sesame.
+Braised ham | milk | CHECK | Some hams use milk proteins; read the label.
+Braised ham | egg | SAFE | No labels declare egg.
+Braised ham | fish | SAFE | Nearly no labels declare fish.
+Braised ham | shellfish | SAFE | No labels declare shellfish.
+Braised ham | tree nuts | SAFE | Nearly no labels declare tree nuts.
+Braised ham | peanuts | SAFE | No labels declare peanut.
+Braised ham | gluten | CHECK | Some hams include wheat-based binders or sauces.
+Braised ham | soy | SAFE | Nearly no labels declare soy.
+Braised ham | sesame | SAFE | No labels declare sesame.
+White pepper | milk | SAFE | Single spice; nearly no labels declare milk.
+White pepper | egg | SAFE | Single spice; no egg.
+White pepper | fish | SAFE | Single spice; no fish.
+White pepper | shellfish | SAFE | Single spice; no shellfish.
+White pepper | tree nuts | SAFE | Single spice; no tree nuts.
+White pepper | peanuts | SAFE | Single spice; no peanut.
+White pepper | gluten | SAFE | Single spice; no gluten.
+White pepper | soy | SAFE | Single spice; nearly no labels declare soy.
+White pepper | sesame | SAFE | Single spice; no sesame.
+Sesame | milk | SAFE | Sesame seeds contain no milk.
+Sesame | egg | SAFE | Sesame seeds contain no egg.
+Sesame | fish | SAFE | Sesame seeds contain no fish.
+Sesame | shellfish | SAFE | Sesame seeds contain no shellfish.
+Sesame | tree nuts | SAFE | Sesame is a seed, not a tree nut.
+Sesame | peanuts | SAFE | Sesame is not a peanut.
+Sesame | gluten | SAFE | Sesame seeds are gluten-free.
+Sesame | soy | SAFE | Sesame seeds contain no soy.
+Sesame | sesame | UNSAFE | It is sesame.
+Salty fritter | milk | CHECK | Many labels declare milk; read the label.
+Salty fritter | egg | CHECK | Many labels declare egg in the batter.
+Salty fritter | fish | CHECK | Some fritters contain fish, such as cod.
+Salty fritter | shellfish | CHECK | Many fritters contain shrimp or other shellfish.
+Salty fritter | tree nuts | SAFE | No labels declare tree nuts.
+Salty fritter | peanuts | SAFE | Almost no labels declare peanut.
+Salty fritter | gluten | UNSAFE | Wheat batter, declared on most labels.
+Salty fritter | soy | CHECK | Some labels declare soy.
+Salty fritter | sesame | CHECK | A few labels declare sesame.
+Bolognese-style vegetarian sauce | milk | SAFE | Almost no labels declare milk.
+Bolognese-style vegetarian sauce | egg | SAFE | Almost no labels declare egg.
+Bolognese-style vegetarian sauce | fish | SAFE | No labels declare fish.
+Bolognese-style vegetarian sauce | shellfish | SAFE | No labels declare shellfish.
+Bolognese-style vegetarian sauce | tree nuts | SAFE | No labels declare tree nuts.
+Bolognese-style vegetarian sauce | peanuts | SAFE | No labels declare peanut.
+Bolognese-style vegetarian sauce | gluten | CHECK | Some use wheat protein or thickeners; read the label.
+Bolognese-style vegetarian sauce | soy | UNSAFE | Soy protein is the meat substitute on most labels.
+Bolognese-style vegetarian sauce | sesame | SAFE | No labels declare sesame.
+Nectarine | milk | SAFE | Fresh fruit; no milk.
+Nectarine | egg | SAFE | Fresh fruit; no egg.
+Nectarine | fish | SAFE | Fresh fruit; no fish.
+Nectarine | shellfish | SAFE | Fresh fruit; no shellfish.
+Nectarine | tree nuts | SAFE | Stone fruit, not a tree nut.
+Nectarine | peanuts | SAFE | Fresh fruit; no peanut.
+Nectarine | gluten | SAFE | Fresh fruit; gluten-free.
+Nectarine | soy | SAFE | Fresh fruit; no soy.
+Nectarine | sesame | SAFE | Fresh fruit; no sesame.

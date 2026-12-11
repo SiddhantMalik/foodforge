@@ -1,0 +1,90 @@
+Vanilla creamy pudding | milk | UNSAFE | Puddings are made with milk or cream.
+Vanilla creamy pudding | egg | CHECK | Some puddings use egg yolk for thickening.
+Vanilla creamy pudding | fish | SAFE | No fish ingredients expected in vanilla pudding.
+Vanilla creamy pudding | shellfish | SAFE | No shellfish ingredients expected in vanilla pudding.
+Vanilla creamy pudding | tree nuts | CHECK | Possible traces from shared production lines.
+Vanilla creamy pudding | peanuts | CHECK | Possible traces from shared production lines.
+Vanilla creamy pudding | gluten | CHECK | Starch thickener source may be wheat; read label.
+Vanilla creamy pudding | soy | CHECK | Soy lecithin is common in desserts.
+Vanilla creamy pudding | sesame | SAFE | Sesame not typical in pudding.
+Carbonara sauce | milk | UNSAFE | Typically contains cream and cheese.
+Carbonara sauce | egg | UNSAFE | Carbonara is traditionally made with egg yolk.
+Carbonara sauce | fish | SAFE | No fish in carbonara sauce normally.
+Carbonara sauce | shellfish | SAFE | No shellfish in carbonara sauce normally.
+Carbonara sauce | tree nuts | SAFE | Tree nuts are not a normal ingredient.
+Carbonara sauce | peanuts | SAFE | Peanuts are not a normal ingredient.
+Carbonara sauce | gluten | CHECK | Jarred sauces may use wheat flour as thickener.
+Carbonara sauce | soy | CHECK | Soy-based additives are possible in jarred sauces.
+Carbonara sauce | sesame | SAFE | Sesame is not a normal ingredient.
+Capsule | milk | CHECK | Unclear product; capsule fillers may contain lactose.
+Capsule | egg | CHECK | Unclear product; contents and shell vary, read label.
+Capsule | fish | CHECK | Unclear product; fish oil or fish gelatin possible.
+Capsule | shellfish | CHECK | Unclear product; some supplements use shellfish-derived ingredients.
+Capsule | tree nuts | CHECK | Unclear product; nut oils or extracts possible.
+Capsule | peanuts | CHECK | Unclear product; peanut-derived fillers or oils possible.
+Capsule | gluten | CHECK | Unclear product; fillers may contain wheat starch.
+Capsule | soy | CHECK | Unclear product; soy lecithin or oil is common.
+Capsule | sesame | CHECK | Unclear product; sesame oil possible, read label.
+Rigatoni | milk | SAFE | Dried pasta contains no milk.
+Rigatoni | egg | CHECK | Some pasta is made with egg; plain dried usually not.
+Rigatoni | fish | SAFE | No fish in pasta.
+Rigatoni | shellfish | SAFE | No shellfish in pasta.
+Rigatoni | tree nuts | SAFE | No tree nuts in plain pasta.
+Rigatoni | peanuts | SAFE | No peanuts in plain pasta.
+Rigatoni | gluten | UNSAFE | Made from wheat semolina, which contains gluten.
+Rigatoni | soy | SAFE | No soy in plain pasta.
+Rigatoni | sesame | SAFE | No sesame in plain pasta.
+Roasted cashew nut | milk | SAFE | Plain roasted nuts contain no milk.
+Roasted cashew nut | egg | SAFE | No egg in roasted nuts.
+Roasted cashew nut | fish | SAFE | No fish in roasted nuts.
+Roasted cashew nut | shellfish | SAFE | No shellfish in roasted nuts.
+Roasted cashew nut | tree nuts | UNSAFE | Cashew is a tree nut.
+Roasted cashew nut | peanuts | CHECK | Cross-contact with peanuts is common in nut processing.
+Roasted cashew nut | gluten | SAFE | Cashews are naturally gluten free.
+Roasted cashew nut | soy | CHECK | May be roasted in soybean oil or seasoned.
+Roasted cashew nut | sesame | CHECK | Possible cross-contact with sesame in mixed-nut facilities.
+Basmati rice | milk | SAFE | Plain rice contains no milk.
+Basmati rice | egg | SAFE | Plain rice contains no egg.
+Basmati rice | fish | SAFE | Plain rice contains no fish.
+Basmati rice | shellfish | SAFE | Plain rice contains no shellfish.
+Basmati rice | tree nuts | SAFE | Plain rice contains no tree nuts.
+Basmati rice | peanuts | SAFE | Plain rice contains no peanuts.
+Basmati rice | gluten | SAFE | Rice is naturally gluten free.
+Basmati rice | soy | SAFE | Plain rice contains no soy.
+Basmati rice | sesame | SAFE | Plain rice contains no sesame.
+Sardines in sunflower oil | milk | SAFE | Fish and sunflower oil contain no milk.
+Sardines in sunflower oil | egg | SAFE | No egg in canned sardines.
+Sardines in sunflower oil | fish | UNSAFE | Sardines are fish.
+Sardines in sunflower oil | shellfish | SAFE | No shellfish ingredients in canned sardines.
+Sardines in sunflower oil | tree nuts | SAFE | No tree nuts in canned sardines.
+Sardines in sunflower oil | peanuts | SAFE | No peanuts in canned sardines.
+Sardines in sunflower oil | gluten | SAFE | Sardines and sunflower oil are gluten free.
+Sardines in sunflower oil | soy | CHECK | Some canned fish contains soy in sauce or broth.
+Sardines in sunflower oil | sesame | SAFE | No sesame in sunflower oil sardines.
+Lemon meringue pie | milk | UNSAFE | Pastry and filling usually contain butter or milk.
+Lemon meringue pie | egg | UNSAFE | Meringue and filling are made with eggs.
+Lemon meringue pie | fish | SAFE | No fish ingredients expected.
+Lemon meringue pie | shellfish | SAFE | No shellfish ingredients expected.
+Lemon meringue pie | tree nuts | CHECK | Bakery traces of nuts are possible.
+Lemon meringue pie | peanuts | CHECK | Bakery traces of peanuts are possible.
+Lemon meringue pie | gluten | UNSAFE | Pastry crust is made from wheat flour.
+Lemon meringue pie | soy | CHECK | Soy flour or lecithin is common in pastry.
+Lemon meringue pie | sesame | CHECK | Bakery cross-contact with sesame is possible.
+Sweet potato crisp | milk | CHECK | Seasoning flavours may contain milk powder.
+Sweet potato crisp | egg | SAFE | No egg in typical vegetable crisps.
+Sweet potato crisp | fish | SAFE | No fish in typical vegetable crisps.
+Sweet potato crisp | shellfish | SAFE | No shellfish in typical vegetable crisps.
+Sweet potato crisp | tree nuts | SAFE | No tree nuts in typical vegetable crisps.
+Sweet potato crisp | peanuts | CHECK | May be fried in peanut oil or share lines.
+Sweet potato crisp | gluten | CHECK | Seasonings or shared lines may add gluten.
+Sweet potato crisp | soy | CHECK | Frying oil or seasoning may contain soy.
+Sweet potato crisp | sesame | SAFE | Sesame not typical in plain crisps.
+Almond paste | milk | SAFE | Almond paste is nuts and sugar, no milk.
+Almond paste | egg | CHECK | Some recipes add egg white.
+Almond paste | fish | SAFE | No fish in almond paste.
+Almond paste | shellfish | SAFE | No shellfish in almond paste.
+Almond paste | tree nuts | UNSAFE | Made mainly from almonds, a tree nut.
+Almond paste | peanuts | CHECK | Cross-contact with peanuts possible; some use apricot or peanut filler.
+Almond paste | gluten | SAFE | Naturally gluten free ingredients.
+Almond paste | soy | CHECK | Soy lecithin or other additives are possible.
+Almond paste | sesame | SAFE | Sesame not typical in almond paste.

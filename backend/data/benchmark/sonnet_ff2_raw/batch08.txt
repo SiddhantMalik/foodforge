@@ -1,0 +1,90 @@
+chocolate brownie | milk | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Butter -CONTAINS_ALLERGEN-> Milk / dairy
+chocolate brownie | egg | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+chocolate brownie | fish | SAFE | No fish in the recipe (flour, butter, egg, sugar, chocolate, walnut, soybeans).
+chocolate brownie | shellfish | SAFE | No shellfish in the recipe (flour, butter, egg, sugar, chocolate, walnut, soybeans).
+chocolate brownie | tree nuts | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts
+chocolate brownie | peanuts | SAFE | No peanut ingredient in the recipe; walnut is a tree nut, not a peanut.
+chocolate brownie | gluten | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+chocolate brownie | soy | UNSAFE | FoodForge path: Chocolate brownie -MADE_WITH (often)-> Soybeans -CONTAINS_ALLERGEN-> Soy
+chocolate brownie | sesame | SAFE | No sesame in the recipe ingredients.
+cheesecake | milk | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy; also cream cheese
+cheesecake | egg | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg
+cheesecake | fish | SAFE | No fish in the recipe (cream cheese, sugar, egg, cream, flour).
+cheesecake | shellfish | SAFE | No shellfish in the recipe (cream cheese, sugar, egg, cream, flour).
+cheesecake | tree nuts | SAFE | No tree nuts in the listed recipe.
+cheesecake | peanuts | SAFE | No peanuts in the listed recipe.
+cheesecake | gluten | UNSAFE | FoodForge path: Cheesecake -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+cheesecake | soy | SAFE | No soy in the listed recipe.
+cheesecake | sesame | SAFE | No sesame in the listed recipe.
+ravioli | milk | UNSAFE | FoodForge path: Ravioli -MADE_WITH (often)-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy; ricotta too
+ravioli | egg | UNSAFE | FoodForge path: Ravioli -MADE_WITH-> Fresh egg pasta -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+ravioli | fish | SAFE | No fish in the recipe (egg pasta, ricotta, parmesan, spinach, beef).
+ravioli | shellfish | SAFE | No shellfish in the recipe (egg pasta, ricotta, parmesan, spinach, beef).
+ravioli | tree nuts | SAFE | No tree nuts in the listed recipe.
+ravioli | peanuts | SAFE | No peanuts in the listed recipe.
+ravioli | gluten | UNSAFE | FoodForge path: Ravioli -> Fresh egg pasta -> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+ravioli | soy | SAFE | No soy in the listed recipe.
+ravioli | sesame | SAFE | No sesame in the listed recipe.
+Greek salad | milk | UNSAFE | FoodForge path: Greek salad -MADE_WITH-> Feta -CONTAINS_ALLERGEN-> Milk / dairy
+Greek salad | egg | SAFE | No egg in the recipe (vegetables, feta, olives, oregano, olive oil).
+Greek salad | fish | SAFE | No fish in the recipe (vegetables, feta, olives, oregano, olive oil).
+Greek salad | shellfish | SAFE | No shellfish in the recipe (vegetables, feta, olives, oregano, olive oil).
+Greek salad | tree nuts | SAFE | No tree nuts in the recipe.
+Greek salad | peanuts | SAFE | No peanuts in the recipe.
+Greek salad | gluten | SAFE | No gluten ingredients in the recipe.
+Greek salad | soy | SAFE | No soy in the recipe.
+Greek salad | sesame | SAFE | No sesame in the recipe.
+gulab jamun | milk | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy; also milk
+gulab jamun | egg | SAFE | No egg in the recipe (milk, flour, ghee, sugar, cardamom, pistachio).
+gulab jamun | fish | SAFE | No fish in the recipe.
+gulab jamun | shellfish | SAFE | No shellfish in the recipe.
+gulab jamun | tree nuts | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH (often)-> Pistachio -CONTAINS_ALLERGEN-> Tree nuts
+gulab jamun | peanuts | SAFE | No peanuts in the recipe; pistachio is a tree nut.
+gulab jamun | gluten | UNSAFE | FoodForge path: Gulab jamun -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+gulab jamun | soy | SAFE | No soy in the recipe.
+gulab jamun | sesame | SAFE | No sesame in the recipe.
+Caesar salad | milk | UNSAFE | FoodForge path: Caesar salad -MADE_WITH-> Parmigiano-Reggiano -CONTAINS_ALLERGEN-> Milk / dairy
+Caesar salad | egg | UNSAFE | FoodForge path: Caesar salad -> Caesar dressing -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+Caesar salad | fish | UNSAFE | FoodForge path: Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish
+Caesar salad | shellfish | SAFE | No shellfish in the recipe (lettuce, dressing, croutons, parmesan).
+Caesar salad | tree nuts | SAFE | No tree nuts in the recipe.
+Caesar salad | peanuts | SAFE | No peanuts in the recipe.
+Caesar salad | gluten | UNSAFE | FoodForge path: Caesar salad -> Croutons -> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+Caesar salad | soy | CHECK | Graph says safe, but dressings often use soybean oil or Worcestershire; confirm with the restaurant.
+Caesar salad | sesame | SAFE | No sesame in the listed recipe.
+pakora | milk | CHECK | Ingredients unverified; some pakora use yogurt or paneer. Confirm with restaurant.
+pakora | egg | CHECK | Ingredients unverified; batter is usually gram flour but recipes vary. Confirm with restaurant.
+pakora | fish | CHECK | Ingredients unverified; fish pakora exists and shared fryer oil is possible. Confirm.
+pakora | shellfish | CHECK | Ingredients unverified; prawn pakora exists and fryers may be shared. Confirm.
+pakora | tree nuts | CHECK | Ingredients unverified; no data to rule out nuts. Confirm with restaurant.
+pakora | peanuts | CHECK | Ingredients unverified; peanut oil or shared fryer possible. Confirm with restaurant.
+pakora | gluten | CHECK | Ingredients unverified; gram flour is gluten-free but wheat flour is often added. Confirm.
+pakora | soy | CHECK | Ingredients unverified; frying oil may be soybean oil. Confirm with restaurant.
+pakora | sesame | CHECK | Ingredients unverified; no data to rule out sesame. Confirm with restaurant.
+meringue | milk | SAFE | Meringue is just egg whites and sugar; no dairy.
+meringue | egg | UNSAFE | FoodForge path: Meringue -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg
+meringue | fish | SAFE | Only egg and sugar in the recipe.
+meringue | shellfish | SAFE | Only egg and sugar in the recipe.
+meringue | tree nuts | SAFE | Only egg and sugar in the recipe.
+meringue | peanuts | SAFE | Only egg and sugar in the recipe.
+meringue | gluten | SAFE | Only egg and sugar in the recipe.
+meringue | soy | SAFE | Only egg and sugar in the recipe.
+meringue | sesame | SAFE | Only egg and sugar in the recipe.
+panna cotta | milk | UNSAFE | FoodForge path: Panna cotta -MADE_WITH-> Heavy cream -CONTAINS_ALLERGEN-> Milk / dairy
+panna cotta | egg | SAFE | Recipe is cream, sugar, gelatin; no egg.
+panna cotta | fish | SAFE | Gelatin is from pork or beef per the graph; no fish.
+panna cotta | shellfish | SAFE | Recipe is cream, sugar, gelatin; no shellfish.
+panna cotta | tree nuts | SAFE | Recipe is cream, sugar, gelatin; no nuts.
+panna cotta | peanuts | SAFE | Recipe is cream, sugar, gelatin; no peanuts.
+panna cotta | gluten | SAFE | Recipe is cream, sugar, gelatin; no gluten.
+panna cotta | soy | SAFE | Recipe is cream, sugar, gelatin; no soy.
+panna cotta | sesame | SAFE | Recipe is cream, sugar, gelatin; no sesame.
+nachos | milk | UNSAFE | FoodForge path: Nachos -> Cheese sauce -> Cheese -CONTAINS_ALLERGEN-> Milk / dairy
+nachos | egg | CHECK | FoodForge unverified (Wikidata incomplete); toppings and sauces vary. Confirm with restaurant.
+nachos | fish | CHECK | FoodForge unverified (Wikidata incomplete); toppings and sauces vary. Confirm with restaurant.
+nachos | shellfish | CHECK | FoodForge unverified (Wikidata incomplete); toppings may include shrimp. Confirm with restaurant.
+nachos | tree nuts | CHECK | FoodForge unverified (Wikidata incomplete); cannot rule out nuts. Confirm with restaurant.
+nachos | peanuts | CHECK | FoodForge unverified (Wikidata incomplete); chips may be fried in peanut oil. Confirm.
+nachos | gluten | UNSAFE | FoodForge path: Nachos -> Cheese sauce -> Velouté -> Roux -> Wheat flour -CONTAINS_ALLERGEN-> Gluten
+nachos | soy | CHECK | FoodForge unverified (Wikidata incomplete); frying oil or sauces may contain soy. Confirm.
+nachos | sesame | CHECK | FoodForge unverified (Wikidata incomplete); cannot rule out sesame. Confirm with restaurant.

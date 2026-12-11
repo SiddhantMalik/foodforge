@@ -1,0 +1,90 @@
+tabbouleh | milk | SAFE | Parsley, bulgur, tomato, olive oil, lemon; no dairy
+tabbouleh | egg | SAFE | No egg in traditional recipe
+tabbouleh | fish | SAFE | No fish ingredients
+tabbouleh | shellfish | SAFE | No shellfish ingredients
+tabbouleh | tree nuts | SAFE | No nuts in traditional recipe
+tabbouleh | peanuts | SAFE | No peanuts in traditional recipe
+tabbouleh | gluten | UNSAFE | Bulgur is cracked wheat
+tabbouleh | soy | SAFE | No soy in traditional recipe
+tabbouleh | sesame | SAFE | No sesame in traditional recipe
+nasi goreng | milk | SAFE | Fried rice with no dairy normally
+nasi goreng | egg | UNSAFE | Topped or mixed with fried egg
+nasi goreng | fish | CHECK | May include fish sauce, dried anchovies or ikan bilis
+nasi goreng | shellfish | UNSAFE | Shrimp paste and often prawns
+nasi goreng | tree nuts | CHECK | Spice paste may include candlenut
+nasi goreng | peanuts | CHECK | Peanuts often sprinkled on top as garnish
+nasi goreng | gluten | CHECK | Kecap manis and soy sauce may contain wheat
+nasi goreng | soy | UNSAFE | Seasoned with soy sauce and kecap manis
+nasi goreng | sesame | CHECK | Sesame oil sometimes used for frying
+bolognese sauce | milk | CHECK | Classic recipe adds milk; butter or cream possible
+bolognese sauce | egg | SAFE | No egg in sauce itself
+bolognese sauce | fish | SAFE | No fish in classic recipe
+bolognese sauce | shellfish | SAFE | No shellfish in classic recipe
+bolognese sauce | tree nuts | SAFE | No nuts in classic recipe
+bolognese sauce | peanuts | SAFE | No peanuts in classic recipe
+bolognese sauce | gluten | CHECK | Stock, flour thickener or Worcestershire may add gluten
+bolognese sauce | soy | CHECK | Some versions use soy-based seasoning or stock
+bolognese sauce | sesame | SAFE | No sesame in classic recipe
+focaccia | milk | CHECK | Some recipes add milk or butter to dough
+focaccia | egg | SAFE | Classic dough has no egg
+focaccia | fish | SAFE | No fish ingredients
+focaccia | shellfish | SAFE | No shellfish ingredients
+focaccia | tree nuts | SAFE | No nuts in classic recipe
+focaccia | peanuts | SAFE | No peanuts in classic recipe
+focaccia | gluten | UNSAFE | Made from wheat flour
+focaccia | soy | CHECK | Commercial dough may contain soy flour or lecithin
+focaccia | sesame | CHECK | Seeds sometimes topped or shared baking surfaces
+kofta | milk | CHECK | Yogurt sauce or milk-soaked bread possible
+kofta | egg | CHECK | Egg often used as binder
+kofta | fish | SAFE | Spiced ground meat; no fish
+kofta | shellfish | SAFE | No shellfish ingredients
+kofta | tree nuts | CHECK | Some versions include pine nuts or almonds
+kofta | peanuts | SAFE | No peanuts in typical recipe
+kofta | gluten | CHECK | Breadcrumbs or bulgur sometimes used as filler
+kofta | soy | SAFE | No soy in typical recipe
+kofta | sesame | CHECK | Tahini sauce or sesame garnish commonly served
+aspic | milk | SAFE | Gelatin and stock set; no dairy
+aspic | egg | CHECK | Egg whites often used to clarify stock
+aspic | fish | CHECK | Fish aspic exists; gelatin may be fish-derived
+aspic | shellfish | CHECK | Seafood aspics may contain shellfish
+aspic | tree nuts | SAFE | No nuts normally
+aspic | peanuts | SAFE | No peanuts normally
+aspic | gluten | SAFE | Gelatin and stock contain no gluten normally
+aspic | soy | SAFE | No soy normally
+aspic | sesame | SAFE | No sesame normally
+croquette | milk | UNSAFE | Filling is bound with milk-based bechamel
+croquette | egg | UNSAFE | Egg wash used to coat crumbs
+croquette | fish | CHECK | Filling may be fish, ham or other
+croquette | shellfish | CHECK | Shrimp or crab versions are common
+croquette | tree nuts | SAFE | No nuts normally
+croquette | peanuts | SAFE | No peanuts normally, though fryer oil may differ
+croquette | gluten | UNSAFE | Flour roux and breadcrumb coating
+croquette | soy | CHECK | Breadcrumbs or frying oil may contain soy
+croquette | sesame | SAFE | No sesame normally
+steak tartare | milk | SAFE | No dairy normally
+steak tartare | egg | UNSAFE | Served with raw egg yolk
+steak tartare | fish | CHECK | Worcestershire sauce and capers or anchovies may appear
+steak tartare | shellfish | SAFE | No shellfish normally
+steak tartare | tree nuts | SAFE | No nuts normally
+steak tartare | peanuts | SAFE | No peanuts normally
+steak tartare | gluten | CHECK | Worcestershire, mustard and toast served alongside
+steak tartare | soy | CHECK | Worcestershire or seasoning sauces may contain soy
+steak tartare | sesame | SAFE | No sesame normally
+cabbage roll | milk | CHECK | Sour cream or butter may be added
+cabbage roll | egg | CHECK | Egg often binds the meat filling
+cabbage roll | fish | SAFE | Meat, rice and cabbage; no fish
+cabbage roll | shellfish | SAFE | No shellfish ingredients
+cabbage roll | tree nuts | SAFE | No nuts normally
+cabbage roll | peanuts | SAFE | No peanuts normally
+cabbage roll | gluten | CHECK | Breadcrumbs or flour in filling or sauce possible
+cabbage roll | soy | SAFE | No soy normally
+cabbage roll | sesame | SAFE | No sesame normally
+dal | milk | CHECK | Ghee, butter or cream often used
+dal | egg | SAFE | No egg in traditional dal
+dal | fish | SAFE | No fish in traditional dal
+dal | shellfish | SAFE | No shellfish in traditional dal
+dal | tree nuts | CHECK | Some rich versions use cashew or almond paste
+dal | peanuts | CHECK | Peanut oil or peanuts used in some regional styles
+dal | gluten | CHECK | Asafoetida is often compounded with wheat flour
+dal | soy | SAFE | Lentils are not soy; no soy normally
+dal | sesame | CHECK | Sesame oil used in some regional tempering

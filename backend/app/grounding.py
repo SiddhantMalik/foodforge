@@ -6,6 +6,8 @@ and carries the edges it relied on, so an agent can cite them instead of inventi
 """
 from __future__ import annotations
 
+import json
+
 import re
 from itertools import combinations
 
@@ -93,9 +95,25 @@ def _unknown_constraint_note(names: list[str]) -> str:
 def _path_text(nodes: list[dict], rels: list[dict]) -> str:
     out = nodes[0]["name"]
     for n, r in zip(nodes[1:], rels):
-        tag = r["type"] + (" (often)" if r.get("certainty") == "often" else "")
+        tag = r["type"] + ({"often": " (often)", "listed": " (Wikidata)"}.get(r.get("certainty"), "")
+                           if r.get("certainty") != "labels" else f" ({r.get('note') or 'on product labels'})")
         out += f" -{tag}-> {n['name']}"
     return out
+
+
+def _label_share(proof: dict) -> float:
+    """1.0 for a recipe path; for a path through product-label counts, the share of labels that declare it."""
+    for r in proof.get("rels") or []:
+        if r.get("certainty") == "labels":
+            m = re.match(r"on (\d+) of (\d+) labels", r.get("note") or "")
+            return int(m.group(1)) / int(m.group(2)) if m else 1.0
+    return 1.0
+
+
+def one_phrase(text: str | None) -> bool:
+    """A short phrase with no list separators ("banana bread", "potato salad"): it may name one dish."""
+    t = (text or "").strip().lower()
+    return bool(t) and not re.search(r"[,;+&/\n]| and | with | or | plus ", f" {t} ") and len(t.split()) <= 5
 
 
 def _ing(x: str) -> str:
@@ -131,7 +149,9 @@ class Grounding:
             out.setdefault(iid, []).append({
                 "kind": kind, kind: what, "hops": row["hops"],
                 "hidden": len(mw) > 0,
-                "certainty": "often" if any(r["certainty"] == "often" for r in mw) else "always",
+                "certainty": "often" if any(r["certainty"] == "often" for r in mw) else
+                             "listed" if any(r["certainty"] == "listed" for r in mw) else
+                             "labels" if any(r["certainty"] == "labels" for r in mw) else "always",
                 "nodes": row["nodes"], "rels": row["rels"],
                 "text": _path_text(row["nodes"], row["rels"]) + (f" [{what}]" if kind == "diet" else ""),
             })
@@ -151,7 +171,10 @@ class Grounding:
                 add(r["iid"], "diet", what, r)
         # keep the shortest few paths per (ingredient, reason) so a long chain list stays readable
         for iid, ps in out.items():
-            ps.sort(key=lambda p: (p["kind"], p.get("allergen") or p.get("diet"), p["hops"]))
+            # a recipe path first, then label counts, then Wikidata; shortest first within each
+            rank = {"always": 0, "often": 1, "labels": 2, "listed": 3}
+            ps.sort(key=lambda p: (p["kind"], p.get("allergen") or p.get("diet"), rank.get(p["certainty"], 0),
+                                   p["hops"]))
             kept, count = [], {}
             for p_ in ps:
                 k = (p_["kind"], p_.get("allergen") or p_.get("diet"))
@@ -178,11 +201,55 @@ class Grounding:
         unknown = [u for u in dict.fromkeys(unknown + list(unrecognised or [])) if u]
         return ids, unknown
 
-    def check(self, ingredients: list[str], diets=None, allergens=None, unrecognised=None) -> dict:
+    def _partial(self, ids: list[str], props: dict) -> list[str]:
+        """Composites reachable from ``ids`` whose ingredient list is known to be incomplete (Wikidata)."""
+        out, seen, stack = [], set(), list(ids)
+        while stack:
+            i = stack.pop()
+            if i in seen or i not in props:
+                continue
+            seen.add(i)
+            if props[i].get("partial"):
+                out.append(i)
+            stack += props[i].get("made_with") or []
+        return out
+
+    def _label_evidence(self, ids, props, allergens, diets, proofs) -> tuple[dict, list[str]]:
+        """For matched foods with product-label counts: which can be called safe from the labels (at most 2% of
+        labels declare any asked allergen, and no path reaches one), and notes for the ones that can't."""
+        from .off_layer import ALLERGENS as LABELLED, SAFE_SHARE
+        asked = sorted(set(allergens or []))
+        ok, notes = {}, []
+        for i in ids:
+            n = props[i].get("label_n")
+            if not n or i in proofs or not asked:
+                continue
+            dec = json.loads(props[i].get("label_declares") or "{}")
+            name = props[i]["name"].replace(" (store-bought)", "")
+            if diets or any(a not in LABELLED for a in asked):
+                if props[i].get("source") == "openfoodfacts":
+                    notes.append(f"FoodForge only has allergen counts from product labels for {name}, so it "
+                                 "can't check a diet or that allergen.")
+                continue
+            unsure = [a for a in asked if dec.get(a, 0) / n > SAFE_SHARE]
+            if unsure:
+                notes.append(f"{name}: " + "; ".join(f"{dec[a]} of {n} product labels declare "
+                                                     f"{a.replace('_', ' ')}" for a in unsure)
+                             + ". Too many to call it safe, too few to call it unsafe: read the label.")
+                continue
+            ok[i] = (f"Store-bought {name}: " + "; ".join(f"{dec.get(a, 0)} of {n} product labels in Open Food "
+                                                           f"Facts declare {a.replace('_', ' ')}" for a in asked)
+                     + ". The product in hand can still differ; its own label is final.")
+        return ok, notes
+
+    def check(self, ingredients: list[str], diets=None, allergens=None, unrecognised=None,
+              ambiguous: bool = False, phrase: str | None = None) -> dict:
         """The guardrail on its own: is this food safe, and if not, which graph path proves it?
 
         ``verdict`` is ``unsafe`` when any path reaches a ruled-out allergen (or meat, for a diet) or an
-        unrecognised word implies one, ``unverified`` when something couldn't be checked, else ``safe``."""
+        unrecognised word implies one, ``unverified`` when something couldn't be checked, else ``safe``.
+        ``ambiguous``: the text was a short phrase that matched several foods ("banana bread" -> banana, bread);
+        it may be one dish the graph doesn't have, so it is never called safe."""
         props = self._props()
         ids, unknown = self._resolve(ingredients, props, unrecognised)
         diets, allergens, bad = _constraints(diets, allergens)
@@ -196,11 +263,72 @@ class Grounding:
                                  "hidden": any(p["hidden"] for p in proofs.get(iid, [])),
                                  "proof": proofs.get(iid, [])})
         flagged = self._flag_unknown(unknown, allergens, diets)
-        verdict = "unsafe" if (findings or flagged) else "unverified" if (unknown or bad) else "safe"
+        notes = [_unknown_constraint_note(bad)] if bad else []
+        # an imported ingredient whose allergens come from a name heuristic, with no graph path, can't be
+        # called unsafe or safe: it is unchecked
+        unchecked = [f for f in findings if not f["proof"] and props[f["id"]].get("allergens_verified") is False
+                     and "unverified allergen data" in (f["because"] or "")]
+        label_ok, label_notes = self._label_evidence(ids, props, allergens, diets, proofs)
+        whole = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9' -]", " ", (phrase or "").lower())).strip()
+        exact = {i for i in label_ok if {re.sub(r"\(.*?\)", "", props[i]["name"]).strip().lower(),
+                                         props[i].get("label_name")} & {whole, whole.rstrip("s"), whole + "s"}
+                 } if one_phrase(phrase) else set()
+        # a path that only runs through label counts under 50% ("on 12 of 100 labels") says the product may
+        # contain it, not that it does: that is "unverified" with the count, never "safe" and never "unsafe"
+        may = [f for f in findings if f["proof"] and all(_label_share(p) < 0.5 for p in f["proof"])]
+        may_notes = []
+        for f in may:
+            share = f["proof"][0]["text"].split(" -MADE_WITH (on ")[1].split(" labels)")[0]
+            may_notes.append(f"{f['name'].replace(' (store-bought)', '')} may contain it: {share} product labels "
+                             f"declare it ({f['proof'][0]['text']}). Read the label, or ask.")
+        findings = [f for f in findings if f not in may]
+        unchecked = [f for f in unchecked if f["id"] not in label_ok]  # product labels are checked data
+        findings = [f for f in findings if f not in unchecked and f["id"] not in label_ok]
+        if exact:
+            # the phrase named a food type whose labels were counted: those counts cover the whole product, so
+            # parts matched inside its name ("leek" in "leek quiche") can still prove unsafe but can't block safe
+            unchecked = []
+            label_notes = []
+        for f in unchecked:
+            notes.append(f"FoodForge's allergen data for {f['name']} comes from a dataset and isn't verified, "
+                         "so it can't call it safe.")
+        # label evidence (Open Food Facts): counts of real products that declare each allergen
+        notes += label_notes + may_notes
+        partial = [] if exact else self._partial([i for i in ids if i not in label_ok], props)
+        if exact or (one_phrase(phrase) and any(props[i].get("label_name") in (whole, whole.rstrip("s"), whole + "s")
+                                                for i in ids)):
+            ambiguous = False  # the phrase named a food type whose labels were counted
+        wd_partial = [p for p in partial if props[p].get("source") != "openfoodfacts"]
+        if wd_partial:
+            notes.append("What " + ", ".join(props[p]["name"] for p in wd_partial[:3]) + " is made of comes from Wikidata, "
+                         "whose ingredient lists can be incomplete: a path found there proves unsafe, but no path "
+                         "doesn't prove safe.")
+        if ambiguous and len(ids) > 1 and not (findings or flagged):
+            notes.append("FoodForge read this as separate foods (" + ", ".join(props[i]["name"] for i in ids) +
+                         "). If it is one dish, its recipe isn't in the graph, so it can't be called safe.")
+        verdict = "unsafe" if (findings or flagged) else "unverified" if (
+            unknown or bad or unchecked or partial or label_notes or may_notes or (ambiguous and len(ids) > 1)) else "safe"
         if verdict == "safe" and not diets and not allergens:
             verdict = "no_constraints"  # nothing was checked, so never report "safe"
-        return {"verdict": verdict, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
-                "unknown_constraints": bad, "notes": [_unknown_constraint_note(bad)] if bad else [],
+        scope = None
+        # a recipe known only from Wikidata says nothing a label count doesn't say better
+        comp = [i for i in ids if props[i].get("composite") and i not in label_ok
+                and not (exact and props[i].get("partial"))]
+        label_scope = " ".join(label_ok.values()) if verdict == "safe" and label_ok else ""
+        if label_scope:
+            scope = label_scope
+            notes.append(scope)
+        if verdict == "safe" and comp:
+            # "safe" is a statement about the recipe in the graph, not about every version a kitchen makes: say so,
+            # so an agent keeps its own caution about variants (Wiki-150: agents deferred to a bare "safe")
+            what = "; ".join(f"{props[i]['name']} is made with " + ", ".join(
+                props[c]["name"] for c in props[i].get("made_with") or [] if c in props) for i in comp)
+            recipe = (f"Safe for the recipe in FoodForge's graph ({what}). Versions made differently are not covered: "
+                      "if a common version adds the allergen, answer 'check' rather than 'safe'.")
+            notes.append(recipe)
+            scope = f"{recipe} {label_scope}".strip()
+        return {"verdict": verdict, "scope": scope, "safe": verdict == "safe", "constraints": {"diets": diets, "allergens": allergens},
+                "unknown_constraints": bad, "notes": notes,
                 "unsafe": findings, "flagged_unknown": flagged, "unknown": unknown,
                 "checked": [{"id": i, "name": props[i]["name"],
                              "made_with": [props[c]["name"] for c in props[i].get("made_with") or [] if c in props]}
@@ -425,7 +553,11 @@ class Grounding:
             warnings += [w for w in rb["recipe"]["warnings"] if w not in warnings]
         risky_swap = any(sw["with"]["adds_allergens"] for sw in swaps)
         inner_unverified = any(rb["recipe"]["status"] != "safe" for rb in rebuilt)
-        status = "unsafe" if flagged else "unverified" if (unknown or bad or risky_swap or inner_unverified or
+        partial = self._partial(final + [rb["replace"]["id"] for rb in rebuilt], props) if (cons["allergens"] or cons["diets"]) else []
+        if partial:
+            warnings.append("What " + ", ".join(props[p]["name"] for p in partial[:3]) + " is made of comes from "
+                            "Wikidata or product-label counts, not a recipe, so FoodForge can't call a version of it safe.")
+        status = "unsafe" if flagged else "unverified" if (unknown or bad or risky_swap or inner_unverified or partial or
                                                            (unverified and warnings)) else "safe"
         all_proofs = [dict(pp, ingredient={"id": i, "name": props[i]["name"]}) for i in ids for pp in proofs.get(i, [])]
         return {"constraints": cons, "status": status, "verified": status == "safe",

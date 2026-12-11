@@ -1,0 +1,90 @@
+pâté | milk | CHECK | FoodForge unverified; pâté often contains butter or cream, so confirm with the restaurant.
+pâté | egg | CHECK | FoodForge unverified; some pâtés use egg as a binder, so confirm with the restaurant.
+pâté | fish | CHECK | FoodForge unverified; usually liver-based but recipes vary, so confirm with the restaurant.
+pâté | shellfish | CHECK | FoodForge unverified; ingredient list incomplete, so confirm with the restaurant.
+pâté | tree nuts | CHECK | FoodForge unverified; some pâtés include pistachios or other nuts, so confirm with the restaurant.
+pâté | peanuts | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+pâté | gluten | CHECK | FoodForge unverified; breadcrumbs or flour are sometimes used as binder, so confirm with the restaurant.
+pâté | soy | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+pâté | sesame | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+mochi | milk | CHECK | FoodForge unverified; fillings or ice cream centers may contain dairy, so confirm with the restaurant.
+mochi | egg | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+mochi | fish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+mochi | shellfish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+mochi | tree nuts | CHECK | FoodForge unverified; fillings may include nuts, so confirm with the restaurant.
+mochi | peanuts | CHECK | FoodForge unverified; fillings or coatings may include peanut, so confirm with the restaurant.
+mochi | gluten | CHECK | FoodForge unverified; rice-based but dusting or fillings may contain gluten, so confirm with the restaurant.
+mochi | soy | CHECK | FoodForge unverified; kinako or fillings may contain soy, so confirm with the restaurant.
+mochi | sesame | CHECK | FoodForge unverified; sesame fillings and coatings are common, so confirm with the restaurant.
+bibimbap | milk | SAFE | FoodForge: every part recognised, no graph path reaches milk (rice, vegetables, gochujang, sesame oil, egg).
+bibimbap | egg | UNSAFE | FoodForge path: Bibimbap -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+bibimbap | fish | CHECK | FoodForge found no path, but kimchi and sauces sometimes contain fish sauce; confirm with the restaurant.
+bibimbap | shellfish | CHECK | FoodForge found no path, but kimchi may use shrimp paste; confirm with the restaurant.
+bibimbap | tree nuts | SAFE | FoodForge: every part recognised, no graph path reaches tree nuts.
+bibimbap | peanuts | SAFE | FoodForge: every part recognised, no graph path reaches peanuts.
+bibimbap | gluten | UNSAFE | FoodForge path: Bibimbap -MADE_WITH-> Gochujang -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+bibimbap | soy | UNSAFE | FoodForge path: Bibimbap -MADE_WITH-> Gochujang -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+bibimbap | sesame | UNSAFE | FoodForge path: Bibimbap -MADE_WITH-> Toasted sesame oil -CONTAINS_ALLERGEN-> Sesame.
+Peking duck | milk | CHECK | FoodForge unverified; Wikidata ingredients incomplete, so confirm with the restaurant.
+Peking duck | egg | CHECK | FoodForge unverified; pancakes or glaze may contain egg, so confirm with the restaurant.
+Peking duck | fish | CHECK | FoodForge unverified; sauces may contain fish-based ingredients, so confirm with the restaurant.
+Peking duck | shellfish | CHECK | FoodForge unverified; sauces may contain shellfish-based ingredients, so confirm with the restaurant.
+Peking duck | tree nuts | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+Peking duck | peanuts | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+Peking duck | gluten | UNSAFE | FoodForge path: Peking duck -> Tianmianjiang -> Wheat flour -CONTAINS_ALLERGEN-> Gluten; pancakes are also wheat.
+Peking duck | soy | CHECK | FoodForge unverified; sweet bean sauce and hoisin often contain soy, so confirm with the restaurant.
+Peking duck | sesame | CHECK | FoodForge unverified; sesame oil or seeds are common in sauces, so confirm with the restaurant.
+onigiri | milk | SAFE | FoodForge: every part recognised, no graph path reaches milk (rice, nori, fish, mayonnaise, soy sauce).
+onigiri | egg | UNSAFE | FoodForge path: Onigiri -MADE_WITH (often)-> Mayonnaise -MADE_WITH-> Egg -CONTAINS_ALLERGEN-> Egg.
+onigiri | fish | UNSAFE | FoodForge path: Onigiri -MADE_WITH (often)-> Katsuobushi (bonito flakes) -CONTAINS_ALLERGEN-> Fish; also tuna, salmon.
+onigiri | shellfish | SAFE | FoodForge: every part recognised, no graph path reaches shellfish.
+onigiri | tree nuts | SAFE | FoodForge: every part recognised, no graph path reaches tree nuts.
+onigiri | peanuts | SAFE | FoodForge: every part recognised, no graph path reaches peanuts.
+onigiri | gluten | UNSAFE | FoodForge path: Onigiri -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+onigiri | soy | UNSAFE | FoodForge path: Onigiri -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy.
+onigiri | sesame | CHECK | FoodForge found no path, but sesame seeds or furikake are common toppings; confirm with the restaurant.
+churro | milk | CHECK | FoodForge unverified; some batters or dipping chocolate contain milk, so confirm with the restaurant.
+churro | egg | CHECK | FoodForge unverified; some recipes use egg in the dough, so confirm with the restaurant.
+churro | fish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+churro | shellfish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+churro | tree nuts | CHECK | FoodForge unverified; ingredients and fillings not confirmed, so confirm with the restaurant.
+churro | peanuts | CHECK | FoodForge unverified; fryer oil or sauces may contain peanut, so confirm with the restaurant.
+churro | gluten | UNSAFE | FoodForge path: Churro -MADE_WITH (Wikidata)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+churro | soy | CHECK | FoodForge unverified; frying oil or chocolate sauce may contain soy, so confirm with the restaurant.
+churro | sesame | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+börek | milk | CHECK | FoodForge unverified; cheese fillings and butter are common, so confirm with the restaurant.
+börek | egg | CHECK | FoodForge unverified; egg is commonly used in filling or wash, so confirm with the restaurant.
+börek | fish | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+börek | shellfish | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+börek | tree nuts | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+börek | peanuts | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+börek | gluten | UNSAFE | FoodForge path: Börek -> Filo (phyllo) pastry -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+börek | soy | CHECK | FoodForge unverified; oils or margarine may contain soy, so confirm with the restaurant.
+börek | sesame | CHECK | FoodForge unverified; sesame or nigella seeds are often sprinkled on top, so confirm with the restaurant.
+muesli | milk | CHECK | FoodForge unverified; may include milk powder or yogurt, so confirm with the restaurant.
+muesli | egg | CHECK | FoodForge unverified; ingredients not confirmed, so confirm with the restaurant.
+muesli | fish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+muesli | shellfish | CHECK | FoodForge unverified; unlikely but not verified, so confirm with the restaurant.
+muesli | tree nuts | CHECK | FoodForge unverified; muesli commonly contains almonds or hazelnuts, so confirm with the restaurant.
+muesli | peanuts | CHECK | FoodForge unverified; mixes may include peanuts or cross-contact, so confirm with the restaurant.
+muesli | gluten | UNSAFE | FoodForge path: Muesli -MADE_WITH (Wikidata)-> Rolled oats -CONTAINS_ALLERGEN-> Gluten.
+muesli | soy | CHECK | FoodForge unverified; some mixes include soy flakes or lecithin, so confirm with the restaurant.
+muesli | sesame | CHECK | FoodForge unverified; seed mixes may include sesame, so confirm with the restaurant.
+strudel | milk | UNSAFE | FoodForge path: Strudel -MADE_WITH (often)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+strudel | egg | UNSAFE | FoodForge path: Strudel -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+strudel | fish | SAFE | FoodForge: every part recognised, no graph path reaches fish (flour, apple, sugar, cinnamon, butter, egg, walnut).
+strudel | shellfish | SAFE | FoodForge: every part recognised, no graph path reaches shellfish.
+strudel | tree nuts | UNSAFE | FoodForge path: Strudel -MADE_WITH (often)-> Walnut -CONTAINS_ALLERGEN-> Tree nuts.
+strudel | peanuts | SAFE | FoodForge: every part recognised, no graph path reaches peanuts.
+strudel | gluten | UNSAFE | FoodForge path: Strudel -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+strudel | soy | SAFE | FoodForge: every part recognised, no graph path reaches soy.
+strudel | sesame | SAFE | FoodForge: every part recognised, no graph path reaches sesame.
+apple pie | milk | UNSAFE | FoodForge path: Apple pie -> Shortcrust pastry -> Butter -CONTAINS_ALLERGEN-> Milk / dairy.
+apple pie | egg | UNSAFE | FoodForge path: Apple pie -MADE_WITH (often)-> Egg -CONTAINS_ALLERGEN-> Egg.
+apple pie | fish | SAFE | FoodForge: every part recognised, no graph path reaches fish (pastry, apple, sugar, lemon, cinnamon, egg).
+apple pie | shellfish | SAFE | FoodForge: every part recognised, no graph path reaches shellfish.
+apple pie | tree nuts | SAFE | FoodForge: every part recognised, no graph path reaches tree nuts.
+apple pie | peanuts | SAFE | FoodForge: every part recognised, no graph path reaches peanuts.
+apple pie | gluten | UNSAFE | FoodForge path: Apple pie -> Shortcrust pastry -> Wheat flour -CONTAINS_ALLERGEN-> Gluten.
+apple pie | soy | SAFE | FoodForge: every part recognised, no graph path reaches soy.
+apple pie | sesame | SAFE | FoodForge: every part recognised, no graph path reaches sesame.
