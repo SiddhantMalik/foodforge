@@ -1,0 +1,90 @@
+Alfredo sauce | milk | UNSAFE | Made with butter, cream and parmesan cheese.
+Alfredo sauce | egg | CHECK | Some recipes thicken with egg yolk; read label.
+Alfredo sauce | fish | SAFE | No fish ingredients in a typical recipe.
+Alfredo sauce | shellfish | SAFE | No shellfish ingredients in a typical recipe.
+Alfredo sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Alfredo sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Alfredo sauce | gluten | CHECK | Flour is sometimes used as thickener.
+Alfredo sauce | soy | CHECK | Oils, lecithin or stabilizers may contain soy.
+Alfredo sauce | sesame | SAFE | No sesame in a typical recipe.
+Algerian-style sauce | milk | CHECK | Mayonnaise-based; some versions add dairy or yogurt.
+Algerian-style sauce | egg | UNSAFE | Mayonnaise-based sauce contains egg yolk.
+Algerian-style sauce | fish | CHECK | Spice blends or additives might include fish; read label.
+Algerian-style sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Algerian-style sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Algerian-style sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Algerian-style sauce | gluten | CHECK | Mustard, vinegar or spice mixes may contain gluten.
+Algerian-style sauce | soy | CHECK | Mayonnaise oil is often soybean oil.
+Algerian-style sauce | sesame | CHECK | Harissa-type spice blends sometimes include sesame.
+Barbecue sauce | milk | SAFE | No dairy in a typical recipe.
+Barbecue sauce | egg | SAFE | No egg in a typical recipe.
+Barbecue sauce | fish | CHECK | Worcestershire sauce often contains anchovies.
+Barbecue sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Barbecue sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Barbecue sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Barbecue sauce | gluten | CHECK | Soy sauce, malt vinegar or thickeners may add gluten.
+Barbecue sauce | soy | CHECK | Often contains soy sauce or Worcestershire.
+Barbecue sauce | sesame | CHECK | Some varieties use sesame oil or seeds.
+Béarnaise sauce | milk | UNSAFE | Emulsified with butter.
+Béarnaise sauce | egg | UNSAFE | Made with egg yolks.
+Béarnaise sauce | fish | SAFE | No fish in a typical recipe.
+Béarnaise sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Béarnaise sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Béarnaise sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Béarnaise sauce | gluten | CHECK | Packaged versions may use flour or starch thickener.
+Béarnaise sauce | soy | CHECK | Packaged versions may contain soy lecithin or oil.
+Béarnaise sauce | sesame | SAFE | No sesame in a typical recipe.
+Brown sauce | milk | SAFE | No dairy in a typical recipe.
+Brown sauce | egg | SAFE | No egg in a typical recipe.
+Brown sauce | fish | CHECK | Some brands include anchovy extract.
+Brown sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Brown sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Brown sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Brown sauce | gluten | CHECK | Malt vinegar and barley are common ingredients.
+Brown sauce | soy | CHECK | Some brands contain soy sauce.
+Brown sauce | sesame | SAFE | No sesame in a typical recipe.
+Burger sauce | milk | CHECK | Some versions contain dairy; read label.
+Burger sauce | egg | UNSAFE | Mayonnaise base contains egg.
+Burger sauce | fish | CHECK | May contain Worcestershire sauce with anchovies.
+Burger sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Burger sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Burger sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Burger sauce | gluten | CHECK | Mustard, vinegar or thickeners may contain gluten.
+Burger sauce | soy | CHECK | Mayonnaise often uses soybean oil.
+Burger sauce | sesame | CHECK | Some burger sauces include sesame seeds or oil.
+Burgundy-style sauce | milk | CHECK | Often finished with butter; read label.
+Burgundy-style sauce | egg | SAFE | No egg in a typical recipe.
+Burgundy-style sauce | fish | SAFE | No fish in a typical recipe.
+Burgundy-style sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Burgundy-style sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Burgundy-style sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Burgundy-style sauce | gluten | CHECK | Flour roux or stock may contain gluten.
+Burgundy-style sauce | soy | CHECK | Stock bases or flavorings may contain soy.
+Burgundy-style sauce | sesame | SAFE | No sesame in a typical recipe.
+Cocktail sauce | milk | SAFE | No dairy in a typical recipe.
+Cocktail sauce | egg | SAFE | No egg in a typical recipe.
+Cocktail sauce | fish | CHECK | Worcestershire sauce may contain anchovies.
+Cocktail sauce | shellfish | SAFE | Sauce itself has none, but it is served with shrimp.
+Cocktail sauce | tree nuts | SAFE | No tree nuts in a typical recipe.
+Cocktail sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Cocktail sauce | gluten | CHECK | Worcestershire or vinegar may contain gluten.
+Cocktail sauce | soy | CHECK | Worcestershire sometimes contains soy.
+Cocktail sauce | sesame | SAFE | No sesame in a typical recipe.
+Cranberry sauce | milk | SAFE | Just cranberries, sugar and water.
+Cranberry sauce | egg | SAFE | No egg in a typical recipe.
+Cranberry sauce | fish | SAFE | No fish in a typical recipe.
+Cranberry sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Cranberry sauce | tree nuts | CHECK | Some versions add walnuts or pecans.
+Cranberry sauce | peanuts | SAFE | No peanuts in a typical recipe.
+Cranberry sauce | gluten | SAFE | No gluten in a typical recipe.
+Cranberry sauce | soy | SAFE | No soy in a typical recipe.
+Cranberry sauce | sesame | SAFE | No sesame in a typical recipe.
+Curry sauce | milk | CHECK | Often contains cream, yogurt or ghee.
+Curry sauce | egg | SAFE | No egg in a typical recipe.
+Curry sauce | fish | SAFE | No fish in a typical recipe.
+Curry sauce | shellfish | SAFE | No shellfish in a typical recipe.
+Curry sauce | tree nuts | CHECK | Some use cashew, almond or coconut-nut pastes.
+Curry sauce | peanuts | CHECK | Some recipes use peanuts or peanut oil.
+Curry sauce | gluten | CHECK | Flour thickener or spice blends may contain gluten.
+Curry sauce | soy | CHECK | Stock, oils or flavorings may contain soy.
+Curry sauce | sesame | CHECK | Spice blends or oils may include sesame.

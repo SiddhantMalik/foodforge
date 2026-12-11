@@ -752,7 +752,7 @@ CERTAINTY_RANK = {"always": 2, "often": 1}
 
 def parse_composition() -> dict[str, list[tuple[str, str]]]:
     out: dict[str, list[tuple[str, str]]] = {}
-    for line in (COMPOSITION + "\n" + _w3.COMPOSITION + "\n" + _w3.EXTEND).strip().splitlines():
+    for line in (COMPOSITION + "\n" + _w3.COMPOSITION + "\n" + _w3.EXTEND + "\n" + _w3.POST_BENCHMARK).strip().splitlines():
         line = line.split("#")[0].strip()
         if not line:
             continue

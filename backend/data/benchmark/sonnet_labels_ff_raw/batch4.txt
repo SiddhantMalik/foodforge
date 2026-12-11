@@ -1,0 +1,72 @@
+Sofrito | milk | SAFE | Tomato, onion, pepper, garlic base; no dairy normally.
+Sofrito | egg | SAFE | Vegetable base; no egg normally.
+Sofrito | fish | SAFE | No fish in typical sofrito.
+Sofrito | shellfish | SAFE | No shellfish in typical sofrito.
+Sofrito | tree nuts | SAFE | No nuts in typical sofrito.
+Sofrito | peanuts | SAFE | No peanuts in typical sofrito.
+Sofrito | gluten | CHECK | Jarred versions may add thickeners or cured meats; read label.
+Sofrito | soy | CHECK | Commercial jars may contain soybean oil or soy additives.
+Sofrito | sesame | SAFE | No sesame in typical sofrito.
+Soy sauce | milk | SAFE | Made from soybeans and wheat; no dairy.
+Soy sauce | egg | SAFE | Made from soybeans and wheat; no egg.
+Soy sauce | fish | SAFE | Fermented soybeans and wheat; no fish.
+Soy sauce | shellfish | SAFE | No shellfish ingredients.
+Soy sauce | tree nuts | SAFE | No tree nuts in soy sauce.
+Soy sauce | peanuts | SAFE | No peanuts in soy sauce.
+Soy sauce | gluten | UNSAFE | Brewed with wheat, which contains gluten.
+Soy sauce | soy | UNSAFE | Made from fermented soybeans.
+Soy sauce | sesame | SAFE | No sesame in soy sauce.
+Sweet and sour sauce | milk | SAFE | Usually sugar, vinegar, tomato, starch; no dairy.
+Sweet and sour sauce | egg | SAFE | No egg in typical recipes.
+Sweet and sour sauce | fish | CHECK | Some recipes add fish sauce or Worcestershire.
+Sweet and sour sauce | shellfish | SAFE | Not normally included.
+Sweet and sour sauce | tree nuts | SAFE | No nuts normally.
+Sweet and sour sauce | peanuts | SAFE | No peanuts normally.
+Sweet and sour sauce | gluten | CHECK | Often includes soy sauce or wheat-based thickener.
+Sweet and sour sauce | soy | CHECK | Often includes soy sauce.
+Sweet and sour sauce | sesame | SAFE | Not normally included.
+Tapenade | milk | SAFE | Olives, capers, oil; no dairy normally.
+Tapenade | egg | SAFE | No egg normally.
+Tapenade | fish | UNSAFE | Traditionally made with anchovies.
+Tapenade | shellfish | SAFE | No shellfish normally.
+Tapenade | tree nuts | CHECK | Some recipes add almonds or pine nuts.
+Tapenade | peanuts | SAFE | No peanuts normally.
+Tapenade | gluten | SAFE | No gluten ingredients normally.
+Tapenade | soy | SAFE | No soy normally.
+Tapenade | sesame | SAFE | No sesame normally.
+Teriyaki sauce | milk | SAFE | Soy sauce, mirin, sugar; no dairy.
+Teriyaki sauce | egg | SAFE | No egg in the recipe.
+Teriyaki sauce | fish | SAFE | No fish in the recipe.
+Teriyaki sauce | shellfish | SAFE | No shellfish in the recipe.
+Teriyaki sauce | tree nuts | SAFE | No tree nuts in the recipe.
+Teriyaki sauce | peanuts | SAFE | No peanuts in the recipe.
+Teriyaki sauce | gluten | UNSAFE | Soy sauce is brewed with wheat.
+Teriyaki sauce | soy | UNSAFE | Made with soy sauce.
+Teriyaki sauce | sesame | CHECK | Many brands add sesame oil or seeds.
+Tomato sauce | milk | CHECK | Some jarred sauces add cream, butter, or cheese.
+Tomato sauce | egg | SAFE | No egg in tomato sauce.
+Tomato sauce | fish | SAFE | No fish normally.
+Tomato sauce | shellfish | SAFE | No shellfish normally.
+Tomato sauce | tree nuts | SAFE | No nuts normally.
+Tomato sauce | peanuts | SAFE | No peanuts normally.
+Tomato sauce | gluten | SAFE | No gluten ingredients normally.
+Tomato sauce | soy | SAFE | No soy normally.
+Tomato sauce | sesame | SAFE | No sesame normally.
+Tzatziki | milk | UNSAFE | Made with yogurt, a dairy product.
+Tzatziki | egg | SAFE | Yogurt, cucumber, garlic, oil, dill; no egg.
+Tzatziki | fish | SAFE | No fish in the recipe.
+Tzatziki | shellfish | SAFE | No shellfish in the recipe.
+Tzatziki | tree nuts | SAFE | No tree nuts in the recipe.
+Tzatziki | peanuts | SAFE | No peanuts in the recipe.
+Tzatziki | gluten | SAFE | No gluten ingredients in the recipe.
+Tzatziki | soy | SAFE | No soy in the recipe.
+Tzatziki | sesame | SAFE | No sesame in the recipe.
+Worcestershire sauce | milk | SAFE | No dairy in the recipe.
+Worcestershire sauce | egg | SAFE | No egg in the recipe.
+Worcestershire sauce | fish | UNSAFE | Made with anchovies.
+Worcestershire sauce | shellfish | SAFE | No shellfish in the recipe.
+Worcestershire sauce | tree nuts | SAFE | No tree nuts in the recipe.
+Worcestershire sauce | peanuts | SAFE | No peanuts in the recipe.
+Worcestershire sauce | gluten | UNSAFE | Malt vinegar comes from barley, which contains gluten.
+Worcestershire sauce | soy | CHECK | Some brands include soy sauce.
+Worcestershire sauce | sesame | SAFE | No sesame in the recipe.

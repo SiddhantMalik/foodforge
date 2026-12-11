@@ -1,0 +1,90 @@
+Nuoc mam sauce | milk | SAFE | Fermented fish, salt, sugar; no dairy
+Nuoc mam sauce | egg | SAFE | No egg in fish sauce
+Nuoc mam sauce | fish | UNSAFE | Made from fermented anchovies
+Nuoc mam sauce | shellfish | CHECK | Some brands use shrimp or share facilities
+Nuoc mam sauce | tree nuts | SAFE | No nuts in traditional fish sauce
+Nuoc mam sauce | peanuts | SAFE | No peanuts in traditional fish sauce
+Nuoc mam sauce | gluten | CHECK | Some brands add hydrolyzed wheat protein or flavorings
+Nuoc mam sauce | soy | CHECK | Some brands add soy-based flavorings
+Nuoc mam sauce | sesame | SAFE | No sesame in traditional fish sauce
+Nutritional yeast | milk | SAFE | Deactivated yeast flakes; no dairy
+Nutritional yeast | egg | SAFE | Yeast product, no egg
+Nutritional yeast | fish | SAFE | Yeast product, no fish
+Nutritional yeast | shellfish | SAFE | Yeast product, no shellfish
+Nutritional yeast | tree nuts | SAFE | Yeast product, no tree nuts
+Nutritional yeast | peanuts | SAFE | Yeast product, no peanuts
+Nutritional yeast | gluten | SAFE | Yeast grown on sugar substrates; usually gluten-free
+Nutritional yeast | soy | SAFE | No soy normally present
+Nutritional yeast | sesame | SAFE | Yeast product, no sesame
+Oyster sauce | milk | SAFE | Oyster extract, sugar, salt; no dairy
+Oyster sauce | egg | SAFE | No egg in typical oyster sauce
+Oyster sauce | fish | CHECK | Oyster-based; cross-contact or added fish extract possible
+Oyster sauce | shellfish | UNSAFE | Made from oyster extract, a mollusc
+Oyster sauce | tree nuts | SAFE | No tree nuts in typical recipe
+Oyster sauce | peanuts | SAFE | No peanuts in typical recipe
+Oyster sauce | gluten | CHECK | Often thickened with wheat flour or contains soy sauce
+Oyster sauce | soy | CHECK | Many brands include soy sauce
+Oyster sauce | sesame | SAFE | No sesame in typical recipe
+Peanut sauce | milk | CHECK | Some recipes add cream or butter
+Peanut sauce | egg | SAFE | Egg not typical in peanut sauce
+Peanut sauce | fish | CHECK | Some recipes include fish sauce
+Peanut sauce | shellfish | CHECK | Shrimp paste or oyster sauce sometimes used
+Peanut sauce | tree nuts | CHECK | Cross-contact with other nuts is common
+Peanut sauce | peanuts | UNSAFE | Peanuts are the main ingredient
+Peanut sauce | gluten | CHECK | Soy sauce often contains wheat
+Peanut sauce | soy | CHECK | Soy sauce is a frequent ingredient
+Peanut sauce | sesame | CHECK | Sesame oil or seeds are common additions
+Pepper sauce | milk | CHECK | Peppercorn versions often contain cream
+Pepper sauce | egg | SAFE | Egg not typical in pepper sauce
+Pepper sauce | fish | SAFE | No fish normally present
+Pepper sauce | shellfish | SAFE | No shellfish normally present
+Pepper sauce | tree nuts | SAFE | No tree nuts normally present
+Pepper sauce | peanuts | SAFE | No peanuts normally present
+Pepper sauce | gluten | CHECK | Cream versions may use flour or soy sauce
+Pepper sauce | soy | CHECK | Some use soy sauce or soy-based thickeners
+Pepper sauce | sesame | SAFE | No sesame normally present
+Pesto | milk | UNSAFE | Traditionally contains Parmesan or Pecorino cheese
+Pesto | egg | SAFE | No egg in traditional pesto
+Pesto | fish | SAFE | No fish in traditional pesto
+Pesto | shellfish | SAFE | No shellfish in traditional pesto
+Pesto | tree nuts | UNSAFE | Made with pine nuts or cashews
+Pesto | peanuts | CHECK | Cross-contact possible; some brands substitute peanuts
+Pesto | gluten | SAFE | No gluten ingredients in traditional pesto
+Pesto | soy | CHECK | Some brands use soybean oil
+Pesto | sesame | SAFE | No sesame in traditional pesto
+Pizza sauce | milk | SAFE | Tomato, herbs, oil; no dairy normally
+Pizza sauce | egg | SAFE | No egg normally present
+Pizza sauce | fish | SAFE | No fish normally present
+Pizza sauce | shellfish | SAFE | No shellfish normally present
+Pizza sauce | tree nuts | SAFE | No tree nuts normally present
+Pizza sauce | peanuts | SAFE | No peanuts normally present
+Pizza sauce | gluten | SAFE | Tomato-based; no gluten normally present
+Pizza sauce | soy | SAFE | No soy normally present
+Pizza sauce | sesame | SAFE | No sesame normally present
+Provençale sauce | milk | SAFE | Tomato, garlic, olive oil, herbs; no dairy
+Provençale sauce | egg | SAFE | No egg normally present
+Provençale sauce | fish | CHECK | Anchovies sometimes included in provençale recipes
+Provençale sauce | shellfish | SAFE | No shellfish normally present
+Provençale sauce | tree nuts | SAFE | No tree nuts normally present
+Provençale sauce | peanuts | SAFE | No peanuts normally present
+Provençale sauce | gluten | CHECK | Commercial versions may use flour or starch thickeners
+Provençale sauce | soy | CHECK | Some commercial versions use soy oil or protein
+Provençale sauce | sesame | SAFE | No sesame normally present
+Rouille sauce | milk | SAFE | Garlic, saffron, chili, oil emulsion; usually dairy-free
+Rouille sauce | egg | UNSAFE | Emulsified with egg yolk, mayonnaise-style
+Rouille sauce | fish | CHECK | Often made with fish soup broth
+Rouille sauce | shellfish | CHECK | Often made with shellfish broth
+Rouille sauce | tree nuts | SAFE | No tree nuts normally present
+Rouille sauce | peanuts | SAFE | No peanuts normally present
+Rouille sauce | gluten | CHECK | Traditional versions thickened with bread
+Rouille sauce | soy | CHECK | Commercial versions may use soybean oil
+Rouille sauce | sesame | SAFE | No sesame normally present
+Samourai sauce | milk | CHECK | Some commercial recipes include dairy
+Samourai sauce | egg | UNSAFE | Mayonnaise-based spicy sauce contains egg yolk
+Samourai sauce | fish | SAFE | No fish normally present
+Samourai sauce | shellfish | SAFE | No shellfish normally present
+Samourai sauce | tree nuts | SAFE | No tree nuts normally present
+Samourai sauce | peanuts | SAFE | No peanuts normally present
+Samourai sauce | gluten | CHECK | Starch or spice blends may contain gluten
+Samourai sauce | soy | CHECK | Soybean oil is common in mayo-style sauces
+Samourai sauce | sesame | CHECK | Spice blends may include sesame

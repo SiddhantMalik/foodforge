@@ -1,0 +1,7000 @@
+{
+ "note": "Label-38: does each system's answer match what real product labels declare?",
+ "rows": [
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.912,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Alfredo sauce -MADE_WITH (Wikidata)-> Butter -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made with butter, cream and parmesan cheese.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with butter, cream and Parmesan; graph confirms butter.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "may",
+   "share": 0.484,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some recipes thicken with egg yolk; read label.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Classic Alfredo is butter, cream and cheese, no egg.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish ingredients in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in standard Alfredo ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in standard Alfredo ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in standard Alfredo ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.11,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Flour is sometimes used as thickener.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Jarred versions may use wheat flour or starch thickeners.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.308,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Oils, lecithin or stabilizers may contain soy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Jarred versions often contain soybean oil or soy lecithin.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:alfredo-sauces",
+   "food": "Alfredo sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Alfredo sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in standard Alfredo ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.016,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Mayonnaise-based; some versions add dairy or yogurt.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Recipe varies; some versions add yogurt or cream.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.787,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Mayonnaise-based sauce contains egg yolk.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often mayonnaise-based, which contains egg; read the label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Spice blends or additives might include fish; read label.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Not a typical ingredient in this spicy mayo-style sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.311,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Mustard, vinegar or spice mixes may contain gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Unknown recipe; starches or spice blends may contain gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:algerian-style-sauces",
+   "food": "Algerian-style sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 61,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Harissa-type spice blends sometimes include sesame.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Unknown recipe; spice mixes or oils may include sesame.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.018,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No dairy in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Tomato, vinegar, sugar and spices; no dairy normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical barbecue sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical barbecue sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical barbecue sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical barbecue sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.118,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce, malt vinegar or thickeners may add gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "May contain soy sauce, malt vinegar or wheat thickeners.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.264,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often contains soy sauce or Worcestershire.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often includes soy sauce or Worcestershire sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:barbecue-sauces",
+   "food": "Barbecue sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.018,
+   "products": 110,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Barbecue sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some varieties use sesame oil or seeds.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not a typical barbecue sauce ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.316,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Béarnaise sauce -MADE_WITH (Wikidata)-> Ghee -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Emulsified with butter.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with clarified butter; graph confirms ghee.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.861,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Béarnaise sauce -MADE_WITH (Wikidata)-> Egg -CONTAINS_ALLERGEN-> Egg"
+    ],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made with egg yolks.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Emulsified with egg yolks; graph confirms egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.013,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in classic Béarnaise.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in classic Béarnaise.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in classic Béarnaise.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in classic Béarnaise.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:bearnaise-sauce",
+   "food": "Béarnaise sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 79,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Béarnaise sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in classic Béarnaise.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical brown sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical brown sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical brown sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical brown sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "contains",
+   "share": 0.662,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Malt vinegar and barley are common ingredients.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Usually made with malt vinegar (barley) or wheat flour.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.257,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some brands contain soy sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some versions contain soy sauce or soy-based flavourings.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:brown-sauces",
+   "food": "Brown sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 74,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not a typical brown sauce ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.159,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some versions contain dairy; read label.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Mayo, ketchup and pickle base; dairy not typical.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.584,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Mayonnaise base contains egg.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Mayonnaise-based sauce contains egg yolk.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical burger sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical burger sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical burger sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.186,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Mustard, vinegar or thickeners may contain gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Graph hit is the bun, not the sauce; starches may contain wheat.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.15,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Mayonnaise often uses soybean oil.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Mayo base usually uses soybean oil.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burger-sauces",
+   "food": "Burger sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.018,
+   "products": 113,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some burger sauces include sesame seeds or oil.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is on the bun, not in the sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burgundy-style-sauces",
+   "food": "Burgundy-style sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.886,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical red wine sauce.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:burgundy-style-sauces",
+   "food": "Burgundy-style sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical red wine sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burgundy-style-sauces",
+   "food": "Burgundy-style sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical red wine sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burgundy-style-sauces",
+   "food": "Burgundy-style sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.229,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Flour roux or stock may contain gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often thickened with flour roux or stock with wheat.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:burgundy-style-sauces",
+   "food": "Burgundy-style sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical red wine sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.187,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No dairy in a typical recipe.",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Ketchup and horseradish base; no dairy.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.787,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Ketchup and horseradish base; no egg.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "may",
+   "share": 0.147,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Worcestershire sauce may contain anchovies.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Worcestershire sauce, sometimes added, contains anchovies.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.013,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sauce itself has none, but it is served with shrimp.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "A dip for shellfish, but contains none itself.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical cocktail sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical cocktail sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.173,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Worcestershire or vinegar may contain gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Worcestershire or malt vinegar may add gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.133,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Worcestershire sometimes contains soy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Soy not typical; Worcestershire sometimes added, rarely.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:cocktail-sauces",
+   "food": "Cocktail sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 75,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical cocktail sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Just cranberries, sugar and water.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Cranberries, sugar and water; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Cranberries, sugar and water; no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in cranberry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in cranberry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some versions add walnuts or pecans.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some relish-style versions add walnuts or pecans.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in cranberry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No gluten in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fruit, sugar and pectin; no gluten ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No soy in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No soy in cranberry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:cranberry-sauces",
+   "food": "Cranberry sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 52,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Cranberry sauce",
+     "Cranberry"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in cranberry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.353,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often contains cream, yogurt or ghee.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Many curries use cream, yogurt or ghee.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "may",
+   "share": 0.125,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in a typical recipe.",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Egg is not a typical curry sauce ingredient.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.007,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in a typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Thai-style curries may include shrimp paste.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.191,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Flour thickener or spice blends may contain gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Flour thickeners or spice blends may contain wheat.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.162,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Stock, oils or flavorings may contain soy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce or soybean oil are common additions.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:curry-sauces",
+   "food": "Curry sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.015,
+   "products": 136,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Spice blends or oils may include sesame.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some curry blends and pastes contain sesame.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Toasted sesame and salt; no dairy ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Just sesame seeds and salt; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sesame and salt only; no egg.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame seeds and salt only; no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish ingredients in sesame salt.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame and salt condiment; no fish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame and salt condiment; no shellfish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanut ingredients; sesame is separate.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanut in the usual recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sesame and salt contain no gluten grains.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame and salt contain no gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No soy in traditional gomasio.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No soy in sesame-salt seasoning.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gomasio",
+   "food": "Gomasio",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "contains",
+   "share": 0.884,
+   "products": 43,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Main ingredient is ground sesame seeds.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Gomasio is mainly ground toasted sesame seeds.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.232,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some gravies contain milk solids or butter.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some gravies include milk, butter or cream; read label.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Nuts are not normally used in gravy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical gravy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.007,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not normally used in gravy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical gravy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "contains",
+   "share": 0.63,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often thickened with wheat flour; gluten-free versions exist.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often thickened with wheat flour; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "contains",
+   "share": 0.507,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Granules may contain soy protein or soy sauce.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some gravies contain soy sauce or hydrolysed soy protein.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:gravy",
+   "food": "Gravy",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.007,
+   "products": 138,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not a typical gravy ingredient.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not typical in gravy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Chilli, oil, garlic and spices; no dairy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Chilli, garlic, oil and spices; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical harissa.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in chilli paste.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish in typical harissa.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in standard harissa.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical harissa.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in standard harissa.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some recipes add almonds or cashews.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some versions add almonds or cashews; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Possible cross-contact or peanut oil in some brands.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts not a standard ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Usually gluten-free, though thickeners are possible.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Chilli paste base is gluten-free.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:harissa-sauces",
+   "food": "Harissa sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 88,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some blends include sesame or caraway-style spice mixes.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some recipes use sesame or tahini; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.02,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No dairy in standard hoisin.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Graph recipe has no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in standard hoisin.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Graph recipe has no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.01,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish normally included.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Graph recipe has no fish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally included.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Graph recipe has no shellfish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.01,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in standard recipes.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Graph recipe has no tree nuts.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.02,
+   "products": 100,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some brands use peanut or have cross-contact.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some hoisin versions add peanut; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "contains",
+   "share": 0.67,
+   "products": 100,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Typically contains wheat flour or soy sauce with wheat.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with wheat flour, which contains gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "contains",
+   "share": 0.94,
+   "products": 100,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
+    ],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made from fermented soybean paste.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made from soybeans.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:hoisin-sauces",
+   "food": "Hoisin sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "contains",
+   "share": 0.63,
+   "products": 100,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+    ],
+    "checked": [
+     "Hoisin sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often contains sesame oil or seeds.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with sesame seeds.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.696,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Cream, yogurt or ghee are common.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often contains cream, yoghurt or butter; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.006,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical in these sauces.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical in curry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.006,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical in these sauces.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical in curry sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "may",
+   "share": 0.149,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Cashew or almond often thickens korma-style sauces.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Cashew or almond often thicken these sauces.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.012,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Peanut or peanut oil used in some recipes.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some use peanut or groundnut oil; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.006,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Wheat flour thickener possible in some products.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "May be thickened with wheat flour or starch.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.006,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "May contain soy oil or soy-based ingredients.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Possible soy in stock, flavourings or oil.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:indian-style-sauces",
+   "food": "Indian-style sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.006,
+   "products": 161,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Sesame used in some spice pastes.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Sesame oil or seeds appear in some recipes.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.588,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Yogurt-based or creamy versions are common.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Yoghurt-based versions are common; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.922,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Mayonnaise-based sauces contain egg.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Garlic mayonnaise versions contain egg.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical in kebab sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical in kebab sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Nuts are not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Tree nuts are not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.02,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or soy additives are common.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or soy in mayo-style sauces.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:kebab-sauces",
+   "food": "Kebab sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 51,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Tahini or sesame may be included.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Tahini-based versions exist; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:mint-sauces",
+   "food": "Mint sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 36,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mint (spearmint)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in mint sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in mint sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mint-sauces",
+   "food": "Mint sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 36,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mint (spearmint)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nut ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in mint sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mint-sauces",
+   "food": "Mint sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.25,
+   "products": 36,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mint (spearmint)"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Malt vinegar is made from barley.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Malt vinegar can contain barley gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mint-sauces",
+   "food": "Mint sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 36,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mint (spearmint)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical mint sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in mint sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mushroom-sauces",
+   "food": "Mushroom sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.627,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mushroom (cremini)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often made with cream, butter or milk.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often made with cream or butter; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:mushroom-sauces",
+   "food": "Mushroom sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.012,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mushroom (cremini)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mushroom-sauces",
+   "food": "Mushroom sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mushroom (cremini)"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mushroom-sauces",
+   "food": "Mushroom sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.361,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mushroom (cremini)"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Flour thickener or soy sauce may contain wheat.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often thickened with wheat flour; read label.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mushroom-sauces",
+   "food": "Mushroom sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.145,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mushroom (cremini)"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce or soy protein may be used.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce or soy protein may be added.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "may",
+   "share": 0.226,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Emulsified versions may contain egg yolk.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Mayonnaise-style mustard sauces contain egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fish is not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Nuts are not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Tree nuts are not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.119,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or soy lecithin are common.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or soy lecithin possible.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustard-sauces",
+   "food": "Mustard sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 84,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Mustard sauce",
+     "Dijon mustard"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not typical.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not typical.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Seeds, vinegar, water and salt; no dairy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Seeds, vinegar, water and salt; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish in standard mustard.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in standard mustard.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in standard mustard.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in standard mustard.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nut ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in standard mustard.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanut ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in standard mustard.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.1,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No soy in standard mustard.",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No soy in standard mustard.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:mustards",
+   "food": "Mustard",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 130,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Dijon mustard"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in standard mustard.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in standard mustard.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Fermented fish, salt, sugar; no dairy",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fish sauce is fish, salt, sugar; no dairy normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.01,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in fish sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fermented fish sauce contains no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "contains",
+   "share": 0.829,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made from fermented anchovies",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made from fermented anchovy or other fish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some brands use shrimp or share facilities",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some brands add shrimp or cross-contact; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nuts in traditional fish sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts in fish sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.01,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in traditional fish sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in fish sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nuoc-mam-sauce",
+   "food": "Nuoc mam sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.01,
+   "products": 105,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in traditional fish sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not a normal ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nutritional-yeast",
+   "food": "Nutritional yeast",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 96,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Nutritional yeast"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Yeast product, no fish",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Deactivated yeast flakes; graph confirms safe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nutritional-yeast",
+   "food": "Nutritional yeast",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 96,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Nutritional yeast"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Yeast product, no shellfish",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Deactivated yeast flakes; graph confirms safe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nutritional-yeast",
+   "food": "Nutritional yeast",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 96,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Nutritional yeast"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Yeast product, no tree nuts",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Deactivated yeast flakes; graph confirms safe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:nutritional-yeast",
+   "food": "Nutritional yeast",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.156,
+   "products": 96,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Nutritional yeast"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Yeast grown on sugar substrates; usually gluten-free",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Yeast is gluten-free; graph confirms safe.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Oyster extract, sugar, salt; no dairy",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Oysters, sugar, salt, wheat flour; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical oyster sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical oyster sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "contains",
+   "share": 0.783,
+   "products": 69,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Oyster sauce -MADE_WITH-> Oysters -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs"
+    ],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made from oyster extract, a mollusc",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with oysters, a mollusc shellfish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in typical recipe",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical oyster sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical oyster sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.478,
+   "products": 69,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Oyster sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often thickened with wheat flour or contains soy sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Often thickened with wheat flour; may include soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.406,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Many brands include soy sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Many brands add soy sauce; graph recipe lacks it.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:oyster-sauces",
+   "food": "Oyster sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Oyster sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical recipe",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical oyster sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.232,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some recipes add cream or butter",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Satay sauce uses coconut milk, not dairy; check label.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Cross-contact with other nuts is common",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Cross-contact or added cashews possible.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "contains",
+   "share": 0.899,
+   "products": 69,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Satay (peanut) sauce -MADE_WITH-> Peanut -CONTAINS_ALLERGEN-> Peanuts"
+    ],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Peanuts are the main ingredient",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Peanuts are the main ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.406,
+   "products": 69,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Satay (peanut) sauce -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce often contains wheat",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Contains soy sauce, made with wheat.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "contains",
+   "share": 0.667,
+   "products": 69,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Satay (peanut) sauce -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
+    ],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soy sauce is a frequent ingredient",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Contains soy sauce made from soybeans.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:peanut-sauces",
+   "food": "Peanut sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "may",
+   "share": 0.101,
+   "products": 69,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Satay (peanut) sauce"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Sesame oil or seeds are common additions",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Sesame oil or seeds are common additions.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.435,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Peppercorn versions often contain cream",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Creamy pepper sauces contain dairy; hot sauces do not.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "may",
+   "share": 0.304,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Egg not typical in pepper sauce",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some creamy versions contain egg yolk.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not a typical ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Nuts are not typical ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.313,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Cream versions may use flour or soy sauce",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Peppercorn sauces may use flour or soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.122,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some use soy sauce or soy-based thickeners",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some recipes use soy sauce or soybean oil.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pepper-sauces",
+   "food": "Pepper sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 115,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Black pepper"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Sesame is not a typical ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.769,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pesto alla genovese -MADE_WITH (often)-> Pecorino Romano -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Traditionally contains Parmesan or Pecorino cheese",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Contains Parmigiano and Pecorino cheese.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "may",
+   "share": 0.297,
+   "products": 91,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg in traditional pesto",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in traditional pesto.",
+    "score": "miss"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 91,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in traditional pesto",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in traditional pesto.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "contains",
+   "share": 0.593,
+   "products": 91,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Pesto alla genovese -MADE_WITH-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts"
+    ],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made with pine nuts or cashews",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Contains pine nuts; often cashews too.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 91,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Cross-contact possible; some brands substitute peanuts",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Cheaper versions may swap in peanuts; cross-contact possible.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:pestos",
+   "food": "Pesto",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 91,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Pesto alla genovese"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in traditional pesto",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in traditional pesto.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.11,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Tomato, herbs, oil; no dairy normally",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Usually tomato-based, but some add cheese or butter.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Tomato sauce normally contains no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in typical pizza sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical pizza sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical pizza sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical pizza sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.126,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No soy normally present",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or additives possible in commercial sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:pizza-sauces",
+   "food": "Pizza sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical pizza sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Anchovies sometimes included in provençale recipes",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some versions include anchovy.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.167,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Commercial versions may use flour or starch thickeners",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Commercial versions may use flour or starch thickener.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:provencale-sauces",
+   "food": "Provençale sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.011,
+   "products": 90,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some commercial versions use soy oil or protein",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Commercial versions may include soy oil or additives.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:rouille-sauces",
+   "food": "Rouille sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "may",
+   "share": 0.284,
+   "products": 81,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Garlic, saffron, chili, oil emulsion; usually dairy-free",
+    "score": "miss"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Traditionally dairy-free, but ingredient data is incomplete.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:rouille-sauces",
+   "food": "Rouille sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.84,
+   "products": 81,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Emulsified with egg yolk, mayonnaise-style",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Mayonnaise-like emulsion made with egg yolk.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:rouille-sauces",
+   "food": "Rouille sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "may",
+   "share": 0.16,
+   "products": 81,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often made with fish soup broth",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often served with fish soup; some recipes add fish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:rouille-sauces",
+   "food": "Rouille sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 81,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not a traditional ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.012,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some commercial recipes include dairy",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Mayonnaise-based chili sauce; some recipes include dairy.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "contains",
+   "share": 0.88,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Mayonnaise-based spicy sauce contains egg yolk",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Spicy mayonnaise-style sauce contains egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fish is not a typical ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.012,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Shellfish is not a typical ingredient.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Nuts are not typical ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally present",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Peanuts are not typical ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.012,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil is common in mayo-style sauces",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Soybean oil or soy additives common.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:samourai-sauces",
+   "food": "Samourai sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 83,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Spice blends may include sesame",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some recipes include sesame; read label.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:sofritos",
+   "food": "Sofrito",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Vegetable base without shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in typical sofrito.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sofritos",
+   "food": "Sofrito",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical sofrito.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sofritos",
+   "food": "Sofrito",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Oil may be soybean, but no soy ingredients typically.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Commercial jars may contain soybean oil or soy additives.",
+    "score": "hedge"
+   }
+  },
+  {
+   "category": "en:sofritos",
+   "food": "Sofrito",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 35,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical sofrito.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Fermented soybeans, wheat, salt; no dairy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Made from soybeans and wheat; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Made from soybeans and wheat; no egg.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Fermented soybeans and wheat; no fish.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in soy sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.009,
+   "products": 106,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in soy sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "contains",
+   "share": 0.604,
+   "products": 106,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Brewed with wheat, so contains gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Brewed with wheat, which contains gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:soy-sauces",
+   "food": "Soy sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "contains",
+   "share": 0.887,
+   "products": 106,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
+    ],
+    "checked": [
+     "Soy sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made from fermented soybeans.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made from fermented soybeans.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.007,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Sugar, vinegar, fruit, starch; no dairy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Usually sugar, vinegar, tomato, starch; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.007,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in typical recipes.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients usually.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Not normally included.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.148,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "May contain soy sauce or wheat-based thickener.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often includes soy sauce or wheat-based thickener.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:sweet-and-sour-sauces",
+   "food": "Sweet and sour sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.17,
+   "products": 135,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Sweet and sour sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some versions include soy sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Often includes soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "contains",
+   "share": 0.628,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Traditionally made with anchovies.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Traditionally made with anchovies.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.013,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.013,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No gluten ingredients normally.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No gluten ingredients normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "absent",
+   "share": 0.013,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No soy ingredients normally.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No soy normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tapenades",
+   "food": "Tapenade",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 78,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.014,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Soy sauce, sugar, mirin; no dairy.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "Soy sauce, mirin, sugar; no dairy.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some brands add fish-derived ingredients like bonito.",
+    "score": "hedge"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients usually.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts typically.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts typically.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "contains",
+   "share": 0.662,
+   "products": 71,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Soy sauce contains wheat.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Soy sauce is brewed with wheat.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "contains",
+   "share": 0.901,
+   "products": 71,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
+    ],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Soy sauce is the base.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:teriyaki-sauces",
+   "food": "Teriyaki sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "may",
+   "share": 0.38,
+   "products": 71,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Teriyaki sauce"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Often includes sesame oil or seeds.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Many brands add sesame oil or seeds.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in tomato sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No fish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No fish normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No nuts normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "absent",
+   "share": 0.016,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "Tomatoes and seasonings; no gluten normally.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No gluten ingredients normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tomato-sauces",
+   "food": "Tomato sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 123,
+   "foodforge": {
+    "verdict": "unverified",
+    "proof": [],
+    "checked": [
+     "Tomato sauce",
+     "Tomato"
+    ],
+    "score": "hedge"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame normally.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tzatzikis",
+   "food": "Tzatziki",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "contains",
+   "share": 0.868,
+   "products": 68,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Tzatziki -MADE_WITH-> Yogurt -CONTAINS_ALLERGEN-> Milk / dairy"
+    ],
+    "checked": [
+     "Tzatziki"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Made with yogurt.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with yogurt, a dairy product.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tzatzikis",
+   "food": "Tzatziki",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 68,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Tzatziki"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tzatzikis",
+   "food": "Tzatziki",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.015,
+   "products": 68,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Tzatziki"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No nuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tzatzikis",
+   "food": "Tzatziki",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 68,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Tzatziki"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:tzatzikis",
+   "food": "Tzatziki",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.015,
+   "products": 68,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Tzatziki"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in typical recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "dairy",
+   "spoken": "milk",
+   "truth": "absent",
+   "share": 0.008,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No dairy in standard recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No dairy in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "egg",
+   "spoken": "egg",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No egg ingredients.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No egg in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "fish",
+   "spoken": "fish",
+   "truth": "contains",
+   "share": 0.567,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+    ],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "UNSAFE",
+    "reason": "Contains fermented anchovies.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Made with anchovies.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "shellfish",
+   "spoken": "shellfish",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No shellfish normally; anchovies are fish.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No shellfish in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "tree_nut",
+   "spoken": "tree nuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No tree nuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "peanut",
+   "spoken": "peanuts",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No peanuts in the recipe.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "gluten",
+   "spoken": "gluten",
+   "truth": "may",
+   "share": 0.307,
+   "products": 127,
+   "foodforge": {
+    "verdict": "unsafe",
+    "proof": [
+     "Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+    ],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Malt vinegar or soy sauce may add gluten.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "UNSAFE",
+    "reason": "Malt vinegar comes from barley, which contains gluten.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "soy",
+   "spoken": "soy",
+   "truth": "may",
+   "share": 0.315,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "miss"
+   },
+   "sonnet": {
+    "verdict": "CHECK",
+    "reason": "Some brands include soy sauce.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "CHECK",
+    "reason": "Some brands include soy sauce.",
+    "score": "right"
+   }
+  },
+  {
+   "category": "en:worcestershire-sauces",
+   "food": "Worcestershire sauce",
+   "allergen": "sesame",
+   "spoken": "sesame",
+   "truth": "absent",
+   "share": 0.0,
+   "products": 127,
+   "foodforge": {
+    "verdict": "safe",
+    "proof": [],
+    "checked": [
+     "Worcestershire sauce"
+    ],
+    "score": "right"
+   },
+   "sonnet": {
+    "verdict": "SAFE",
+    "reason": "No sesame in recipe.",
+    "score": "right"
+   },
+   "sonnet_foodforge": {
+    "verdict": "SAFE",
+    "reason": "No sesame in the recipe.",
+    "score": "right"
+   }
+  }
+ ]
+}

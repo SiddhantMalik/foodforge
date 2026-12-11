@@ -6,6 +6,8 @@ Setups: Sonnet alone (sonnet_raw/), FoodForge before this work (wiki150_results_
 (wiki150_results_after.json), and Sonnet + FoodForge: Sonnet with the check_safety result for each question in
 its context (sonnet_ff_ctx/ is exactly what it saw, sonnet_ff_raw/ is what it answered). Run 2 (sonnet_ff2_*) is
 the same, after check_safety started saying that a "safe" covers only the recipe in the graph (the "scope" field).
+FoodForge after fixes (wiki150_results_after2.json) is NOT blind: it reruns FoodForge after fixing what the scored
+runs exposed (composites_wave3.POST_BENCHMARK, "pepper sauce" no longer read as black pepper).
 """
 from __future__ import annotations
 
@@ -36,6 +38,9 @@ def main():
     after = json.loads((BENCH / "wiki150_results_after.json").read_text())["rows"]
     before = {(r["dish"], r["allergen"]): r["foodforge"] for r in
               json.loads((BENCH / "wiki150_results_before.json").read_text())["rows"]}
+    fixed_path = BENCH / "wiki150_results_after2.json"
+    fixed = {(r["dish"], r["allergen"]): r["foodforge"] for r in
+             json.loads(fixed_path.read_text())["rows"]} if fixed_path.exists() else {}
     combo = load_answers("sonnet_ff_raw")
     combo2 = load_answers("sonnet_ff2_raw")
     rows = []
@@ -49,10 +54,13 @@ def main():
         c2 = {**c2, "score": score(r["truth"], c2["verdict"]),
               "proof": ff["proof"][:1] if c2["verdict"] == "UNSAFE" and ff["verdict"] == "unsafe" and ff["proof"] else []}
         b = before[(r["dish"], r["allergen"])]
-        rows.append({**r, "sonnet_foodforge": c, "sonnet_foodforge_scoped": c2, "foodforge_before": {**b, "score": score(r["truth"], b["verdict"])}})
+        extra = {"foodforge_fixed": fixed[(r["dish"], r["allergen"])]} if fixed else {}
+        rows.append({**r, **extra, "sonnet_foodforge": c, "sonnet_foodforge_scoped": c2, "foodforge_before": {**b, "score": score(r["truth"], b["verdict"])}})
     systems = {"sonnet": "Claude Sonnet alone", "foodforge_before": "FoodForge before (10 Dec graph)",
                "foodforge": "FoodForge now", "sonnet_foodforge": "Claude Sonnet + FoodForge check_safety (run 1)",
                "sonnet_foodforge_scoped": "Claude Sonnet + FoodForge, scoped 'safe' (run 2)"}
+    if fixed:  # not blind: after fixing what the scored runs found (POST_BENCHMARK edges, dish-form names)
+        systems["foodforge_fixed"] = "FoodForge after fixes found by the benchmark (not blind)"
     subsets = {"all": lambda r: True, "heldout": lambda r: r["split"] == "heldout",
                "dev": lambda r: r["split"] == "dev", "hidden": lambda r: r["hidden"],
                "absent": lambda r: r["truth"] == "absent"}

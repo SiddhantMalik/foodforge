@@ -1,0 +1,1088 @@
+{
+ "source": "Open Food Facts (https://world.openfoodfacts.org)",
+ "license": "Open Database License (ODbL) 1.0; only aggregate counts are stored",
+ "retrieved": "2026-12-11",
+ "method": "up to 200 products per category whose ingredient list is marked complete; allergens = declared on the label or detected by Open Food Facts in the ingredients",
+ "categories": {
+  "en:alfredo-sauces": {
+   "name": "Alfredo sauces",
+   "products": 91,
+   "declares": {
+    "dairy": 83,
+    "egg": 44,
+    "fish": 0,
+    "gluten": 10,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 28,
+    "tree_nut": 5
+   }
+  },
+  "en:algerian-style-sauces": {
+   "name": "Algerian-style sauces",
+   "products": 61,
+   "declares": {
+    "dairy": 1,
+    "egg": 48,
+    "fish": 0,
+    "gluten": 19,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 4,
+    "tree_nut": 0
+   }
+  },
+  "en:bami-goreng-seasoning-mixes": {
+   "name": "Bami goreng seasoning mixes",
+   "products": 0,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:barbecue-sauces": {
+   "name": "Barbecue sauces",
+   "products": 110,
+   "declares": {
+    "dairy": 2,
+    "egg": 0,
+    "fish": 9,
+    "gluten": 13,
+    "peanut": 0,
+    "sesame": 2,
+    "shellfish": 0,
+    "soy": 29,
+    "tree_nut": 0
+   }
+  },
+  "en:bearnaise-sauce": {
+   "name": "Béarnaise sauce",
+   "products": 79,
+   "declares": {
+    "dairy": 25,
+    "egg": 68,
+    "fish": 1,
+    "gluten": 7,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 5,
+    "tree_nut": 0
+   }
+  },
+  "en:bors": {
+   "name": "Borș",
+   "products": 2,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 2,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:brown-sauces": {
+   "name": "Brown sauces",
+   "products": 74,
+   "declares": {
+    "dairy": 7,
+    "egg": 1,
+    "fish": 2,
+    "gluten": 49,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 19,
+    "tree_nut": 0
+   }
+  },
+  "en:burger-sauces": {
+   "name": "Burger sauces",
+   "products": 113,
+   "declares": {
+    "dairy": 18,
+    "egg": 66,
+    "fish": 10,
+    "gluten": 21,
+    "peanut": 0,
+    "sesame": 2,
+    "shellfish": 0,
+    "soy": 17,
+    "tree_nut": 0
+   }
+  },
+  "en:burgundy-style-sauces": {
+   "name": "Burgundy-style sauces",
+   "products": 35,
+   "declares": {
+    "dairy": 3,
+    "egg": 31,
+    "fish": 1,
+    "gluten": 8,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 2
+   }
+  },
+  "en:cocktail-sauces": {
+   "name": "Cocktail sauces",
+   "products": 75,
+   "declares": {
+    "dairy": 14,
+    "egg": 59,
+    "fish": 11,
+    "gluten": 13,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 10,
+    "tree_nut": 0
+   }
+  },
+  "en:cranberry-sauces": {
+   "name": "Cranberry sauces",
+   "products": 52,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:cream-sauce-with-shallots": {
+   "name": "Cream sauce with shallots",
+   "products": 1,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:cream-sauces-with-herbs": {
+   "name": "Cream sauces with herbs",
+   "products": 3,
+   "declares": {
+    "dairy": 2,
+    "egg": 2,
+    "fish": 0,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:cream-sauces-with-mushrooms": {
+   "name": "Cream sauces with mushrooms",
+   "products": 16,
+   "declares": {
+    "dairy": 15,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 8,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 1
+   }
+  },
+  "en:cream-sauces-with-spices": {
+   "name": "Cream sauces with spices",
+   "products": 7,
+   "declares": {
+    "dairy": 2,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 3,
+    "tree_nut": 2
+   }
+  },
+  "en:curry-roux": {
+   "name": "curry-roux",
+   "products": 5,
+   "declares": {
+    "dairy": 3,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 5,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 4,
+    "tree_nut": 0
+   }
+  },
+  "en:curry-sauces": {
+   "name": "Curry sauces",
+   "products": 136,
+   "declares": {
+    "dairy": 48,
+    "egg": 17,
+    "fish": 6,
+    "gluten": 26,
+    "peanut": 8,
+    "sesame": 2,
+    "shellfish": 1,
+    "soy": 22,
+    "tree_nut": 10
+   }
+  },
+  "en:fajitas-sauces": {
+   "name": "Fajitas sauces",
+   "products": 18,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 1,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:fermented-rices": {
+   "name": "Fermented rices",
+   "products": 5,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:gomasio": {
+   "name": "Gomasio",
+   "products": 43,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 38,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 2
+   }
+  },
+  "en:grand-veneur-sauce": {
+   "name": "Grand veneur sauce",
+   "products": 4,
+   "declares": {
+    "dairy": 2,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:gravlax-sauces": {
+   "name": "Gravlax sauces",
+   "products": 2,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:gravy": {
+   "name": "Gravy",
+   "products": 138,
+   "declares": {
+    "dairy": 32,
+    "egg": 3,
+    "fish": 3,
+    "gluten": 87,
+    "peanut": 1,
+    "sesame": 1,
+    "shellfish": 3,
+    "soy": 70,
+    "tree_nut": 0
+   }
+  },
+  "en:green-sauces": {
+   "name": "Green sauces",
+   "products": 25,
+   "declares": {
+    "dairy": 4,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 2,
+    "tree_nut": 3
+   }
+  },
+  "en:harissa-sauces": {
+   "name": "Harissa sauces",
+   "products": 88,
+   "declares": {
+    "dairy": 1,
+    "egg": 1,
+    "fish": 1,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 2,
+    "tree_nut": 0
+   }
+  },
+  "en:hoisin-sauces": {
+   "name": "Hoisin sauces",
+   "products": 100,
+   "declares": {
+    "dairy": 2,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 67,
+    "peanut": 2,
+    "sesame": 63,
+    "shellfish": 0,
+    "soy": 94,
+    "tree_nut": 1
+   }
+  },
+  "en:honey-sauces": {
+   "name": "Honey sauces",
+   "products": 14,
+   "declares": {
+    "dairy": 2,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 1,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:hunter-style-sauces": {
+   "name": "Hunter-style sauces",
+   "products": 12,
+   "declares": {
+    "dairy": 5,
+    "egg": 1,
+    "fish": 1,
+    "gluten": 12,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:indian-style-sauces": {
+   "name": "Indian-style sauces",
+   "products": 161,
+   "declares": {
+    "dairy": 112,
+    "egg": 4,
+    "fish": 1,
+    "gluten": 1,
+    "peanut": 2,
+    "sesame": 1,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 24
+   }
+  },
+  "en:joppie-sauces": {
+   "name": "Joppie sauces",
+   "products": 6,
+   "declares": {
+    "dairy": 0,
+    "egg": 4,
+    "fish": 0,
+    "gluten": 5,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 5,
+    "tree_nut": 0
+   }
+  },
+  "en:katsuobushi": {
+   "name": "Katsuobushi",
+   "products": 0,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:kebab-sauces": {
+   "name": "Kebab sauces",
+   "products": 51,
+   "declares": {
+    "dairy": 30,
+    "egg": 47,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:koruk-sauces": {
+   "name": "Koruk sauces",
+   "products": 0,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:madere-sauces": {
+   "name": "Madère sauces",
+   "products": 7,
+   "declares": {
+    "dairy": 7,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 4,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:maruboshi": {
+   "name": "Maruboshi",
+   "products": 0,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:mint-sauces": {
+   "name": "Mint sauces",
+   "products": 36,
+   "declares": {
+    "dairy": 2,
+    "egg": 2,
+    "fish": 1,
+    "gluten": 9,
+    "peanut": 3,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 2,
+    "tree_nut": 0
+   }
+  },
+  "en:mirin": {
+   "name": "Mirin",
+   "products": 26,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:mojo-sauces": {
+   "name": "Mojo sauces",
+   "products": 15,
+   "declares": {
+    "dairy": 3,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:mushroom-sauces": {
+   "name": "Mushroom sauces",
+   "products": 83,
+   "declares": {
+    "dairy": 52,
+    "egg": 5,
+    "fish": 2,
+    "gluten": 30,
+    "peanut": 0,
+    "sesame": 2,
+    "shellfish": 1,
+    "soy": 12,
+    "tree_nut": 3
+   }
+  },
+  "en:mustard-sauces": {
+   "name": "Mustard sauces",
+   "products": 84,
+   "declares": {
+    "dairy": 3,
+    "egg": 19,
+    "fish": 0,
+    "gluten": 8,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 10,
+    "tree_nut": 0
+   }
+  },
+  "en:mustards": {
+   "name": "Mustards",
+   "products": 130,
+   "declares": {
+    "dairy": 0,
+    "egg": 9,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 13,
+    "tree_nut": 0
+   }
+  },
+  "en:nasi-goreng-seasoning-mixes": {
+   "name": "Nasi goreng seasoning mixes",
+   "products": 10,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 6,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 4,
+    "soy": 6,
+    "tree_nut": 0
+   }
+  },
+  "en:nordic-mustard-dill-sauces": {
+   "name": "Nordic mustard-dill sauces",
+   "products": 1,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:nuoc-mam-sauce": {
+   "name": "Nuoc mam sauce",
+   "products": 105,
+   "declares": {
+    "dairy": 0,
+    "egg": 1,
+    "fish": 87,
+    "gluten": 7,
+    "peanut": 1,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 10,
+    "tree_nut": 0
+   }
+  },
+  "en:nutritional-yeast": {
+   "name": "Nutritional yeast",
+   "products": 96,
+   "declares": {
+    "dairy": 9,
+    "egg": 3,
+    "fish": 0,
+    "gluten": 15,
+    "peanut": 2,
+    "sesame": 2,
+    "shellfish": 0,
+    "soy": 3,
+    "tree_nut": 0
+   }
+  },
+  "en:oyster-sauces": {
+   "name": "Oyster sauces",
+   "products": 69,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 5,
+    "gluten": 33,
+    "peanut": 1,
+    "sesame": 1,
+    "shellfish": 54,
+    "soy": 28,
+    "tree_nut": 0
+   }
+  },
+  "en:pad-thai-sauces": {
+   "name": "Pad thai sauces",
+   "products": 2,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 2,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:peanut-sauces": {
+   "name": "Peanut sauces",
+   "products": 69,
+   "declares": {
+    "dairy": 16,
+    "egg": 2,
+    "fish": 3,
+    "gluten": 28,
+    "peanut": 62,
+    "sesame": 7,
+    "shellfish": 3,
+    "soy": 46,
+    "tree_nut": 1
+   }
+  },
+  "en:pepper-sauces": {
+   "name": "Pepper sauces",
+   "products": 115,
+   "declares": {
+    "dairy": 50,
+    "egg": 35,
+    "fish": 3,
+    "gluten": 36,
+    "peanut": 1,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 14,
+    "tree_nut": 1
+   }
+  },
+  "en:peri-peri-sauces": {
+   "name": "Peri-Peri sauces",
+   "products": 7,
+   "declares": {
+    "dairy": 0,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:pestos": {
+   "name": "Pestos",
+   "products": 91,
+   "declares": {
+    "dairy": 70,
+    "egg": 27,
+    "fish": 2,
+    "gluten": 4,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 1,
+    "soy": 6,
+    "tree_nut": 54
+   }
+  },
+  "en:piccalillis": {
+   "name": "Piccalillis",
+   "products": 25,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 10,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:pita-sauces": {
+   "name": "Pita sauces",
+   "products": 21,
+   "declares": {
+    "dairy": 7,
+    "egg": 17,
+    "fish": 1,
+    "gluten": 2,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:pizza-sauces": {
+   "name": "Pizza sauces",
+   "products": 127,
+   "declares": {
+    "dairy": 14,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 6,
+    "peanut": 1,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 16,
+    "tree_nut": 0
+   }
+  },
+  "en:provencale-sauces": {
+   "name": "Provençale sauces",
+   "products": 90,
+   "declares": {
+    "dairy": 5,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 15,
+    "peanut": 0,
+    "sesame": 2,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:redcurrant-sauce": {
+   "name": "Redcurrant sauce",
+   "products": 1,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:rouille-sauces": {
+   "name": "Rouille sauces",
+   "products": 81,
+   "declares": {
+    "dairy": 23,
+    "egg": 68,
+    "fish": 13,
+    "gluten": 6,
+    "peanut": 0,
+    "sesame": 2,
+    "shellfish": 7,
+    "soy": 4,
+    "tree_nut": 2
+   }
+  },
+  "en:roux": {
+   "name": "Roux",
+   "products": 5,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 4,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:samourai-sauces": {
+   "name": "Samourai sauces",
+   "products": 83,
+   "declares": {
+    "dairy": 1,
+    "egg": 73,
+    "fish": 0,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:sofritos": {
+   "name": "Sofritos",
+   "products": 35,
+   "declares": {
+    "dairy": 1,
+    "egg": 1,
+    "fish": 1,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 1
+   }
+  },
+  "en:soy-sauces": {
+   "name": "Soy sauces",
+   "products": 106,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 64,
+    "peanut": 1,
+    "sesame": 7,
+    "shellfish": 1,
+    "soy": 94,
+    "tree_nut": 1
+   }
+  },
+  "en:sweet-and-sour-sauces": {
+   "name": "Sweet and sour sauces",
+   "products": 135,
+   "declares": {
+    "dairy": 1,
+    "egg": 1,
+    "fish": 3,
+    "gluten": 20,
+    "peanut": 0,
+    "sesame": 6,
+    "shellfish": 0,
+    "soy": 23,
+    "tree_nut": 0
+   }
+  },
+  "en:taco-sauces": {
+   "name": "Taco sauces",
+   "products": 14,
+   "declares": {
+    "dairy": 0,
+    "egg": 1,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 0
+   }
+  },
+  "en:tamarind-paste": {
+   "name": "Tamarind paste",
+   "products": 18,
+   "declares": {
+    "dairy": 0,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 1,
+    "tree_nut": 1
+   }
+  },
+  "en:tapenades": {
+   "name": "Tapenades",
+   "products": 78,
+   "declares": {
+    "dairy": 4,
+    "egg": 2,
+    "fish": 49,
+    "gluten": 1,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 1,
+    "soy": 1,
+    "tree_nut": 3
+   }
+  },
+  "en:teriyaki-sauces": {
+   "name": "Teriyaki sauces",
+   "products": 71,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 47,
+    "peanut": 0,
+    "sesame": 27,
+    "shellfish": 0,
+    "soy": 64,
+    "tree_nut": 0
+   }
+  },
+  "en:tomato-sauces": {
+   "name": "Tomato sauces",
+   "products": 123,
+   "declares": {
+    "dairy": 5,
+    "egg": 0,
+    "fish": 1,
+    "gluten": 2,
+    "peanut": 1,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 9,
+    "tree_nut": 1
+   }
+  },
+  "en:tzatzikis": {
+   "name": "Tzatzikis",
+   "products": 68,
+   "declares": {
+    "dairy": 59,
+    "egg": 4,
+    "fish": 2,
+    "gluten": 3,
+    "peanut": 0,
+    "sesame": 1,
+    "shellfish": 0,
+    "soy": 2,
+    "tree_nut": 1
+   }
+  },
+  "en:walnut-sauces": {
+   "name": "Walnut sauces",
+   "products": 2,
+   "declares": {
+    "dairy": 2,
+    "egg": 0,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 0,
+    "tree_nut": 2
+   }
+  },
+  "en:wine-sauces": {
+   "name": "Wine sauces",
+   "products": 15,
+   "declares": {
+    "dairy": 12,
+    "egg": 2,
+    "fish": 2,
+    "gluten": 6,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 2,
+    "soy": 0,
+    "tree_nut": 0
+   }
+  },
+  "en:worcestershire-sauces": {
+   "name": "Worcestershire sauces",
+   "products": 127,
+   "declares": {
+    "dairy": 1,
+    "egg": 0,
+    "fish": 72,
+    "gluten": 39,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 40,
+    "tree_nut": 0
+   }
+  },
+  "en:yogurt-sauces": {
+   "name": "Yogurt sauces",
+   "products": 21,
+   "declares": {
+    "dairy": 21,
+    "egg": 14,
+    "fish": 0,
+    "gluten": 0,
+    "peanut": 0,
+    "sesame": 0,
+    "shellfish": 0,
+    "soy": 2,
+    "tree_nut": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+Nuoc mam sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nuoc mam sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Nutritional yeast | milk | FoodForge check_safety: SAFE.
+Nutritional yeast | egg | FoodForge check_safety: SAFE.
+Nutritional yeast | fish | FoodForge check_safety: SAFE.
+Nutritional yeast | shellfish | FoodForge check_safety: SAFE.
+Nutritional yeast | tree nuts | FoodForge check_safety: SAFE.
+Nutritional yeast | peanuts | FoodForge check_safety: SAFE.
+Nutritional yeast | gluten | FoodForge check_safety: SAFE.
+Nutritional yeast | soy | FoodForge check_safety: SAFE.
+Nutritional yeast | sesame | FoodForge check_safety: SAFE.
+Oyster sauce | milk | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | egg | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | fish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | shellfish | FoodForge check_safety: UNSAFE. Proof path: Oyster sauce -MADE_WITH-> Oysters -CONTAINS_ALLERGEN-> Crustacean shellfish and molluscs
+Oyster sauce | tree nuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | peanuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Oyster sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Oyster sauce | soy | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Oyster sauce | sesame | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Oyster sauce is made with Oysters, Wheat flour). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | milk | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | egg | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | fish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | shellfish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | tree nuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Peanut sauce | peanuts | FoodForge check_safety: UNSAFE. Proof path: Satay (peanut) sauce -MADE_WITH-> Peanut -CONTAINS_ALLERGEN-> Peanuts
+Peanut sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Satay (peanut) sauce -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Peanut sauce | soy | FoodForge check_safety: UNSAFE. Proof path: Satay (peanut) sauce -MADE_WITH (often)-> Soy sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+Peanut sauce | sesame | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Satay (peanut) sauce is made with Peanut, Coconut milk, Soy sauce, Tamarind, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pepper sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pepper sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pesto | milk | FoodForge check_safety: UNSAFE. Proof path: Pesto alla genovese -MADE_WITH (often)-> Pecorino Romano -CONTAINS_ALLERGEN-> Milk / dairy
+Pesto | egg | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | fish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | shellfish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | tree nuts | FoodForge check_safety: UNSAFE. Proof path: Pesto alla genovese -MADE_WITH-> Pine nuts -CONTAINS_ALLERGEN-> Tree nuts
+Pesto | peanuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | gluten | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | soy | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pesto | sesame | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Pesto alla genovese is made with Basil, Pine nuts, Parmigiano-Reggiano, Pecorino Romano, Garlic, Extra-virgin olive oil). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Pizza sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Pizza sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Provençale sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Rouille sauce | milk | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | egg | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | fish | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | shellfish | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | tree nuts | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | peanuts | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Rouille -MADE_WITH (Wikidata)-> Breadcrumbs -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Rouille sauce | soy | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Rouille sauce | sesame | FoodForge check_safety: UNVERIFIED. What Rouille is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Samourai sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Samourai sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.

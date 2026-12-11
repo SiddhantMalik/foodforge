@@ -25,7 +25,6 @@ omelette|Omelette|egg|umami:.4 fatty:.4|soft||frying|protein_main|-|year-round|-
 pilaf|Pilaf|grain|umami:.5 buttery:.4|fluffy||simmering|grain_base|-|year-round|-|buttery rice
 ketchup|Ketchup|condiment|sweet:.7 sour:.6 umami:.4|smooth||reduction|sauce_base|-|year-round|-|tomato
 caramel|Caramel|sweetener|sweet:1 buttery:.6 bitter:.2|sticky smooth||caramelizing|dessert_base|-|year-round|-|caramel
-taco|Taco|meat|spicy:.4 meaty:.7 sour:.2|soft crunchy||grilling|protein_main|-|year-round|-|corn, chili
 marmalade|Marmalade|fruit|sweet:.8 bitter:.4 citrusy:.8|sticky||candying|sweet_component|-|year-round|-|orange
 waffle|Waffle|grain|sweet:.5 buttery:.6|crispy fluffy||baking|bread_base|-|year-round|-|buttery
 blood_sausage|Blood sausage (black pudding)|meat|meaty:.8 earthy:.5 fatty:.6|soft||simmering frying|protein_main|-|year-round|-|iron, spice
@@ -79,7 +78,6 @@ omelette: egg butter? milk? cheddar_cheese?
 pilaf: basmati onion chicken_broth butter? ghee? egg_noodle? almond? pistachio?
 ketchup: tomato sugar white_wine_vinegar onion clove
 caramel: sugar butter? cream?
-taco: corn_tortilla beef onion cilantro lime wheat? cheddar_cheese? sour_cream?
 marmalade: orange sugar lemon
 waffle: wheat egg milk butter sugar
 blood_sausage: pork lard onion barley? oats? milk?
@@ -134,11 +132,27 @@ gnocchi: butter? parmesan?
 beef_stroganoff: egg_noodle?
 """
 
+# Fixed AFTER the Wiki-150 run was scored (data/benchmark/wiki150_summary.json): the held-out misses, all common
+# versions the older hand-built recipes left out. These dishes no longer count as unseen.
+POST_BENCHMARK = """
+samosa: ghee? cashew?
+kimchi: wheat?
+ramen: dashi? sesame_oil? eomuk?
+moussaka: egg?
+paella: white_fish?
+naan: egg?
+nougat: milk? peanut?
+marshmallow: egg?
+shakshuka: sourdough?
+"""
+# Also removed after scoring: a "taco" composite, because "tacos" in a list of ingredients ("salmon, avocado, lime
+# for tacos") then parsed as an ingredient. "taco" now resolves to the Wikidata dish.
+
 W = "https://en.wikipedia.org/wiki/"
 SOURCES = {
     "ice_cream": W + "Ice_cream", "sushi": W + "Sushi", "hamburger_bun": W + "Bun", "hamburger": W + "Hamburger",
     "fries": W + "French_fries", "omelette": W + "Omelette", "pilaf": W + "Pilaf", "ketchup": W + "Ketchup",
-    "caramel": W + "Caramel", "taco": W + "Taco", "marmalade": W + "Marmalade", "waffle": W + "Waffle",
+    "caramel": W + "Caramel", "marmalade": W + "Marmalade", "waffle": W + "Waffle",
     "blood_sausage": W + "Blood_sausage", "gazpacho": W + "Gazpacho", "pretzel": W + "Pretzel",
     "cotton_candy": W + "Cotton_candy", "rice_pudding": W + "Rice_pudding", "jalebi": W + "Jalebi",
     "tempura": W + "Tempura", "sashimi": W + "Sashimi", "pita": W + "Pita", "tzatziki": W + "Tzatziki",

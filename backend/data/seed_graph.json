@@ -7890,11 +7890,11 @@
 "culinary_role": "fermented_acid",
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": [
 "pescatarian",
-"gluten_free",
 "dairy_free",
 "nut_free",
 "egg_free"
@@ -7913,7 +7913,8 @@
 "ing:ginger",
 "ing:scallion",
 "ing:fish_sauce",
-"ing:shrimp"
+"ing:shrimp",
+"ing:wheat"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Kimchi"
 },
@@ -14278,12 +14279,13 @@
 "dessert"
 ],
 "culinary_role": "dessert_base",
-"allergens": [],
+"allergens": [
+"egg"
+],
 "diets": [
 "gluten_free",
 "dairy_free",
-"nut_free",
-"egg_free"
+"nut_free"
 ],
 "season": "year-round",
 "aroma": "vanilla",
@@ -14291,7 +14293,8 @@
 "composite": true,
 "made_with": [
 "ing:sugar",
-"ing:gelatin"
+"ing:gelatin",
+"ing:egg"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Marshmallow",
 "invent_ok": false
@@ -15715,14 +15718,15 @@
 ],
 "culinary_role": "dessert_base",
 "allergens": [
+"dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": [
 "vegetarian",
 "pescatarian",
-"gluten_free",
-"dairy_free"
+"gluten_free"
 ],
 "season": "year-round",
 "aroma": "honey, almond",
@@ -15735,7 +15739,9 @@
 "ing:almond",
 "ing:pistachio",
 "ing:hazelnut",
-"ing:walnut"
+"ing:walnut",
+"ing:milk",
+"ing:peanut"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Nougat",
 "invent_ok": false
@@ -16400,11 +16406,11 @@
 "culinary_role": "vegetable_main",
 "allergens": [
 "dairy",
+"egg",
 "gluten"
 ],
 "diets": [
-"nut_free",
-"egg_free"
+"nut_free"
 ],
 "season": "year-round",
 "aroma": "spiced lamb",
@@ -16415,7 +16421,8 @@
 "ing:lamb",
 "ing:tomato",
 "ing:onion",
-"ing:bechamel"
+"ing:bechamel",
+"ing:egg"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Moussaka",
 "invent_ok": false
@@ -17469,7 +17476,9 @@
 "culinary_role": "noodle_base",
 "allergens": [
 "egg",
+"fish",
 "gluten",
+"sesame",
 "soy"
 ],
 "diets": [
@@ -17487,7 +17496,10 @@
 "ing:miso",
 "ing:egg",
 "ing:nori",
-"ing:scallion"
+"ing:scallion",
+"ing:dashi",
+"ing:sesame_oil",
+"ing:eomuk"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Ramen",
 "invent_ok": false
@@ -17834,12 +17846,12 @@
 "culinary_role": "protein_main",
 "allergens": [
 "dairy",
-"egg"
+"egg",
+"gluten"
 ],
 "diets": [
 "vegetarian",
 "pescatarian",
-"gluten_free",
 "nut_free"
 ],
 "season": "year-round",
@@ -17855,7 +17867,8 @@
 "ing:garlic",
 "ing:cumin",
 "ing:smoked_paprika",
-"ing:feta"
+"ing:feta",
+"ing:sourdough"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Shakshouka",
 "invent_ok": false
@@ -18506,6 +18519,7 @@
 ],
 "culinary_role": "grain_base",
 "allergens": [
+"fish",
 "shellfish"
 ],
 "diets": [
@@ -18526,7 +18540,8 @@
 "ing:chicken",
 "ing:shrimp",
 "ing:mussel",
-"ing:squid"
+"ing:squid",
+"ing:white_fish"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Paella",
 "invent_ok": false
@@ -18716,14 +18731,13 @@
 ],
 "culinary_role": "pastry_base",
 "allergens": [
-"gluten"
+"dairy",
+"gluten",
+"tree_nut"
 ],
 "diets": [
-"vegan",
 "vegetarian",
 "pescatarian",
-"dairy_free",
-"nut_free",
 "egg_free"
 ],
 "season": "year-round",
@@ -18735,7 +18749,9 @@
 "ing:potato",
 "ing:peas",
 "ing:onion",
-"ing:vegetable_oil"
+"ing:vegetable_oil",
+"ing:ghee",
+"ing:cashew"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Samosa",
 "invent_ok": false
@@ -19065,13 +19081,13 @@
 "culinary_role": "bread_base",
 "allergens": [
 "dairy",
+"egg",
 "gluten"
 ],
 "diets": [
 "vegetarian",
 "pescatarian",
-"nut_free",
-"egg_free"
+"nut_free"
 ],
 "season": "year-round",
 "aroma": "toasty",
@@ -19082,7 +19098,8 @@
 "ing:yogurt",
 "ing:ghee",
 "ing:milk",
-"ing:butter"
+"ing:butter",
+"ing:egg"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Naan",
 "invent_ok": false
@@ -19745,56 +19762,6 @@
 "ing:cream"
 ],
 "source_url": "https://en.wikipedia.org/wiki/Caramel",
-"invent_ok": false
-},
-{
-"id": "ing:taco",
-"label": "Ingredient",
-"name": "Taco",
-"category": "meat",
-"flavor_profile": [
-"spicy:0.4",
-"meaty:0.7",
-"sour:0.2"
-],
-"textures": [
-"soft",
-"crunchy"
-],
-"cuisines": [],
-"techniques": [
-"grilling"
-],
-"roles": [
-"protein_main"
-],
-"components": [
-"protein"
-],
-"culinary_role": "protein_main",
-"allergens": [
-"dairy",
-"gluten"
-],
-"diets": [
-"nut_free",
-"egg_free"
-],
-"season": "year-round",
-"aroma": "corn, chili",
-"compounds": [],
-"composite": true,
-"made_with": [
-"ing:corn_tortilla",
-"ing:beef",
-"ing:onion",
-"ing:cilantro",
-"ing:lime",
-"ing:wheat",
-"ing:cheddar_cheese",
-"ing:sour_cream"
-],
-"source_url": "https://en.wikipedia.org/wiki/Taco",
 "invent_ok": false
 },
 {
@@ -51646,10 +51613,9 @@
 "season": "year-round",
 "aroma": "",
 "made_with": [
-"ing:taco"
+"ing:wd_q191655"
 ],
 "allergens": [
-"dairy",
 "gluten"
 ],
 "diets": []
@@ -61810,7 +61776,9 @@
 ],
 "allergens": [
 "egg",
+"fish",
 "gluten",
+"sesame",
 "soy"
 ],
 "diets": []
@@ -70090,6 +70058,7 @@
 "allergens": [
 "dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -78875,7 +78844,9 @@
 "made_with": [
 "ing:marshmallow"
 ],
-"allergens": [],
+"allergens": [
+"egg"
+],
 "diets": []
 },
 {
@@ -89477,6 +89448,7 @@
 "ing:wd_q5593383"
 ],
 "allergens": [
+"egg",
 "gluten"
 ],
 "diets": []
@@ -90101,7 +90073,9 @@
 "ing:nougat"
 ],
 "allergens": [
+"dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -101878,7 +101852,9 @@
 "made_with": [
 "ing:marshmallow"
 ],
-"allergens": [],
+"allergens": [
+"egg"
+],
 "diets": []
 },
 {
@@ -103265,6 +103241,7 @@
 "dairy",
 "egg",
 "gluten",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -105148,6 +105125,36 @@
 ],
 "allergens": [
 "tree_nut"
+],
+"diets": []
+},
+{
+"id": "ing:wd_q191655",
+"label": "Ingredient",
+"name": "Taco",
+"category": "dish",
+"composite": true,
+"partial": true,
+"invent_ok": false,
+"source": "wikidata",
+"source_url": "https://www.wikidata.org/wiki/Q191655",
+"wikidata": "Q191655",
+"curated": false,
+"flavor_profile": [],
+"textures": [],
+"cuisines": [],
+"techniques": [],
+"roles": [],
+"components": [],
+"compounds": [],
+"season": "year-round",
+"aroma": "",
+"made_with": [
+"ing:corn_tortilla",
+"ing:wd_q204251"
+],
+"allergens": [
+"gluten"
 ],
 "diets": []
 },
@@ -109178,6 +109185,7 @@
 "allergens": [
 "dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -115584,6 +115592,7 @@
 "ing:wd_q5593383"
 ],
 "allergens": [
+"egg",
 "gluten"
 ],
 "diets": []
@@ -118987,6 +118996,7 @@
 ],
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": []
@@ -123991,7 +124001,9 @@
 "ing:nougat"
 ],
 "allergens": [
+"dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -128085,7 +128097,9 @@
 "ing:nougat"
 ],
 "allergens": [
+"dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -129506,7 +129520,9 @@
 "ing:marshmallow",
 "ing:coconut"
 ],
-"allergens": [],
+"allergens": [
+"egg"
+],
 "diets": []
 },
 {
@@ -134540,6 +134556,7 @@
 "allergens": [
 "dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -135362,6 +135379,7 @@
 ],
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": []
@@ -146476,7 +146494,9 @@
 "ing:hazelnut"
 ],
 "allergens": [
+"dairy",
 "egg",
+"peanut",
 "tree_nut"
 ],
 "diets": []
@@ -184304,6 +184324,7 @@
 ],
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": []
@@ -185355,6 +185376,7 @@
 ],
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": []
@@ -195467,7 +195489,9 @@
 ],
 "allergens": [
 "egg",
+"fish",
 "gluten",
+"sesame",
 "soy"
 ],
 "diets": []
@@ -201112,6 +201136,7 @@
 ],
 "allergens": [
 "fish",
+"gluten",
 "shellfish"
 ],
 "diets": []
@@ -263688,83 +263713,6 @@
 {
 "s": "ing:caramel",
 "t": "rol:dessert_base",
-"type": "HAS_CULINARY_ROLE",
-"strength": 0.9,
-"confidence": 0.85,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_culinary_role"
-},
-{
-"s": "ing:taco",
-"t": "fla:spicy",
-"type": "HAS_FLAVOR",
-"strength": 0.4,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_flavor"
-},
-{
-"s": "ing:taco",
-"t": "fla:meaty",
-"type": "HAS_AROMA",
-"strength": 0.7,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_aroma"
-},
-{
-"s": "ing:taco",
-"t": "fla:sour",
-"type": "HAS_FLAVOR",
-"strength": 0.2,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_flavor"
-},
-{
-"s": "ing:taco",
-"t": "tex:soft",
-"type": "HAS_TEXTURE",
-"strength": 0.8,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_texture"
-},
-{
-"s": "ing:taco",
-"t": "tex:crunchy",
-"type": "HAS_TEXTURE",
-"strength": 0.8,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:has_texture"
-},
-{
-"s": "ing:taco",
-"t": "tec:grilling",
-"type": "COOKED_BY",
-"strength": 0.8,
-"confidence": 0.8,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "",
-"provenance": "seed:cooked_by"
-},
-{
-"s": "ing:taco",
-"t": "rol:protein_main",
 "type": "HAS_CULINARY_ROLE",
 "strength": 0.9,
 "confidence": 0.85,
@@ -653138,17 +653086,6 @@
 },
 {
 "s": "ing:kimchi",
-"t": "die:gluten_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:kimchi",
 "t": "die:dairy_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
@@ -655601,17 +655538,6 @@
 "provenance": "derived:made_with"
 },
 {
-"s": "ing:marshmallow",
-"t": "die:egg_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
 "s": "ing:panna_cotta",
 "t": "die:gluten_free",
 "type": "HAS_DIETARY_PROPERTY",
@@ -657165,17 +657091,6 @@
 {
 "s": "ing:nougat",
 "t": "die:gluten_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:nougat",
-"t": "die:dairy_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
 "confidence": 0.9,
@@ -657561,17 +657476,6 @@
 {
 "s": "ing:moussaka",
 "t": "die:nut_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:moussaka",
-"t": "die:egg_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
 "confidence": 0.9,
@@ -658462,17 +658366,6 @@
 },
 {
 "s": "ing:shakshuka",
-"t": "die:gluten_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:shakshuka",
 "t": "die:nut_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
@@ -659210,17 +659103,6 @@
 },
 {
 "s": "ing:samosa",
-"t": "die:vegan",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:samosa",
 "t": "die:vegetarian",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
@@ -659233,28 +659115,6 @@
 {
 "s": "ing:samosa",
 "t": "die:pescatarian",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:samosa",
-"t": "die:dairy_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:samosa",
-"t": "die:nut_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
 "confidence": 0.9,
@@ -659464,17 +659324,6 @@
 {
 "s": "ing:naan",
 "t": "die:nut_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:naan",
-"t": "die:egg_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
 "confidence": 0.9,
@@ -659947,28 +659796,6 @@
 },
 {
 "s": "ing:caramel",
-"t": "die:egg_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:taco",
-"t": "die:nut_free",
-"type": "HAS_DIETARY_PROPERTY",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "derived",
-"source": "FoodForge curated ontology v1",
-"notes": "Derived from the MADE_WITH chains of this composite food",
-"provenance": "derived:made_with"
-},
-{
-"s": "ing:taco",
 "t": "die:egg_free",
 "type": "HAS_DIETARY_PROPERTY",
 "strength": 1.0,
@@ -662931,6 +662758,20 @@
 "certainty_rank": 1
 },
 {
+"s": "ing:kimchi",
+"t": "ing:wheat",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Kimchi include Wheat flour; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Kimchi",
+"certainty_rank": 1
+},
+{
 "s": "ing:tahini",
 "t": "ing:sesame",
 "type": "MADE_WITH",
@@ -665129,6 +664970,20 @@
 "certainty_rank": 2
 },
 {
+"s": "ing:marshmallow",
+"t": "ing:egg",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Marshmallows include Egg; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Marshmallow",
+"certainty_rank": 1
+},
+{
 "s": "ing:panna_cotta",
 "t": "ing:cream",
 "type": "MADE_WITH",
@@ -666459,6 +666314,34 @@
 "certainty_rank": 1
 },
 {
+"s": "ing:nougat",
+"t": "ing:milk",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Nougat include Milk; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Nougat",
+"certainty_rank": 1
+},
+{
+"s": "ing:nougat",
+"t": "ing:peanut",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Nougat include Peanut; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Nougat",
+"certainty_rank": 1
+},
+{
 "s": "ing:praline",
 "t": "ing:sugar",
 "type": "MADE_WITH",
@@ -667409,6 +667292,20 @@
 "certainty": "always",
 "source_url": "https://en.wikipedia.org/wiki/Moussaka",
 "certainty_rank": 2
+},
+{
+"s": "ing:moussaka",
+"t": "ing:egg",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Moussaka include Egg; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Moussaka",
+"certainty_rank": 1
 },
 {
 "s": "ing:croque_monsieur",
@@ -669427,6 +669324,48 @@
 "certainty_rank": 2
 },
 {
+"s": "ing:ramen",
+"t": "ing:dashi",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Ramen include Dashi; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Ramen",
+"certainty_rank": 1
+},
+{
+"s": "ing:ramen",
+"t": "ing:sesame_oil",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Ramen include Toasted sesame oil; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Ramen",
+"certainty_rank": 1
+},
+{
+"s": "ing:ramen",
+"t": "ing:eomuk",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Ramen include Eomuk (Korean fish cake); check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Ramen",
+"certainty_rank": 1
+},
+{
 "s": "ing:nasi_goreng",
 "t": "ing:jasmine_rice",
 "type": "MADE_WITH",
@@ -669981,6 +669920,20 @@
 "evidence": "culinary",
 "source": "FoodForge curated ontology v1",
 "notes": "Some versions add sheep or feta cheese",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Shakshouka",
+"certainty_rank": 1
+},
+{
+"s": "ing:shakshuka",
+"t": "ing:sourdough",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Shakshuka include Sourdough bread; check the label",
 "provenance": "seed:made_with",
 "certainty": "often",
 "source_url": "https://en.wikipedia.org/wiki/Shakshouka",
@@ -671079,6 +671032,20 @@
 "certainty_rank": 1
 },
 {
+"s": "ing:paella",
+"t": "ing:white_fish",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Paella include White fish (sea bass); check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Paella",
+"certainty_rank": 1
+},
+{
 "s": "ing:apple_pie",
 "t": "ing:shortcrust_pastry",
 "type": "MADE_WITH",
@@ -671455,6 +671422,34 @@
 "certainty": "always",
 "source_url": "https://en.wikipedia.org/wiki/Samosa",
 "certainty_rank": 2
+},
+{
+"s": "ing:samosa",
+"t": "ing:ghee",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Samosa include Ghee; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Samosa",
+"certainty_rank": 1
+},
+{
+"s": "ing:samosa",
+"t": "ing:cashew",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Samosa include Cashew; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Samosa",
+"certainty_rank": 1
 },
 {
 "s": "ing:croissant",
@@ -671913,6 +671908,20 @@
 "evidence": "culinary",
 "source": "FoodForge curated ontology v1",
 "notes": "Many recipes or brands of Naan include Butter; check the label",
+"provenance": "seed:made_with",
+"certainty": "often",
+"source_url": "https://en.wikipedia.org/wiki/Naan",
+"certainty_rank": 1
+},
+{
+"s": "ing:naan",
+"t": "ing:egg",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.7,
+"evidence": "culinary",
+"source": "FoodForge curated ontology v1",
+"notes": "Many recipes or brands of Naan include Egg; check the label",
 "provenance": "seed:made_with",
 "certainty": "often",
 "source_url": "https://en.wikipedia.org/wiki/Naan",
@@ -673078,118 +673087,6 @@
 "provenance": "seed:made_with",
 "certainty": "often",
 "source_url": "https://en.wikipedia.org/wiki/Caramel",
-"certainty_rank": 1
-},
-{
-"s": "ing:taco",
-"t": "ing:corn_tortilla",
-"type": "MADE_WITH",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Corn tortilla (masa) is a standard ingredient of Taco",
-"provenance": "seed:made_with",
-"certainty": "always",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 2
-},
-{
-"s": "ing:taco",
-"t": "ing:beef",
-"type": "MADE_WITH",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Beef is a standard ingredient of Taco",
-"provenance": "seed:made_with",
-"certainty": "always",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 2
-},
-{
-"s": "ing:taco",
-"t": "ing:onion",
-"type": "MADE_WITH",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Onion is a standard ingredient of Taco",
-"provenance": "seed:made_with",
-"certainty": "always",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 2
-},
-{
-"s": "ing:taco",
-"t": "ing:cilantro",
-"type": "MADE_WITH",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Cilantro (coriander leaf) is a standard ingredient of Taco",
-"provenance": "seed:made_with",
-"certainty": "always",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 2
-},
-{
-"s": "ing:taco",
-"t": "ing:lime",
-"type": "MADE_WITH",
-"strength": 1.0,
-"confidence": 0.9,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Lime is a standard ingredient of Taco",
-"provenance": "seed:made_with",
-"certainty": "always",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 2
-},
-{
-"s": "ing:taco",
-"t": "ing:wheat",
-"type": "MADE_WITH",
-"strength": 0.6,
-"confidence": 0.7,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Many recipes or brands of Taco include Wheat flour; check the label",
-"provenance": "seed:made_with",
-"certainty": "often",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 1
-},
-{
-"s": "ing:taco",
-"t": "ing:cheddar_cheese",
-"type": "MADE_WITH",
-"strength": 0.6,
-"confidence": 0.7,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Many recipes or brands of Taco include Cheddar cheese; check the label",
-"provenance": "seed:made_with",
-"certainty": "often",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
-"certainty_rank": 1
-},
-{
-"s": "ing:taco",
-"t": "ing:sour_cream",
-"type": "MADE_WITH",
-"strength": 0.6,
-"confidence": 0.7,
-"evidence": "culinary",
-"source": "FoodForge curated ontology v1",
-"notes": "Many recipes or brands of Taco include Sour cream; check the label",
-"provenance": "seed:made_with",
-"certainty": "often",
-"source_url": "https://en.wikipedia.org/wiki/Taco",
 "certainty_rank": 1
 },
 {
@@ -689938,7 +689835,7 @@
 },
 {
 "s": "ing:wd_q111705550",
-"t": "ing:taco",
+"t": "ing:wd_q191655",
 "type": "MADE_WITH",
 "strength": 0.6,
 "confidence": 0.6,
@@ -744311,6 +744208,34 @@
 "certainty": "listed",
 "certainty_rank": 1,
 "source_url": "https://www.wikidata.org/wiki/Q190921"
+},
+{
+"s": "ing:wd_q191655",
+"t": "ing:corn_tortilla",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.6,
+"evidence": "dataset",
+"source": "FoodForge curated ontology v1",
+"notes": "Wikidata lists Corn tortilla (masa) as a part of Taco",
+"provenance": "wikidata:P527/P186",
+"certainty": "listed",
+"certainty_rank": 1,
+"source_url": "https://www.wikidata.org/wiki/Q191655"
+},
+{
+"s": "ing:wd_q191655",
+"t": "ing:wd_q204251",
+"type": "MADE_WITH",
+"strength": 0.6,
+"confidence": 0.6,
+"evidence": "dataset",
+"source": "FoodForge curated ontology v1",
+"notes": "Wikidata lists Wheat tortilla as a part of Taco",
+"provenance": "wikidata:P527/P186",
+"certainty": "listed",
+"certainty_rank": 1,
+"source_url": "https://www.wikidata.org/wiki/Q191655"
 },
 {
 "s": "ing:wd_q1919688",

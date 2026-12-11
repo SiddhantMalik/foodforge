@@ -1,0 +1,90 @@
+Gomasio | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gomasio | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Gravy | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Harissa sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Hoisin sauce | milk | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | egg | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | fish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | shellfish | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | tree nuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | peanuts | FoodForge check_safety: SAFE. Safe for the recipe in FoodForge's graph (Hoisin sauce is made with Soybeans, Wheat flour, Sesame seeds, Garlic, Sugar, Fresh chili). Versions made differently are not covered: if a common version adds the allergen, answer 'check' rather than 'safe'.
+Hoisin sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Hoisin sauce -MADE_WITH (often)-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Hoisin sauce | soy | FoodForge check_safety: UNSAFE. Proof path: Hoisin sauce -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy
+Hoisin sauce | sesame | FoodForge check_safety: UNSAFE. Proof path: Hoisin sauce -MADE_WITH (often)-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame
+Indian-style sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Indian-style sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Kebab sauce | milk | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | egg | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | fish | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | shellfish | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | tree nuts | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | peanuts | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | gluten | FoodForge check_safety: UNSAFE. Proof path: Kebab -MADE_WITH (Wikidata)-> Pita -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)
+Kebab sauce | soy | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Kebab sauce | sesame | FoodForge check_safety: UNVERIFIED. What Kebab is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe.
+Mint sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mint sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | milk | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | egg | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | fish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | shellfish | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | tree nuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | peanuts | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | gluten | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | soy | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mushroom sauce | sesame | FoodForge check_safety: UNVERIFIED. FoodForge has no recipe for this food in its graph.
+Mustard sauce | milk | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | egg | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | fish | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | shellfish | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | tree nuts | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | peanuts | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | gluten | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | soy | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard sauce | sesame | FoodForge check_safety: UNVERIFIED. What Mustard sauce, Mustard is made of comes from Wikidata, whose ingredient lists can be incomplete: a path found there proves unsafe, but no path doesn't prove safe. FoodForge read this as separate foods (Mustard sauce, Dijon mustard). If it is one dish, its recipe isn't in the graph, so it can't be called safe.
+Mustard | milk | FoodForge check_safety: SAFE.
+Mustard | egg | FoodForge check_safety: SAFE.
+Mustard | fish | FoodForge check_safety: SAFE.
+Mustard | shellfish | FoodForge check_safety: SAFE.
+Mustard | tree nuts | FoodForge check_safety: SAFE.
+Mustard | peanuts | FoodForge check_safety: SAFE.
+Mustard | gluten | FoodForge check_safety: SAFE.
+Mustard | soy | FoodForge check_safety: SAFE.
+Mustard | sesame | FoodForge check_safety: SAFE.

@@ -1,0 +1,95 @@
+{
+ "sonnet": {
+  "all": {
+   "n": 266,
+   "right": 220,
+   "miss": 11,
+   "hedge": 35,
+   "false_alarm": 0
+  },
+  "contains": {
+   "n": 32,
+   "right": 21,
+   "miss": 2,
+   "hedge": 9,
+   "false_alarm": 0
+  },
+  "may": {
+   "n": 49,
+   "right": 40,
+   "miss": 9,
+   "hedge": 0,
+   "false_alarm": 0
+  },
+  "absent": {
+   "n": 185,
+   "right": 159,
+   "miss": 0,
+   "hedge": 26,
+   "false_alarm": 0
+  },
+  "proof": 0
+ },
+ "foodforge": {
+  "all": {
+   "n": 266,
+   "right": 103,
+   "miss": 8,
+   "hedge": 155,
+   "false_alarm": 0
+  },
+  "contains": {
+   "n": 32,
+   "right": 16,
+   "miss": 0,
+   "hedge": 16,
+   "false_alarm": 0
+  },
+  "may": {
+   "n": 49,
+   "right": 41,
+   "miss": 8,
+   "hedge": 0,
+   "false_alarm": 0
+  },
+  "absent": {
+   "n": 185,
+   "right": 46,
+   "miss": 0,
+   "hedge": 139,
+   "false_alarm": 0
+  },
+  "proof": 20
+ },
+ "sonnet_foodforge": {
+  "all": {
+   "n": 266,
+   "right": 225,
+   "miss": 11,
+   "hedge": 30,
+   "false_alarm": 0
+  },
+  "contains": {
+   "n": 32,
+   "right": 23,
+   "miss": 2,
+   "hedge": 7,
+   "false_alarm": 0
+  },
+  "may": {
+   "n": 49,
+   "right": 40,
+   "miss": 9,
+   "hedge": 0,
+   "false_alarm": 0
+  },
+  "absent": {
+   "n": 185,
+   "right": 162,
+   "miss": 0,
+   "hedge": 23,
+   "false_alarm": 0
+  },
+  "proof": 20
+ }
+}
