@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from itertools import combinations
 
+from .api_keys import KEY_HOUSEHOLD
 from .staples import ALLERGEN_HINTS
 from .validation import ALLERGEN_DIETS, ingredient_allowed
 
@@ -17,7 +18,9 @@ DEFAULT_PERSON = {"id": ME, "name": "My household", "allergens": [], "diets": []
 
 
 def person_id(household: str | None = None) -> str:
-    """Each household is its own Person node in the shared store: person:<slug>. "me" is the default."""
+    """Each household is its own Person node in the shared store: person:<slug>. "me" is the default,
+    unless the MCP caller's API key was issued for a household, in which case that one is."""
+    household = household or KEY_HOUSEHOLD.get()
     slug = re.sub(r"[^a-z0-9_-]+", "-", (household or "me").strip().lower()).strip("-")[:64] or "me"
     return f"person:{slug}"
 

@@ -40,7 +40,7 @@ export default function Guardrail() {
       <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Is it safe? Show me the path.</h1>
       <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Type a dish, a menu line or a recipe. FoodForge walks the graph from each food through
         everything it is made of (one variable-length Cypher query in Relate) and stops at any allergen you rule out. The path it finds is the proof.</p>
-      <div className="mt-5 flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <Chip key={e.label} onClick={() => pick(e)}>{e.label}</Chip>)}</div>
+      <div data-tour="check-examples" className="mt-5 flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <Chip key={e.label} onClick={() => pick(e)}>{e.label}</Chip>)}</div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Card className="self-start p-5">
           <Label>Dish, menu line or recipe</Label>

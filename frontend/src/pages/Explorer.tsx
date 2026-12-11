@@ -97,7 +97,7 @@ export default function Explorer() {
 
   return (
     <main className="mx-auto max-w-[1500px] px-5 pb-20">
-      <section className="flex flex-wrap items-end justify-between gap-6 pt-10">
+      <section data-tour="explorer" className="flex flex-wrap items-end justify-between gap-6 pt-10">
         <div>
           <p className="eyebrow">Food graph explorer</p>
           <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Walk the graph</h1>

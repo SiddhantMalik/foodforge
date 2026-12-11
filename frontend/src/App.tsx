@@ -1,9 +1,10 @@
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import clsx from "clsx";
 import { Suspense, lazy, useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Compass, Menu, X } from "lucide-react";
 import Landing from "./pages/Landing";
 import { api } from "./lib/api";
+import Tour, { TOUR_KEY } from "./components/Tour";
 
 // Landing ships in the main bundle; every other page (and React Flow with it) loads on demand.
 const Studio = lazy(() => import("./pages/Studio"));
@@ -14,6 +15,7 @@ const RecipeCheck = lazy(() => import("./pages/RecipeCheck"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Guardrail = lazy(() => import("./pages/Guardrail"));
 const WhatsIn = lazy(() => import("./pages/WhatsIn"));
+const Connect = lazy(() => import("./pages/Connect"));
 
 export function Logo({ className }: { className?: string }) {
   return (
@@ -28,10 +30,10 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-const PRIMARY = [["/check", "Safety check"], ["/whats-in", "What's in it"], ["/me", "Households"], ["/explore", "Food graph"]];
+const PRIMARY = [["/check", "Safety check"], ["/whats-in", "What's in it"], ["/me", "Households"], ["/explore", "Food graph"], ["/connect", "Connect"]];
 const SECONDARY = [["/recipe", "Recipe check"], ["/studio", "Invent"], ["/saved", "Saved"]];
 
-function Nav() {
+function Nav({ onTour }: { onTour: () => void }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [health, setHealth] = useState<{ nodes: number; llm: string } | null>(null);
@@ -39,7 +41,7 @@ function Nav() {
   useEffect(() => { api.health().then(setHealth).catch(() => setHealth(null)).finally(() => setChecked(true)); }, []);
   useEffect(() => setOpen(false), [pathname]);
   const link = (to: string, label: string, muted = false) => (
-    <NavLink key={to} to={to} className={({ isActive }) => clsx("relative px-2.5 py-1.5 text-[13.5px] transition-colors",
+    <NavLink key={to} to={to} data-tour={`nav${to}`} className={({ isActive }) => clsx("relative whitespace-nowrap px-2.5 py-1.5 text-[13.5px] transition-colors",
       isActive ? "font-medium text-cream-50 after:absolute after:inset-x-2.5 after:-bottom-[13px] after:h-[2px] after:bg-cream-50"
         : muted ? "text-cream-400 hover:text-cream-50" : "text-cream-300 hover:text-cream-50")}>{label}</NavLink>
   );
@@ -54,23 +56,29 @@ function Nav() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-1.5 focus:text-[13px] focus:shadow">Skip to content</a>
       <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-6 px-5">
         <NavLink to="/" aria-label="FoodForge home"><Logo /></NavLink>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 md:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 lg:flex">
           {PRIMARY.map(([to, l]) => link(to, l))}
           <span className="mx-2 h-4 w-px bg-cream-100/15" aria-hidden />
           {SECONDARY.map(([to, l]) => link(to, l, true))}
         </nav>
-        <div className="hidden md:block">{status}</div>
-        <button type="button" className="-mr-2 grid h-9 w-9 place-items-center rounded-md text-cream-200 hover:bg-coal-800 md:hidden"
+        <div className="hidden items-center gap-4 lg:flex">
+          <button type="button" data-tour="tour-button" onClick={onTour} className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[13px] text-cream-300 hover:bg-coal-800 hover:text-cream-50">
+            <Compass size={14} aria-hidden />Tour</button>
+          <span className="hidden xl:block">{status}</span>
+        </div>
+        <button type="button" className="-mr-2 grid h-9 w-9 place-items-center rounded-md text-cream-200 hover:bg-coal-800 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t hairline bg-white px-5 pb-4 pt-2 md:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t hairline bg-white px-5 pb-4 pt-2 lg:hidden">
           {[...PRIMARY, ...SECONDARY].map(([to, l]) => (
             <NavLink key={to} to={to} className={({ isActive }) => clsx("block border-b hairline py-3 text-[15px]", isActive ? "font-medium text-cream-50" : "text-cream-300")}>{l}</NavLink>
           ))}
-          <div className="pt-3">{status}</div>
+          <div className="flex items-center justify-between pt-3">{status}
+            <button type="button" onClick={() => { setOpen(false); onTour(); }} className="flex items-center gap-1.5 text-[14px] text-cream-200"><Compass size={15} aria-hidden />Take the tour</button>
+          </div>
         </nav>
       )}
     </header>
@@ -99,9 +107,17 @@ function Footer() {
 }
 
 export default function App() {
+  // The tour opens by itself on a first visit; afterwards it's one click away in the top bar.
+  const [tour, setTour] = useState(false);
+  useEffect(() => {
+    let seen = true;
+    try { seen = !!localStorage.getItem(TOUR_KEY); } catch {}
+    if (!seen && !navigator.webdriver) { const t = setTimeout(() => setTour(true), 700); return () => clearTimeout(t); }
+  }, []);
   return (
     <div className="flex min-h-full flex-col">
-      <Nav />
+      <Nav onTour={() => setTour(true)} />
+      <Tour open={tour} onClose={() => setTour(false)} />
       <div id="main" className="flex-1">
       <Suspense fallback={<div className="mx-auto max-w-[1240px] px-5 py-16 text-[14px] text-cream-400">Loading…</div>}>
       <Routes>
@@ -114,6 +130,7 @@ export default function App() {
         <Route path="/whats-in" element={<WhatsIn />} />
         <Route path="/recipe" element={<RecipeCheck />} />
         <Route path="/me" element={<Profile />} />
+        <Route path="/connect" element={<Connect />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

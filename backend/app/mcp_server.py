@@ -32,7 +32,7 @@ Headline tools: check_safety (verdict + proof paths), make_safe (verdict + safe 
 swap), whats_in (what a food is made of, all the way down, and every allergen it reaches), household_profile /
 update_household_profile (remember a household's allergies so you never have to be told twice). Many households
 share this store: pass household="<id>" (e.g. "garcia-family") to every call for that household; list_households
-shows them.
+shows them. If your API key was issued for a household, calls that don't name one use it.
 Other tools: schema and a read-only cypher for anything else; similar_ingredients, path_between, pairings,
 explain_combination, analyze_recipe, invent_dishes, rate_dish and add_pairing for culinary questions.
 The graph: Ingredient -MADE_WITH-> Ingredient (composite foods, with certainty 'always' or 'often'),

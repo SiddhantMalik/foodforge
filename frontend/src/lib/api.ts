@@ -128,7 +128,13 @@ export interface ProfileItem { id: string; name: string; score?: number; source?
 export interface Profile { id: string; name: string; allergens: string[]; diets: string[]; likes: ProfileItem[]; dislikes: ProfileItem[]; pantry: ProfileItem[] }
 export interface UserEdge { a: string; a_name: string; b: string; b_name: string; relation: string; note: string }
 
+export interface KeyInfo { required: boolean; stable: boolean; scheme: string; max_days: number }
+export interface IssuedKey extends KeyInfo { key: string; id: string; label: string; household: string | null; issued_at: number; expires_at: number | null }
+
 export const api = {
+  keyInfo: () => req<KeyInfo>("/api/keys/info"),
+  createKey: (body: { label: string; household?: string; days: number }) => req<IssuedKey>("/api/keys", { method: "POST", body: JSON.stringify(body) }),
+  verifyKey: (key: string) => req<{ valid: boolean; label: string; household: string | null; expires_at: number | null }>("/api/keys/verify", { headers: { authorization: `Bearer ${key}` } }),
   benchmark: () => req<any>("/api/benchmark"),
   adapt: (body: any) => req<AdaptResult>("/api/adapt", { method: "POST", body: JSON.stringify(body) }),
   check: (body: any) => req<CheckResult>("/api/check", { method: "POST", body: JSON.stringify(body) }),

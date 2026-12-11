@@ -30,8 +30,9 @@ Before an agent recommends food to someone with an allergy, it calls `check_safe
 | **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product. Headline tools: `check_safety`, `make_safe`, `whats_in`, `household_profile` / `update_household_profile`. Also: `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
 | **Inspect the store** | A prebuilt Directory-mode store is committed at `backend/data/snapshot/foodforge/` (`manifest.json`, `nodes/*.parquet`, `relationships/*.parquet`, `wal/`), including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge --stats`, or any Cypher query. It opens `read_only=True`, so it also works on the live store while the server runs. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
+| **API keys and onboarding** | The web app's *Connect* page issues stateless, signed API keys for `/mcp/` (a key can carry a household) and shows copy-paste setup for Claude Code, Claude Desktop, Cursor, VS Code and Windsurf. A guided tour opens on the first visit. See [API keys](#api-keys-for-the-hosted-mcp-server). |
 | **Relate's own MCP server** | See [below](#relates-own-mcp-server-on-the-same-file): `relate serve --database backend/data/snapshot/foodforge --read-only --mcp stdio` serves the same store for plain Cypher. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (126 end-to-end tests on a freshly seeded store, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (141 end-to-end tests on a freshly seeded store, including signed API keys on `/mcp/`, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
 
 ## How it uses Relate
 
@@ -109,7 +110,7 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 | `rate_dish` | Thumbs up/down on an invented dish; writes `RATED_TOGETHER` edges that shape future rankings |
 | `cypher` | Any read-only Cypher. Relate refuses writes: EXPLAIN must report a read plan, and the statement runs in a rolled-back transaction with a 5 s timeout |
 
-**Hosted (streamable HTTP):** the web app serves the tools at `/mcp/`, e.g. `http://localhost:8000/mcp/`.
+**Hosted (streamable HTTP):** the web app serves the tools at `/mcp/`, e.g. `http://localhost:8000/mcp/`. The *Connect* page of the web app ([foodforge.sidmalik.dev/connect](https://foodforge.sidmalik.dev/connect)) generates an API key and gives a copy-paste config for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf and curl, with your key and the server URL filled in. See [API keys](#api-keys-for-the-hosted-mcp-server).
 
 **Local (stdio)**, e.g. in Claude Desktop's `claude_desktop_config.json`:
 
@@ -127,10 +128,40 @@ FoodForge exposes the graph as tools over the Model Context Protocol, so an agen
 
 Relate allows one writer per store, so stop the web API before using stdio on the same file, or set `FOODFORGE_DB` to a copy.
 
+### API keys for the hosted MCP server
+
+Generate a key on the *Connect* page, or with `curl -X POST https://<host>/api/keys -H 'content-type: application/json' -d '{"label":"laptop","household":"garcia-family","days":365}'`. Send it on every MCP request as `Authorization: Bearer <key>` (or `X-API-Key: <key>`). Then add it to your client:
+
+```bash
+# Claude Code
+claude mcp add --transport http foodforge https://foodforge.sidmalik.dev/mcp/ --header "Authorization: Bearer ff_..."
+```
+
+```jsonc
+// Cursor: ~/.cursor/mcp.json   (Windsurf: ~/.codeium/windsurf/mcp_config.json, with "serverUrl" in place of "url")
+{ "mcpServers": { "foodforge": { "url": "https://foodforge.sidmalik.dev/mcp/", "headers": { "Authorization": "Bearer ff_..." } } } }
+
+// VS Code: .vscode/mcp.json
+{ "servers": { "foodforge": { "type": "http", "url": "https://foodforge.sidmalik.dev/mcp/", "headers": { "Authorization": "Bearer ff_..." } } } }
+
+// Claude Desktop: claude_desktop_config.json (via mcp-remote; needs Node.js)
+{ "mcpServers": { "foodforge": { "command": "npx",
+    "args": ["-y", "mcp-remote", "https://foodforge.sidmalik.dev/mcp/", "--header", "Authorization:${FOODFORGE_AUTH}"],
+    "env": { "FOODFORGE_AUTH": "Bearer ff_..." } } } }
+```
+
+How keys work (`backend/app/api_keys.py`):
+
+- **Stateless and signed.** A key is `ff_<payload>.<signature>`: the payload holds a key id, label, household and expiry, and the signature is an HMAC-SHA256 under `FOODFORGE_KEY_SECRET`. The server stores nothing, so keys work on Vercel, where the filesystem resets between instances. `GET /api/keys/verify` checks one.
+- **The key picks the household.** A key issued for `garcia-family` makes every MCP call that doesn't name a household use that one, so the agent doesn't have to be told the allergies again. An explicit `household` argument still wins.
+- **Optional by default.** `/mcp/` still accepts calls with no key, so the demo URL works as before. Set `FOODFORGE_REQUIRE_KEY=1` to refuse calls without one. A wrong or expired key is always refused with a 401, never treated as anonymous.
+- **Limits.** Anyone who can open the site can generate a key, so a key identifies a caller and gates access when required; it is not an account system. A single key can't be revoked: keys expire (default one year), and changing `FOODFORGE_KEY_SECRET` revokes all of them at once.
+- **On Vercel, set `FOODFORGE_KEY_SECRET`** (any long random string, e.g. `openssl rand -hex 32`) in the project's environment variables. Without it each serverless instance makes its own secret and a key stops working when the instance changes; the Connect page warns about this. Locally the secret is generated once and kept in `backend/data/.key_secret` (gitignored).
+
 ## Try it
 
-- **Web app:** [foodforge.sidmalik.dev](https://foodforge.sidmalik.dev). Open *Safety check*, pick the Caesar salad example with a fish allergy, and follow the proof path. Then try *What's in it* on ponzu.
-- **From an agent:** add `https://foodforge.sidmalik.dev/mcp/` as a streamable HTTP MCP server and ask *"I'm allergic to fish. Is a Caesar salad without anchovies safe?"*. The agent calls `check_safety` and quotes the path.
+- **Web app:** [foodforge.sidmalik.dev](https://foodforge.sidmalik.dev). A short guided tour opens on your first visit (replay it from *Tour* in the top bar). Open *Safety check*, pick the Caesar salad example with a fish allergy, and follow the proof path. Then try *What's in it* on ponzu.
+- **From an agent:** open *Connect* to generate a key and copy the config for your client, or add `https://foodforge.sidmalik.dev/mcp/` as a streamable HTTP MCP server and ask *"I'm allergic to fish. Is a Caesar salad without anchovies safe?"*. The agent calls `check_safety` and quotes the path.
 - **Locally:** `./run.sh` (see [Setup and run](#setup-and-run)), then open http://localhost:5173.
 - **The graph itself:** `python backend/scripts/query.py --db backend/data/snapshot/foodforge --stats`.
 
@@ -166,7 +197,7 @@ Production-style single process: run `npm run build` in `frontend/`. FastAPI the
 
 ### Vercel (the hosted demo)
 
-`vercel.json` deploys the repo as one Vercel project with two [services](https://vercel.com/docs/services): `frontend` (the Vite app in `frontend/`, served at `/`) and `backend` (the FastAPI app in `backend/`, entry point `backend/vercel_app.py`, served at `/api/*` and `/mcp`). The browser calls the API on the same domain, so the services need no bindings. Import the repo at vercel.com/new and deploy; no settings are needed. Optionally add `GEMINI_API_KEY` as an environment variable. Run both locally with `vercel dev`.
+`vercel.json` deploys the repo as one Vercel project with two [services](https://vercel.com/docs/services): `frontend` (the Vite app in `frontend/`, served at `/`) and `backend` (the FastAPI app in `backend/`, entry point `backend/vercel_app.py`, served at `/api/*` and `/mcp`). The browser calls the API on the same domain, so the services need no bindings. Import the repo at vercel.com/new and deploy; no settings are needed. Optionally add `GEMINI_API_KEY` as an environment variable, and add `FOODFORGE_KEY_SECRET` so API keys from the Connect page keep working across serverless instances. Run both locally with `vercel dev`.
 
 Vercel's filesystem is read-only except `/tmp`, so each cold start copies the prebuilt Relate Directory store from `backend/data/snapshot/foodforge` into `/tmp`. Safety checks, the graph and MCP work fully. Household profiles, pairings and ratings work too, but reset when the instance is recycled, and the Household page says so. For a store that persists, use Docker on a host with a disk (below).
 
@@ -196,6 +227,8 @@ Copy `.env.example` to `.env` at the repo root or in `backend/`. Every variable 
 | `FOODFORGE_WEIGHTS` | see below | Compatibility weights, e.g. `flavor_coherence=.3,graph_strength=.25` |
 | `FOODFORGE_CACHE_DIR` | `backend/data/cache` | Unsaved generated dishes (survive restarts) |
 | `GEMINI_THINKING_BUDGET` | `0` | Thinking budget for Gemini 2.5 models (0 = off, fastest) |
+| `FOODFORGE_KEY_SECRET` | generated, kept in `backend/data/.key_secret` | Signs MCP API keys. **Set it on Vercel** so keys work across instances; changing it revokes every key |
+| `FOODFORGE_REQUIRE_KEY` | – | `1` makes `/mcp/` refuse calls without a valid key |
 | `CORS_ORIGINS` | `*` | API CORS |
 
 **No LLM key?** FoodForge still works. A deterministic template writer builds the recipe from the same graph context: components, techniques, paths. The LLM is only a writer. It never chooses ingredients, and its output is validated:
