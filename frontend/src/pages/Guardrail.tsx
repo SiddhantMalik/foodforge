@@ -31,8 +31,13 @@ export default function Guardrail() {
     catch (e: any) { setErr(e.message); setRes(null); } finally { setBusy(false); }
   };
   const pick = (e: typeof EXAMPLES[number]) => { setText(e.text); setAllergens(e.allergens); setDiets(e.diets); run(e.text, e.allergens, e.diets); };
-  // Label counts ("on 30 of 190 labels") mean "may contain", not "contains": only a recipe chain or a label majority makes it unsafe.
-  const labelOnly = !!res && res.status !== "unsafe" && res.proof.length > 0 && res.proof.every((p) => p.rels.some((r) => r.certainty === "labels"));
+  // A path from label counts ("on 30 of 190 labels") is "may contain" unless at least half the labels declare it,
+  // the same rule as check_safety. A recipe chain, or a label majority, makes it unsafe.
+  const labelShare = (p: AdaptResult["proof"][number]) => {
+    const r = p.rels.find((x) => x.certainty === "labels"); const m = r?.note?.match(/on (\d+) of (\d+) labels/);
+    return r ? (m ? Number(m[1]) / Number(m[2]) : 0) : null;
+  };
+  const labelOnly = !!res && res.proof.length > 0 && res.proof.every((p) => { const s = labelShare(p); return s !== null && s < 0.5; });
   const unsafe = res && res.proof.length > 0 && !labelOnly;
   const hidden = res?.hidden_allergens ?? [];
 
