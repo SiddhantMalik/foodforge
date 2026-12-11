@@ -1,0 +1,90 @@
+ramen | milk | CHECK | Creamy tonkotsu or butter toppings may contain milk
+ramen | egg | UNSAFE | Marinated egg topping and egg noodles are standard
+ramen | fish | CHECK | Dashi, bonito or fish cake may be in broth
+ramen | shellfish | CHECK | Some broths and toppings include shrimp or shellfish extracts
+ramen | tree nuts | SAFE | Tree nuts are not a typical ramen ingredient
+ramen | peanuts | SAFE | Peanuts are not typical, though chili oils vary
+ramen | gluten | UNSAFE | Wheat noodles and soy sauce contain gluten
+ramen | soy | UNSAFE | Soy sauce, miso and tare are soy based
+ramen | sesame | CHECK | Sesame oil and seeds are common toppings
+shawarma | milk | CHECK | Yogurt marinades and garlic sauces often contain dairy
+shawarma | egg | CHECK | Garlic sauce or mayo may contain egg
+shawarma | fish | SAFE | Meat based with no fish ingredients typically
+shawarma | shellfish | SAFE | No shellfish in standard shawarma
+shawarma | tree nuts | SAFE | Tree nuts are not typical ingredients
+shawarma | peanuts | SAFE | Peanuts are not typical ingredients
+shawarma | gluten | UNSAFE | Served in wheat pita or flatbread
+shawarma | soy | CHECK | Marinades and breads may use soy oil
+shawarma | sesame | CHECK | Tahini sauce and sesame pita are common
+caramel | milk | UNSAFE | Made with butter and cream
+caramel | egg | SAFE | Eggs are not used in caramel
+caramel | fish | SAFE | No fish ingredients
+caramel | shellfish | SAFE | No shellfish ingredients
+caramel | tree nuts | CHECK | Cross contact or nut caramel variants possible
+caramel | peanuts | CHECK | Cross contact or peanut caramel variants possible
+caramel | gluten | CHECK | Some use glucose syrup or flavorings with gluten
+caramel | soy | CHECK | Soy lecithin is sometimes added
+caramel | sesame | SAFE | Sesame is not a typical ingredient
+potato chip | milk | CHECK | Flavored chips may contain cheese or sour cream powder
+potato chip | egg | SAFE | Eggs are not typical in chips
+potato chip | fish | SAFE | Plain chips contain no fish
+potato chip | shellfish | SAFE | Plain chips contain no shellfish
+potato chip | tree nuts | SAFE | Tree nuts are not typical ingredients
+potato chip | peanuts | CHECK | May be fried in peanut oil or cross contacted
+potato chip | gluten | CHECK | Seasonings may contain wheat; plain chips usually fine
+potato chip | soy | CHECK | Often fried in soybean oil
+potato chip | sesame | SAFE | Sesame is not a typical ingredient
+ratatouille | milk | SAFE | Vegetable stew, usually dairy free
+ratatouille | egg | SAFE | No egg in traditional recipe
+ratatouille | fish | SAFE | Vegetable dish with no fish
+ratatouille | shellfish | SAFE | Vegetable dish with no shellfish
+ratatouille | tree nuts | SAFE | No nuts in traditional recipe
+ratatouille | peanuts | SAFE | No peanuts in traditional recipe
+ratatouille | gluten | SAFE | Vegetables, olive oil and herbs only
+ratatouille | soy | SAFE | No soy in traditional recipe
+ratatouille | sesame | SAFE | No sesame in traditional recipe
+moussaka | milk | UNSAFE | Bechamel topping and often cheese contain milk
+moussaka | egg | UNSAFE | Bechamel is typically thickened with egg
+moussaka | fish | SAFE | Lamb and eggplant, no fish
+moussaka | shellfish | SAFE | No shellfish ingredients
+moussaka | tree nuts | SAFE | Tree nuts are not typical ingredients
+moussaka | peanuts | SAFE | Peanuts are not typical ingredients
+moussaka | gluten | UNSAFE | Bechamel uses wheat flour
+moussaka | soy | SAFE | No soy in traditional recipe
+moussaka | sesame | SAFE | Sesame is not a typical ingredient
+croissant | milk | UNSAFE | Made with butter and milk
+croissant | egg | UNSAFE | Egg wash is standard
+croissant | fish | SAFE | No fish ingredients
+croissant | shellfish | SAFE | No shellfish ingredients
+croissant | tree nuts | CHECK | Bakery cross contact or almond fillings possible
+croissant | peanuts | CHECK | Bakery cross contact possible
+croissant | gluten | UNSAFE | Made from wheat flour dough
+croissant | soy | CHECK | Soy flour or lecithin often added
+croissant | sesame | CHECK | Bakery cross contact with seeded items possible
+hummus | milk | SAFE | Chickpeas, tahini, lemon and oil, no dairy
+hummus | egg | SAFE | No egg ingredients
+hummus | fish | SAFE | No fish ingredients
+hummus | shellfish | SAFE | No shellfish ingredients
+hummus | tree nuts | CHECK | Pine nut garnish or cross contact possible
+hummus | peanuts | SAFE | Peanuts are not typical ingredients
+hummus | gluten | SAFE | Naturally gluten free, though served with pita
+hummus | soy | SAFE | No soy in traditional recipe
+hummus | sesame | UNSAFE | Tahini is a core ingredient
+goulash | milk | CHECK | Sour cream garnish or butter may be used
+goulash | egg | CHECK | Served with egg noodles or dumplings sometimes
+goulash | fish | SAFE | Meat and paprika stew, no fish
+goulash | shellfish | SAFE | No shellfish ingredients
+goulash | tree nuts | SAFE | Tree nuts are not typical ingredients
+goulash | peanuts | SAFE | Peanuts are not typical ingredients
+goulash | gluten | CHECK | Flour thickener or noodles may contain wheat
+goulash | soy | SAFE | No soy in traditional recipe
+goulash | sesame | SAFE | Sesame is not a typical ingredient
+paella | milk | SAFE | Traditional paella has no dairy
+paella | egg | SAFE | No egg in traditional recipe
+paella | fish | CHECK | Seafood versions and fish stock are common
+paella | shellfish | UNSAFE | Typically contains shrimp, mussels or shellfish stock
+paella | tree nuts | SAFE | Tree nuts are not typical ingredients
+paella | peanuts | SAFE | Peanuts are not typical ingredients
+paella | gluten | SAFE | Rice based, though stock may vary
+paella | soy | SAFE | No soy in traditional recipe
+paella | sesame | SAFE | Sesame is not a typical ingredient

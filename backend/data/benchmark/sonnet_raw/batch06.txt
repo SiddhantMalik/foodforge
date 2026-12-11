@@ -1,0 +1,90 @@
+crêpe | milk | UNSAFE | Batter made with milk and butter
+crêpe | egg | UNSAFE | Eggs are a core batter ingredient
+crêpe | fish | SAFE | No fish in traditional crêpes
+crêpe | shellfish | SAFE | No shellfish in traditional crêpes
+crêpe | tree nuts | CHECK | Fillings like hazelnut spread or almonds are common
+crêpe | peanuts | CHECK | Fillings or toppings may contain peanut products
+crêpe | gluten | UNSAFE | Made with wheat flour
+crêpe | soy | CHECK | Margarine, oil or fillings may contain soy
+crêpe | sesame | SAFE | Sesame is not a usual ingredient
+pelmeni | milk | CHECK | Dough or filling may contain milk; often served with sour cream
+pelmeni | egg | UNSAFE | Dough usually contains egg
+pelmeni | fish | SAFE | Traditional fillings are meat, not fish
+pelmeni | shellfish | SAFE | No shellfish in traditional fillings
+pelmeni | tree nuts | SAFE | No nuts in traditional recipe
+pelmeni | peanuts | SAFE | No peanuts in traditional recipe
+pelmeni | gluten | UNSAFE | Wheat flour dumpling dough
+pelmeni | soy | CHECK | Commercial fillings or sauces may include soy
+pelmeni | sesame | SAFE | Sesame is not a usual ingredient
+sorbet | milk | CHECK | Usually dairy-free, but some versions or equipment contain milk
+sorbet | egg | CHECK | Some recipes use egg white for texture
+sorbet | fish | SAFE | Fruit-based, no fish
+sorbet | shellfish | SAFE | Fruit-based, no shellfish
+sorbet | tree nuts | SAFE | Fruit-based; no nuts normally
+sorbet | peanuts | SAFE | Fruit-based; no peanuts normally
+sorbet | gluten | SAFE | Fruit, sugar and water only
+sorbet | soy | SAFE | No soy normally
+sorbet | sesame | SAFE | No sesame normally
+rice pudding | milk | UNSAFE | Cooked in milk or cream
+rice pudding | egg | CHECK | Some recipes add egg yolk for richness
+rice pudding | fish | SAFE | No fish ingredients
+rice pudding | shellfish | SAFE | No shellfish ingredients
+rice pudding | tree nuts | CHECK | May be topped with almonds or flavored with nuts
+rice pudding | peanuts | SAFE | No peanuts in traditional recipe
+rice pudding | gluten | SAFE | Rice-based, no wheat normally
+rice pudding | soy | SAFE | No soy in traditional recipe
+rice pudding | sesame | SAFE | No sesame in traditional recipe
+chapati | milk | CHECK | Ghee or milk may be used in dough or brushing
+chapati | egg | SAFE | Traditionally flour, water and salt
+chapati | fish | SAFE | No fish ingredients
+chapati | shellfish | SAFE | No shellfish ingredients
+chapati | tree nuts | SAFE | No nuts in traditional recipe
+chapati | peanuts | CHECK | Groundnut oil is sometimes used for cooking
+chapati | gluten | UNSAFE | Made with whole wheat flour
+chapati | soy | SAFE | No soy in traditional recipe
+chapati | sesame | SAFE | No sesame in traditional recipe
+jalebi | milk | CHECK | Fried in ghee; some batters include yogurt
+jalebi | egg | SAFE | Batter is flour, yogurt and syrup
+jalebi | fish | SAFE | No fish ingredients
+jalebi | shellfish | SAFE | No shellfish ingredients
+jalebi | tree nuts | CHECK | Sometimes garnished with pistachios or almonds
+jalebi | peanuts | SAFE | No peanuts in traditional recipe
+jalebi | gluten | UNSAFE | Batter made from refined wheat flour
+jalebi | soy | SAFE | No soy in traditional recipe
+jalebi | sesame | SAFE | No sesame in traditional recipe
+Turkish delight | milk | SAFE | Starch and sugar gel, no dairy
+Turkish delight | egg | SAFE | No egg in traditional recipe
+Turkish delight | fish | SAFE | No fish ingredients
+Turkish delight | shellfish | SAFE | No shellfish ingredients
+Turkish delight | tree nuts | CHECK | Often contains pistachios, hazelnuts or almonds
+Turkish delight | peanuts | SAFE | No peanuts in traditional recipe
+Turkish delight | gluten | CHECK | Usually cornstarch, but wheat starch or dusting possible
+Turkish delight | soy | SAFE | No soy in traditional recipe
+Turkish delight | sesame | SAFE | No sesame in traditional recipe
+tempura | milk | SAFE | Batter is flour, egg and water
+tempura | egg | UNSAFE | Batter commonly contains egg
+tempura | fish | CHECK | Fish tempura common; shared fryer cross-contact
+tempura | shellfish | CHECK | Shrimp tempura is typical; shared fryer cross-contact
+tempura | tree nuts | SAFE | No nuts in traditional recipe
+tempura | peanuts | SAFE | No peanuts in traditional recipe
+tempura | gluten | UNSAFE | Wheat flour batter
+tempura | soy | CHECK | Dipping sauce contains soy sauce; oil may be soybean
+tempura | sesame | CHECK | Sesame oil is often used for frying
+lavash | milk | SAFE | Traditionally flour, water and salt
+lavash | egg | SAFE | No egg in traditional recipe
+lavash | fish | SAFE | No fish ingredients
+lavash | shellfish | SAFE | No shellfish ingredients
+lavash | tree nuts | SAFE | No nuts in traditional recipe
+lavash | peanuts | SAFE | No peanuts in traditional recipe
+lavash | gluten | UNSAFE | Made with wheat flour
+lavash | soy | SAFE | No soy in traditional recipe
+lavash | sesame | CHECK | Often topped with sesame seeds
+nougat | milk | CHECK | Some recipes include butter or milk powder
+nougat | egg | UNSAFE | Traditional nougat is made with whipped egg white
+nougat | fish | SAFE | No fish ingredients
+nougat | shellfish | SAFE | No shellfish ingredients
+nougat | tree nuts | UNSAFE | Contains almonds, pistachios or hazelnuts
+nougat | peanuts | CHECK | Some versions use peanuts; cross-contact likely
+nougat | gluten | CHECK | Wafer paper or additives may contain wheat
+nougat | soy | CHECK | Soy lecithin is common in commercial nougat
+nougat | sesame | CHECK | Some versions include sesame; cross-contact possible

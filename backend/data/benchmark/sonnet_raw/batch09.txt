@@ -1,0 +1,90 @@
+pâté | milk | UNSAFE | Usually made with butter or cream
+pâté | egg | CHECK | Some recipes bind with egg
+pâté | fish | SAFE | Typically liver and pork, no fish
+pâté | shellfish | SAFE | No shellfish in usual recipes
+pâté | tree nuts | CHECK | Some include pistachios or other nuts
+pâté | peanuts | SAFE | Peanuts not a usual ingredient
+pâté | gluten | CHECK | Some use breadcrumbs or flour as binder
+pâté | soy | SAFE | Soy not typical in pâté
+pâté | sesame | SAFE | No sesame in usual recipes
+mochi | milk | CHECK | Ice cream or cream fillings contain milk
+mochi | egg | SAFE | Rice dough has no egg
+mochi | fish | SAFE | No fish in mochi
+mochi | shellfish | SAFE | No shellfish in mochi
+mochi | tree nuts | CHECK | Some fillings or toppings use nuts
+mochi | peanuts | CHECK | Peanut fillings and toppings are common
+mochi | gluten | SAFE | Glutinous rice contains no gluten
+mochi | soy | CHECK | Kinako topping is roasted soybean flour
+mochi | sesame | CHECK | Sesame paste fillings and toppings exist
+bibimbap | milk | SAFE | No dairy in traditional recipe
+bibimbap | egg | UNSAFE | Topped with a fried or raw egg
+bibimbap | fish | CHECK | Some sauces or seasonings contain fish
+bibimbap | shellfish | CHECK | Some kimchi or seasonings contain shrimp
+bibimbap | tree nuts | SAFE | No tree nuts in traditional recipe
+bibimbap | peanuts | SAFE | No peanuts in traditional recipe
+bibimbap | gluten | UNSAFE | Gochujang and soy sauce contain wheat
+bibimbap | soy | UNSAFE | Gochujang and soy sauce contain soy
+bibimbap | sesame | UNSAFE | Sesame oil and seeds are standard
+Peking duck | milk | SAFE | No dairy in duck, pancakes or hoisin
+Peking duck | egg | SAFE | Traditional pancakes use no egg
+Peking duck | fish | SAFE | No fish in traditional serving
+Peking duck | shellfish | SAFE | No shellfish in traditional serving
+Peking duck | tree nuts | SAFE | No tree nuts in traditional serving
+Peking duck | peanuts | CHECK | Some hoisin sauces contain peanut
+Peking duck | gluten | UNSAFE | Wheat pancakes and wheat-based hoisin
+Peking duck | soy | UNSAFE | Hoisin sauce is soybean based
+Peking duck | sesame | CHECK | Hoisin and glaze may contain sesame
+onigiri | milk | SAFE | Rice, nori and filling are usually dairy-free
+onigiri | egg | CHECK | Mayo fillings like tuna mayo contain egg
+onigiri | fish | CHECK | Tuna, salmon fillings and dashi seasoning are common
+onigiri | shellfish | SAFE | Shellfish fillings are uncommon
+onigiri | tree nuts | SAFE | No tree nuts in usual fillings
+onigiri | peanuts | SAFE | No peanuts in usual fillings
+onigiri | gluten | CHECK | Soy-sauce or teriyaki fillings contain wheat
+onigiri | soy | CHECK | Soy sauce, miso or umeboshi seasoning possible
+onigiri | sesame | CHECK | Sesame often sprinkled or mixed in
+churro | milk | CHECK | Chocolate dip and some batters contain milk
+churro | egg | CHECK | Some batters include egg
+churro | fish | SAFE | No fish in churros
+churro | shellfish | SAFE | No shellfish in churros
+churro | tree nuts | SAFE | No tree nuts in plain churros
+churro | peanuts | CHECK | Fried in peanut oil in some places
+churro | gluten | UNSAFE | Made from wheat flour dough
+churro | soy | CHECK | Frying oil or margarine may be soy
+churro | sesame | SAFE | No sesame in typical churros
+börek | milk | UNSAFE | Cheese filling and butter brushed on phyllo
+börek | egg | UNSAFE | Egg commonly in filling and wash
+börek | fish | SAFE | Fillings are cheese, meat or spinach
+börek | shellfish | SAFE | No shellfish in usual fillings
+börek | tree nuts | CHECK | Some versions include pine nuts or walnuts
+börek | peanuts | SAFE | No peanuts in usual recipes
+börek | gluten | UNSAFE | Wheat phyllo pastry
+börek | soy | CHECK | Margarine or oil may contain soy
+börek | sesame | CHECK | Often topped with sesame or nigella seeds
+muesli | milk | CHECK | Some mixes contain milk powder or yogurt
+muesli | egg | SAFE | No egg in muesli
+muesli | fish | SAFE | No fish in muesli
+muesli | shellfish | SAFE | No shellfish in muesli
+muesli | tree nuts | UNSAFE | Almonds and hazelnuts are standard ingredients
+muesli | peanuts | CHECK | Cross-contact or added peanuts possible
+muesli | gluten | UNSAFE | Contains oats, wheat or barley flakes
+muesli | soy | CHECK | Some mixes include soy flakes or lecithin
+muesli | sesame | CHECK | Seed mixes may include sesame
+strudel | milk | UNSAFE | Butter in pastry, often cream or cheese filling
+strudel | egg | CHECK | Dough or wash may contain egg
+strudel | fish | SAFE | No fish in sweet strudel
+strudel | shellfish | SAFE | No shellfish in strudel
+strudel | tree nuts | CHECK | Walnuts or almonds common in filling
+strudel | peanuts | SAFE | Peanuts not a usual ingredient
+strudel | gluten | UNSAFE | Wheat flour pastry
+strudel | soy | CHECK | Margarine or oil may contain soy
+strudel | sesame | SAFE | No sesame in usual recipes
+apple pie | milk | UNSAFE | Butter in crust, often served with cream
+apple pie | egg | CHECK | Egg wash on crust is common
+apple pie | fish | SAFE | No fish in apple pie
+apple pie | shellfish | SAFE | No shellfish in apple pie
+apple pie | tree nuts | SAFE | No tree nuts in classic recipe
+apple pie | peanuts | SAFE | No peanuts in classic recipe
+apple pie | gluten | UNSAFE | Wheat flour crust
+apple pie | soy | CHECK | Shortening or margarine crust may contain soy
+apple pie | sesame | SAFE | No sesame in classic recipe

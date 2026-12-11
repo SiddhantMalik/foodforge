@@ -1,0 +1,90 @@
+miso soup | milk | SAFE | Dashi, miso and tofu contain no dairy
+miso soup | egg | SAFE | Traditional recipe has no egg
+miso soup | fish | UNSAFE | Dashi stock is made from bonito flakes
+miso soup | shellfish | CHECK | Some dashi or garnishes include clams or shrimp
+miso soup | tree nuts | SAFE | No tree nuts in traditional recipe
+miso soup | peanuts | SAFE | No peanuts in traditional recipe
+miso soup | gluten | CHECK | Barley miso or soy sauce may contain gluten
+miso soup | soy | UNSAFE | Made from soybean miso and tofu
+miso soup | sesame | CHECK | Sesame seeds sometimes used as garnish
+shashlik | milk | CHECK | Yogurt or kefir marinades are common
+shashlik | egg | SAFE | Grilled marinated meat, no egg normally
+shashlik | fish | SAFE | Meat skewers contain no fish
+shashlik | shellfish | SAFE | Meat skewers contain no shellfish
+shashlik | tree nuts | SAFE | No nuts in typical marinade
+shashlik | peanuts | SAFE | No peanuts in typical marinade
+shashlik | gluten | CHECK | Marinade or sauces may contain soy sauce or flour
+shashlik | soy | CHECK | Some marinades include soy sauce
+shashlik | sesame | SAFE | No sesame in typical preparation
+gnocchi | milk | CHECK | Often served with butter, cream or cheese
+gnocchi | egg | CHECK | Many dough recipes include egg
+gnocchi | fish | SAFE | No fish in typical gnocchi
+gnocchi | shellfish | SAFE | No shellfish unless sauce adds it
+gnocchi | tree nuts | CHECK | Pesto sauce may contain pine nuts or other nuts
+gnocchi | peanuts | SAFE | No peanuts in typical recipe
+gnocchi | gluten | UNSAFE | Made with wheat flour
+gnocchi | soy | SAFE | No soy in typical recipe
+gnocchi | sesame | SAFE | No sesame in typical recipe
+fish sauce | milk | SAFE | Fermented fish and salt, no dairy
+fish sauce | egg | SAFE | No egg in fish sauce
+fish sauce | fish | UNSAFE | Made from fermented anchovies
+fish sauce | shellfish | CHECK | Some brands include shrimp or krill
+fish sauce | tree nuts | SAFE | No tree nuts in fish sauce
+fish sauce | peanuts | SAFE | No peanuts in fish sauce
+fish sauce | gluten | CHECK | Some brands add wheat or hydrolyzed protein
+fish sauce | soy | SAFE | Typically no soy, though some brands add it
+fish sauce | sesame | SAFE | No sesame in fish sauce
+khachapuri | milk | UNSAFE | Filled with melted cheese and butter
+khachapuri | egg | UNSAFE | Egg is cracked on top, often in dough
+khachapuri | fish | SAFE | No fish in recipe
+khachapuri | shellfish | SAFE | No shellfish in recipe
+khachapuri | tree nuts | SAFE | No tree nuts in recipe
+khachapuri | peanuts | SAFE | No peanuts in recipe
+khachapuri | gluten | UNSAFE | Wheat flour bread dough
+khachapuri | soy | SAFE | No soy in traditional recipe
+khachapuri | sesame | CHECK | Some bakeries top dough with sesame
+éclair | milk | UNSAFE | Cream filling and choux contain milk and butter
+éclair | egg | UNSAFE | Choux pastry and custard use eggs
+éclair | fish | SAFE | No fish in recipe
+éclair | shellfish | SAFE | No shellfish in recipe
+éclair | tree nuts | CHECK | Cross-contact or nut-based fillings and toppings possible
+éclair | peanuts | CHECK | Pastry kitchens often have peanut cross-contact
+éclair | gluten | UNSAFE | Choux pastry uses wheat flour
+éclair | soy | CHECK | Chocolate glaze often contains soy lecithin
+éclair | sesame | SAFE | No sesame in typical recipe
+shakshuka | milk | CHECK | Feta or butter sometimes added
+shakshuka | egg | UNSAFE | Eggs poached in the tomato sauce
+shakshuka | fish | SAFE | No fish in recipe
+shakshuka | shellfish | SAFE | No shellfish in recipe
+shakshuka | tree nuts | SAFE | No tree nuts in recipe
+shakshuka | peanuts | SAFE | No peanuts in recipe
+shakshuka | gluten | CHECK | Usually served with bread
+shakshuka | soy | SAFE | No soy in traditional recipe
+shakshuka | sesame | CHECK | Served bread or tahini may contain sesame
+bagel | milk | CHECK | Some doughs contain milk; toppings often dairy
+bagel | egg | CHECK | Egg wash common on some bagels
+bagel | fish | SAFE | Plain bagel has no fish
+bagel | shellfish | SAFE | Plain bagel has no shellfish
+bagel | tree nuts | SAFE | No tree nuts in plain bagel
+bagel | peanuts | SAFE | No peanuts in plain bagel
+bagel | gluten | UNSAFE | Made with wheat flour
+bagel | soy | CHECK | Dough conditioners may contain soy flour
+bagel | sesame | CHECK | Sesame and everything toppings are common
+miso | milk | SAFE | Fermented soybean paste, no dairy
+miso | egg | SAFE | No egg in miso
+miso | fish | SAFE | Plain miso has no fish
+miso | shellfish | SAFE | No shellfish in miso
+miso | tree nuts | SAFE | No tree nuts in miso
+miso | peanuts | SAFE | No peanuts in miso
+miso | gluten | CHECK | Barley or wheat used in some varieties
+miso | soy | UNSAFE | Made from fermented soybeans
+miso | sesame | SAFE | No sesame in miso
+muffin | milk | UNSAFE | Typically made with milk and butter
+muffin | egg | UNSAFE | Eggs are a standard ingredient
+muffin | fish | SAFE | No fish in recipe
+muffin | shellfish | SAFE | No shellfish in recipe
+muffin | tree nuts | CHECK | Nut varieties and bakery cross-contact are common
+muffin | peanuts | CHECK | Bakery cross-contact or peanut varieties possible
+muffin | gluten | UNSAFE | Made with wheat flour
+muffin | soy | CHECK | Soy oil or lecithin often used
+muffin | sesame | SAFE | No sesame in typical recipe

@@ -1,0 +1,9 @@
+milk: UNSAFE - Pizza normally contains cheese, a dairy product.
+egg: CHECK - Dough or toppings may contain egg; varies by recipe.
+fish: CHECK - Anchovy toppings or Caesar-style sauces may contain fish.
+shellfish: CHECK - Seafood toppings or cross-contact in the kitchen possible.
+tree nuts: CHECK - Pesto toppings may contain pine nuts or other nuts.
+peanuts: CHECK - Usually absent, but cross-contact or oils may involve peanuts.
+gluten: UNSAFE - Pizza crust is made from wheat flour.
+soy: CHECK - Dough, oils, or processed toppings often contain soy.
+sesame: CHECK - Crust or dough may contain sesame seeds or oil.

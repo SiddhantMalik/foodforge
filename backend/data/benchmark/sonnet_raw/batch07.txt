@@ -1,0 +1,90 @@
+sashimi | milk | SAFE | Raw fish slices contain no dairy.
+sashimi | egg | SAFE | Raw fish slices contain no egg.
+sashimi | fish | UNSAFE | Dish is raw fish.
+sashimi | shellfish | CHECK | Mixed platters may include shrimp, or share boards and knives.
+sashimi | tree nuts | SAFE | No nuts in raw fish.
+sashimi | peanuts | SAFE | No peanuts in raw fish.
+sashimi | gluten | CHECK | Served with soy sauce, which usually contains wheat.
+sashimi | soy | CHECK | Usually served with soy sauce.
+sashimi | sesame | CHECK | Sesame garnish or sesame-based dressing sometimes added.
+carbonara | milk | UNSAFE | Made with pecorino or parmesan, often cream.
+carbonara | egg | UNSAFE | Sauce is built on egg yolks.
+carbonara | fish | SAFE | No fish in classic recipe.
+carbonara | shellfish | SAFE | No shellfish in classic recipe.
+carbonara | tree nuts | SAFE | No nuts in classic recipe.
+carbonara | peanuts | SAFE | No peanuts in classic recipe.
+carbonara | gluten | UNSAFE | Wheat pasta.
+carbonara | soy | SAFE | No soy in classic recipe.
+carbonara | sesame | SAFE | No sesame in classic recipe.
+marshmallow | milk | SAFE | Sugar, gelatin and starch; no dairy normally.
+marshmallow | egg | CHECK | Some marshmallows use egg white.
+marshmallow | fish | CHECK | Gelatin is usually pork or beef, rarely fish.
+marshmallow | shellfish | SAFE | No shellfish ingredients.
+marshmallow | tree nuts | SAFE | No nuts, though cross-contact is possible.
+marshmallow | peanuts | SAFE | No peanuts in ingredients.
+marshmallow | gluten | SAFE | Typically corn starch based, no wheat.
+marshmallow | soy | CHECK | Some brands contain soy lecithin.
+marshmallow | sesame | SAFE | No sesame in ingredients.
+pita | milk | CHECK | Some recipes add milk, yogurt or butter.
+pita | egg | SAFE | Standard dough has no egg.
+pita | fish | SAFE | No fish in bread.
+pita | shellfish | SAFE | No shellfish in bread.
+pita | tree nuts | SAFE | No nuts in standard dough.
+pita | peanuts | SAFE | No peanuts in standard dough.
+pita | gluten | UNSAFE | Made from wheat flour.
+pita | soy | CHECK | Soy flour or oil sometimes used.
+pita | sesame | CHECK | Sesame often topped or shared on baking surfaces.
+burrito | milk | UNSAFE | Usually contains cheese and sour cream.
+burrito | egg | CHECK | Egg in breakfast versions, or in sauces.
+burrito | fish | SAFE | No fish normally.
+burrito | shellfish | CHECK | Shrimp fillings exist; confirm filling.
+burrito | tree nuts | SAFE | No nuts normally.
+burrito | peanuts | SAFE | No peanuts normally.
+burrito | gluten | UNSAFE | Wrapped in a wheat flour tortilla.
+burrito | soy | CHECK | Soy in tortilla oil, seasonings or meat fillers.
+burrito | sesame | SAFE | No sesame normally.
+tzatziki | milk | UNSAFE | Made with yogurt.
+tzatziki | egg | SAFE | No egg in recipe.
+tzatziki | fish | SAFE | No fish in recipe.
+tzatziki | shellfish | SAFE | No shellfish in recipe.
+tzatziki | tree nuts | SAFE | No nuts in recipe.
+tzatziki | peanuts | SAFE | No peanuts in recipe.
+tzatziki | gluten | SAFE | Yogurt, cucumber, garlic; no wheat.
+tzatziki | soy | SAFE | No soy in recipe.
+tzatziki | sesame | SAFE | No sesame in recipe.
+pho | milk | SAFE | Broth, noodles and meat contain no dairy.
+pho | egg | CHECK | Raw egg sometimes added; some noodles contain egg.
+pho | fish | UNSAFE | Broth and dipping sauces typically contain fish sauce.
+pho | shellfish | CHECK | Shrimp paste or seafood versions are possible.
+pho | tree nuts | SAFE | No tree nuts normally.
+pho | peanuts | CHECK | Crushed peanuts or peanut hoisin may be served.
+pho | gluten | CHECK | Hoisin and soy-based seasonings may contain wheat.
+pho | soy | CHECK | Hoisin and sauces served alongside contain soy.
+pho | sesame | CHECK | Sesame oil may be in sauces or garnish.
+dolma | milk | CHECK | Meat versions often served with yogurt.
+dolma | egg | CHECK | Meat fillings may use egg as binder.
+dolma | fish | SAFE | No fish normally.
+dolma | shellfish | SAFE | No shellfish normally.
+dolma | tree nuts | CHECK | Often contains pine nuts; some recipes add other nuts.
+dolma | peanuts | SAFE | No peanuts normally.
+dolma | gluten | CHECK | Bulgur or wheat stuffing in some recipes.
+dolma | soy | SAFE | No soy normally.
+dolma | sesame | SAFE | No sesame normally.
+meatball | milk | CHECK | Often contains milk-soaked bread or cheese.
+meatball | egg | UNSAFE | Egg is a standard binder.
+meatball | fish | SAFE | No fish normally.
+meatball | shellfish | SAFE | No shellfish normally.
+meatball | tree nuts | SAFE | No nuts normally.
+meatball | peanuts | SAFE | No peanuts normally.
+meatball | gluten | UNSAFE | Contains breadcrumbs.
+meatball | soy | CHECK | Soy in fillers, sauces or seasonings possible.
+meatball | sesame | SAFE | No sesame normally.
+tortilla | milk | SAFE | Basic tortilla uses flour, water, fat; no dairy.
+tortilla | egg | CHECK | Spanish tortilla is mainly egg; flour type has none.
+tortilla | fish | SAFE | No fish normally.
+tortilla | shellfish | SAFE | No shellfish normally.
+tortilla | tree nuts | SAFE | No nuts normally.
+tortilla | peanuts | SAFE | Peanut oil possible but not typical.
+tortilla | gluten | CHECK | Flour tortillas contain gluten; corn ones may be safe.
+tortilla | soy | CHECK | Soybean oil often used in dough.
+tortilla | sesame | SAFE | No sesame normally.

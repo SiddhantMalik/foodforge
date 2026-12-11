@@ -1,0 +1,9 @@
+milk: CHECK - Some fries are coated or seasoned with dairy; cross-contact possible
+egg: CHECK - Batter coatings may contain egg; shared fryer cross-contact possible
+fish: CHECK - Shared fryers may also cook fish, risking cross-contact
+shellfish: CHECK - Shared fryers may cook shellfish items, risking cross-contact
+tree nuts: SAFE - Potatoes and frying oil contain no tree nuts
+peanuts: CHECK - Some restaurants fry in peanut oil; confirm oil used
+gluten: CHECK - Coatings or shared fryers with breaded items may add gluten
+soy: CHECK - Frying oil is often soybean oil; seasonings may contain soy
+sesame: CHECK - Sesame oil or shared fryer cross-contact is possible

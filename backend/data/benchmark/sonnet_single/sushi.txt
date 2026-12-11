@@ -1,0 +1,9 @@
+milk: SAFE - Traditional sushi contains no dairy; some rolls use cream cheese or mayo.
+egg: CHECK - Tamago nigiri and mayo-based sauces contain egg.
+fish: UNSAFE - Sushi typically contains raw or cooked fish.
+shellfish: CHECK - Shrimp, crab, and roe are common sushi ingredients.
+tree nuts: SAFE - Traditional sushi has no tree nuts; rare specialty rolls may.
+peanuts: SAFE - Peanuts are not used in traditional sushi ingredients.
+gluten: UNSAFE - Soy sauce contains wheat, and vinegar rice may too.
+soy: UNSAFE - Soy sauce, edamame, and nori seasonings commonly contain soy.
+sesame: CHECK - Sesame seeds and oil are frequent toppings and ingredients.

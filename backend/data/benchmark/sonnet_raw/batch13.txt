@@ -1,0 +1,90 @@
+gimbap | milk | SAFE | Rice, seaweed, vegetables; no dairy normally
+gimbap | egg | UNSAFE | Contains strips of fried egg omelet
+gimbap | fish | CHECK | Tuna or fish cake fillings vary
+gimbap | shellfish | CHECK | Imitation crab or seafood fillings may be present
+gimbap | tree nuts | SAFE | No tree nuts in standard recipe
+gimbap | peanuts | SAFE | No peanuts in standard recipe
+gimbap | gluten | CHECK | Fish cake, ham, and sauces may contain wheat
+gimbap | soy | UNSAFE | Seasoned with soy sauce; pickled fillings often include soy
+gimbap | sesame | UNSAFE | Rice seasoned with sesame oil and seeds
+cinnamon roll | milk | UNSAFE | Dough, butter, and frosting contain dairy
+cinnamon roll | egg | UNSAFE | Enriched dough typically contains eggs
+cinnamon roll | fish | SAFE | No fish ingredients
+cinnamon roll | shellfish | SAFE | No shellfish ingredients
+cinnamon roll | tree nuts | CHECK | Pecans or walnuts are common add-ins
+cinnamon roll | peanuts | CHECK | Bakery cross-contact with peanuts possible
+cinnamon roll | gluten | UNSAFE | Made with wheat flour dough
+cinnamon roll | soy | CHECK | Soy lecithin or soybean oil often used
+cinnamon roll | sesame | SAFE | No sesame normally
+dosa | milk | CHECK | Ghee or butter often used on griddle
+dosa | egg | SAFE | Rice and lentil batter, no egg
+dosa | fish | SAFE | No fish in dosa itself
+dosa | shellfish | SAFE | No shellfish in dosa itself
+dosa | tree nuts | CHECK | Cashew or coconut chutneys may be served
+dosa | peanuts | CHECK | Peanut chutney and peanut oil are common
+dosa | gluten | CHECK | Asafoetida may contain wheat; griddle cross-contact
+dosa | soy | SAFE | No soy in traditional batter
+dosa | sesame | CHECK | Sesame oil or podi spice mix possible
+banana bread | milk | UNSAFE | Usually made with butter or milk
+banana bread | egg | UNSAFE | Eggs are a standard ingredient
+banana bread | fish | SAFE | No fish ingredients
+banana bread | shellfish | SAFE | No shellfish ingredients
+banana bread | tree nuts | CHECK | Walnuts commonly added
+banana bread | peanuts | CHECK | Possible nut add-ins or cross-contact
+banana bread | gluten | UNSAFE | Made with wheat flour
+banana bread | soy | CHECK | Soy oil or margarine may be used
+banana bread | sesame | SAFE | No sesame normally
+okonomiyaki | milk | SAFE | No dairy in standard batter or sauce
+okonomiyaki | egg | UNSAFE | Egg in batter; often topped with mayonnaise
+okonomiyaki | fish | UNSAFE | Bonito flakes and dashi in batter
+okonomiyaki | shellfish | CHECK | Shrimp or squid commonly added
+okonomiyaki | tree nuts | SAFE | No tree nuts normally
+okonomiyaki | peanuts | SAFE | No peanuts normally
+okonomiyaki | gluten | UNSAFE | Wheat flour batter and wheat-based sauce
+okonomiyaki | soy | UNSAFE | Okonomi sauce contains soy sauce
+okonomiyaki | sesame | CHECK | Sesame oil or seeds sometimes used
+tajine | milk | CHECK | Smen clarified butter sometimes used
+tajine | egg | CHECK | Some versions bake eggs on top
+tajine | fish | CHECK | Fish tajines exist; depends on recipe
+tajine | shellfish | CHECK | Seafood tajines possible
+tajine | tree nuts | CHECK | Almonds common in sweet-savory versions
+tajine | peanuts | SAFE | Not typical; confirm oil used
+tajine | gluten | CHECK | Often served with couscous or bread
+tajine | soy | SAFE | No soy in traditional recipe
+tajine | sesame | CHECK | Sesame seeds often garnish
+chicken tikka masala | milk | UNSAFE | Marinade and sauce use yogurt, cream, butter
+chicken tikka masala | egg | SAFE | No egg in standard recipe
+chicken tikka masala | fish | SAFE | No fish in standard recipe
+chicken tikka masala | shellfish | SAFE | No shellfish in standard recipe
+chicken tikka masala | tree nuts | UNSAFE | Sauce commonly thickened with cashew or almond
+chicken tikka masala | peanuts | CHECK | Some kitchens use peanut oil or paste
+chicken tikka masala | gluten | CHECK | Spice blends or thickeners may contain wheat
+chicken tikka masala | soy | CHECK | Marinade or oil may include soy
+chicken tikka masala | sesame | SAFE | No sesame normally
+pierogi | milk | UNSAFE | Cheese fillings, butter, sour cream common
+pierogi | egg | UNSAFE | Dough usually contains egg
+pierogi | fish | SAFE | No fish ingredients
+pierogi | shellfish | SAFE | No shellfish ingredients
+pierogi | tree nuts | SAFE | No tree nuts normally
+pierogi | peanuts | SAFE | No peanuts normally
+pierogi | gluten | UNSAFE | Wheat flour dough
+pierogi | soy | CHECK | Margarine or oil may contain soy
+pierogi | sesame | SAFE | No sesame normally
+congee | milk | SAFE | Rice porridge; no dairy normally
+congee | egg | CHECK | Century or soft egg toppings common
+congee | fish | CHECK | Fish congee or dried fish toppings possible
+congee | shellfish | CHECK | Shrimp or dried scallop often used
+congee | tree nuts | SAFE | No tree nuts normally
+congee | peanuts | CHECK | Peanut toppings are common
+congee | gluten | CHECK | Soy sauce and fried dough toppings contain wheat
+congee | soy | CHECK | Soy sauce commonly added at table
+congee | sesame | CHECK | Sesame oil drizzle common
+haggis | milk | SAFE | No dairy in traditional recipe
+haggis | egg | SAFE | No egg in traditional recipe
+haggis | fish | SAFE | No fish ingredients
+haggis | shellfish | SAFE | No shellfish ingredients
+haggis | tree nuts | SAFE | No tree nuts normally
+haggis | peanuts | SAFE | No peanuts normally
+haggis | gluten | CHECK | Oats often contaminated; suet may contain wheat flour
+haggis | soy | CHECK | Some commercial versions use soy fillers
+haggis | sesame | SAFE | No sesame normally

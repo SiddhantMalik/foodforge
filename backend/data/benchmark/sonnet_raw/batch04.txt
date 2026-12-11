@@ -1,0 +1,90 @@
+taco | milk | CHECK | Cheese or crema are common toppings; confirm fillings.
+taco | egg | CHECK | Sauces or fillings may contain egg; confirm.
+taco | fish | CHECK | Fish tacos exist; confirm filling and shared cooking surfaces.
+taco | shellfish | CHECK | Shrimp fillings exist; confirm filling and cross-contact.
+taco | tree nuts | SAFE | Tree nuts are not normally part of tacos.
+taco | peanuts | SAFE | Peanuts are not normally part of tacos.
+taco | gluten | CHECK | Flour tortillas contain wheat; corn shells may be safe.
+taco | soy | CHECK | Seasoning blends and cooking oil may contain soy.
+taco | sesame | SAFE | Sesame is not normally part of tacos.
+French toast | milk | UNSAFE | Soaked in milk custard and cooked in butter.
+French toast | egg | UNSAFE | Bread is dipped in beaten egg batter.
+French toast | fish | SAFE | No fish ingredients.
+French toast | shellfish | SAFE | No shellfish ingredients.
+French toast | tree nuts | SAFE | Not normally included; toppings could vary.
+French toast | peanuts | SAFE | Not normally included.
+French toast | gluten | UNSAFE | Made from wheat bread.
+French toast | soy | CHECK | Bread and spreads often contain soy.
+French toast | sesame | CHECK | Some breads carry sesame seeds; confirm bread.
+soy sauce | milk | SAFE | Traditionally brewed from soybeans, wheat, salt, water.
+soy sauce | egg | SAFE | No egg in standard soy sauce.
+soy sauce | fish | SAFE | No fish in standard soy sauce.
+soy sauce | shellfish | SAFE | No shellfish in standard soy sauce.
+soy sauce | tree nuts | SAFE | No tree nuts in standard soy sauce.
+soy sauce | peanuts | SAFE | No peanuts in standard soy sauce.
+soy sauce | gluten | UNSAFE | Brewed with wheat in most varieties.
+soy sauce | soy | UNSAFE | Made from fermented soybeans.
+soy sauce | sesame | SAFE | No sesame in standard soy sauce.
+marzipan | milk | SAFE | Almond paste and sugar; no milk normally.
+marzipan | egg | CHECK | Some recipes use egg white; confirm.
+marzipan | fish | SAFE | No fish ingredients.
+marzipan | shellfish | SAFE | No shellfish ingredients.
+marzipan | tree nuts | UNSAFE | Made primarily from ground almonds.
+marzipan | peanuts | CHECK | Cross-contact or peanut substitutes possible; confirm.
+marzipan | gluten | SAFE | No gluten in standard marzipan.
+marzipan | soy | CHECK | Some commercial versions contain soy lecithin.
+marzipan | sesame | SAFE | No sesame normally.
+naan | milk | UNSAFE | Dough usually includes yogurt, milk, or ghee.
+naan | egg | CHECK | Some recipes add egg; confirm.
+naan | fish | SAFE | No fish ingredients.
+naan | shellfish | SAFE | No shellfish ingredients.
+naan | tree nuts | SAFE | Plain naan has none; stuffed varieties may contain nuts.
+naan | peanuts | SAFE | Not normally included.
+naan | gluten | UNSAFE | Made from wheat flour.
+naan | soy | CHECK | Oil or brush-on fat may contain soy.
+naan | sesame | CHECK | Sesame or nigella seeds are often sprinkled on top.
+marmalade | milk | SAFE | Citrus, sugar, and pectin only.
+marmalade | egg | SAFE | No egg ingredients.
+marmalade | fish | SAFE | No fish ingredients.
+marmalade | shellfish | SAFE | No shellfish ingredients.
+marmalade | tree nuts | SAFE | No tree nuts normally.
+marmalade | peanuts | SAFE | No peanuts normally.
+marmalade | gluten | SAFE | No gluten ingredients.
+marmalade | soy | SAFE | No soy ingredients.
+marmalade | sesame | SAFE | No sesame ingredients.
+waffle | milk | UNSAFE | Batter contains milk and butter.
+waffle | egg | UNSAFE | Batter contains eggs.
+waffle | fish | SAFE | No fish ingredients.
+waffle | shellfish | SAFE | No shellfish ingredients.
+waffle | tree nuts | SAFE | Not in batter; toppings could vary.
+waffle | peanuts | SAFE | Not in batter.
+waffle | gluten | UNSAFE | Made from wheat flour.
+waffle | soy | CHECK | Mixes, oils, and release sprays may contain soy.
+waffle | sesame | SAFE | No sesame normally.
+blood sausage | milk | CHECK | Some recipes use milk or cream; confirm.
+blood sausage | egg | CHECK | Some recipes use egg as binder; confirm.
+blood sausage | fish | SAFE | Made from pork blood, fat, and grains.
+blood sausage | shellfish | SAFE | No shellfish ingredients.
+blood sausage | tree nuts | SAFE | Not normally included.
+blood sausage | peanuts | SAFE | Not normally included.
+blood sausage | gluten | CHECK | Oats, barley, or breadcrumbs are common fillers.
+blood sausage | soy | CHECK | Some sausages use soy protein or additives.
+blood sausage | sesame | SAFE | Not normally included.
+jam | milk | SAFE | Fruit, sugar, and pectin only.
+jam | egg | SAFE | No egg ingredients.
+jam | fish | SAFE | No fish ingredients.
+jam | shellfish | SAFE | No shellfish ingredients.
+jam | tree nuts | SAFE | No tree nuts normally.
+jam | peanuts | SAFE | No peanuts normally.
+jam | gluten | SAFE | No gluten ingredients.
+jam | soy | SAFE | No soy ingredients.
+jam | sesame | SAFE | No sesame ingredients.
+gazpacho | milk | SAFE | Cold vegetable soup; no dairy normally.
+gazpacho | egg | SAFE | No egg normally; garnish could vary.
+gazpacho | fish | SAFE | No fish ingredients.
+gazpacho | shellfish | SAFE | No shellfish ingredients.
+gazpacho | tree nuts | CHECK | Some regional recipes thicken with almonds.
+gazpacho | peanuts | SAFE | No peanuts normally.
+gazpacho | gluten | CHECK | Traditionally thickened with bread; confirm.
+gazpacho | soy | SAFE | No soy normally.
+gazpacho | sesame | SAFE | No sesame normally.

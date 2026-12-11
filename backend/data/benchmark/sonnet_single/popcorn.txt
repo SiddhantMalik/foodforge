@@ -1,0 +1,9 @@
+milk: CHECK - Butter topping is common; plain popcorn has no milk
+egg: SAFE - Popcorn kernels, oil and salt contain no egg
+fish: SAFE - No fish ingredients in popcorn
+shellfish: SAFE - No shellfish ingredients in popcorn
+tree nuts: CHECK - Possible cross-contact or mixed with nuts in snack mixes
+peanuts: CHECK - May be popped in peanut oil or cross-contact
+gluten: SAFE - Corn is naturally gluten-free; seasonings rarely contain gluten
+soy: CHECK - Popping oils or butter-flavored toppings may contain soy
+sesame: SAFE - Not a typical ingredient in popcorn

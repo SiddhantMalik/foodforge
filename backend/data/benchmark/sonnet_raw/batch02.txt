@@ -1,0 +1,90 @@
+ketchup | milk | SAFE | Tomato, vinegar, sugar and spices; no dairy normally
+ketchup | egg | SAFE | No egg in standard ketchup
+ketchup | fish | SAFE | No fish ingredients in standard ketchup
+ketchup | shellfish | SAFE | No shellfish ingredients
+ketchup | tree nuts | SAFE | No nuts in standard ketchup
+ketchup | peanuts | SAFE | No peanuts in standard ketchup
+ketchup | gluten | SAFE | Standard ketchup is gluten-free
+ketchup | soy | SAFE | No soy in standard ketchup
+ketchup | sesame | SAFE | No sesame in standard ketchup
+samosa | milk | CHECK | Pastry may use ghee or butter; filling may contain paneer
+samosa | egg | CHECK | Egg wash sometimes seals the pastry
+samosa | fish | SAFE | Fillings are typically potato, peas or meat
+samosa | shellfish | SAFE | No shellfish typically
+samosa | tree nuts | CHECK | Some fillings include cashews or almonds
+samosa | peanuts | CHECK | Some fillings include peanuts; cross-contact possible
+samosa | gluten | UNSAFE | Wheat flour pastry shell
+samosa | soy | CHECK | Often fried in soybean oil
+samosa | sesame | CHECK | Some pastry or spice mixes include sesame
+baklava | milk | UNSAFE | Layers brushed with butter
+baklava | egg | CHECK | Some phyllo dough contains egg
+baklava | fish | SAFE | No fish ingredients
+baklava | shellfish | SAFE | No shellfish ingredients
+baklava | tree nuts | UNSAFE | Filled with pistachios, walnuts or almonds
+baklava | peanuts | CHECK | Cross-contact with peanuts possible in nut mixes
+baklava | gluten | UNSAFE | Phyllo pastry is wheat-based
+baklava | soy | CHECK | Phyllo or margarine may contain soy
+baklava | sesame | CHECK | Sesame sometimes used in filling or topping
+hot dog | milk | CHECK | Sausage binders and buns may contain milk
+hot dog | egg | CHECK | Some buns and sausage fillers contain egg
+hot dog | fish | SAFE | No fish ingredients typically
+hot dog | shellfish | SAFE | No shellfish ingredients typically
+hot dog | tree nuts | SAFE | No tree nuts typically
+hot dog | peanuts | SAFE | No peanuts typically
+hot dog | gluten | UNSAFE | Wheat bun; sausage may have fillers
+hot dog | soy | CHECK | Bun and sausage often contain soy
+hot dog | sesame | CHECK | Buns are often topped with sesame seeds
+falafel | milk | SAFE | Chickpea and herb patties; no dairy normally
+falafel | egg | SAFE | Usually egg-free, though some recipes bind with egg
+falafel | fish | SAFE | No fish ingredients
+falafel | shellfish | SAFE | No shellfish ingredients
+falafel | tree nuts | SAFE | No tree nuts typically
+falafel | peanuts | SAFE | No peanuts typically
+falafel | gluten | CHECK | Some recipes add flour; pita wrap contains wheat
+falafel | soy | CHECK | Often fried in soybean oil
+falafel | sesame | CHECK | Sesame seeds in coating; tahini sauce common
+kimchi | milk | SAFE | Fermented vegetables and chili; no dairy
+kimchi | egg | SAFE | No egg ingredients
+kimchi | fish | UNSAFE | Made with fish sauce or salted fish
+kimchi | shellfish | UNSAFE | Often contains salted shrimp
+kimchi | tree nuts | SAFE | No tree nuts typically
+kimchi | peanuts | SAFE | No peanuts typically
+kimchi | gluten | CHECK | Some chili pastes use wheat flour or soy sauce
+kimchi | soy | CHECK | Some recipes include soy sauce
+kimchi | sesame | CHECK | Sesame seeds sometimes added
+biryani | milk | CHECK | Yogurt marinade and ghee are common
+biryani | egg | CHECK | Boiled egg often served or added
+biryani | fish | SAFE | Fish only in specific fish biryani variants
+biryani | shellfish | SAFE | Shellfish only in prawn biryani variants
+biryani | tree nuts | CHECK | Cashews or almonds often garnish or thicken
+biryani | peanuts | CHECK | Some regional recipes use peanuts or peanut oil
+biryani | gluten | SAFE | Rice-based; no wheat normally
+biryani | soy | SAFE | No soy normally
+biryani | sesame | SAFE | No sesame normally
+doughnut | milk | UNSAFE | Dough and glaze typically contain milk or butter
+doughnut | egg | UNSAFE | Eggs are standard in doughnut dough
+doughnut | fish | SAFE | No fish ingredients
+doughnut | shellfish | SAFE | No shellfish ingredients
+doughnut | tree nuts | CHECK | Toppings or shared fryer may involve nuts
+doughnut | peanuts | CHECK | Toppings or cross-contact may involve peanuts
+doughnut | gluten | UNSAFE | Wheat flour dough
+doughnut | soy | CHECK | Soy lecithin and soybean frying oil common
+doughnut | sesame | SAFE | No sesame normally
+tiramisu | milk | UNSAFE | Mascarpone and cream
+tiramisu | egg | UNSAFE | Egg yolks in the cream
+tiramisu | fish | SAFE | No fish ingredients
+tiramisu | shellfish | SAFE | No shellfish ingredients
+tiramisu | tree nuts | CHECK | Amaretto or almond-flavored liqueur sometimes used
+tiramisu | peanuts | SAFE | No peanuts typically
+tiramisu | gluten | UNSAFE | Ladyfinger biscuits contain wheat
+tiramisu | soy | CHECK | Ladyfingers or cocoa may contain soy lecithin
+tiramisu | sesame | SAFE | No sesame typically
+lasagna | milk | UNSAFE | Cheese and bechamel or ricotta
+lasagna | egg | CHECK | Fresh pasta and ricotta filling often contain egg
+lasagna | fish | SAFE | No fish normally; Worcestershire in sauce is rare
+lasagna | shellfish | SAFE | No shellfish normally
+lasagna | tree nuts | SAFE | No tree nuts typically
+lasagna | peanuts | SAFE | No peanuts typically
+lasagna | gluten | UNSAFE | Wheat pasta sheets
+lasagna | soy | CHECK | Processed meat, cheese or sauce may contain soy
+lasagna | sesame | SAFE | No sesame typically

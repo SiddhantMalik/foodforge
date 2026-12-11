@@ -140,6 +140,12 @@ AMBIGUOUS_HEADS = {"goat", "cream", "blue", "pork", "smoked"}
 MEALS = ["breakfast", "brunch", "lunch", "dinner", "dessert", "snack", "appetizer", "starter", "main"]
 
 
+def _one_phrase(text: str | None) -> bool:
+    """A short phrase with no list separators ("banana bread"): it may name one dish."""
+    t = (text or "").strip().lower()
+    return bool(t) and not re.search(r"[,;+&/\n:]| with | or | plus ", f" {t} ") and len(t.split()) <= 5
+
+
 class IngredientService:
     def __init__(self, gs: GraphService, retriever: GraphRetriever):
         self.gs, self.r = gs, retriever
@@ -217,8 +223,14 @@ class IngredientService:
         t = re.sub(r"\b(\d+|a|few|two|three|four)\s+cloves?\s+(of\s+)?(?=garlic)", " ", t)
         found = []
         idx = self.index()
-        names = []
+        names, wd_names = [], []
         for p in idx:
+            if p.get("source") == "wikidata":
+                # Wikidata dishes name a dish being asked about ("lasagna"), never an ingredient in a list; their
+                # part nodes are internal and never matched from text
+                if p["id"].startswith("ing:wd_"):
+                    wd_names.append((re.sub(r"\(.*?\)", "", p["name"]).strip().lower(), p["id"]))
+                continue
             base = re.sub(r"\(.*?\)", "", p["name"]).strip().lower()
             names.append((base, p["id"]))
             names.append((p["id"][4:].replace("_", " "), p["id"]))
@@ -230,6 +242,18 @@ class IngredientService:
             names.append((k, f"ing:{v}"))
         names.sort(key=lambda x: -len(x[0]))
         consumed = t
+        # a short dish name that is exactly a Wikidata dish ("potato pancake") is that dish, even when a curated
+        # food matches part of it ("pancake"); an exact curated name still wins
+        if wd_names and _one_phrase(text):
+            whole = re.sub(r"[^a-z0-9' -]", " ", t).strip()
+            whole = re.sub(r"\s+", " ", whole)
+            exact = {n: i for n, i in names}
+            if whole not in exact and whole.rstrip("s") not in exact:
+                for name, iid in wd_names:
+                    if name in (whole, whole.rstrip("s"), whole + "s"):
+                        consumed = consumed.replace(whole, " ")
+                        found.append(iid)
+                        break
         # "fish allergy", "no dairy", "nut-free": the allergen word is a constraint, not an ingredient
         for pat in ALLERGY_PATTERNS:
             consumed = re.sub(pat, " ", consumed)
@@ -241,6 +265,15 @@ class IngredientService:
                 if iid not in found:
                     found.append(iid)
                 consumed = re.sub(pat, " ", consumed)
+        if wd_names and _one_phrase(text):
+            for name, iid in sorted(wd_names, key=lambda x: -len(x[0])):
+                if len(name) < 4 or name not in consumed:  # cheap substring test before the regex
+                    continue
+                pat = r"(?<![a-z])" + re.escape(name) + r"(?:e?s)?(?![a-z])"
+                if re.search(pat, consumed):
+                    if iid not in found:
+                        found.append(iid)
+                    consumed = re.sub(pat, " ", consumed)
         avoid = []
         for m in re.finditer(r"(?<![a-z])(?:no|without|avoid|not|hate|hold(?: the)?|skip(?: the)?)\s+([a-z ]+?)(?:[,.;)]|$| and )", t):
             for name, iid in names:

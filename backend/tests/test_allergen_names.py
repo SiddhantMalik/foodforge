@@ -48,8 +48,22 @@ def test_a_known_dish_word_is_not_skipped_by_the_guardrail(client):
 
 
 def test_an_unknown_dish_alone_is_unverified_not_an_error(client):
-    r = check(client, "pierogi", ["egg"])
-    assert r["verdict"] == "unverified" and r["unknown"] == ["pierogi"]
+    r = check(client, "grandma zorblax", ["egg"])
+    assert r["verdict"] == "unverified" and r["unknown"] == ["grandma zorblax"]
+
+
+def test_a_wikidata_dish_can_be_unsafe_but_never_safe(client):
+    # tzatziki comes from Wikidata (yogurt): proof of milk, but its list may be incomplete
+    r = check(client, "tzatziki", ["milk"])
+    assert r["verdict"] == "unsafe" and "Wikidata" in r["unsafe"][0]["proof"][0]["text"]
+    r = check(client, "pierogi", ["sesame"])
+    assert r["verdict"] == "unverified" and any("Wikidata" in n for n in r["notes"])
+
+
+def test_a_dish_name_read_as_two_foods_is_never_safe(client):
+    # no comma: "banana bread" may be one dish, so banana + bread can't make it safe for eggs
+    r = check(client, "chicken jalfrezi tikka", ["sesame"])
+    assert r["verdict"] != "safe"
 
 
 def test_make_safe_reports_an_allergen_it_cannot_check(client):

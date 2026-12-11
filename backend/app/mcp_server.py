@@ -242,7 +242,9 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
         one FoodForge store, each its own Person node)."""
         items, diets, allergens, _, unrecognised = _items(ingredients, food, diets, allergens, [], use_profile,
                                                           household)
-        res = get_engine().grounding.check(items, diets, allergens, unrecognised=unrecognised)
+        from .grounding import one_phrase
+        res = get_engine().grounding.check(items, diets, allergens, unrecognised=unrecognised,
+                                           ambiguous=not ingredients and one_phrase(food))
         for f in res["unsafe"]:
             f["proof"] = [{"path": p["text"], "hidden": p["hidden"], "certainty": p["certainty"]} for p in f["proof"]]
         return res
