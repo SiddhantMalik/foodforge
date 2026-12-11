@@ -44,7 +44,7 @@ export default function Profile() {
         <span className="font-mono text-cream-300"> HAS_IN_PANTRY</span> edges, in the same Relate store (Directory mode) as the food graph. Agents pick one with
         the <span className="font-mono text-cream-300">household</span> argument. Allergies and diets become hard constraints on every safety check.</p>
       {!persistent && <p className="mt-3 max-w-2xl rounded-md border border-saffron-400/30 px-3 py-2 text-[12.5px] text-saffron-300">This is the hosted demo: households, pairings and ratings are kept while the server instance is warm and reset after it restarts. Run it locally or in Docker for a store that persists.</p>}
-      <div className="mt-6 flex flex-wrap items-center gap-1.5">
+      <div data-tour="households" className="mt-6 flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-[12px] text-cream-400">Active household:</span>
         {all.map((h) => <Chip key={h.household} active={h.household === hh} onClick={() => switchTo(h.household)}>{h.household}{h.allergens.length ? ` · ${h.allergens.join(", ").replace(/_/g, " ")}` : ""}</Chip>)}
         <input aria-label="New household id" placeholder="new household id" onKeyDown={(e) => { if (e.key === "Enter") { const v = (e.target as HTMLInputElement).value; if (v) { switchTo(v); api.updateProfile({}).then(load); } } }}

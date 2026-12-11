@@ -17,7 +17,7 @@ export default function WhatsIn() {
       <h1 className="text-[30px] font-semibold tracking-tight text-cream-50 md:text-[36px]">Everything a food is made of</h1>
       <p className="mt-2 max-w-2xl text-[14px] text-cream-400">Composite foods are chains of MADE_WITH edges in the graph. Follow them down and you find
         the allergens a label on the dish would hide.</p>
-      <div className="mt-6 flex max-w-lg gap-2">
+      <div data-tour="whats-in-search" className="mt-6 flex max-w-lg gap-2">
         <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && run()}
           aria-label="Food to look inside" className="min-w-0 flex-1 rounded-md border hairline bg-white px-3 py-2 text-[14px] text-cream-100 outline-none sm:max-w-80" />
         <Button className="shrink-0" onClick={() => run()} disabled={busy}>{busy ? <Spinner className="h-4 w-4" /> : <Search size={16} />}Look inside</Button>

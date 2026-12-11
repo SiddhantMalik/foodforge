@@ -13,3 +13,4 @@ backend/data/*.rl.*
 backend/data/.seed_version
 backend/data/benchmark/*.rl*
 frontend/*.tsbuildinfo
+backend/data/.key_secret

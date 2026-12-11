@@ -54,7 +54,7 @@ export default function Landing() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/check"><Button size="lg">Check a dish <ArrowRight size={16} /></Button></Link>
-              <a href="#mcp"><Button size="lg" variant="outline">Connect an agent</Button></a>
+              <Link to="/connect"><Button size="lg" variant="outline">Connect an agent</Button></Link>
             </div>
           </div>
 
@@ -164,6 +164,7 @@ export default function Landing() {
             {["check_safety", "make_safe", "whats_in", "household_profile"].map((t) => <li key={t} className="text-cream-50">{t}</li>)}
             {["schema", "cypher (read-only)", "similar_ingredients", "path_between", "analyze_recipe", "invent_dishes"].map((t) => <li key={t} className="text-cream-400">{t}</li>)}
           </ul>
+          <Link to="/connect" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-accent-500 hover:underline">Get an API key and setup steps for your client <ArrowRight size={14} /></Link>
           {bench?.summary && <div className="mt-10">
             <h3 className="text-[15px] font-semibold text-cream-50">Hidden-allergen benchmark</h3>
             <p className="mt-1 text-[13px] text-cream-400">{bench.n_unsafe} trap dishes and {bench.n_safe} safe controls{bench.model ? `, run with ${bench.model}` : ""}.</p>
@@ -199,8 +200,9 @@ export default function Landing() {
   }
 }
 
-// or the hosted server (streamable HTTP)
-claude mcp add --transport http foodforge https://<your-host>/mcp/
+// or the hosted server (streamable HTTP), with a key from /connect
+claude mcp add --transport http foodforge https://<your-host>/mcp/ \\
+  --header "Authorization: Bearer ff_..."
 
 > Fish allergy. Caesar salad, hold the anchovies?
   check_safety(food="Caesar salad, hold the anchovies",

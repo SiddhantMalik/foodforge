@@ -27,6 +27,7 @@ from .invention_engine import InventionEngine  # noqa: E402
 from .ontology import EVIDENCE  # noqa: E402
 from .seed_data import build_seed_graph  # noqa: E402
 from .mcp_server import build_server  # noqa: E402
+from . import api_keys  # noqa: E402
 from mcp.server.transport_security import TransportSecuritySettings  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -148,6 +149,39 @@ class SaveRequest(BaseModel):
     dish_id: Optional[str] = None
     dish: Optional[dict] = None
     notes: Optional[str] = None
+
+
+class KeyRequest(BaseModel):
+    label: str = Field("", max_length=60, description="A name to recognise the key by, e.g. 'Claude Desktop'")
+    household: Optional[str] = Field(None, description="Household the key's MCP calls default to")
+    days: Optional[int] = Field(365, ge=0, le=api_keys.MAX_DAYS, description="Days until it expires; 0 = never")
+
+
+# ------------------------------------------------------------------ API keys (stateless, signed)
+@app.get("/api/keys/info")
+def keys_info():
+    """Whether /mcp requires a key, and whether keys survive a server restart on this deployment."""
+    return api_keys.info()
+
+
+@app.post("/api/keys")
+def create_key(body: KeyRequest):
+    """Issue an API key for the MCP endpoint. It is shown once: the server keeps no copy, it only signs it."""
+    try:
+        return {**api_keys.issue(body.label, body.household, body.days or None), **api_keys.info()}
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@app.get("/api/keys/verify")
+def verify_key(authorization: Optional[str] = Header(None), x_api_key: Optional[str] = Header(None)):
+    key = api_keys.key_from_headers({"authorization": authorization or "", "x-api-key": x_api_key or ""})
+    if not key:
+        raise HTTPException(401, "Send the key as 'Authorization: Bearer <key>'.")
+    try:
+        return {"valid": True, **api_keys.describe(api_keys.verify(key))}
+    except api_keys.InvalidKey as e:
+        raise HTTPException(401, str(e)) from e
 
 
 # ------------------------------------------------------------------ meta
@@ -511,7 +545,7 @@ def delete_creation(dish_id: str):
     return {"deleted": True}
 
 
-app.mount("/mcp", MCP_APP)
+app.mount("/mcp", api_keys.MCPKeyMiddleware(MCP_APP))
 
 
 class RateRequest(BaseModel):
