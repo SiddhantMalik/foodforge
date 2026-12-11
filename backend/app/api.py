@@ -387,7 +387,9 @@ def adapt(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     items = body.ingredients or (parsed["ingredients"] if parsed else [])
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
-        raise HTTPException(422, "Give ingredients or recipe text.")
+        if not (body.text or "").strip():
+            raise HTTPException(422, "Give ingredients or recipe text.")
+        unrecognised = [body.text.strip()]  # nothing in it is known: the whole text is unverified, never safe
     diets, allergens, avoid = _with_profile(body, x_household)
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]
@@ -403,7 +405,9 @@ def check(body: AdaptRequest, x_household: Optional[str] = Header(None)):
     items = body.ingredients or (parsed["ingredients"] if parsed else [])
     unrecognised = [u["text"] for u in parsed["unrecognised"]] if parsed and not body.ingredients else []
     if not items and not unrecognised:
-        raise HTTPException(422, "Give ingredients or text.")
+        if not (body.text or "").strip():
+            raise HTTPException(422, "Give ingredients or text.")
+        unrecognised = [body.text.strip()]  # nothing in it is known: the whole text is unverified, never safe
     diets, allergens, _ = _with_profile(body, x_household)
     if parsed:
         diets, allergens = diets + parsed["diets"], allergens + parsed["allergens"]

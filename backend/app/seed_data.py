@@ -28,7 +28,7 @@ from pathlib import Path
 
 from .ontology import COMPONENTS, DIETS
 from .composites import (ALLERGENS, BASE_INGREDIENTS, CERTAINTY_RANK, COMPOSITE_INGREDIENTS, NON_VEG_CATEGORIES,
-                         NOT_FOR_INVENTION, COMPOSITE_REPLACES, composition_notes, parse_composition)
+                         NOT_FOR_INVENTION, COMPOSITE_REPLACES, SOURCES, composition_notes, parse_composition)
 from .staples import STAPLE_DISHES, STAPLE_INGREDIENTS, STAPLE_NON_VEGETARIAN, STAPLE_REPLACES
 
 SOURCE = "FoodForge curated ontology v1"
@@ -1067,6 +1067,7 @@ def _add_composite_layer(nodes: dict, edges: list) -> None:
         n["diets"] = _diets(n["allergens"], vegetarian, not meat, vegan)
         n["composite"] = True
         n["made_with"] = [f"ing:{c}" for c, _ in comp[parent]]
+        n["source_url"] = SOURCES[parent]
         n.pop("allergens_verified", None)
     for iid in NOT_FOR_INVENTION:
         nodes[f"ing:{iid}"]["invent_ok"] = False
@@ -1097,6 +1098,7 @@ def _add_composite_layer(nodes: dict, edges: list) -> None:
                       0.9 if certainty == "always" else 0.7, "culinary",
                       composition_notes(parent, child, certainty, names), provenance="seed:made_with")
             e["certainty"] = certainty
+            e["source_url"] = SOURCES[parent]
             e["certainty_rank"] = CERTAINTY_RANK[certainty]
             edges.append(e)
 

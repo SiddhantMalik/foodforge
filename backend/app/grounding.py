@@ -56,7 +56,7 @@ MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)-[:CONT
 WHERE a.key IN $allergens
 RETURN iid, a.key AS allergen, length(p) AS hops,
        [n IN nodes(p) | {id: n.id, name: n.name}] AS nodes,
-       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes}] AS rels
+       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes, source: r.source_url}] AS rels
 ORDER BY hops
 """
 # the same walk for diets: a composite is not vegetarian when a chain reaches meat or seafood
@@ -66,7 +66,7 @@ MATCH p = (food:Ingredient {id: iid})-[:MADE_WITH*0..6]->(src:Ingredient)
 WHERE src.category IN $categories OR src.id IN $extra
 RETURN iid, src.category AS category, src.id AS src, length(p) AS hops,
        [n IN nodes(p) | {id: n.id, name: n.name}] AS nodes,
-       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes}] AS rels
+       [r IN relationships(p) | {type: type(r), certainty: coalesce(r.certainty, 'always'), note: r.notes, source: r.source_url}] AS rels
 ORDER BY hops
 """
 DIET_FORBIDS_CATEGORY = {"vegetarian": ["meat", "poultry", "seafood"], "vegan": ["meat", "poultry", "seafood"],
@@ -233,7 +233,7 @@ class Grounding:
         rows = self.gs.query(
             "MATCH p = (f:Ingredient {id: $id})-[:MADE_WITH*1..6]->(x:Ingredient) "
             "RETURN [n IN nodes(p) | n.name] AS chain, last(relationships(p)).certainty AS certainty, "
-            "last(relationships(p)).notes AS note ORDER BY length(p)", {"id": iid}, tag="guardrail:made_of")
+            "last(relationships(p)).notes AS note, last(relationships(p)).source_url AS source ORDER BY length(p)", {"id": iid}, tag="guardrail:made_of")
         reach = self.gs.query(ALLERGEN_PATH_CYPHER, {"ids": [iid], "allergens": sorted(MAJOR_ALLERGENS)},
                               tag="guardrail:allergen_paths")
         allergens = {}
@@ -242,7 +242,8 @@ class Grounding:
             allergens.setdefault(r["allergen"], []).append(_path_text(r["nodes"], r["rels"]))
         return {"food": props[iid]["name"], "id": iid, "found": True, "composite": bool(props[iid].get("made_with")),
                 # depth-first order, so each food is listed right under the food it is part of
-                "made_with": [{"chain": r["chain"], "certainty": r["certainty"], "note": r["note"]}
+                "source_url": props[iid].get("source_url"),
+                "made_with": [{"chain": r["chain"], "certainty": r["certainty"], "note": r["note"], "source": r["source"]}
                               for r in sorted(rows, key=lambda r: r["chain"])],
                 "allergens": {k: v[:3] for k, v in sorted(allergens.items())},
                 "diets": props[iid].get("diets") or []}

@@ -219,7 +219,9 @@ def build_server(get_engine: Callable[[], Any]) -> MCPServer:
             allergens += p["allergens"]
             avoid += [d["id"] for d in p["dislikes"]]
         if not items and not unrecognised:
-            raise ToolError("Give ingredients or text.")
+            if not (text or "").strip():
+                raise ToolError("Give ingredients or text.")
+            unrecognised = [text.strip()]  # nothing in it is known: unverified, never safe
         return items, diets, allergens, avoid, unrecognised
 
     @mcp.tool()

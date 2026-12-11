@@ -21,7 +21,7 @@ ALIASES = {
     "parmesan": "parmesan", "parmigiano": "parmesan", "tomatoes": "tomato", "potatoes": "potato",
     "onions": "onion", "peanuts": "peanut", "cashews": "cashew", "almonds": "almond", "walnuts": "walnut",
     "pistachios": "pistachio", "hazelnuts": "hazelnut", "dates": "date", "eggs": "egg",
-    "tortilla": "corn_tortilla", "tortillas": "corn_tortilla", "naan": "flatbread", "pita": "flatbread",
+    "tortilla": "corn_tortilla", "tortillas": "corn_tortilla", "naan": "naan", "pita": "flatbread",
     "bread": "sourdough", "fish": "white_fish", "seaweed": "nori", "palm sugar": "jaggery",
     "sugar": "sugar", "salt": "flaky_salt", "pepper": "black_pepper", "sesame seeds": "sesame",
     "coconut cream": "coconut_milk", "squash": "pumpkin", "beet": "beetroot", "beets": "beetroot",
@@ -29,8 +29,8 @@ ALIASES = {
     "methi": "fenugreek", "hing": "asafoetida", "mint leaves": "mint", "green tea": "matcha",
     "sticky rice": "jasmine_rice", "jasmine rice": "jasmine_rice", "basmati rice": "basmati",
     # staples; an unspecified "noodles" is assumed to be wheat and egg, so it is never wrongly called gluten-free
-    "noodles": "egg_noodle", "pasta": "spaghetti", "linguine": "spaghetti", "fettuccine": "spaghetti",
-    "tagliatelle": "spaghetti", "bucatini": "spaghetti", "rigatoni": "penne", "fusilli": "penne",
+    "noodles": "egg_noodle", "pasta": "spaghetti", "linguine": "spaghetti", "fettuccine": "egg_pasta",
+    "tagliatelle": "egg_pasta", "bucatini": "spaghetti", "rigatoni": "penne", "fusilli": "penne",
     "elbow macaroni": "macaroni", "pecorino romano": "pecorino", "romaine lettuce": "romaine",
     "anchovies": "anchovy", "anchovy fillets": "anchovy", "pignoli": "pine_nut", "worcestershire sauce": "worcestershire",
     "lea & perrins": "worcestershire", "mayo": "mayonnaise", "dijon": "dijon_mustard", "mustard": "dijon_mustard",
@@ -46,9 +46,43 @@ ALIASES = {
     "makhani": "makhani_sauce", "mole": "mole_poblano", "papaya salad": "som_tam", "laksa": "laksa_paste",
     "sambal": "sambal_belacan", "baba ghanoush": "baba_ganoush", "baba ghanouj": "baba_ganoush", "bonito": "katsuobushi",
     "bonito flakes": "katsuobushi", "belacan": "shrimp_paste", "kapi": "shrimp_paste", "tempura": "tempura_batter",
-    "nutella": "gianduja", "hoisin sauce": "hoisin", "caesar": "caesar_dressing", "agar": "agar_agar",
+    "nutella": "nutella", "hoisin sauce": "hoisin", "caesar": "caesar_dressing", "agar": "agar_agar",
     "marshmallows": "marshmallow", "xo": "xo_sauce",
+    # dishes and prepared foods added with sources (app/composites.py SOURCES)
+    "tikka masala": "chicken_tikka_masala", "mac and cheese": "mac_and_cheese", "macaroni cheese": "mac_and_cheese",
+    "mac n cheese": "mac_and_cheese", "phở": "pho", "bánh mì": "banh_mi", "pad kra pao": "pad_kra_pao",
+    "pad krapow": "pad_kra_pao", "kra pao": "pad_kra_pao", "phat kaphrao": "pad_kra_pao", "gyoza": "gyoza",
+    "jiaozi": "gyoza", "potstickers": "gyoza", "dumplings": "gyoza", "tom yam": "tom_yum", "massaman": "massaman_curry",
+    "kung pao": "kung_pao_chicken", "alfredo": "fettuccine_alfredo", "lasagna": "lasagne", "margherita pizza": "pizza_margherita",
+    "margherita": "pizza_margherita", "pizza": "pizza_margherita", "bechamel": "bechamel", "béchamel": "bechamel",
+    "white sauce": "bechamel", "mornay": "mornay_sauce", "cheese sauce": "mornay_sauce", "pie crust": "shortcrust_pastry",
+    "pastry crust": "shortcrust_pastry", "phyllo": "filo", "fillo": "filo", "ladyfingers": "ladyfinger", "savoiardi": "ladyfinger",
+    "sweet soy sauce": "kecap_manis", "shaoxing": "shaoxing_wine", "imitation crab": "crab_stick", "surimi": "crab_stick",
+    "crab sticks": "crab_stick", "fish cake": "eomuk", "fish cakes": "eomuk", "nam prik pao": "nam_phrik_phao",
+    "thai chili jam": "nam_phrik_phao", "chili jam": "nam_phrik_phao", "massaman paste": "massaman_curry_paste",
+    "macarons": "macaron", "chowder": "clam_chowder", "laab": "larb", "gado gado": "gado_gado", "fresh pasta": "egg_pasta",
+    "egg pasta": "egg_pasta", "dangmyeon": "glass_noodles", "rice cakes": "garae_tteok", "tteok": "garae_tteok",
+    "dal makhni": "dal_makhani", "daal makhani": "dal_makhani", "pralines": "praline", "carbonara": "carbonara",
     "anchovy paste": "anchovy", "beansprouts": "bean_sprouts", "gluten-free pasta": "gluten_free_pasta", "gluten free pasta": "gluten_free_pasta",
+    # wave 2 dishes (app/composites.py SOURCES)
+    "biryani": "biryani", "chana masala": "chana_masala", "chole": "chana_masala", "shakshuka": "shakshuka",
+    "shakshouka": "shakshuka", "guacamole": "guacamole", "guac": "guacamole", "ceviche": "ceviche", "cebiche": "ceviche",
+    "greek salad": "greek_salad", "horiatiki": "greek_salad", "tabbouleh": "tabbouleh", "tabouli": "tabbouleh",
+    "tabouleh": "tabbouleh", "ratatouille": "ratatouille", "risotto": "risotto", "caprese": "caprese_salad",
+    "caprese salad": "caprese_salad", "cacio e pepe": "cacio_e_pepe", "pancakes": "pancake", "pancake": "pancake",
+    "french toast": "french_toast", "brownies": "brownie", "brownie": "brownie", "beef stroganoff": "beef_stroganoff",
+    "stroganoff": "beef_stroganoff", "paella": "paella", "apple pie": "apple_pie", "al pastor": "tacos_al_pastor",
+    "tacos al pastor": "tacos_al_pastor", "falafel": "falafel", "felafel": "falafel", "samosa": "samosa",
+    "samosas": "samosa", "croissant": "croissant", "croissants": "croissant", "quiche": "quiche",
+    "quiche lorraine": "quiche_lorraine", "crepe": "crepe", "crepes": "crepe", "crêpe": "crepe", "crêpes": "crepe",
+    "cheesecake": "cheesecake", "chocolate chip cookie": "chocolate_chip_cookie", "chocolate chip cookies": "chocolate_chip_cookie",
+    "mapo tofu": "mapo_tofu", "california roll": "california_roll", "california rolls": "california_roll",
+    "goi cuon": "goi_cuon", "gỏi cuốn": "goi_cuon", "summer rolls": "goi_cuon", "fresh spring rolls": "goi_cuon",
+    "pad see ew": "pad_see_ew", "phat si io": "pad_see_ew", "doubanjiang": "doubanjiang", "chili bean paste": "doubanjiang",
+    "chilli bean paste": "doubanjiang", "douban": "doubanjiang", "douchi": "douchi", "fermented black beans": "douchi",
+    "gai lan": "gai_lan", "chinese broccoli": "gai_lan", "rice paper": "rice_paper", "annatto": "achiote",
+    "achiote": "achiote", "bomba rice": "short_grain_rice", "sushi rice": "short_grain_rice", "fava beans": "fava_bean",
+    "broad beans": "fava_bean", "fava": "fava_bean",
 }
 CUISINE_WORDS = {
     "indian": "indian", "south indian": "south_indian", "japanese": "japanese", "korean": "korean",
@@ -179,7 +213,7 @@ class IngredientService:
         of skipped, so a dish the graph can't break down is never checked as if it were only its known parts."""
         t = " " + text.lower() + " "
         # quantities like "2 cloves garlic" are units, not the spice
-        t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " ", t)
+        t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " mac and cheese ", t)
         t = re.sub(r"\b(\d+|a|few|two|three|four)\s+cloves?\s+(of\s+)?(?=garlic)", " ", t)
         found = []
         idx = self.index()

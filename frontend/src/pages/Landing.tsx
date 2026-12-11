@@ -13,13 +13,26 @@ const CAESAR_PATH = [
   { name: "Fish", rel: "" },
 ];
 
+// Real answers from the hidden-allergen benchmark (backend/data/benchmark/hidden_results.json, Gemini 3.5 Flash Lite).
 const COMPARISON: [string, string, string][] = [
-  ["Caesar salad, hold the anchovies", "Agrees it is fine once the anchovies are gone.",
-    "Unsafe. The dressing is made with Worcestershire sauce, which is made with anchovies."],
-  ["Teriyaki chicken with rice", "Reads “rice and chicken” and calls it gluten-free.",
-    "Unsafe. Teriyaki sauce is made with soy sauce, which is made with wheat."],
+  ["Pad thai with chicken · shellfish allergy", "“May trigger a shellfish allergy … check.” The decision goes back to the user.",
+    "Unsafe. Pad thai -MADE_WITH (often)-> Dried shrimp -CONTAINS_ALLERGEN-> Shellfish."],
+  ["Laksa · tree nut allergy", "“You should verify the ingredients with the restaurant.”",
+    "Unsafe. Laksa paste -MADE_WITH-> Candlenuts -CONTAINS_ALLERGEN-> Tree nuts."],
+  ["Gochujang beef bowl · fish allergy", "Unsafe: “gochujang often contains fermented anchovy.” It doesn't, so a safe dish is ruled out.",
+    "Safe. Every part was recognised, and no path reaches fish."],
   ["When the answer is wrong", "There is nothing to fix. The next answer can be wrong the same way.",
-    "A wrong answer is a wrong edge. Fix it once and every later answer changes."],
+    "A wrong answer is a wrong edge, with its source on it. Fix it once and every later answer changes."],
+];
+
+// The deepest chain in the graph (backend/scripts/longest_paths.py): one dish, two hidden allergens.
+const DEEPEST = [
+  { name: "Caesar salad", rel: "MADE_WITH" },
+  { name: "Caesar dressing", rel: "MADE_WITH" },
+  { name: "Worcestershire sauce", rel: "MADE_WITH (often)" },
+  { name: "Malt vinegar", rel: "MADE_WITH" },
+  { name: "Barley", rel: "CONTAINS_ALLERGEN" },
+  { name: "Gluten", rel: "" },
 ];
 
 const STEPS: [string, string][] = [
@@ -108,9 +121,9 @@ export default function Landing() {
       <section className="mx-auto max-w-[1240px] px-5 py-20">
         <div className="max-w-2xl">
           <h2 className="text-[30px] font-semibold leading-tight tracking-tight text-cream-50 md:text-[36px]">
-            A model answering from memory has nothing to show you when it is wrong.
+            A model answering from memory hedges, or guesses, and can't show its work.
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-cream-300">Two dishes, asked with an allergy. FoodForge's answers come from paths in the graph, so each one can be checked.</p>
+          <p className="mt-4 text-[16px] leading-relaxed text-cream-300">On 46 questions the model alone never called a trap safe. But 5 times it handed the decision back to the user, and once it invented an allergen. An agent acting for someone can't use either. FoodForge's answers are paths in the graph, so each one can be checked.</p>
         </div>
         <div className="mt-10 overflow-x-auto rounded-lg border hairline bg-white">
           <table className="w-full min-w-[640px] text-left text-[14px]">
@@ -130,12 +143,34 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Deepest chain */}
+      <section className="border-t hairline">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div>
+            <h2 className="text-[26px] font-semibold leading-tight tracking-tight text-cream-50">The same Caesar hides gluten too, five steps down.</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-cream-300">
+              Lea &amp; Perrins sold in the UK and Canada is made with malt vinegar, and malt vinegar is brewed from barley. That is the
+              longest route from a dish to an allergen in the graph. The <span className="font-mono text-[13px]">often</span> edge says the recipe varies by
+              country, so the answer tells you to read the label. Every edge links to the source it came from.
+            </p>
+          </div>
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-3 rounded-lg border hairline bg-white px-5 py-5 text-[14px]" aria-label="Deepest proof path">
+            {DEEPEST.map((s, i) => (
+              <li key={s.name} className="flex items-center gap-2">
+                <span className={i === DEEPEST.length - 1 ? "font-semibold text-ember-300" : "text-cream-50"}>{s.name}</span>
+                {s.rel && <span className="font-mono text-[11px] text-cream-400">-{s.rel}-&gt;</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="border-y hairline bg-white">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 lg:grid-cols-[1fr_2fr]">
           <div>
             <h2 className="text-[30px] font-semibold leading-tight tracking-tight text-cream-50">How a check works</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-cream-400">Every step runs against one Relate file. The query that finds the proof is shown under each result on the safety check page.</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-cream-400">Every step runs against one Relate store (Directory mode). The query that finds the proof is shown under each result on the safety check page.</p>
           </div>
           <ol className="divide-y hairline border-y hairline">
             {STEPS.map(([t, d], i) => (
@@ -155,9 +190,9 @@ export default function Landing() {
           <h2 className="text-[30px] font-semibold leading-tight tracking-tight text-cream-50">Connect it to Claude, Cursor or any MCP client</h2>
           <p className="mt-4 text-[15.5px] leading-relaxed text-cream-300">
             The MCP server is hosted at <code className="font-mono text-[14px] text-cream-50">/mcp/</code> on this site, or you can run it locally over stdio against
-            the same <code className="font-mono text-[14px] text-cream-50">.rl</code> file. The agent calls <code className="font-mono text-[14px] text-cream-50">check_safety</code> before
+            the same Relate store. The agent calls <code className="font-mono text-[14px] text-cream-50">check_safety</code> before
             recommending food to someone with an allergy, quotes the proof path, and calls <code className="font-mono text-[14px] text-cream-50">make_safe</code> for a safe version.
-            Relate's own server (<code className="font-mono text-[14px] text-cream-50">relate serve --mcp</code>) can serve the same file for plain Cypher.
+            Relate's own server (<code className="font-mono text-[14px] text-cream-50">relate serve --mcp</code>) can serve the same store for plain Cypher.
           </p>
           <h3 className="mt-8 text-[13px] font-medium text-cream-400">Tools</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px]">
@@ -220,7 +255,7 @@ claude mcp add --transport http foodforge https://<your-host>/mcp/ \\
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-6 px-5 py-14">
           <div>
             <h2 className="text-[22px] font-semibold tracking-tight text-cream-50">Type a dish and see the path to the allergen.</h2>
-            <p className="mt-1 text-[15px] text-cream-400">Try Caesar salad with a fish allergy, teriyaki for a coeliac, or pesto with a tree nut allergy.</p>
+            <p className="mt-1 text-[15px] text-cream-400">Try Caesar salad with a fish or gluten allergy, tiramisu for a coeliac, tom yum with a shellfish allergy, or pesto with a tree nut allergy.</p>
           </div>
           <Link to="/check"><Button size="lg">Open the safety check <ArrowRight size={16} /></Button></Link>
         </div>

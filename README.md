@@ -25,14 +25,14 @@ Before an agent recommends food to someone with an allergy, it calls `check_safe
 | **What it does** | A hidden-allergen guardrail for AI agents over MCP. Composite foods are `MADE_WITH` chains, allergens are nodes, and every unsafe verdict comes with the graph path that proves it, plus a safe version of the dish. |
 | **Relate mode** | Embedded, **Directory mode** (a WAL plus Parquet shards under `backend/data/foodforge/`), via the Python package `relate-db` 1.4.0. A freshly seeded copy is committed at `backend/data/snapshot/foodforge/`. |
 | **Why that mode** | FoodForge is one shared guardrail service: every household is a `Person` node in the same persistent store as the food graph, and the API server is its single writer, so concurrent writes from many agents are serialised and none is lost. Directory mode also lets the stdio MCP server and scripts open the same store read-only while the server writes, which a single `.rl` file does not allow. Details in [Why Directory mode](#why-directory-mode). |
-| **What the graph models** | 59 composite foods as `MADE_WITH` chains (195 edges, each `always` or `often`), 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
+| **What the graph models** | 150 composite foods (sauces, pastes, doughs and everyday dishes from biryani to tiramisu) as `MADE_WITH` chains (683 edges, each `always` or `often`, and each carrying the Wikipedia article it was checked against as `source_url`), 10 `Allergen` nodes reached through `CONTAINS_ALLERGEN` edges, and the culinary layer it grew from: ingredients and the flavors, aroma compounds, textures, techniques, cuisines, culinary roles, diets and reference dishes that connect them, plus real recipe co-occurrence from 56k recipes and a 987-molecule flavor table (Ahn et al. 2011): 186 hand-curated ingredients (including 47 everyday staples like spaghetti, pecorino, anchovies and pine nuts) and 130 imported from the dataset. Every edge carries strength, confidence and an evidence tier. |
 | **Hybrid retrieval** | A Relate vector index over ingredient profiles (computed from graph edges), combined in one Cypher query with graph evidence. Used for substitutions and "like X but vegan". |
 | **Connected context for agents** | The MCP server (`backend/app/mcp_server.py`) is the product. Headline tools: `check_safety`, `make_safe`, `whats_in`, `household_profile` / `update_household_profile`. Also: `analyze_recipe`, `household_profile`, `update_household_profile`, `add_pairing`, `similar_ingredients`, `path_between`, `pairings`, `explain_combination`, `invent_dishes`, `rate_dish`, `schema` and a read-only `cypher`. |
 | **Inspect the store** | A prebuilt Directory-mode store is committed at `backend/data/snapshot/foodforge/` (`manifest.json`, `nodes/*.parquet`, `relationships/*.parquet`, `wal/`), including vectors and the vector index. Run `python backend/scripts/query.py --db backend/data/snapshot/foodforge --stats`, or any Cypher query. It opens `read_only=True`, so it also works on the live store while the server runs. The exact seed is also in `backend/data/seed_graph.json`. |
 | **LLM (optional)** | Google Gemini `gemini-2.5-flash` writes the recipe text from graph context. Put your own key in `.env` as `GEMINI_API_KEY`. Without a key, a deterministic template writer is used and everything else works the same. |
 | **API keys and onboarding** | The web app's *Connect* page issues stateless, signed API keys for `/mcp/` (a key can carry a household) and shows copy-paste setup for Claude Code, Claude Desktop, Cursor, VS Code and Windsurf. A guided tour opens on the first visit. See [API keys](#api-keys-for-the-hosted-mcp-server). |
 | **Relate's own MCP server** | See [below](#relates-own-mcp-server-on-the-same-file): `relate serve --database backend/data/snapshot/foodforge --read-only --mcp stdio` serves the same store for plain Cypher. |
-| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (141 end-to-end tests on a freshly seeded store, including signed API keys on `/mcp/`, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
+| **Tests** | `cd backend && pip install -r requirements-dev.txt && pytest` (192 end-to-end tests on a freshly seeded store, including signed API keys on `/mcp/`, including 13 hidden-allergen cases and a check that every cached allergen list equals what the chains reach). |
 
 ## How it uses Relate
 
@@ -271,6 +271,24 @@ That is the whole safety verdict (`backend/app/grounding.py`, `ALLERGEN_PATH_CYP
 
 Also available, in the sidebar of the app and as extra MCP tools: `schema` and a read-only `cypher`, `similar_ingredients` (hybrid vector + graph substitutes), `path_between`, `pairings`, `explain_combination`, `analyze_recipe`, and the original dish inventor (`invent_dishes`, `rate_dish`, `add_pairing`).
 
+### The deepest chain in the graph
+
+`backend/scripts/longest_paths.py` lists the longest dish-to-allergen routes in the committed store. The deepest is five edges, and it is the same Caesar salad, this time for a gluten allergy:
+
+```
+Caesar salad -MADE_WITH-> Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH (often)-> Malt vinegar -MADE_WITH-> Barley -CONTAINS_ALLERGEN-> Gluten
+```
+
+Macaroni and cheese reaches both dairy and gluten in five edges too (Mornay sauce → béchamel → roux → butter / wheat flour).
+
+### Everyday allergen names, and never "safe" by omission
+
+Users say "milk", "peanuts", "tree nuts", "eggs", "wheat" or "seafood", not `dairy` or `tree_nut`. `backend/app/allergens.py` maps everyday names onto the 10 allergen keys (`nuts` means tree nuts and peanuts, `seafood` means fish and shellfish). A name it can't map (say "kiwi") makes the verdict `unverified`, never `safe`, and saving it to a household profile is refused. The guardrail also never skips a dish word: "chicken jalfrezi" is `unverified` because the graph doesn't break jalfrezi down, rather than `safe` because chicken is.
+
+### Out-of-sample test
+
+`backend/scripts/fresh_test.py` checks 30 everyday dishes picked after the graph was built, against hand-written truth (`backend/data/benchmark/fresh_results.json`): **0 wrong "safe"**, 0 false alarms, 10 correct "unsafe", 2 correct "safe" and 18 honest "unverified". Those 18 dishes were then added with sources; the in-sample re-run (`fresh_results_after_wave2.json`) gets 24 unsafe and 5 safe right, still 0 wrong "safe", and one cautious flag (guacamole with milk, through the `often` sour cream edge).
+
 ### Example: Caesar salad, fish allergy
 
 ```
@@ -385,12 +403,12 @@ python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient)-[s:SH
 
 ## Graph ontology
 
-**Nodes (1,653, plus saved creations):**
+**Nodes (1,753, plus saved creations):**
 
 | Label | Count |
 |---|---|
 | Molecule (dataset flavor compounds) | 987 |
-| Ingredient | 357 (236 curated, of which 59 are composite foods; 121 imported) |
+| Ingredient | 457 (336 curated, of which 150 are composite foods; 121 imported) |
 | Allergen | 10 (US top 9 plus mustard) |
 | Compound (curated, with flavor links) | 70 |
 | Dish (reference) | 47 |
@@ -404,7 +422,7 @@ python scripts/query.py --db data/snapshot/foodforge "MATCH (a:Ingredient)-[s:SH
 | Diet | 7 |
 | Creation | saved dishes |
 
-**Relationships (~36,000):** `MADE_WITH` (195), `CONTAINS_ALLERGEN` (85), `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
+**Relationships (~37,900):** `MADE_WITH` (683), `CONTAINS_ALLERGEN` (87), `CONTAINS_MOLECULE` (14k), `CO_OCCURS_WITH` (13k), `PAIRS_WITH`, `SHARES_COMPOUND_WITH`, `CONTAINS_COMPOUND`, `HAS_FLAVOR`, `HAS_AROMA`, `HAS_TEXTURE`, `BALANCES`, `COMPLEMENTS`, `CONFLICTS_WITH`, `CONTRASTS_WITH`, `ENHANCES`, `REPLACES`, `COOKED_BY`, `TRANSFORMED_BY`, `PRODUCED_BY`, `REQUIRES`, `USED_IN_CUISINE`, `USED_IN_DISH`, `HAS_CULINARY_ROLE`, `FILLS_COMPONENT`, `HAS_DIETARY_PROPERTY`, `SERVED_WITH`, `RELATED_TO`.
 
 Every edge carries `strength`, `confidence`, `evidence`, `source`, `notes` and `provenance`. Evidence tiers are colored in the UI:
 
@@ -523,7 +541,7 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 
 ## Known limitations
 
-- **Coverage of composite foods.** 59 composites are modelled, chosen for common hidden-allergen traps. Recipes and brands vary; `often` edges say so, and nothing outside the graph is ever called safe. The EU's celery, lupin, mollusc and sulphite allergens are not modelled yet, and Parmigiano is treated as vegetarian although it is made with animal rennet.
+- **Coverage of composite foods.** 150 composites are modelled, chosen for common hidden-allergen traps and everyday dishes. Each one's `MADE_WITH` edges were checked against its Wikipedia article (linked on every edge as `source_url` and shown in the UI); Wikipedia describes the standard recipe, not a given restaurant's. Recipes and brands vary; `often` edges say so, and nothing outside the graph is ever called safe. The EU's celery, lupin, mollusc and sulphite allergens are not modelled yet, and Parmigiano is treated as vegetarian although it is made with animal rennet.
 
 - **Graph size.** 316 ingredients, of which 130 are imported with inferred attributes (see Data sources). Anything outside it is reported as "not in the graph yet", with a "did you mean" suggestion when one is close, rather than silently dropped.
 - **Approximate dataset mappings.** Some Ahn et al. names map loosely, for example paneer to cottage cheese. Those nodes are flagged.
@@ -550,7 +568,7 @@ frontend/                    React + TypeScript + Vite + Tailwind + React Flow
 | 0:00 | A user tells an assistant: "Fish allergy. Caesar salad, hold the anchovies?" | "Allergens hide inside the foods a dish is made from. Hold the anchovies, and the dressing still has Worcestershire, which is made with anchovies." |
 | 0:20 | Claude with the FoodForge MCP server: it calls `check_safety` and answers *unsafe*, quoting *Caesar salad → Caesar dressing → Worcestershire sauce → Anchovies → Fish*. | "FoodForge models composite foods as chains of edges in Relate. One variable-length Cypher query finds the chain. The path is the proof." |
 | 0:45 | The web app, *Safety check*: click the Caesar example, then miso soup and teriyaki. Show *Make it without it*: tamarind instead of Worcestershire. | "It doesn't only say no. It rebuilds the dish from its parts, with a documented swap for the part that hides the allergen." |
-| 1:10 | *What's in it*: ponzu, with its tree of MADE_WITH chains and the allergens they reach. | "Every food, all the way down." |
+| 1:10 | Same Caesar salad, gluten allergy: the deepest chain in the graph, *Caesar dressing → Worcestershire → malt vinegar → barley → gluten*. Then *What's in it* on tiramisu, with the Wikipedia source on each edge. | "Five steps down, and every step links to where it came from. Every food, all the way down." |
 | 1:25 | The benchmark table in the README. | "On 46 questions, the model alone hedged on 5 traps and invented one allergen. With FoodForge's check it got all 46, each with a path." |
 | 1:40 | Two households in `/api/households`: the same Caesar check is *unsafe* for one and *safe* for the other. Then `query.py` reading `backend/data/snapshot/foodforge/` while the server runs. | "One Relate store in Directory mode, shared by every household and agent. The server writes, and other processes read beside it." |
 

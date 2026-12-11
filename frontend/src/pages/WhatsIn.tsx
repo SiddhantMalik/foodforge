@@ -35,6 +35,7 @@ export default function WhatsIn() {
               </li>))}
             {!res.made_with.length && <li className="text-cream-400">Nothing: it's a base food.</li>}
           </ul>
+          {res.source_url && <p className="mt-4 text-[12px] text-cream-400">Recipe source: <a href={res.source_url} target="_blank" rel="noreferrer" className="underline hover:text-cream-200">{decodeURIComponent(res.source_url.replace("https://en.wikipedia.org/wiki/", "Wikipedia: ").replace(/_/g, " "))}</a></p>}
         </Card>
         <Card className="p-5">
           <Label>Allergens it reaches</Label>

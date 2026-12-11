@@ -91,7 +91,7 @@ export interface SwapOption { id: string; name: string; score: number; documente
   same_roles: string[]; shared_traits: string[]; shared_molecules: number; fits_rest_of_recipe: number; curated: boolean; adds_allergens: string[] }
 export interface ProofPath {
   kind: "allergen" | "diet"; allergen?: string; diet?: string; hops: number; hidden: boolean; certainty: "always" | "often";
-  nodes: { id: string | null; name: string }[]; rels: { type: string; certainty: string; note: string | null }[]; text: string;
+  nodes: { id: string | null; name: string }[]; rels: { type: string; certainty: string; note: string | null; source?: string | null }[]; text: string;
   ingredient?: { id: string; name: string };
 }
 export interface Rebuilt {
@@ -106,7 +106,7 @@ export interface CheckResult {
 }
 export interface MadeOf {
   food: string; id: string; found: boolean; composite: boolean; diets: string[];
-  made_with: { chain: string[]; certainty: string; note: string }[]; allergens: Record<string, string[]>;
+  made_with: { chain: string[]; certainty: string; note: string; source?: string | null }[]; source_url?: string | null; allergens: Record<string, string[]>;
 }
 export interface AdaptResult {
   constraints: { diets: string[]; allergens: string[]; avoid: string[] };
