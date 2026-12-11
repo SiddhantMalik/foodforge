@@ -29,8 +29,8 @@ ALIASES = {
     "methi": "fenugreek", "hing": "asafoetida", "mint leaves": "mint", "green tea": "matcha",
     "sticky rice": "jasmine_rice", "jasmine rice": "jasmine_rice", "basmati rice": "basmati",
     # staples; an unspecified "noodles" is assumed to be wheat and egg, so it is never wrongly called gluten-free
-    "noodles": "egg_noodle", "pasta": "spaghetti", "linguine": "spaghetti", "fettuccine": "spaghetti",
-    "tagliatelle": "spaghetti", "bucatini": "spaghetti", "rigatoni": "penne", "fusilli": "penne",
+    "noodles": "egg_noodle", "pasta": "spaghetti", "linguine": "spaghetti", "fettuccine": "egg_pasta",
+    "tagliatelle": "egg_pasta", "bucatini": "spaghetti", "rigatoni": "penne", "fusilli": "penne",
     "elbow macaroni": "macaroni", "pecorino romano": "pecorino", "romaine lettuce": "romaine",
     "anchovies": "anchovy", "anchovy fillets": "anchovy", "pignoli": "pine_nut", "worcestershire sauce": "worcestershire",
     "lea & perrins": "worcestershire", "mayo": "mayonnaise", "dijon": "dijon_mustard", "mustard": "dijon_mustard",
@@ -46,8 +46,23 @@ ALIASES = {
     "makhani": "makhani_sauce", "mole": "mole_poblano", "papaya salad": "som_tam", "laksa": "laksa_paste",
     "sambal": "sambal_belacan", "baba ghanoush": "baba_ganoush", "baba ghanouj": "baba_ganoush", "bonito": "katsuobushi",
     "bonito flakes": "katsuobushi", "belacan": "shrimp_paste", "kapi": "shrimp_paste", "tempura": "tempura_batter",
-    "nutella": "gianduja", "hoisin sauce": "hoisin", "caesar": "caesar_dressing", "agar": "agar_agar",
+    "nutella": "nutella", "hoisin sauce": "hoisin", "caesar": "caesar_dressing", "agar": "agar_agar",
     "marshmallows": "marshmallow", "xo": "xo_sauce",
+    # dishes and prepared foods added with sources (app/composites.py SOURCES)
+    "tikka masala": "chicken_tikka_masala", "mac and cheese": "mac_and_cheese", "macaroni cheese": "mac_and_cheese",
+    "mac n cheese": "mac_and_cheese", "phở": "pho", "bánh mì": "banh_mi", "pad kra pao": "pad_kra_pao",
+    "pad krapow": "pad_kra_pao", "kra pao": "pad_kra_pao", "phat kaphrao": "pad_kra_pao", "gyoza": "gyoza",
+    "jiaozi": "gyoza", "potstickers": "gyoza", "dumplings": "gyoza", "tom yam": "tom_yum", "massaman": "massaman_curry",
+    "kung pao": "kung_pao_chicken", "alfredo": "fettuccine_alfredo", "lasagna": "lasagne", "margherita pizza": "pizza_margherita",
+    "margherita": "pizza_margherita", "pizza": "pizza_margherita", "bechamel": "bechamel", "béchamel": "bechamel",
+    "white sauce": "bechamel", "mornay": "mornay_sauce", "cheese sauce": "mornay_sauce", "pie crust": "shortcrust_pastry",
+    "pastry crust": "shortcrust_pastry", "phyllo": "filo", "fillo": "filo", "ladyfingers": "ladyfinger", "savoiardi": "ladyfinger",
+    "sweet soy sauce": "kecap_manis", "shaoxing": "shaoxing_wine", "imitation crab": "crab_stick", "surimi": "crab_stick",
+    "crab sticks": "crab_stick", "fish cake": "eomuk", "fish cakes": "eomuk", "nam prik pao": "nam_phrik_phao",
+    "thai chili jam": "nam_phrik_phao", "chili jam": "nam_phrik_phao", "massaman paste": "massaman_curry_paste",
+    "macarons": "macaron", "chowder": "clam_chowder", "laab": "larb", "gado gado": "gado_gado", "fresh pasta": "egg_pasta",
+    "egg pasta": "egg_pasta", "dangmyeon": "glass_noodles", "rice cakes": "garae_tteok", "tteok": "garae_tteok",
+    "dal makhni": "dal_makhani", "daal makhani": "dal_makhani", "pralines": "praline", "carbonara": "carbonara",
     "anchovy paste": "anchovy", "beansprouts": "bean_sprouts", "gluten-free pasta": "gluten_free_pasta", "gluten free pasta": "gluten_free_pasta",
 }
 CUISINE_WORDS = {
@@ -179,7 +194,7 @@ class IngredientService:
         of skipped, so a dish the graph can't break down is never checked as if it were only its known parts."""
         t = " " + text.lower() + " "
         # quantities like "2 cloves garlic" are units, not the spice
-        t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " ", t)
+        t = re.sub(r"\bmac(?:aroni)?\s*(?:and|&|n'?)\s*cheese\b", " mac and cheese ", t)
         t = re.sub(r"\b(\d+|a|few|two|three|four)\s+cloves?\s+(of\s+)?(?=garlic)", " ", t)
         found = []
         idx = self.index()

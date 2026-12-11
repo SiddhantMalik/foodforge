@@ -42,14 +42,15 @@ def test_an_allergen_it_cannot_check_is_never_safe(client):
 
 
 def test_a_known_dish_word_is_not_skipped_by_the_guardrail(client):
-    # "tikka masala" is not broken down in the graph: checking only the chicken would wrongly say safe
-    r = check(client, "chicken tikka masala", ["milk"])
-    assert r["verdict"] == "unverified" and "tikka masala" in r["unknown"]
+    # "biryani" is a reference dish but not broken down in the graph: checking only the chicken would
+    # wrongly say safe
+    r = check(client, "chicken biryani", ["milk"])
+    assert r["verdict"] == "unverified" and "biryani" in r["unknown"]
 
 
 def test_an_unknown_dish_alone_is_unverified_not_an_error(client):
-    r = check(client, "tiramisu", ["eggs"])
-    assert r["verdict"] == "unverified" and r["unknown"] == ["tiramisu"]
+    r = check(client, "falafel", ["sesame"])
+    assert r["verdict"] == "unverified" and r["unknown"] == ["falafel"]
 
 
 def test_make_safe_reports_an_allergen_it_cannot_check(client):
@@ -62,3 +63,28 @@ def test_household_refuses_an_allergy_it_cannot_check(client):
     assert r.status_code == 422 and "kiwi" in r.text
     r = client.put("/api/profile", json={"household": "names-test", "allergens": ["peanuts", "milk"]})
     assert r.status_code == 200 and r.json()["allergens"] == ["dairy", "peanut"]
+
+
+@pytest.mark.parametrize("text,allergen,via", [
+    ("chicken tikka masala", "milk", "ing:yogurt"),
+    ("tiramisu", "gluten", "ing:ladyfinger"),
+    ("mac and cheese", "gluten", "ing:macaroni"),
+    ("Caesar salad", "gluten", "ing:malt_vinegar"),
+    ("tom yum", "shellfish", "ing:nam_phrik_phao"),
+    ("nasi goreng", "shellfish", "ing:shrimp_paste"),
+    ("tteokbokki", "fish", "ing:eomuk"),
+    ("waldorf salad", "egg", "ing:mayonnaise"),
+    ("moussaka", "gluten", "ing:roux"),
+    ("nutella crepe", "soy", "ing:nutella"),
+])
+def test_sourced_composites_find_the_path(client, text, allergen, via):
+    r = check(client, text, [allergen])
+    assert r["verdict"] == "unsafe", r
+    paths = [n["id"] for f in r["unsafe"] for p in f["proof"] for n in p["nodes"]]
+    assert via in paths, paths
+
+
+def test_every_composite_edge_carries_a_source(client):
+    r = client.post("/api/check", json={"text": "Caesar salad", "allergens": ["fish"]}).json()
+    rels = [rel for f in r["unsafe"] for p in f["proof"] for rel in p["rels"] if rel["type"] == "MADE_WITH"]
+    assert rels and all((rel.get("source") or "").startswith("https://en.wikipedia.org/wiki/") for rel in rels)
