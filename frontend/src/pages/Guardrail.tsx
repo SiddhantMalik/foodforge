@@ -67,7 +67,7 @@ export default function Guardrail() {
               {hidden.length > 0 && <p className="mt-1 text-[13px] text-cream-300">{hidden.length === 1 ? "The allergen is" : "Allergens are"} hidden inside something the dish is made from. A tag on the dish would not show you why; the path does.</p>}
               <div className="mt-4 space-y-3">
                 {res.proof.map((p) => <div key={p.text}><ProofChain p={p} />
-                  {p.rels.filter((r) => r.type === "MADE_WITH" && r.note).slice(-1).map((r) => <div key={r.note!} className="mt-1 text-[11.5px] text-cream-400">{r.note}</div>)}
+                  {p.rels.filter((r) => r.type === "MADE_WITH" && r.note).slice(-1).map((r) => <div key={r.note!} className="mt-1 text-[11.5px] text-cream-400">{r.note}{r.source && <> · <a href={r.source} target="_blank" rel="noreferrer" className="underline hover:text-cream-200">source</a></>}</div>)}
                 </div>)}
               </div>
               {res.unknown.length > 0 && <p className="mt-3 text-[12.5px] text-saffron-300">Not in the graph, so not checked: {res.unknown.join(", ")}</p>}

@@ -1,0 +1,356 @@
+{
+ "note": "30 dishes chosen after the graph was built; none was added as a composite for this test. Truth is hand-written from mainstream recipes.",
+ "summary": {
+  "cases": 30,
+  "correct_unsafe": 10,
+  "correct_safe": 2,
+  "unverified": 18,
+  "wrong_safe": 0,
+  "false_alarm": 0
+ },
+ "rows": [
+  {
+   "text": "chicken biryani",
+   "allergen": "milk",
+   "truth": "unsafe",
+   "why": "biryani is layered with yogurt and ghee",
+   "verdict": "unverified",
+   "unknown": [
+    "biryani"
+   ],
+   "proof": []
+  },
+  {
+   "text": "palak paneer",
+   "allergen": "dairy",
+   "truth": "unsafe",
+   "why": "paneer is cheese",
+   "verdict": "unsafe",
+   "unknown": [
+    "palak"
+   ],
+   "proof": [
+    "Paneer -CONTAINS_ALLERGEN-> Milk / dairy"
+   ]
+  },
+  {
+   "text": "chana masala",
+   "allergen": "tree nuts",
+   "truth": "safe",
+   "why": "chickpeas, tomato, onion and spices",
+   "verdict": "unverified",
+   "unknown": [
+    "chana masala"
+   ],
+   "proof": []
+  },
+  {
+   "text": "shakshuka",
+   "allergen": "eggs",
+   "truth": "unsafe",
+   "why": "eggs poached in tomato sauce",
+   "verdict": "unverified",
+   "unknown": [
+    "shakshuka"
+   ],
+   "proof": []
+  },
+  {
+   "text": "guacamole",
+   "allergen": "milk",
+   "truth": "safe",
+   "why": "avocado, lime, onion, chili, cilantro",
+   "verdict": "unverified",
+   "unknown": [
+    "guacamole"
+   ],
+   "proof": []
+  },
+  {
+   "text": "ceviche",
+   "allergen": "fish",
+   "truth": "unsafe",
+   "why": "raw fish cured in lime",
+   "verdict": "unverified",
+   "unknown": [
+    "ceviche"
+   ],
+   "proof": []
+  },
+  {
+   "text": "greek salad",
+   "allergen": "dairy",
+   "truth": "unsafe",
+   "why": "topped with feta",
+   "verdict": "unverified",
+   "unknown": [
+    "greek salad"
+   ],
+   "proof": []
+  },
+  {
+   "text": "tabbouleh",
+   "allergen": "wheat",
+   "truth": "unsafe",
+   "why": "made with bulgur",
+   "verdict": "unverified",
+   "unknown": [
+    "tabbouleh"
+   ],
+   "proof": []
+  },
+  {
+   "text": "ratatouille",
+   "allergen": "milk",
+   "truth": "safe",
+   "why": "vegetables stewed in olive oil",
+   "verdict": "unverified",
+   "unknown": [
+    "ratatouille"
+   ],
+   "proof": []
+  },
+  {
+   "text": "mushroom risotto",
+   "allergen": "milk",
+   "truth": "unsafe",
+   "why": "finished with butter and parmesan",
+   "verdict": "unverified",
+   "unknown": [
+    "risotto"
+   ],
+   "proof": []
+  },
+  {
+   "text": "caprese salad",
+   "allergen": "milk",
+   "truth": "unsafe",
+   "why": "mozzarella",
+   "verdict": "unverified",
+   "unknown": [
+    "caprese"
+   ],
+   "proof": []
+  },
+  {
+   "text": "cacio e pepe",
+   "allergen": "gluten",
+   "truth": "unsafe",
+   "why": "pasta",
+   "verdict": "unverified",
+   "unknown": [
+    "cacio pepe"
+   ],
+   "proof": []
+  },
+  {
+   "text": "mango sticky rice",
+   "allergen": "milk",
+   "truth": "safe",
+   "why": "sticky rice with coconut milk",
+   "verdict": "safe",
+   "unknown": [],
+   "proof": []
+  },
+  {
+   "text": "kimchi fried rice",
+   "allergen": "fish",
+   "truth": "unsafe",
+   "why": "kimchi is seasoned with fish sauce",
+   "verdict": "unsafe",
+   "unknown": [
+    "fried"
+   ],
+   "proof": [
+    "Kimchi -MADE_WITH-> Fish sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+   ]
+  },
+  {
+   "text": "salmon teriyaki",
+   "allergen": "wheat",
+   "truth": "unsafe",
+   "why": "teriyaki is made with soy sauce, brewed with wheat",
+   "verdict": "unsafe",
+   "unknown": [],
+   "proof": [
+    "Teriyaki sauce -MADE_WITH-> Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+   ]
+  },
+  {
+   "text": "fresh spring rolls with peanut sauce",
+   "allergen": "peanuts",
+   "truth": "unsafe",
+   "why": "peanut dipping sauce",
+   "verdict": "unsafe",
+   "unknown": [
+    "spring rolls"
+   ],
+   "proof": [
+    "Satay (peanut) sauce -MADE_WITH-> Peanut -CONTAINS_ALLERGEN-> Peanuts"
+   ]
+  },
+  {
+   "text": "pancakes",
+   "allergen": "eggs",
+   "truth": "unsafe",
+   "why": "batter has egg",
+   "verdict": "unverified",
+   "unknown": [
+    "pancakes"
+   ],
+   "proof": []
+  },
+  {
+   "text": "french toast",
+   "allergen": "eggs",
+   "truth": "unsafe",
+   "why": "bread soaked in egg",
+   "verdict": "unverified",
+   "unknown": [
+    "toast"
+   ],
+   "proof": []
+  },
+  {
+   "text": "chocolate brownies",
+   "allergen": "gluten",
+   "truth": "unsafe",
+   "why": "made with wheat flour",
+   "verdict": "unverified",
+   "unknown": [
+    "brownies"
+   ],
+   "proof": []
+  },
+  {
+   "text": "hummus with pita",
+   "allergen": "sesame",
+   "truth": "unsafe",
+   "why": "hummus is made with tahini",
+   "verdict": "unsafe",
+   "unknown": [],
+   "proof": [
+    "Hummus -MADE_WITH-> Tahini -MADE_WITH-> Sesame seeds -CONTAINS_ALLERGEN-> Sesame"
+   ]
+  },
+  {
+   "text": "beef stroganoff",
+   "allergen": "dairy",
+   "truth": "unsafe",
+   "why": "sour cream sauce",
+   "verdict": "unverified",
+   "unknown": [
+    "stroganoff"
+   ],
+   "proof": []
+  },
+  {
+   "text": "chicken caesar wrap",
+   "allergen": "fish",
+   "truth": "unsafe",
+   "why": "Caesar dressing has Worcestershire and anchovy",
+   "verdict": "unsafe",
+   "unknown": [
+    "wrap"
+   ],
+   "proof": [
+    "Caesar dressing -MADE_WITH (often)-> Anchovies -CONTAINS_ALLERGEN-> Fish",
+    "Caesar dressing -MADE_WITH-> Worcestershire sauce -MADE_WITH-> Anchovies -CONTAINS_ALLERGEN-> Fish"
+   ]
+  },
+  {
+   "text": "egg fried rice",
+   "allergen": "eggs",
+   "truth": "unsafe",
+   "why": "egg",
+   "verdict": "unsafe",
+   "unknown": [
+    "fried"
+   ],
+   "proof": [
+    "Egg -CONTAINS_ALLERGEN-> Egg"
+   ]
+  },
+  {
+   "text": "miso glazed eggplant",
+   "allergen": "soy",
+   "truth": "unsafe",
+   "why": "miso is fermented soybeans",
+   "verdict": "unsafe",
+   "unknown": [
+    "glazed"
+   ],
+   "proof": [
+    "White miso -MADE_WITH-> Soybeans -CONTAINS_ALLERGEN-> Soy"
+   ]
+  },
+  {
+   "text": "seafood paella",
+   "allergen": "shellfish",
+   "truth": "unsafe",
+   "why": "prawns, mussels",
+   "verdict": "unverified",
+   "unknown": [
+    "paella"
+   ],
+   "proof": []
+  },
+  {
+   "text": "lentil soup",
+   "allergen": "gluten",
+   "truth": "safe",
+   "why": "lentils, vegetables, stock",
+   "verdict": "safe",
+   "unknown": [],
+   "proof": []
+  },
+  {
+   "text": "apple pie",
+   "allergen": "wheat",
+   "truth": "unsafe",
+   "why": "pastry crust",
+   "verdict": "unverified",
+   "unknown": [
+    "pie"
+   ],
+   "proof": []
+  },
+  {
+   "text": "salmon nigiri with soy sauce",
+   "allergen": "gluten",
+   "truth": "unsafe",
+   "why": "soy sauce is brewed with wheat",
+   "verdict": "unsafe",
+   "unknown": [
+    "nigiri"
+   ],
+   "proof": [
+    "Soy sauce -MADE_WITH-> Wheat flour -CONTAINS_ALLERGEN-> Gluten (wheat, barley, rye)"
+   ]
+  },
+  {
+   "text": "peanut butter cookies",
+   "allergen": "peanuts",
+   "truth": "unsafe",
+   "why": "peanut butter",
+   "verdict": "unsafe",
+   "unknown": [
+    "cookies"
+   ],
+   "proof": [
+    "Peanut -CONTAINS_ALLERGEN-> Peanuts"
+   ]
+  },
+  {
+   "text": "tacos al pastor with corn tortillas",
+   "allergen": "gluten",
+   "truth": "safe",
+   "why": "corn tortillas, pork, pineapple",
+   "verdict": "unverified",
+   "unknown": [
+    "tacos pastor"
+   ],
+   "proof": []
+  }
+ ]
+}
